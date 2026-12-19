@@ -204,6 +204,32 @@ check(w.document.querySelectorAll('.nav.bottom .nav-te').length === 6 && w.docum
 w.document.querySelector('[data-lang=en]').click(); await settle();
 await nav('#/'); check(app().textContent.includes('Continue'), 'english home');
 
+// Jotform feedback links: header, footer, and lesson/lab/quiz views
+const FEEDBACK = 'https://form.jotform.com/263523857955067';
+const chromeFeedback = () => [...w.document.querySelectorAll(`header a[href="${FEEDBACK}"], footer a[href="${FEEDBACK}"]`)];
+check(chromeFeedback().length === 2, 'header and footer each have a feedback link');
+for (const a of chromeFeedback()) {
+  check(a.getAttribute('target') === '_blank', 'feedback opens in a new tab');
+  const rel = a.getAttribute('rel') || '';
+  check(rel.includes('noopener') && rel.includes('noreferrer'), 'feedback rel is noopener noreferrer');
+}
+w.document.querySelector('[data-lang=te]').click(); await settle();
+check(w.document.querySelector('.foot [data-navlabel=feedback]').textContent.includes('అభిప్రాయం'), 'telugu footer feedback');
+check(w.document.querySelector('.top-feedback').textContent.includes('అభిప్రాయం'), 'telugu header feedback');
+w.document.querySelector('[data-lang=en]').click(); await settle();
+check(w.document.querySelector('.foot [data-navlabel=feedback]').textContent.trim() === 'Feedback', 'english footer feedback');
+check(w.document.querySelector('.top-feedback').getAttribute('aria-label') === 'Feedback', 'english feedback aria-label');
+w.document.querySelector('[data-lang=both]').click(); await settle();
+check(w.document.querySelector('.foot [data-navlabel=feedback] .nav-en') && w.document.querySelector('.foot [data-navlabel=feedback] .nav-te'), 'both-mode footer feedback shows en + te');
+check(w.document.querySelector('.top-feedback .nav-en') && w.document.querySelector('.top-feedback .nav-te'), 'both-mode header feedback shows en + te');
+await nav(`#/topic/linux/lesson/${dl[0].id}`);
+check(app().querySelector(`.give-feedback a[href="${FEEDBACK}"][target="_blank"]`), 'lesson has give-feedback link');
+await nav('#/topic/docker/lab/docker-lab1');
+check(app().querySelector(`.give-feedback a[href="${FEEDBACK}"]`), 'lab has give-feedback link');
+await nav('#/quiz?topics=linux&level=beginner&n=1&auto=1');
+check(app().querySelector(`.give-feedback a[href="${FEEDBACK}"]`), 'quiz has give-feedback link');
+w.document.querySelector('[data-lang=te]').click(); await settle();
+
 console.log(`pages rendered: ${pages}, quiz answers: ${answered}, fetches: ${fetchCount}`);
 console.log(errors.length ? 'console errors:\n' + errors.slice(0, 20).join('\n') : 'no console errors');
 console.log(fail.length ? `FAILURES (${fail.length}):\n` + fail.slice(0, 60).join('\n') : 'ALL CHECKS PASSED');

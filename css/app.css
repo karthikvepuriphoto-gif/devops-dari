@@ -26,16 +26,23 @@ main { max-width: 980px; margin: 0 auto; padding: 12px 16px 24px; outline: none;
 .loading { text-align: center; color: var(--muted); padding: 40px; }
 
 /* header */
-.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 8px 14px; padding-top: calc(8px + env(safe-area-inset-top));
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top));
   background: var(--card); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); font-weight: 700; white-space: nowrap; }
 .brand-ico { font-size: 1.4rem; }
 .nav.desk { display: flex; gap: 2px; flex-wrap: wrap; }
-.nav.desk a { padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: .92rem; }
+.nav.desk a { padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: .92rem; }
 .nav.desk a.on { background: var(--brand-soft); color: var(--brand); }
-.topsearch { flex: 1; min-width: 120px; max-width: 260px; margin-left: auto; }
+.topsearch { flex: 1 1 140px; min-width: 72px; max-width: 260px; margin-left: auto; }
 .topsearch input { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: .9rem; }
 .iconbtn { text-decoration: none; font-size: 1.2rem; padding: 4px; }
+.feedback-link { color: var(--muted); text-decoration: none; }
+.top-feedback { flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 4px 8px; border-radius: 8px; font-size: .82rem; line-height: 1.2; min-height: 44px; text-align: center; }
+.top-feedback .nav-en, .top-feedback .nav-te { display: block; }
+.top-feedback .nav-te { font-size: .9em; opacity: .85; }
+.give-feedback { text-align: center; margin: 4px 0 12px; font-size: .88rem; }
+.give-feedback a { color: var(--muted); display: inline-block; padding: 10px 8px; min-height: 44px; }
 .langs { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex-shrink: 0; }
 .langs button { border: 0; background: transparent; color: var(--muted); padding: 6px 9px; font: inherit; font-size: .85rem; cursor: pointer; min-height: 34px; }
 .langs button[aria-pressed="true"] { background: var(--brand); color: #fff; }
@@ -48,8 +55,13 @@ main { max-width: 980px; margin: 0 auto; padding: 12px 16px 24px; outline: none;
 @media (max-width: 860px) {
   .nav.desk, .topsearch { display: none; }
   .mob { display: flex !important; } .iconbtn.mob { display: inline-block !important; margin-left: auto; }
+  .top-feedback { margin-left: 0; }
 }
 @media (min-width: 861px) { body { padding-bottom: 0; } }
+@media (min-width: 1260px) {
+  .nav.desk { flex-wrap: nowrap; flex-shrink: 0; }
+  .nav.desk a { white-space: nowrap; }
+}
 .foot { text-align: center; font-size: .85rem; color: var(--muted); padding: 16px 16px 24px; }
 
 /* cards & layout */
@@ -220,7 +232,8 @@ blockquote { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--bra
 /* Hover effects only on devices with a real mouse. On phones a hover style "sticks" under the finger,
    so an option on the next screen looks already picked, and Safari can need a second tap. */
 @media (hover: hover) and (pointer: fine) {
-  .nav.desk a:hover { background: var(--brand-soft); color: var(--brand); }
+  .nav.desk a:hover, .top-feedback:hover { background: var(--brand-soft); color: var(--brand); }
+  .give-feedback a:hover, .foot a:hover { color: var(--brand); }
   a.card:hover { border-color: var(--brand); }
   .btn:hover { background: var(--brand-2); }
   .btn.ghost:hover { background: var(--brand-soft); }
@@ -240,7 +253,7 @@ a, button, label, input, summary, .opt, .rcard, .chip, .btn { touch-action: mani
 .center { text-align: center; }
 
 /* Setup wizard: radio cards + Next */
-body.wizard .langs, body.wizard .nav.bottom, body.wizard .iconbtn, body.wizard .foot, body.wizard .nav.desk, body.wizard .topsearch { display: none !important; }
+body.wizard .langs, body.wizard .nav.bottom, body.wizard .iconbtn, body.wizard .foot, body.wizard .nav.desk, body.wizard .topsearch, body.wizard .top-feedback { display: none !important; }
 body.wizard { padding-bottom: 0; }
 .wdots { display: flex; justify-content: center; gap: 8px; margin: 0 0 8px; }
 .wdots span { width: 28px; height: 6px; border-radius: 99px; background: var(--line); }
@@ -292,13 +305,14 @@ body.wizard { padding-bottom: 0; }
 @media (max-width: 380px) {
   .grid { grid-template-columns: 1fr; }
   .langs button { padding: 6px 7px; font-size: .8rem; }
+  .top-feedback { padding: 4px 6px; font-size: .75rem; }
 }
 .topsearch input, .searchform input, .cmdin { font-size: 16px; } /* stops iPhone zooming into inputs */
 
 /* In "both" mode, short labels inside buttons, chips and tabs sit on one line: "Next · తర్వాత" */
-.btn .bi, .chip .bi, .tab .bi, .pill .bi, .lvl .bi, .back .bi, .nav .bi, .foot .bi, .opt .bi, .quizhead .bi, .wfoot .bi { display: inline; }
-.btn .bi-te, .chip .bi-te, .tab .bi-te, .pill .bi-te, .lvl .bi-te, .back .bi-te, .nav .bi-te, .foot .bi-te, .quizhead .bi-te, .wfoot .bi-te { color: inherit; font-size: inherit; }
-.btn .bi-te::before, .chip .bi-te::before, .tab .bi-te::before, .pill .bi-te::before, .lvl .bi-te::before, .back .bi-te::before, .nav .bi-te::before, .foot .bi-te::before, .quizhead .bi-te::before, .wfoot .bi-te::before { content: " · "; }
+.btn .bi, .chip .bi, .tab .bi, .pill .bi, .lvl .bi, .back .bi, .nav .bi, .foot .bi, .opt .bi, .quizhead .bi, .wfoot .bi, .give-feedback .bi { display: inline; }
+.btn .bi-te, .chip .bi-te, .tab .bi-te, .pill .bi-te, .lvl .bi-te, .back .bi-te, .nav .bi-te, .foot .bi-te, .quizhead .bi-te, .wfoot .bi-te, .give-feedback .bi-te { color: inherit; font-size: inherit; }
+.btn .bi-te::before, .chip .bi-te::before, .tab .bi-te::before, .pill .bi-te::before, .lvl .bi-te::before, .back .bi-te::before, .nav .bi-te::before, .foot .bi-te::before, .quizhead .bi-te::before, .wfoot .bi-te::before, .give-feedback .bi-te::before { content: " · "; }
 .nav.bottom .bi-te { display: none; }
 .opt .bi { display: inline-flex; }
 

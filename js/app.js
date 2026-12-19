@@ -60,6 +60,8 @@ const u = k => T(UI[k]);
 const nv = k => (L() === 'both' ? `${esc(NAV[k].en)} <span class="bi-te" lang="te">· ${esc(NAV[k].te)}</span>` : esc(NAV[k][L()]));
 const up = k => P(UI[k]);
 const lvl = l => `<span class="lvl lvl-${l}">${u(l)}</span>`;
+const FEEDBACK_URL = 'https://form.jotform.com/263523857955067';
+const giveFeedback = () => `<p class="give-feedback"><a href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer">${u('giveFeedback')}</a></p>`;
 
 /* ---------------- router ---------------- */
 const app = document.getElementById('app');
@@ -118,6 +120,7 @@ function updateChrome(route) {
   });
   const s = document.getElementById('q');
   if (s) s.placeholder = up('searchHint');
+  document.querySelectorAll('a[href="' + FEEDBACK_URL + '"]').forEach(a => a.setAttribute('aria-label', P(NAV.feedback)));
 }
 
 let pendingScroll = null;
@@ -386,7 +389,8 @@ async function viewLesson(tid, lid) {
   <nav class="pager">
     ${prev ? `<a class="btn ghost" href="#/topic/${tid}/lesson/${prev.id}">← ${u('prev')}</a>` : '<span></span>'}
     ${next ? `<a class="btn" data-act="donenext" data-id="${x.id}" href="#/topic/${tid}/lesson/${next.id}">${u('next')} →</a>` : `<a class="btn" href="#/topic/${tid}/practice">${u('practice')} →</a>`}
-  </nav>`;
+  </nav>
+  ${giveFeedback()}`;
 }
 
 async function viewLab(tid, lid) {
@@ -406,7 +410,8 @@ async function viewLab(tid, lid) {
       <div class="stepbody">${M(s.text)}${s.cmd ? codeBlock(s.cmd) : ''}</div></li>`).join('')}</ol>
     <h3>✅ ${u('check')}</h3>${M(x.check)}
     <div class="row center"><button class="btn${S.labsDone[lid] ? ' ok' : ''}" data-act="labdone" data-id="${lid}">${S.labsDone[lid] ? '✓ ' + u('done') : u('markDone')}</button></div>
-  </article>`;
+  </article>
+  ${giveFeedback()}`;
 }
 
 /* ---- quiz ---- */
@@ -495,7 +500,8 @@ async function viewQuizRun() {
       <p class="row"><button class="btn" data-act="qnext">${QZ.i + 1 < QZ.items.length ? u('next') + ' →' : u('finish')}</button></p>` : '';
   return `<a class="back" href="#/quiz">✕ ${u('finish')}</a><div class="quizhead"><span>${u('question')} ${QZ.i + 1} ${u('of')} ${QZ.items.length}</span><span>${it.icon} ${esc(it.tname)} ${lvl(q.level)}</span></div>
     ${bar(QZ.i, QZ.items.length)}
-    <section class="card quizcard"><h2 class="qtext">${T(q.q)}</h2>${inner}${fb}</section>`;
+    <section class="card quizcard"><h2 class="qtext">${T(q.q)}</h2>${inner}${fb}</section>
+    ${giveFeedback()}`;
 }
 function recordAnswer(ok, extra) {
   const it = QZ.items[QZ.i];
@@ -529,7 +535,8 @@ function quizSummary() {
       <a class="btn ghost" href="#/quiz">${u('newQuiz')}</a>
     </div></section>
     ${wrongItems.length ? `<h3>${u('weakSpots')}</h3>${wrongItems.map(it => `<details class="qa"><summary>${it.icon} ${T(it.q.q)}</summary><div class="answer">
-      ${it.q.type === 'mcq' ? `<p><b>✓ ${T(it.q.options[it.q.answer])}</b></p>` : codeBlock(it.q.accept[0])}${M(it.q.explain)}</div></details>`).join('')}` : ''}`;
+      ${it.q.type === 'mcq' ? `<p><b>✓ ${T(it.q.options[it.q.answer])}</b></p>` : codeBlock(it.q.accept[0])}${M(it.q.explain)}</div></details>`).join('')}` : ''}
+    ${giveFeedback()}`;
 }
 
 /* ---- interview ---- */
@@ -584,7 +591,8 @@ async function viewIvRun() {
     const known = IV.items.filter(x => S.iv[x.q.id] === 'known').length;
     return `<section class="card summary"><h1>🎤 ${known}/${IV.items.length} ${u('knewIt')}</h1>
       <p>${T({ en: 'Practise the "again" ones tomorrow. Saying answers out loud every day is the fastest way to get confident.', te: '"మళ్ళీ" అని mark చేసినవి రేపు practice చేయండి. రోజూ answers బయటకు చెప్పడమే confidence రావడానికి fastest మార్గం.' })}</p>
-      <div class="row"><a class="btn" href="#/interview">${u('newQuiz')}</a><a class="btn ghost" href="#/progress">${u('progress')}</a></div></section>`;
+      <div class="row"><a class="btn" href="#/interview">${u('newQuiz')}</a><a class="btn ghost" href="#/progress">${u('progress')}</a></div></section>
+      ${giveFeedback()}`;
   }
   const it = IV.items[IV.i];
   return `<a class="back" href="#/interview">✕ ${u('finish')}</a><div class="quizhead"><span>${u('question')} ${IV.i + 1} ${u('of')} ${IV.items.length}</span><span>${it.icon} ${esc(it.tname)} ${lvl(it.q.level)}</span></div>
@@ -593,7 +601,8 @@ async function viewIvRun() {
     ${IV.shown ? `<div class="answer">${M(it.q.a)}</div>
       <div class="row"><button class="btn" data-act="ivnext" data-v="known">✓ ${u('knewIt')}</button><button class="btn ghost" data-act="ivnext" data-v="again">↻ ${u('again')}</button></div>`
       : `<p class="small muted">${u('thinkFirst')}</p><button class="btn" data-act="ivshow">${u('showAnswer')}</button>`}
-    </section>`;
+    </section>
+    ${giveFeedback()}`;
 }
 
 /* ---- projects ---- */

@@ -9,6 +9,7 @@ export const NAV = {
   projects: { en: 'Projects', te: 'ప్రాజెక్టులు' },
   progress: { en: 'Progress', te: 'ప్రగతి' },
   about: { en: 'About & sources', te: 'App గురించి, sources' },
+  feedback: { en: 'Feedback', te: 'అభిప్రాయం' },
 };
 
 export const UI = {
@@ -133,4 +134,5 @@ export const UI = {
   credits: { en: 'Ideas taken from (open licences)', te: 'Ideas తీసుకున్నవి (open licences)' },
   pathTopicsNote: { en: 'Do the stages in order. In each step, finish the lessons for that level, do one lab, then take the quiz.', te: 'దశలను వరుసగా చేయండి. ప్రతి step లో ఆ level lessons పూర్తి చేసి, ఒక lab చేసి, తర్వాత quiz రాయండి.' },
   interviewTips: { en: 'Interview tips', te: 'Interview tips' },
+  giveFeedback: { en: 'Give feedback', te: 'అభిప్రాయం ఇవ్వండి' },
 };
