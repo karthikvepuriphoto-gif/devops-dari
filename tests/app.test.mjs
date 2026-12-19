@@ -194,6 +194,29 @@ if (ivlink) { await nav(ivlink.getAttribute('href')); badRender('search -> inter
 // progress, about, topics
 for (const h of ['#/progress', '#/about', '#/topics', '#/paths']) { await nav(h); badRender(h); }
 
+// video library
+const vids = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/videos.json')));
+const vtotal = Object.values(vids).reduce((n, a) => n + a.length, 0);
+w.document.querySelector('[data-lang=te]').click(); await settle();
+await nav('#/videos'); badRender('videos');
+app().querySelector('[data-act=vlang][data-v=all]').click(); await settle();
+check(app().querySelectorAll('.vcard').length === vtotal, `video library shows all ${vtotal}: ${app().querySelectorAll('.vcard').length}`);
+app().querySelector('[data-act=vlang][data-v=te]').click(); await settle();
+check(app().querySelectorAll('.vcard').length === Object.values(vids).flat().filter(v => v.lang === 'te').length, 'telugu filter');
+app().querySelector('[data-act=vlang][data-v=all]').click(); await settle();
+for (const c of cat) { await nav(`#/topic/${c.id}/videos`); badRender('videos tab ' + c.id); check(app().querySelectorAll('.vcard').length === (vids[c.id] || []).filter(v => !v.roles || true).length, 'videos tab count ' + c.id); }
+await nav('#/topic/docker/videos');
+app().querySelector('[data-act=vplay]').click(); await settle();
+let fr = app().querySelector('.vframe iframe');
+check(fr && fr.src.includes('youtube-nocookie.com/embed/') && fr.src.includes('cc_lang_pref=te') && fr.src.includes('cc_load_policy=1'), 'play embeds with Telugu subtitles: ' + (fr && fr.src));
+check(fr && fr.getAttribute('referrerpolicy') === 'strict-origin-when-cross-origin', 'iframe sends referrer');
+app().querySelector('[data-act=vcap][data-v=en]').click(); await settle();
+fr = app().querySelector('.vframe iframe');
+check(fr && fr.src.includes('cc_lang_pref=en'), 'switch subtitles to English reloads player');
+app().querySelector('[data-act=vcap][data-v=off]').click(); await settle();
+fr = app().querySelector('.vframe iframe');
+check(fr && !fr.src.includes('cc_load_policy'), 'subtitles off');
+await nav('#/search?q=freeCodeCamp'); check([...app().querySelectorAll('.sres')].some(a => a.getAttribute('href').endsWith('/videos')), 'search finds videos');
 // menu labels follow one language
 const navText = () => [...w.document.querySelectorAll('.nav.bottom small')].map(x => x.textContent).join('|');
 w.document.querySelector('[data-lang=te]').click(); await settle();

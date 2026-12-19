@@ -10,6 +10,7 @@ export const NAV = {
   progress: { en: 'Progress', te: 'ప్రగతి' },
   about: { en: 'About & sources', te: 'App గురించి, sources' },
   feedback: { en: 'Feedback', te: 'అభిప్రాయం' },
+  videos: { en: 'Videos', te: 'వీడియోలు' },
 };
 
 export const UI = {
@@ -134,5 +135,19 @@ export const UI = {
   credits: { en: 'Ideas taken from (open licences)', te: 'Ideas తీసుకున్నవి (open licences)' },
   pathTopicsNote: { en: 'Do the stages in order. In each step, finish the lessons for that level, do one lab, then take the quiz.', te: 'దశలను వరుసగా చేయండి. ప్రతి step లో ఆ level lessons పూర్తి చేసి, ఒక lab చేసి, తర్వాత quiz రాయండి.' },
   interviewTips: { en: 'Interview tips', te: 'Interview tips' },
+  videos: { en: 'Videos', te: 'Videos' },
+  videosIntro: { en: 'Free video courses and talks for each topic, in Telugu and English. Tap a video to play it here.', te: 'ప్రతి topic కి free video courses — తెలుగు లో, English లో. Video మీద tap చేస్తే ఇక్కడే play అవుతుంది.' },
+  subtitles: { en: 'Subtitles', te: 'Subtitles' },
+  capTe: { en: 'Telugu', te: 'తెలుగు' },
+  capEn: { en: 'English', te: 'English' },
+  capOff: { en: 'Off', te: 'వద్దు' },
+  capHelp: { en: 'If the video has no subtitles in that language, YouTube may show none. Then tap ⚙ Settings → Subtitles/CC → Auto-translate → Telugu (or English) inside the player, or open it on YouTube.', te: 'ఆ భాషలో subtitles లేకపోతే YouTube ఏమీ చూపించకపోవచ్చు. అప్పుడు player లో ⚙ Settings → Subtitles/CC → Auto-translate → Telugu (లేదా English) ఎంచుకోండి, లేదా YouTube లో open చేయండి.' },
+  openYoutube: { en: 'Open on YouTube', te: 'YouTube లో open చేయండి' },
+  playlist: { en: 'Playlist', te: 'Playlist' },
+  allLangs: { en: 'All languages', te: 'అన్ని భాషలు' },
+  inTelugu: { en: 'In Telugu', te: 'తెలుగు లో' },
+  inEnglish: { en: 'In English', te: 'English లో' },
+  allTopicsChip: { en: 'All topics', te: 'అన్ని topics' },
+  noVideos: { en: 'No videos for this choice yet.', te: 'ఈ ఎంపికకు ఇంకా videos లేవు.' },
   giveFeedback: { en: 'Give feedback', te: 'అభిప్రాయం ఇవ్వండి' },
 };

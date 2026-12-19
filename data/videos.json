@@ -1,0 +1,991 @@
+{
+ "devops-basics": [
+  {
+   "type": "playlist",
+   "id": "PLGv2x6mk3qVGtaShCx19ZFk0DX3rohDAU",
+   "title": "DevOps Zero to Hero Full Course in Telugu",
+   "channel": "Technical Adda",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A full DevOps course in Telugu, from the basics up; good first stop for complete beginners.",
+    "te": "తెలుగులో పూర్తి DevOps course, basics నుంచి మొదలవుతుంది; కొత్తగా నేర్చుకునేవాళ్ళకి మొదటి స్టెప్‌గా బాగుంటుంది."
+   }
+  },
+  {
+   "type": "playlist",
+   "id": "PLuJTeEt6HH9fr4QYafe8TK2ixdMJ-d1-Y",
+   "title": "Learn DevOps projects from Scratch in Telugu",
+   "channel": "Telugu DevOps Guru",
+   "lang": "te",
+   "level": "intermediate",
+   "note": {
+    "en": "Hands-on DevOps projects explained in Telugu; watch after the basics to practise real work.",
+    "te": "తెలుగులో DevOps projects ని చేసి చూపిస్తారు; basics అయ్యాక real work practice కోసం చూడండి."
+   }
+  },
+  {
+   "type": "playlist",
+   "id": "PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa",
+   "title": "DEVOPS ZERO TO HERO COURSE",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A free day-by-day DevOps course (2023, with newer additions) covering Linux, shell, Git, AWS, CI/CD, Ansible, Terraform, Docker and Kubernetes, in simple Indian English.",
+    "te": "Day-by-day free DevOps course (2023 నుంచి, కొత్త videos కూడా add చేశారు); Linux, shell, Git, AWS, CI/CD, Ansible, Terraform, Docker, Kubernetes అన్నీ simple English లో చెప్తారు."
+   },
+   "length": "59 videos"
+  },
+  {
+   "type": "video",
+   "id": "CmVxoNkkACQ",
+   "title": "Day-18 | What is CICD ? | Introduction to CICD | How CICD works ? | #devops #abhishekveeramalla",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A clear introduction to CI/CD: what it is, why teams use it and how a pipeline flows from code to deployment.",
+    "te": "CI/CD అంటే ఏంటి, teams ఎందుకు వాడతాయి, code నుంచి deployment వరకు pipeline ఎలా నడుస్తుందో clear గా చెప్తారు."
+   }
+  },
+  {
+   "type": "video",
+   "id": "PhTn8RkF0F4",
+   "title": "Networking Concepts are Easy | Networking Explained in a simple way",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "Networking basics a DevOps engineer needs (IP addresses, ports, subnets and more), explained simply (2025).",
+    "te": "DevOps engineer కి కావాల్సిన networking basics (IP address, ports, subnets లాంటివి) simple గా explain చేస్తారు (2025)."
+   }
+  },
+  {
+   "type": "video",
+   "id": "j5Zsa_eOXeY",
+   "title": "DevOps Engineering Course for Beginners",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A 2021 freeCodeCamp course on how DevOps teams work: CI/CD, testing, deployment and cloud basics; older, but the concepts still hold.",
+    "te": "2021 లో వచ్చిన freeCodeCamp course; DevOps teams ఎలా పని చేస్తాయి, CI/CD, testing, deployment, cloud basics చెప్తారు. కొంచెం పాతది కానీ concepts ఇప్పటికీ సరిపోతాయి."
+   },
+   "length": "about 2 h"
+  }
+ ],
+ "linux": [
+  {
+   "type": "playlist",
+   "id": "PLneBjIzDLECmNXJa08QJT2EvdwLoT8Z-2",
+   "title": "Linux TELUGU",
+   "channel": "Aviz Academy",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "Linux lessons in Telugu, from basic commands onwards; good for first-time Linux users.",
+    "te": "తెలుగులో Linux lessons, basic commands నుంచి మొదలు; Linux మొదటిసారి వాడేవాళ్ళకి బాగుంటుంది."
+   }
+  },
+  {
+   "type": "video",
+   "id": "6WatcfENsOU",
+   "title": "Linux Crash Course for Beginners with Labs",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A 2024 beginner crash course on Linux with hands-on labs: files, permissions, users, processes and the command line.",
+    "te": "2024 beginner crash course, hands-on labs తో; files, permissions, users, processes, command line అన్నీ practice చేయిస్తారు."
+   },
+   "length": "about 2 h 20 min"
+  },
+  {
+   "type": "video",
+   "id": "9jw9F6mcQDo",
+   "title": "Day-6 | Linux & Shell Scripting | Complete Shell Scripting Playlist| #aws #azure | #devops",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "Linux basics and a first look at shell scripting from a DevOps point of view (2023).",
+    "te": "DevOps point of view లో Linux basics, shell scripting మొదటి పరిచయం (2023)."
+   }
+  },
+  {
+   "type": "video",
+   "id": "zsajhz2_50g",
+   "title": "Shell Scripting for DevOps|Shell Scripting Zero 2 Hero|Shell Scripting Interview Questions| #devops",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "Shell scripting from zero to real DevOps scripts, ending with common interview questions.",
+    "te": "Shell scripting ని zero నుంచి real DevOps scripts వరకు నేర్పిస్తారు, చివర్లో common interview questions కూడా ఉంటాయి."
+   },
+   "length": "about 1 h 9 min"
+  },
+  {
+   "type": "video",
+   "id": "0jgqMKuADX0",
+   "title": "Shell Scripting & Linux Interview Questions for DevOps Engineers | Bash Zero to Hero | #devops",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "advanced",
+   "note": {
+    "en": "Linux and shell scripting interview questions with answers; watch when you are preparing for interviews.",
+    "te": "Linux, shell scripting interview questions, answers తో; interview కి prepare అయ్యేటప్పుడు చూడండి."
+   }
+  }
+ ],
+ "git-github": [
+  {
+   "type": "video",
+   "id": "8fjPpAQX_r4",
+   "title": "Complete Git & GitHub Tutorial for Beginners in Telugu",
+   "channel": "",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A full Git and GitHub tutorial in Telugu for beginners: commits, branches, push and pull.",
+    "te": "తెలుగులో beginners కోసం పూర్తి Git, GitHub tutorial; commits, branches, push, pull అన్నీ చెప్తారు."
+   }
+  },
+  {
+   "type": "video",
+   "id": "RGOj5yH7evk",
+   "title": "Git and GitHub for Beginners - Crash Course",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A short, popular crash course on Git and GitHub basics (2020); the core commands have not changed.",
+    "te": "Git, GitHub basics మీద చిన్న, popular crash course (2020); main commands ఇప్పటికీ అలాగే ఉన్నాయి."
+   },
+   "length": "about 1 h 8 min"
+  },
+  {
+   "type": "video",
+   "id": "fIMySI_gZJU",
+   "title": "Day-9 | Git and GitHub | What is GIT ? | What is Version Control ? | #devops #2023 #github #gitlab",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "What version control is and how Git and GitHub fit into DevOps work (2023).",
+    "te": "Version control అంటే ఏంటి, DevOps పనిలో Git, GitHub ఎక్కడ వాడతారో చెప్తారు (2023)."
+   }
+  },
+  {
+   "type": "video",
+   "id": "Tz7FsunBbfQ",
+   "title": "GitHub Actions Certification – Full Course to PASS the Exam",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "GitHub Actions workflows, jobs, runners and secrets, built as prep for the GitHub Actions certification (2024).",
+    "te": "GitHub Actions workflows, jobs, runners, secrets అన్నీ; GitHub Actions certification prep కోసం చేసిన course (2024)."
+   },
+   "length": "about 2 h 45 min"
+  },
+  {
+   "type": "video",
+   "id": "mT6qrAx14O4",
+   "title": "Day-11 | Git Interview Q&A and Commands for DevOps | Real World Example |#devops #github #git #2023",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "advanced",
+   "note": {
+    "en": "Common Git interview questions and the commands behind them, with real-world examples.",
+    "te": "Common Git interview questions, వాటి వెనక commands, real-world examples తో."
+   }
+  }
+ ],
+ "python": [
+  {
+   "type": "playlist",
+   "id": "PL2Kd-KQLppEF2rENam5gUQnslbfpRyLxR",
+   "title": "Python Full Course in Telugu with Notes | Dodagatta Nihar",
+   "channel": "Dodagatta Nihar",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A full Python course in Telugu with notes, starting from zero.",
+    "te": "తెలుగులో notes తో పూర్తి Python course, zero నుంచి మొదలవుతుంది."
+   },
+   "length": "5 videos"
+  },
+  {
+   "type": "video",
+   "id": "t8pPdKYpowI",
+   "title": "Python Tutorial for Beginners - Learn Python in 5 Hours [FULL COURSE]",
+   "channel": "TechWorld with Nana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "Python from scratch by a DevOps teacher (2021), ending with small automation projects; good base for DevOps scripting.",
+    "te": "DevOps teacher చెప్పిన Python from scratch (2021), చివర్లో చిన్న automation projects; DevOps scripting కి మంచి base."
+   },
+   "length": "about 5 h 30 min"
+  },
+  {
+   "type": "video",
+   "id": "PXMJ6FS7llk",
+   "title": "Automate with Python – Full Course for Beginners",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A project-based course (2022) on automating everyday tasks with Python; watch once you know the basics.",
+    "te": "Python తో రోజువారీ పనులు automate చేయడం మీద project-based course (2022); basics వచ్చాక చూడండి."
+   },
+   "length": "about 3 h"
+  }
+ ],
+ "cloud-fundamentals": [
+  {
+   "type": "playlist",
+   "id": "PLuJTeEt6HH9frH1AC8kqfEvWvAeIsnTD0",
+   "title": "AWS Tutorial for beginners in Telugu",
+   "channel": "Telugu DevOps Guru",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "Cloud and AWS basics in Telugu for beginners; a good way to understand what the cloud is.",
+    "te": "తెలుగులో beginners కోసం cloud, AWS basics; cloud అంటే ఏంటో అర్థం చేసుకోవడానికి బాగుంటుంది."
+   }
+  },
+  {
+   "type": "video",
+   "id": "lgUwYwBozow",
+   "title": "Day-3 | Virtual Machines Part-1 | Free DevOps Course | 45 days | #devopscourse #learning #vm",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "What a virtual machine is and why the cloud is built on them; a simple first step into cloud computing (2023).",
+    "te": "Virtual machine అంటే ఏంటి, cloud అంతా వాటి మీదే ఎందుకు నడుస్తుందో simple గా చెప్తారు; cloud computing కి మొదటి స్టెప్ (2023)."
+   }
+  },
+  {
+   "type": "video",
+   "id": "NJkMe9cdYEQ",
+   "title": "Day-4 | AWS & Azure - How to Create Virtual Machines | Free DevOps Course | 45 days |#devops #aws",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "Shows how to create a virtual machine on both AWS and Azure, so you see the cloud is similar across providers.",
+    "te": "AWS లోనూ Azure లోనూ virtual machine ఎలా create చేయాలో చూపిస్తారు; cloud providers అన్నీ దాదాపు ఒకేలా ఉంటాయని అర్థమవుతుంది."
+   }
+  },
+  {
+   "type": "video",
+   "id": "5abffC-K40c",
+   "title": "Microsoft Azure Fundamentals Certification Course (AZ-900) UPDATED – Pass the exam in 8 hours!",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "Core cloud ideas (IaaS, PaaS, SaaS, regions, pricing, security) taught through Azure Fundamentals exam prep (2023).",
+    "te": "IaaS, PaaS, SaaS, regions, pricing, security లాంటి cloud concepts ని Azure Fundamentals exam prep ద్వారా నేర్పిస్తారు (2023)."
+   },
+   "length": "about 8 h"
+  }
+ ],
+ "aws": [
+  {
+   "type": "playlist",
+   "id": "PLuJTeEt6HH9frH1AC8kqfEvWvAeIsnTD0",
+   "title": "AWS Tutorial for beginners in Telugu",
+   "channel": "Telugu DevOps Guru",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "AWS services explained in Telugu for beginners, with console demos.",
+    "te": "తెలుగులో beginners కోసం AWS services, console demos తో explain చేస్తారు."
+   }
+  },
+  {
+   "type": "video",
+   "id": "7HKot-brXFE",
+   "title": "AWS Certified Cloud Practitioner Certification Course 2026 (CLF-C02) - Pass the Exam!",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A full 2026 course for the AWS Cloud Practitioner exam, covering the main AWS services, pricing and security; the best English starting point for AWS.",
+    "te": "AWS Cloud Practitioner exam కోసం 2026 full course; main AWS services, pricing, security అన్నీ ఉంటాయి. AWS కి English లో best starting point."
+   },
+   "length": "about 14 h"
+  },
+  {
+   "type": "video",
+   "id": "leWJypzVyQ4",
+   "title": "Day 13 | Top 15 AWS Services that Every DevOps Engineers should learn | #aws #devops",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "The 15 AWS services a DevOps engineer uses most, and what each is for; helps you focus your learning (2023).",
+    "te": "DevOps engineer ఎక్కువగా వాడే 15 AWS services, ఒక్కోటి దేనికో చెప్తారు; ఏది ముందు నేర్చుకోవాలో focus చేయడానికి help అవుతుంది (2023)."
+   }
+  },
+  {
+   "type": "video",
+   "id": "c3Cn4xYfxJY",
+   "title": "Pass the AWS Certified Solutions Architect - Associate Certification",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "advanced",
+   "note": {
+    "en": "A very long, deep course for the AWS Solutions Architect Associate exam (2024); for after Cloud Practitioner.",
+    "te": "AWS Solutions Architect Associate exam కోసం చాలా పెద్ద, deep course (2024); Cloud Practitioner అయ్యాక చూడండి."
+   },
+   "length": "about 50 h"
+  }
+ ],
+ "gcp": [
+  {
+   "type": "video",
+   "id": "cbcd6-m8sHg",
+   "title": "Google Cloud Digital Leader Certification Course - Pass the Exam!",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A beginner-friendly tour of Google Cloud and its main services, built as Digital Leader exam prep (2024).",
+    "te": "Google Cloud, దాని main services గురించి beginner-friendly tour; Digital Leader exam prep కోసం చేసింది (2024)."
+   },
+   "length": "about 6 h 30 min"
+  },
+  {
+   "type": "video",
+   "id": "OlAmyf8_4O4",
+   "title": "Google Cloud Associate Cloud Engineer Course [2025] - Pass the Exam!",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "Hands-on Google Cloud for engineers: projects, IAM, Compute Engine, GKE, networking and more, as prep for the Associate Cloud Engineer exam (2025).",
+    "te": "Engineers కోసం hands-on Google Cloud; projects, IAM, Compute Engine, GKE, networking అన్నీ, Associate Cloud Engineer exam prep గా (2025)."
+   },
+   "length": "about 11 h 20 min"
+  }
+ ],
+ "docker": [
+  {
+   "type": "playlist",
+   "id": "PLuJTeEt6HH9dXxr42hAJZTO5xr8YMlkxX",
+   "title": "Docker Tutorial for beginners in Telugu [FULL Course in 3+ Hours] - Telugu DevOps Guru",
+   "channel": "Telugu DevOps Guru",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "Docker lessons in Telugu: images, containers and Dockerfiles for beginners.",
+    "te": "తెలుగులో Docker lessons; beginners కోసం images, containers, Dockerfiles."
+   },
+   "length": "19 videos"
+  },
+  {
+   "type": "playlist",
+   "id": "PLGv2x6mk3qVEGhpY3bivI3BXrvvfmcSlv",
+   "title": "Docker Tutorial for beginners in Telugu Deep",
+   "channel": "Technical Adda",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "Another Telugu Docker series; useful as a second explanation of the same ideas.",
+    "te": "ఇంకో Telugu Docker series; అవే concepts ని ఇంకో విధంగా అర్థం చేసుకోవడానికి పనికొస్తుంది."
+   },
+   "length": "6 videos"
+  },
+  {
+   "type": "video",
+   "id": "pg19Z8LL06w",
+   "title": "Docker Crash Course for Absolute Beginners [NEW]",
+   "channel": "TechWorld with Nana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A one-hour Docker crash course (2023) with clear visuals; the quickest good start.",
+    "te": "ఒక గంట Docker crash course (2023), clear visuals తో; త్వరగా మంచి start కావాలంటే ఇది."
+   },
+   "length": "about 1 h 7 min"
+  },
+  {
+   "type": "video",
+   "id": "3c-iBn73dDE",
+   "title": "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]",
+   "channel": "TechWorld with Nana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "The classic full Docker course (2020) with a demo project, Compose and volumes; older but still a standard reference.",
+    "te": "Classic full Docker course (2020); demo project, Compose, volumes అన్నీ ఉంటాయి. పాతది కానీ ఇప్పటికీ standard reference."
+   },
+   "length": "about 2 h 45 min"
+  },
+  {
+   "type": "video",
+   "id": "rjjES5IsPdg",
+   "title": "Learn Docker – Full DevOps Course for Deploying Containerized Apps",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A long, up-to-date 2026 Docker course on building, running and deploying containerized apps the DevOps way.",
+    "te": "2026 లో వచ్చిన పెద్ద, latest Docker course; containerized apps ని DevOps పద్ధతిలో build, run, deploy చేయడం నేర్పిస్తారు."
+   },
+   "length": "about 6 h 20 min"
+  }
+ ],
+ "kubernetes": [
+  {
+   "type": "video",
+   "id": "y8pRLoy7E_A",
+   "title": "Kubernetes Full Course in 5.5 Hours, in Telugu",
+   "channel": "",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A full Kubernetes course in Telugu: pods, deployments, services and more.",
+    "te": "తెలుగులో పూర్తి Kubernetes course; pods, deployments, services అన్నీ చెప్తారు."
+   },
+   "length": "about 5 h 30 min"
+  },
+  {
+   "type": "video",
+   "id": "dfxrdoEQe00",
+   "title": "Day-30 | KUBERNETES IS EASY | INTRODUCTION TO KUBERNETES| #k8s #devopscourse #kubernetes #devops",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A short, friendly introduction to why Kubernetes exists and what problems it solves after Docker.",
+    "te": "Kubernetes ఎందుకు వచ్చింది, Docker తర్వాత ఏ problems solve చేస్తుందో చిన్నగా, friendly గా చెప్తారు."
+   }
+  },
+  {
+   "type": "video",
+   "id": "X48VuDVv0do",
+   "title": "Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]",
+   "channel": "TechWorld with Nana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "The classic Kubernetes beginner course (2020) with clear diagrams and a demo project; older but still a standard reference.",
+    "te": "Classic Kubernetes beginner course (2020), clear diagrams, demo project తో; పాతది కానీ ఇప్పటికీ standard reference."
+   },
+   "length": "about 3 h 30 min"
+  },
+  {
+   "type": "video",
+   "id": "_4uQI4ihGVU",
+   "title": "Learn Kubernetes in 6 Hours – Full Course with Real-World Project",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A 2026 course by Saiyam Pathak that takes you to production-style Kubernetes with a real-world project.",
+    "te": "Saiyam Pathak చెప్పిన 2026 course; real-world project తో production-style Kubernetes వరకు తీసుకెళ్తుంది."
+   },
+   "length": "about 6 h"
+  }
+ ],
+ "jenkins": [
+  {
+   "type": "video",
+   "id": "VqrsmZZir_s",
+   "title": "Jenkins Overview in Telugu",
+   "channel": "Telugu DevOps Guru",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A short Telugu introduction to what Jenkins is and why teams use it for CI/CD; good first video for beginners.",
+    "te": "Jenkins అంటే ఏమిటి, teams దాన్ని CI/CD కోసం ఎందుకు వాడతారు అనేది తెలుగులో చిన్నగా చెప్పే video; beginners కి మొదటి video గా బాగుంటుంది."
+   }
+  },
+  {
+   "type": "playlist",
+   "id": "PLGv2x6mk3qVGtaShCx19ZFk0DX3rohDAU",
+   "title": "DevOps Zero to Hero Full Course in Telugu",
+   "channel": "Technical Adda",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A full DevOps course in Telugu that includes Jenkins along with the other core tools; good for learners who want everything in one place.",
+    "te": "Jenkins తో పాటు మిగతా main DevOps tools కూడా తెలుగులో నేర్పించే full course playlist; అన్నీ ఒకే చోట నేర్చుకోవాలనుకునే వాళ్ళకి బాగుంటుంది."
+   }
+  },
+  {
+   "type": "video",
+   "id": "f4idgaq2VqA",
+   "title": "Jenkins Tutorial – How to Deploy a Test Server with Docker + Linux (Full Course)",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A 2022 beginner course that builds a real CI/CD pipeline with Jenkins, Docker and Linux step by step.",
+    "te": "2022 లో వచ్చిన beginner course; Jenkins, Docker, Linux తో ఒక real CI/CD pipeline ని step by step గా build చేసి చూపిస్తారు."
+   },
+   "length": "about 1 h"
+  },
+  {
+   "type": "video",
+   "id": "6YZvp2GwT0A",
+   "title": "Learn Jenkins! Complete Jenkins Course - Zero to Hero",
+   "channel": "DevOps Journey",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A one-hour zero-to-hero Jenkins course covering setup, jobs, agents and pipelines in simple steps.",
+    "te": "Setup, jobs, agents, pipelines అన్నీ simple steps లో చూపించే ఒక గంట Jenkins zero-to-hero course."
+   },
+   "length": "about 1 h 10 min"
+  },
+  {
+   "type": "video",
+   "id": "zZfhAXfBvVA",
+   "title": "Day-19 | Jenkins ZERO to HERO | 3 Projects Live |Docker Agent |Interview Questions | #k8s #gitops",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A 2023 session with three live Jenkins projects, Docker agents and common interview questions; good once you know the basics.",
+    "te": "2023 session; మూడు live Jenkins projects, Docker agents, ఇంకా ఎక్కువగా అడిగే interview questions ఉంటాయి; basics వచ్చాక చూడండి."
+   }
+  }
+ ],
+ "terraform": [
+  {
+   "type": "playlist",
+   "id": "PLuJTeEt6HH9fvaABkfxZgTXzr6tm-G46M",
+   "title": "Terraform Tutorial for beginners in Telugu",
+   "channel": "Telugu DevOps Guru",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A Telugu playlist that teaches Terraform from the basics, good for beginners who prefer learning in Telugu.",
+    "te": "Terraform ని basics నుంచి తెలుగులో నేర్పించే playlist; తెలుగులో నేర్చుకోవాలనుకునే beginners కి బాగుంటుంది."
+   }
+  },
+  {
+   "type": "video",
+   "id": "G1BRnIHBBig",
+   "title": "Day-16 | Infrastructure as Code | #terraform #IaC",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "Explains Infrastructure as Code and why tools like Terraform exist, in simple language; watch this before any Terraform course.",
+    "te": "Infrastructure as Code అంటే ఏమిటి, Terraform లాంటి tools ఎందుకు వచ్చాయి అనేది simple గా చెప్తారు; Terraform course కి ముందు ఇది చూడండి."
+   }
+  },
+  {
+   "type": "video",
+   "id": "iRaai1IBlB0",
+   "title": "Learn Terraform and AWS by Building a Dev Environment",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A 2022 hands-on course where you build a small AWS dev environment with Terraform, from VPC to EC2.",
+    "te": "2022 hands-on course; Terraform తో VPC నుంచి EC2 వరకు ఒక చిన్న AWS dev environment ని మీరే build చేస్తారు."
+   },
+   "length": "about 2 h"
+  },
+  {
+   "type": "video",
+   "id": "CzdfdKWRDB8",
+   "title": "Day-17 |Everything about Terraform |Write Your First Project |Remote Backend |Modules |Interview Q&A",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "Covers a first Terraform project, remote backends, modules and interview questions; good for job interview preparation.",
+    "te": "మొదటి Terraform project, remote backend, modules, interview questions అన్నీ cover చేస్తారు; job interview prep కి బాగుంటుంది."
+   }
+  },
+  {
+   "type": "video",
+   "id": "SPcwo0Gq9T8",
+   "title": "HashiCorp Terraform Associate Certification Course (003) - Pass the Exam!",
+   "channel": "freeCodeCamp.org",
+   "lang": "en",
+   "level": "advanced",
+   "note": {
+    "en": "A 2023 full study course by Andrew Brown for the Terraform Associate (003) certification; for learners who already know the basics.",
+    "te": "Terraform Associate (003) certification కోసం Andrew Brown చేసిన 2023 full study course; basics వచ్చిన వాళ్ళకి."
+   },
+   "length": "about 7 h"
+  }
+ ],
+ "ansible": [
+  {
+   "type": "video",
+   "id": "6aO9HnRKGb0",
+   "title": "Ansible tutorial for beginners in telugu",
+   "channel": "",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A Telugu beginner tutorial on Ansible basics such as inventory, modules and playbooks.",
+    "te": "Inventory, modules, playbooks లాంటి Ansible basics ని తెలుగులో నేర్పించే beginner tutorial."
+   }
+  },
+  {
+   "type": "video",
+   "id": "A_GlVSTNurU",
+   "title": "Ansible Introduction in Telugu",
+   "channel": "",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A short Telugu introduction to what Ansible is and where it fits in DevOps.",
+    "te": "Ansible అంటే ఏమిటి, DevOps లో దాని పాత్ర ఏంటి అనేది తెలుగులో చిన్నగా చెప్పే introduction."
+   }
+  },
+  {
+   "type": "video",
+   "id": "1id6ERvfozo",
+   "title": "What is Ansible | Ansible Playbook explained | Ansible Tutorial for Beginners",
+   "channel": "TechWorld with Nana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A clear short explanation of Ansible and playbooks from 2020; the concepts are still the same today.",
+    "te": "Ansible, playbooks ని clear గా చిన్నగా explain చేసే 2020 video; concepts ఇప్పటికీ అలాగే ఉన్నాయి."
+   }
+  },
+  {
+   "type": "video",
+   "id": "CMB5GCexb84",
+   "title": "Ansible for Complete Beginners: Creating Your First Playbook",
+   "channel": "Learn Linux TV",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A new step-by-step video where you write your first playbook with packages, users, services and variables, and run it with ansible-pull.",
+    "te": "కొత్త step-by-step video; packages, users, services, variables తో మీ మొదటి playbook రాసి ansible-pull తో run చేస్తారు."
+   }
+  },
+  {
+   "type": "video",
+   "id": "Z6T2r3Xhk5k",
+   "title": "Day-15 | Ansible Zero to Hero | #ansible #devops",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A 2023 hands-on session on install, passwordless SSH, ad hoc commands, inventory groups, playbooks and roles.",
+    "te": "2023 hands-on session; install, passwordless SSH, ad hoc commands, inventory groups, playbooks, roles అన్నీ చూపిస్తారు."
+   },
+   "length": "about 55 min"
+  },
+  {
+   "type": "playlist",
+   "id": "PL2_OBreMn7FqZkvMYt6ATmgC0KAGGJNAN",
+   "title": "Ansible 101",
+   "channel": "Jeff Geerling",
+   "lang": "en",
+   "level": "advanced",
+   "note": {
+    "en": "A 15-episode series from 2020 that goes deep into roles, Vault, Galaxy, Molecule testing, AWX and Windows; still a standard reference.",
+    "te": "2020 లో వచ్చిన 15 episodes series; roles, Vault, Galaxy, Molecule testing, AWX, Windows వరకు deep గా వెళ్తుంది; ఇప్పటికీ standard reference."
+   },
+   "length": "15 videos"
+  }
+ ],
+ "prometheus": [
+  {
+   "type": "video",
+   "id": "h4Sl21AKiDg",
+   "title": "How Prometheus Monitoring works and its Architecture explained",
+   "channel": "TechWorld with Nana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "Explains Prometheus architecture, targets, metrics and pulling in simple pictures; from 2020 but still the standard first video.",
+    "te": "Prometheus architecture, targets, metrics, pull model ని simple pictures తో explain చేస్తారు; 2020 video అయినా ఇప్పటికీ మొదట చూడాల్సిన video."
+   }
+  },
+  {
+   "type": "video",
+   "id": "EeiYpnBHnhY",
+   "title": "DAY-42 | KUBERNETES MONITORING USING PROMETHEUS & GRAFANA |LIVE DEMO |STEPS IN GITHUB | #kubernetes",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A 2023 live demo of setting up Prometheus and Grafana to monitor a Kubernetes cluster, with steps on GitHub.",
+    "te": "Kubernetes cluster ని monitor చేయడానికి Prometheus, Grafana ని setup చేసే 2023 live demo; steps GitHub లో ఉన్నాయి."
+   }
+  },
+  {
+   "type": "video",
+   "id": "MPN0SLE5YWk",
+   "title": "The Future of Observability: Intro to PromQL with Julius Volz",
+   "channel": "Chronosphere",
+   "lang": "en",
+   "level": "advanced",
+   "note": {
+    "en": "An introduction to PromQL queries from Julius Volz, a co-founder of Prometheus; good after you have Prometheus running.",
+    "te": "Prometheus co-founder Julius Volz చెప్పే PromQL queries introduction; Prometheus run చేయడం వచ్చాక చూడండి."
+   }
+  }
+ ],
+ "grafana": [
+  {
+   "type": "playlist",
+   "id": "PLDGkOdUX1Ujo27m6qiTPPCpFHVfyKq9jT",
+   "title": "Grafana for Beginners",
+   "channel": "Grafana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "The official Grafana Labs beginner series: data sources, dashboards, visualizations, alerting and more in short episodes.",
+    "te": "Grafana Labs వాళ్ళ official beginner series; data sources, dashboards, visualizations, alerting అన్నీ చిన్న episodes లో."
+   }
+  },
+  {
+   "type": "video",
+   "id": "1q3YzX2DDM4",
+   "title": "Exploring logs, metrics, and traces with Grafana - Grafana for Beginners Ep. 7",
+   "channel": "Grafana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A 2024 official episode showing how to explore logs, metrics and traces in Grafana's Explore view.",
+    "te": "Grafana Explore లో logs, metrics, traces ని ఎలా చూడాలో చూపించే 2024 official episode."
+   }
+  },
+  {
+   "type": "video",
+   "id": "EeiYpnBHnhY",
+   "title": "DAY-42 | KUBERNETES MONITORING USING PROMETHEUS & GRAFANA |LIVE DEMO |STEPS IN GITHUB | #kubernetes",
+   "channel": "Abhishek.Veeramalla",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A 2023 live demo that connects Grafana to Prometheus and builds Kubernetes dashboards.",
+    "te": "Grafana ని Prometheus కి connect చేసి Kubernetes dashboards build చేసే 2023 live demo."
+   }
+  }
+ ],
+ "kafka": [
+  {
+   "type": "video",
+   "id": "fE7clVFe4aU",
+   "title": "Kafka అంటే ఏంటి? What is Kafka [Telugu]",
+   "channel": "",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A Telugu explanation of what Kafka is and why companies use it for streaming data.",
+    "te": "Kafka అంటే ఏమిటి, companies streaming data కోసం దాన్ని ఎందుకు వాడతాయి అనేది తెలుగులో చెప్తారు."
+   }
+  },
+  {
+   "type": "video",
+   "id": "7kGA-Aa72qc",
+   "title": "#Kafka Complete Guide in Telugu for Beginners.",
+   "channel": "",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A longer Telugu beginner guide to Kafka topics, partitions, producers and consumers.",
+    "te": "Kafka topics, partitions, producers, consumers గురించి తెలుగులో వివరంగా చెప్పే beginner guide."
+   }
+  },
+  {
+   "type": "video",
+   "id": "uvb00oaa3k8",
+   "title": "Kafka in 100 Seconds",
+   "channel": "Fireship",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A very quick overview of Kafka in under two minutes; a good warm-up before a full course.",
+    "te": "రెండు నిమిషాల్లో Kafka overview; full course కి ముందు warm-up గా బాగుంటుంది."
+   },
+   "length": "about 2 min"
+  },
+  {
+   "type": "video",
+   "id": "B7CwU_tNYIE",
+   "title": "Kafka Crash Course - Hands-On Project",
+   "channel": "TechWorld with Nana",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A 2025 hands-on crash course: Kafka concepts, running Kafka with Docker Compose, and building a Python producer and consumer.",
+    "te": "2025 hands-on crash course; Kafka concepts, Docker Compose తో Kafka run చేయడం, Python producer, consumer build చేయడం చూపిస్తారు."
+   }
+  },
+  {
+   "type": "playlist",
+   "id": "PLa7VYi0yPIH2PelhRHoFR5iQgflg-y6JA",
+   "title": "Apache Kafka Fundamentals",
+   "channel": "Confluent",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "Tim Berglund's deeper series on Kafka internals; older videos mention ZooKeeper, which Kafka 4 no longer uses, but the core ideas still apply.",
+    "te": "Kafka internals గురించి Tim Berglund చెప్పే deep series; పాత videos లో ZooKeeper ఉంటుంది, Kafka 4 లో అది లేదు, కానీ core concepts అలాగే ఉన్నాయి."
+   }
+  }
+ ],
+ "nexus": [
+  {
+   "type": "video",
+   "id": "Uuicsvw_F98",
+   "title": "Nexus Overview in Telugu",
+   "channel": "Telugu DevOps Guru",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A Telugu overview of what Nexus Repository is and how it stores build artifacts.",
+    "te": "Nexus Repository అంటే ఏమిటి, build artifacts ని ఎలా store చేస్తుంది అనేది తెలుగులో overview."
+   }
+  },
+  {
+   "type": "video",
+   "id": "yZFvJEygn_g",
+   "title": "Nexus Repository | Nexus Repository DevOps | DevOps Tool | Intellipaat",
+   "channel": "Intellipaat",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A 2021 beginner tutorial on Nexus Repository and its role in a DevOps pipeline.",
+    "te": "Nexus Repository, DevOps pipeline లో దాని పాత్ర గురించి 2021 beginner tutorial."
+   },
+   "length": "40 min"
+  },
+  {
+   "type": "video",
+   "id": "vTW1V3_iD10",
+   "title": "How to integrate Nexus with Jenkins for simpler builds",
+   "channel": "Cameron McKenzie (TheServerSide)",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "A 2024 demo of installing the Nexus plugin in Jenkins and publishing a Maven JAR to Nexus from a build job.",
+    "te": "Jenkins లో Nexus plugin install చేసి, build job నుంచి Maven JAR ని Nexus కి publish చేసే 2024 demo."
+   }
+  }
+ ],
+ "jfrog": [
+  {
+   "type": "video",
+   "id": "QxQ-idKb6KE",
+   "title": "How to set up and use a JFrog Artifactory as a local Maven repository",
+   "channel": "Cameron McKenzie (TheServerSide)",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A 2025 step-by-step video: install Artifactory, open the admin console, create Maven repositories and deploy a JAR.",
+    "te": "2025 step-by-step video; Artifactory install చేసి, admin console open చేసి, Maven repositories create చేసి, ఒక JAR deploy చేస్తారు."
+   }
+  },
+  {
+   "type": "video",
+   "id": "upJS4R6SbgM",
+   "title": "Best Practices: Onboarding JFrog Artifactory",
+   "channel": "JFrog",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "JFrog's official guide to setting up Artifactory well for a team; from 2020, so some screens look older.",
+    "te": "Team కోసం Artifactory ని సరిగ్గా setup చేయడానికి JFrog official guide; 2020 video కాబట్టి కొన్ని screens పాతగా ఉంటాయి."
+   }
+  }
+ ],
+ "jira": [
+  {
+   "type": "video",
+   "id": "45qMtFqxRH8",
+   "title": "Jira Complete Tutorials for beginners in Telugu",
+   "channel": "Sai Gopi",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A Telugu beginner tutorial on Jira projects, issues, boards and sprints.",
+    "te": "Jira projects, issues, boards, sprints గురించి తెలుగులో beginner tutorial."
+   },
+   "roles": [
+    "user",
+    "manager"
+   ]
+  },
+  {
+   "type": "video",
+   "id": "46YD_Q6opNY",
+   "title": "Jira Project Management Tool Complete Guide for beginners in Telugu",
+   "channel": "",
+   "lang": "te",
+   "level": "beginner",
+   "note": {
+    "en": "A Telugu guide to using Jira for project management, from creating a project to tracking work.",
+    "te": "Project create చేయడం నుంచి work track చేయడం వరకు Jira ని project management కోసం ఎలా వాడాలో తెలుగులో guide."
+   },
+   "roles": [
+    "user",
+    "manager"
+   ]
+  },
+  {
+   "type": "video",
+   "id": "nHuhojfjeUY",
+   "title": "Jira Tutorial for Beginners: Jira Project Management",
+   "channel": "Simon Sez IT",
+   "lang": "en",
+   "level": "beginner",
+   "note": {
+    "en": "A long beginner course on Jira projects, issues, boards, Scrum and Kanban; good for team members and new Scrum masters.",
+    "te": "Jira projects, issues, boards, Scrum, Kanban గురించి పెద్ద beginner course; team members కి, కొత్త Scrum masters కి బాగుంటుంది."
+   },
+   "length": "1 h 33 min",
+   "roles": [
+    "user",
+    "manager"
+   ]
+  },
+  {
+   "type": "video",
+   "id": "kXdHqQYzLAA",
+   "title": "Jira Query Language (JQL) for Beginners: The Fastest Way to Learn",
+   "channel": "Genius Gecko",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "Teaches JQL search queries from scratch so you can build filters and reports; useful for every Jira role.",
+    "te": "JQL search queries ని మొదటి నుంచి నేర్పిస్తారు, దాంతో filters, reports build చేయొచ్చు; ప్రతి Jira role కి useful."
+   },
+   "roles": [
+    "user",
+    "manager",
+    "admin"
+   ]
+  },
+  {
+   "type": "video",
+   "id": "rENdIjCEQgw",
+   "title": "Jira Automation: An Introduction | Atlassian",
+   "channel": "Atlassian",
+   "lang": "en",
+   "level": "intermediate",
+   "note": {
+    "en": "Atlassian's official 2023 introduction to Jira Automation rules: triggers, conditions and actions; good for project managers and admins.",
+    "te": "Jira Automation rules (triggers, conditions, actions) గురించి Atlassian official 2023 introduction; project managers కి, admins కి బాగుంటుంది."
+   },
+   "length": "about 8 min",
+   "roles": [
+    "manager",
+    "admin"
+   ]
+  }
+ ]
+}

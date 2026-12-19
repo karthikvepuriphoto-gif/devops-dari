@@ -1,6 +1,6 @@
 // Offline support: app shell is cached on install; data files are cached as they are used.
-const VERSION = 'dari-v6-2026-12-19';
-const SHELL = ['./', 'index.html', 'css/app.css?v=6', 'js/app.js?v=6', 'js/md.js', 'js/i18n.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
+const VERSION = 'dari-v7-2026-12-19';
+const SHELL = ['./', 'index.html', 'css/app.css?v=7', 'js/app.js?v=7', 'js/md.js?v=7', 'js/i18n.js?v=7', 'data/videos.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
   'data/catalog.json', 'data/paths.json', 'data/projects.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

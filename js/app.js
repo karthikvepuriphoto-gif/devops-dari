@@ -1,5 +1,5 @@
-import { md, esc, inline, codeBlock } from './md.js';
-import { UI, NAV } from './i18n.js';
+import { md, esc, inline, codeBlock } from './md.js?v=7';
+import { UI, NAV } from './i18n.js?v=7';
 
 /* ---------------- state ---------------- */
 const KEY = 'devops-dari.v1';
@@ -19,7 +19,7 @@ const GROUPS = {
 };
 const GROUP_ORDER = Object.keys(GROUPS);
 
-const defaults = () => ({ lang: 'te', level: 'beginner', path: null, onboarded: false, done: {}, labSteps: {}, labsDone: {}, quizStats: {}, wrong: {}, iv: {}, filters: { level: 'all', role: 'all' }, lastVisit: null });
+const defaults = () => ({ lang: 'te', level: 'beginner', path: null, onboarded: false, done: {}, labSteps: {}, labsDone: {}, quizStats: {}, wrong: {}, iv: {}, filters: { level: 'all', role: 'all' }, lastVisit: null, vlang: 'all', cap: null });
 let S = defaults();
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* fresh */ }
 S.filters = Object.assign({ level: 'all', role: 'all' }, S.filters);
@@ -36,6 +36,7 @@ async function getJSON(url) {
 const catalog = () => getJSON('data/catalog.json');
 const paths = () => getJSON('data/paths.json');
 const projects = () => getJSON('data/projects.json');
+const videos = () => getJSON('data/videos.json');
 const topic = id => getJSON(`data/topics/${id}.json`);
 
 /* ---------------- language helpers ---------------- */
@@ -94,6 +95,7 @@ async function render() {
         break;
       case 'quiz': html = b === 'run' ? await viewQuizRun() : await viewQuizSetup(query); break;
       case 'interview': html = b === 'run' ? await viewIvRun() : await viewIvSetup(query); break;
+      case 'videos': html = await viewVideos(query); break;
       case 'projects': html = await viewProjects(); break;
       case 'project': html = await viewProject(b); break;
       case 'progress': html = await viewProgress(); break;
@@ -111,7 +113,7 @@ async function render() {
 
 function updateChrome(route) {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L())));
-  const map = { home: 'home', paths: 'paths', path: 'paths', topics: 'topics', topic: 'topics', quiz: 'quiz', interview: 'interview', progress: 'progress', projects: 'projects', project: 'projects' };
+  const map = { home: 'home', paths: 'paths', path: 'paths', topics: 'topics', topic: 'topics', quiz: 'quiz', interview: 'interview', progress: 'progress', projects: 'projects', project: 'projects', videos: 'videos' };
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === map[route]));
   document.querySelectorAll('[data-ui]').forEach(el => { el.innerHTML = u(el.dataset.ui); });
   document.querySelectorAll('[data-navlabel]').forEach(el => {
@@ -234,6 +236,7 @@ async function viewHome() {
     <a class="tile" href="#/topics"><span>📚</span><b>${nv('topics')}</b><small>${cat.length} ${T({ en: 'tools and skills', te: 'tools, skills' })}</small></a>
     <a class="tile" href="#/quiz"><span>✅</span><b>${nv('quiz')}</b><small>${T({ en: 'Test yourself', te: 'మిమ్మల్ని మీరు test చేసుకోండి' })}</small></a>
     <a class="tile" href="#/interview"><span>🎤</span><b>${nv('interview')}</b><small>${T({ en: 'Mock interview Q&A', te: 'Mock interview Q&A' })}</small></a>
+    <a class="tile" href="#/videos"><span>🎬</span><b>${nv('videos')}</b><small>${T({ en: 'Free courses in Telugu and English', te: 'తెలుగు, English లో free courses' })}</small></a>
     <a class="tile" href="#/projects"><span>🛠️</span><b>${nv('projects')}</b><small>${T({ en: 'Build real things for your resume', te: 'Resume కోసం real projects' })}</small></a>
     <a class="tile" href="#/progress"><span>📈</span><b>${nv('progress')}</b><small>${doneLessons}/${totalLessons} ${u('lessonsDone')}${wrongCount ? ` · ${wrongCount} ${u('toReview')}` : ''}</small></a>
   </section>
@@ -321,8 +324,8 @@ async function viewTopic(id, tab, query) {
   applyQueryFilters(query);
   if (query.get('open')) pendingScroll = query.get('open');
   const [t, cat] = await Promise.all([topic(id), catalog()]);
-  const tabs = ['learn', 'practice', 'quiz', 'interview', 'cheats', 'resources'];
-  const tabLabel = { learn: 'learn', practice: 'practice', quiz: 'quiz', interview: 'interview', cheats: 'cheatsheet', resources: 'resources' };
+  const tabs = ['learn', 'videos', 'practice', 'quiz', 'interview', 'cheats', 'resources'];
+  const tabLabel = { learn: 'learn', videos: 'videos', practice: 'practice', quiz: 'quiz', interview: 'interview', cheats: 'cheatsheet', resources: 'resources' };
   const prereqs = t.prereqs.map(p => cat.find(c => c.id === p)).filter(Boolean);
   const head = `<a class="back" href="#/topics">← ${u('topics')}</a>
     <header class="topic-head"><span class="ticon big">${t.icon}</span><div><h1>${esc(t.name)}</h1><p>${T(t.summary)}</p></div></header>
@@ -337,6 +340,10 @@ async function viewTopic(id, tab, query) {
       ${items.filter(x => x.level === l).map(x => `<li><a class="lesson-row${S.done[x.id] ? ' done' : ''}" href="#/topic/${id}/lesson/${x.id}">
         <span class="check">${S.done[x.id] ? '✓' : ''}</span><span class="lt">${T(x.title)}${x.roles ? `<small class="roles">${x.roles.map(r => P(UI['role_' + r])).join(' · ')}</small>` : ''}</span><span class="small muted">${x.minutes || ''} ${x.minutes ? u('minutes') : ''}</span></a></li>`).join('')}
       </ol>`).join('') || `<p>${u('noItems')}</p>`;
+  } else if (tab === 'videos') {
+    const all = (await videos())[id] || [];
+    const items = all.filter(v => S.vlang === 'all' || v.lang === S.vlang).filter(passRole);
+    body = `<p class="small">${u('videosIntro')}</p>${videoControls(true)}${videoList(items, null) || `<p>${u('noVideos')}</p>`}`;
   } else if (tab === 'practice') {
     const items = t.labs.filter(passLevel).filter(passRole);
     body = filterBar(t) + (items.map(x => `<a class="card lab-row${S.labsDone[x.id] ? ' done' : ''}" href="#/topic/${id}/lab/${x.id}">
@@ -605,6 +612,56 @@ async function viewIvRun() {
     ${giveFeedback()}`;
 }
 
+/* ---- videos ---- */
+const capDefault = () => (L() === 'en' ? 'en' : 'te');
+function embedUrl(v) {
+  const p = new URLSearchParams({ rel: '0', playsinline: '1' });
+  const cap = S.cap || capDefault();
+  if (cap !== 'off') { p.set('cc_load_policy', '1'); p.set('cc_lang_pref', cap); p.set('hl', cap); }
+  const base = 'https://www.youtube-nocookie.com/embed/';
+  return v.type === 'playlist' ? `${base}videoseries?list=${encodeURIComponent(v.id)}&${p}` : `${base}${encodeURIComponent(v.id)}?${p}`;
+}
+const watchUrl = v => (v.type === 'playlist' ? `https://www.youtube.com/playlist?list=${encodeURIComponent(v.id)}` : `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`);
+function videoControls(withLang) {
+  const cap = S.cap || capDefault();
+  return `<div class="filters">
+    ${withLang ? `<div class="chips" role="group">${[['all', 'allLangs'], ['te', 'inTelugu'], ['en', 'inEnglish']].map(([v, k]) => `<button class="chip${S.vlang === v ? ' on' : ''}" data-act="vlang" data-v="${v}">${u(k)}</button>`).join('')}</div>` : ''}
+    <div class="chips" role="group"><span class="chip-label">💬 ${u('subtitles')}:</span>${[['te', 'capTe'], ['en', 'capEn'], ['off', 'capOff']].map(([v, k]) => `<button class="chip${cap === v ? ' on' : ''}" data-act="vcap" data-v="${v}">${u(k)}</button>`).join('')}</div>
+    <details class="caphelp small"><summary>ℹ️ ${T({ en: 'Subtitles not showing?', te: 'Subtitles రావట్లేదా?' })}</summary><p>${u('capHelp')}</p></details>
+  </div>`;
+}
+function videoList(items, cat) {
+  if (!items.length) return '';
+  return `<div class="vgrid">${items.map(v => {
+    const c = cat && cat.find(x => x.id === v.topic);
+    const key = esc(v.type + ':' + v.id);
+    const thumb = v.type === 'playlist' ? `<span class="vthumb vplaylist"><span>📺</span><small>${u('playlist')}</small></span>`
+      : `<img class="vthumb" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="">`;
+    return `<article class="vcard">
+      <div class="vframe" data-key="${key}"><button class="vplay" data-act="vplay" data-key="${key}" data-type="${v.type}" data-id="${esc(v.id)}" aria-label="▶ ${esc(v.title)}">${thumb}<span class="vbtn">▶</span></button></div>
+      <div class="vmeta"><div class="small">${v.lang === 'te' ? `<span class="pill te-pill">🗣️ ${u('teluguSource')}</span>` : '<span class="pill">English</span>'} ${lvl(v.level)}${c ? ` <a class="pill link" href="#/topic/${c.id}/videos">${c.icon} ${esc(c.name)}</a>` : ''}</div>
+        <h3>${esc(v.title)}</h3><p class="small muted">${esc(v.channel || '')}${v.length ? ` · ${esc(v.length)}` : ''}</p>
+        <p class="small">${T(v.note)}</p>
+        <a class="small" href="${watchUrl(v)}" target="_blank" rel="noopener noreferrer">↗ ${u('openYoutube')}</a></div>
+    </article>`;
+  }).join('')}</div>`;
+}
+function playInto(frame, type, id) {
+  frame.innerHTML = `<iframe src="${embedUrl({ type, id })}" title="YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  frame.dataset.type = type; frame.dataset.id = id; frame.classList.add('playing');
+}
+async function viewVideos(query) {
+  const [vs, cat] = await Promise.all([videos(), catalog()]);
+  const t = query.get('t') || 'all';
+  const items = [];
+  for (const c of cat) if (t === 'all' || t === c.id) for (const v of vs[c.id] || []) if (S.vlang === 'all' || v.lang === S.vlang) items.push({ ...v, topic: c.id });
+  const total = Object.values(vs).reduce((n, a) => n + a.length, 0);
+  return `<h1>🎬 ${nv('videos')}</h1><p>${u('videosIntro')} <span class="muted small">(${total})</span></p>
+    <div class="chips topicchips"><a class="chip${t === 'all' ? ' on' : ''}" href="#/videos">${u('allTopicsChip')}</a>${cat.map(c => `<a class="chip${t === c.id ? ' on' : ''}" href="#/videos?t=${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')}</div>
+    ${videoControls(true)}${videoList(items, cat) || `<p>${u('noVideos')}</p>`}`;
+}
+
 /* ---- projects ---- */
 async function viewProjects() {
   const ps = await projects();
@@ -665,11 +722,11 @@ async function viewSearch(query) {
     scored.push([s, e]);
   }
   scored.sort((a, b) => b[0] - a[0]);
-  const kindIcon = { lesson: '📘', lab: '🧪', interview: '🎤', quiz: '✅', cheat: '⌨️' };
-  const link = e => e.k === 'lesson' ? `#/topic/${e.t}/lesson/${e.id}` : e.k === 'lab' ? `#/topic/${e.t}/lab/${e.id}` : e.k === 'interview' ? `#/topic/${e.t}/interview?level=all&role=all&open=${e.id}` : e.k === 'quiz' ? `#/topic/${e.t}/quiz` : `#/topic/${e.t}/cheats`;
+  const kindIcon = { lesson: '📘', lab: '🧪', interview: '🎤', quiz: '✅', cheat: '⌨️', video: '🎬' };
+  const link = e => e.k === 'lesson' ? `#/topic/${e.t}/lesson/${e.id}` : e.k === 'lab' ? `#/topic/${e.t}/lab/${e.id}` : e.k === 'interview' ? `#/topic/${e.t}/interview?level=all&role=all&open=${e.id}` : e.k === 'quiz' ? `#/topic/${e.t}/quiz` : e.k === 'video' ? `#/topic/${e.t}/videos` : `#/topic/${e.t}/cheats`;
   const res = scored.slice(0, 80).map(([, e]) => {
     const c = cat.find(x => x.id === e.t);
-    const title = e.k === 'cheat' ? `<code>${esc(e.en)}</code> — ${T({ en: e.x, te: e.te })}` : T({ en: e.en, te: e.te });
+    const title = e.k === 'video' ? esc(e.en) : e.k === 'cheat' ? `<code>${esc(e.en)}</code> — ${T({ en: e.x, te: e.te })}` : T({ en: e.en, te: e.te });
     return `<a class="sres" href="${link(e)}"><span>${kindIcon[e.k]}</span><span>${title}<small class="muted"> · ${c.icon} ${esc(c.name)}${e.lv ? ' · ' + P(UI[e.lv]) : ''}</small></span></a>`;
   }).join('');
   return `<h1>🔎 ${u('search')}</h1>${box}<p class="small muted">${scored.length} ${u('results')}</p><div class="card">${res || u('noItems')}</div>`;
@@ -744,6 +801,14 @@ document.addEventListener('click', async e => {
       const cat = await catalog();
       await startIv(cat.map(c => c.id), 'all', 50, 'all', true);
       if (location.hash === '#/interview/run') render(); else go('/interview/run'); break;
+    }
+    case 'vplay': playInto(el.closest('.vframe'), el.dataset.type, el.dataset.id); break;
+    case 'vlang': S.vlang = v; save(); keepScroll(render); break;
+    case 'vcap': {
+      S.cap = v; save();
+      document.querySelectorAll('[data-act=vcap]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+      document.querySelectorAll('.vframe.playing').forEach(f => playInto(f, f.dataset.type, f.dataset.id));
+      break;
     }
     case 'pickall': document.querySelectorAll('input[name=topic]').forEach(i => { i.checked = true; }); break;
     case 'picknone': document.querySelectorAll('input[name=topic]').forEach(i => { i.checked = false; }); break;

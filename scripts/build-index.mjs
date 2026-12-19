@@ -42,6 +42,16 @@ for (const t of topics) {
   for (const p of t.prereqs) if (!ORDER.includes(p)) errors.push(`${t.id}: unknown prereq ${p}`);
 }
 
+const vids = JSON.parse(fs.readFileSync(path.join(root, 'data', 'videos.json'), 'utf8'));
+for (const [tid, list] of Object.entries(vids)) {
+  if (!topics.some(t => t.id === tid)) errors.push(`videos: unknown topic ${tid}`);
+  for (const v of list) {
+    if (!['video', 'playlist'].includes(v.type)) errors.push(`videos ${tid}: bad type ${v.type}`);
+    if (v.type === 'video' && !/^[A-Za-z0-9_-]{11}$/.test(v.id)) errors.push(`videos ${tid}: bad id ${v.id}`);
+    if (!v.note || !v.note.en || !/[\u0C00-\u0C7F]/.test(v.note.te || '')) errors.push(`videos ${tid} ${v.id}: note needs en and Telugu`);
+    search.push({ k: 'video', t: tid, id: v.id, lv: v.level, en: v.title, te: v.note.te, x: (v.channel || '') + ' ' + v.note.en });
+  }
+}
 const ids = new Set(topics.map(t => t.id));
 const paths = JSON.parse(fs.readFileSync(path.join(root, 'data', 'paths.json'), 'utf8'));
 for (const p of paths) for (const s of p.stages) for (const st of s.steps) {
