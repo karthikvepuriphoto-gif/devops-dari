@@ -206,6 +206,11 @@ check(app().querySelectorAll('.vcard').length === Object.values(vids).flat().fil
 app().querySelector('[data-act=vlang][data-v=all]').click(); await settle();
 for (const c of cat) { await nav(`#/topic/${c.id}/videos`); badRender('videos tab ' + c.id); check(app().querySelectorAll('.vcard').length === (vids[c.id] || []).filter(v => !v.roles || true).length, 'videos tab count ' + c.id); }
 await nav('#/topic/docker/videos');
+check(app().querySelector('.howto') && app().querySelector('.howto').textContent.includes('Auto-translate'), 'how-to for Telugu subtitles shown');
+check(app().querySelectorAll('.vlang.te').length === vids.docker.filter(v => v.lang === 'te').length, 'telugu videos labelled');
+check([...app().querySelectorAll('.vcard')].filter(c => c.querySelector('.vlang.en')).every(c => c.querySelector('a[href*="open=v-"]')), 'english videos point to a telugu video on docker');
+await nav('#/topic/gcp/videos'); check(app().textContent.includes('ఇంకా Telugu video దొరకలేదు'), 'gcp says no telugu video yet');
+await nav('#/topic/docker/videos');
 app().querySelector('[data-act=vplay]').click(); await settle();
 let fr = app().querySelector('.vframe iframe');
 check(fr && fr.src.includes('youtube-nocookie.com/embed/') && fr.src.includes('cc_lang_pref=te') && fr.src.includes('cc_load_policy=1'), 'play embeds with Telugu subtitles: ' + (fr && fr.src));

@@ -1,5 +1,5 @@
-import { md, esc, inline, codeBlock } from './md.js?v=7';
-import { UI, NAV } from './i18n.js?v=7';
+import { md, esc, inline, codeBlock } from './md.js?v=8';
+import { UI, NAV } from './i18n.js?v=8';
 
 /* ---------------- state ---------------- */
 const KEY = 'devops-dari.v1';
@@ -341,9 +341,9 @@ async function viewTopic(id, tab, query) {
         <span class="check">${S.done[x.id] ? '✓' : ''}</span><span class="lt">${T(x.title)}${x.roles ? `<small class="roles">${x.roles.map(r => P(UI['role_' + r])).join(' · ')}</small>` : ''}</span><span class="small muted">${x.minutes || ''} ${x.minutes ? u('minutes') : ''}</span></a></li>`).join('')}
       </ol>`).join('') || `<p>${u('noItems')}</p>`;
   } else if (tab === 'videos') {
-    const all = (await videos())[id] || [];
-    const items = all.filter(v => S.vlang === 'all' || v.lang === S.vlang).filter(passRole);
-    body = `<p class="small">${u('videosIntro')}</p>${videoControls(true)}${videoList(items, null) || `<p>${u('noVideos')}</p>`}`;
+    const vs = await videos();
+    const items = (vs[id] || []).filter(v => S.vlang === 'all' || v.lang === S.vlang).filter(passRole).map(v => ({ ...v, topic: id }));
+    body = `<p class="small">${u('videosIntro')}</p>${videoControls(true)}${videoList(items, null, vs) || `<p>${u('noVideos')}</p>`}`;
   } else if (tab === 'practice') {
     const items = t.labs.filter(passLevel).filter(passRole);
     body = filterBar(t) + (items.map(x => `<a class="card lab-row${S.labsDone[x.id] ? ' done' : ''}" href="#/topic/${id}/lab/${x.id}">
@@ -627,20 +627,36 @@ function videoControls(withLang) {
   return `<div class="filters">
     ${withLang ? `<div class="chips" role="group">${[['all', 'allLangs'], ['te', 'inTelugu'], ['en', 'inEnglish']].map(([v, k]) => `<button class="chip${S.vlang === v ? ' on' : ''}" data-act="vlang" data-v="${v}">${u(k)}</button>`).join('')}</div>` : ''}
     <div class="chips" role="group"><span class="chip-label">💬 ${u('subtitles')}:</span>${[['te', 'capTe'], ['en', 'capEn'], ['off', 'capOff']].map(([v, k]) => `<button class="chip${cap === v ? ' on' : ''}" data-act="vcap" data-v="${v}">${u(k)}</button>`).join('')}</div>
-    <details class="caphelp small"><summary>ℹ️ ${T({ en: 'Subtitles not showing?', te: 'Subtitles రావట్లేదా?' })}</summary><p>${u('capHelp')}</p></details>
+    <div class="tip howto"><b>💬 ${T({ en: 'How to get Telugu subtitles', te: 'తెలుగు subtitles ఎలా పెట్టుకోవాలి' })}</b>
+      <ol>
+        <li>${T({ en: 'Tap ▶ on a video to start it.', te: 'Video మీద ▶ నొక్కి start చేయండి.' })}</li>
+        <li>${T({ en: 'Tap ⚙ (Settings) at the bottom of the player.', te: 'Player కింద ఉన్న ⚙ (Settings) నొక్కండి.' })}</li>
+        <li>${T({ en: 'Tap Subtitles/CC, then Auto-translate, then choose Telugu.', te: 'Subtitles/CC → Auto-translate → Telugu ఎంచుకోండి.' })}</li>
+      </ol>
+      <p class="small">${T({ en: 'This works when the video already has subtitles, which most English videos do. Videos marked "Telugu video" are spoken in Telugu, so you don\'t need it there. The Telugu / English buttons above only pick subtitles the video already has.', te: 'Video కి ముందే subtitles ఉంటేనే ఇది పని చేస్తుంది — చాలా English videos కి ఉంటాయి. "Telugu video" అని ఉన్నవి తెలుగు లోనే మాట్లాడతాయి, వాటికి ఇది అవసరం లేదు. పైన ఉన్న Telugu / English buttons video లో ఇప్పటికే ఉన్న subtitles ని మాత్రమే ఎంచుకుంటాయి.' })}</p>
+    </div>
   </div>`;
 }
-function videoList(items, cat) {
+function videoList(items, cat, all) {
   if (!items.length) return '';
   return `<div class="vgrid">${items.map(v => {
     const c = cat && cat.find(x => x.id === v.topic);
     const key = esc(v.type + ':' + v.id);
     const thumb = v.type === 'playlist' ? `<span class="vthumb vplaylist"><span>📺</span><small>${u('playlist')}</small></span>`
       : `<img class="vthumb" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="">`;
-    return `<article class="vcard">
+    let langLine;
+    if (v.lang === 'te') langLine = `<p class="vlang te">🗣️ ${T({ en: 'Telugu video: spoken in Telugu', te: 'Telugu video: తెలుగు లో మాట్లాడతారు' })}</p>`;
+    else {
+      const teAlt = (all && all[v.topic] || []).find(x => x.lang === 'te');
+      langLine = `<p class="vlang en">🔤 ${T({ en: 'English video. For Telugu subtitles: ⚙ → Subtitles/CC → Auto-translate → Telugu.', te: 'English video. తెలుగు subtitles కోసం: ⚙ → Subtitles/CC → Auto-translate → Telugu.' })}</p>`
+        + (teAlt ? `<p class="small">🗣️ ${T({ en: 'Telugu video on this topic:', te: 'ఈ topic మీద Telugu video:' })} <a href="#/topic/${v.topic}/videos?open=v-${esc(teAlt.id)}">${esc(teAlt.title)}</a></p>`
+          : `<p class="small muted">${T({ en: 'No Telugu video found for this topic yet.', te: 'ఈ topic కి ఇంకా Telugu video దొరకలేదు.' })}</p>`);
+    }
+    return `<article class="vcard" id="v-${esc(v.id)}">
       <div class="vframe" data-key="${key}"><button class="vplay" data-act="vplay" data-key="${key}" data-type="${v.type}" data-id="${esc(v.id)}" aria-label="▶ ${esc(v.title)}">${thumb}<span class="vbtn">▶</span></button></div>
       <div class="vmeta"><div class="small">${v.lang === 'te' ? `<span class="pill te-pill">🗣️ ${u('teluguSource')}</span>` : '<span class="pill">English</span>'} ${lvl(v.level)}${c ? ` <a class="pill link" href="#/topic/${c.id}/videos">${c.icon} ${esc(c.name)}</a>` : ''}</div>
         <h3>${esc(v.title)}</h3><p class="small muted">${esc(v.channel || '')}${v.length ? ` · ${esc(v.length)}` : ''}</p>
+        ${langLine}
         <p class="small">${T(v.note)}</p>
         <a class="small" href="${watchUrl(v)}" target="_blank" rel="noopener noreferrer">↗ ${u('openYoutube')}</a></div>
     </article>`;
@@ -659,7 +675,7 @@ async function viewVideos(query) {
   const total = Object.values(vs).reduce((n, a) => n + a.length, 0);
   return `<h1>🎬 ${nv('videos')}</h1><p>${u('videosIntro')} <span class="muted small">(${total})</span></p>
     <div class="chips topicchips"><a class="chip${t === 'all' ? ' on' : ''}" href="#/videos">${u('allTopicsChip')}</a>${cat.map(c => `<a class="chip${t === c.id ? ' on' : ''}" href="#/videos?t=${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')}</div>
-    ${videoControls(true)}${videoList(items, cat) || `<p>${u('noVideos')}</p>`}`;
+    ${videoControls(true)}${videoList(items, cat, vs) || `<p>${u('noVideos')}</p>`}`;
 }
 
 /* ---- projects ---- */
