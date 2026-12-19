@@ -74,6 +74,7 @@ async function render() {
   const [a, b, c, d] = parts;
   document.documentElement.lang = L() === 'en' ? 'en' : 'te';
   updateChrome(a || 'home');
+  document.body.classList.toggle('wizard', a === 'welcome');
   try {
     if (!S.onboarded && a !== 'welcome' && a !== 'about') return go('/welcome');
     let html;
@@ -142,31 +143,44 @@ function shuffle(arr) {
 }
 
 /* ---------------- views ---------------- */
+// Setup wizard: pick one option (radio), then press Next.
+const WSTEPS = ['lang', 'level', 'path'];
+function radioCard(name, value, checked, title, sub) {
+  return `<label class="rcard${checked ? ' on' : ''}"><input type="radio" name="${name}" value="${value}" ${checked ? 'checked' : ''}>
+    <span class="rc-body"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span><span class="rc-tick" aria-hidden="true">✓</span></label>`;
+}
 async function viewWelcome(query) {
   const ps = await paths();
-  const step = query.get('s') || 'lang';
+  const step = WSTEPS.includes(query.get('s')) ? query.get('s') : 'lang';
+  const n = WSTEPS.indexOf(step);
+  const dots = `<div class="wdots" aria-label="${n + 1} / 3">${WSTEPS.map((_, i) => `<span class="${i <= n ? 'on' : ''}"></span>`).join('')}</div>`;
+  const nextLabel = step === 'path' ? u('start') : u('next');
+  const footer = `<div class="wfoot">
+      ${n > 0 ? `<a class="btn ghost" href="#/welcome?s=${WSTEPS[n - 1]}">← ${u('back')}</a>` : '<span></span>'}
+      <button class="btn wnext" type="submit" ${step === 'path' && !S.path ? 'disabled' : ''}>${nextLabel} →</button>
+    </div>`;
+  let body = '';
   if (step === 'lang') {
-    return `<section class="welcome card">
-      <div class="logo-big">🛤️</div>
+    body = `<div class="logo-big">🛤️</div>
       <h1>DevOps దారి · DevOps Dari</h1>
       <p class="lead">Learn DevOps and cloud for your next job.<br><span lang="te">మీ next job కోసం DevOps, cloud నేర్చుకోండి.</span></p>
       <h2>Which language? · ఏ భాష?</h2>
-      <div class="choices">
-        <button class="choice" data-act="setlang" data-v="te" data-next="#/welcome?s=level"><b>తెలుగు</b><small>Telugu, with English tech words</small></button>
-        <button class="choice" data-act="setlang" data-v="en" data-next="#/welcome?s=level"><b>English</b><small>Simple English</small></button>
-        <button class="choice" data-act="setlang" data-v="both" data-next="#/welcome?s=level"><b>రెండూ · Both</b><small>English and Telugu together</small></button>
+      <p class="small muted">Choose one, then tap Next. · ఒకటి ఎంచుకుని, Next నొక్కండి.</p>
+      <div class="rcards">
+        ${radioCard('v', 'te', S.lang === 'te', 'తెలుగు', 'Telugu, with English tech words')}
+        ${radioCard('v', 'en', S.lang === 'en', 'English', 'Simple English')}
+        ${radioCard('v', 'both', S.lang === 'both', 'రెండూ · Both', 'English and Telugu together')}
       </div>
-      <p class="muted small">You can change this any time at the top. · పైన ఎప్పుడైనా మార్చుకోవచ్చు.</p>
-    </section>`;
+      <p class="muted small">You can change this any time at the top. · పైన ఎప్పుడైనా మార్చుకోవచ్చు.</p>`;
+  } else if (step === 'level') {
+    body = `<h2>${u('q_level')}</h2><div class="rcards">
+      ${LEVELS.map(l => radioCard('v', l, S.level === l, u(l), u('lvl_' + l + '_d'))).join('')}</div>`;
+  } else {
+    body = `<h2>${u('q_path')}</h2><div class="rcards">
+      ${ps.map(p => radioCard('v', p.id, S.path === p.id, `${p.icon} ${T(p.title)}`, T(p.summary))).join('')}</div>
+      <p class="center"><button class="btn ghost sm" type="button" data-act="finishwelcome">${u('skip')}</button></p>`;
   }
-  if (step === 'level') {
-    return `<section class="welcome card"><h2>${u('q_level')}</h2><div class="choices">
-      ${LEVELS.map(l => `<button class="choice" data-act="setlevel" data-v="${l}" data-next="#/welcome?s=path"><b>${u(l)}</b><small>${u('lvl_' + l + '_d')}</small></button>`).join('')}
-    </div></section>`;
-  }
-  return `<section class="welcome card"><h2>${u('q_path')}</h2><div class="choices paths-choices">
-    ${ps.map(p => `<button class="choice" data-act="setpath" data-v="${p.id}" data-next="#/path/${p.id}"><b>${p.icon} ${T(p.title)}</b><small>${T(p.summary)}</small></button>`).join('')}
-    </div><p><button class="btn ghost" data-act="finishwelcome" data-next="#/">${u('skip')}</button></p></section>`;
+  return `<form class="welcome card" id="welcomeform" data-step="${step}">${dots}${body}${footer}</form>`;
 }
 
 async function nextStep(ps, cat) {
@@ -459,11 +473,12 @@ async function viewQuizRun() {
   const r = QZ.res[QZ.i];
   let inner = '';
   if (q.type === 'mcq') {
-    inner = `<div class="options">${it.order.map(oi => {
+    inner = `<div class="options" role="radiogroup">${it.order.map(oi => {
       let cls = '';
       if (r) { if (oi === q.answer) cls = ' right'; else if (oi === r.pick) cls = ' wrongpick'; }
-      return `<button class="opt${cls}" data-act="pick" data-v="${oi}" ${r ? 'disabled' : ''}>${T(q.options[oi])}</button>`;
-    }).join('')}</div>`;
+      return `<button type="button" class="opt${cls}" role="radio" aria-checked="false" data-act="sel" data-v="${oi}" ${r ? 'disabled' : ''}><span class="optdot" aria-hidden="true"></span><span>${T(q.options[oi])}</span></button>`;
+    }).join('')}</div>
+    ${r ? '' : `<div class="row actionbar"><button class="btn wide" data-act="qcheck" disabled>${u('checkAnswer')}</button></div>`}`;
   } else {
     inner = `<form id="cmdform" class="cmdform"><label class="small muted" for="cmdin">${u('typeCommand')}</label>
       <input id="cmdin" class="cmdin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${r ? `value="${esc(r.input)}" disabled` : ''}>
@@ -473,7 +488,7 @@ async function viewQuizRun() {
       ${q.type === 'cmd' ? `<div class="small">${u('rightAnswer')}:</div>${codeBlock(q.accept[0])}` : ''}
       ${M(q.explain)}</div>
       <p class="row"><button class="btn" data-act="qnext">${QZ.i + 1 < QZ.items.length ? u('next') + ' →' : u('finish')}</button></p>` : '';
-  return `<div class="quizhead"><span>${u('question')} ${QZ.i + 1} ${u('of')} ${QZ.items.length}</span><span>${it.icon} ${esc(it.tname)} ${lvl(q.level)}</span></div>
+  return `<a class="back" href="#/quiz">✕ ${u('finish')}</a><div class="quizhead"><span>${u('question')} ${QZ.i + 1} ${u('of')} ${QZ.items.length}</span><span>${it.icon} ${esc(it.tname)} ${lvl(q.level)}</span></div>
     ${bar(QZ.i, QZ.items.length)}
     <section class="card quizcard"><h2 class="qtext">${T(q.q)}</h2>${inner}${fb}</section>`;
 }
@@ -567,7 +582,7 @@ async function viewIvRun() {
       <div class="row"><a class="btn" href="#/interview">${u('newQuiz')}</a><a class="btn ghost" href="#/progress">${u('progress')}</a></div></section>`;
   }
   const it = IV.items[IV.i];
-  return `<div class="quizhead"><span>${u('question')} ${IV.i + 1} ${u('of')} ${IV.items.length}</span><span>${it.icon} ${esc(it.tname)} ${lvl(it.q.level)}</span></div>
+  return `<a class="back" href="#/interview">✕ ${u('finish')}</a><div class="quizhead"><span>${u('question')} ${IV.i + 1} ${u('of')} ${IV.items.length}</span><span>${it.icon} ${esc(it.tname)} ${lvl(it.q.level)}</span></div>
     ${bar(IV.i, IV.items.length)}
     <section class="card quizcard"><h2 class="qtext">🎤 ${T(it.q.q)}</h2>
     ${IV.shown ? `<div class="answer">${M(it.q.a)}</div>
@@ -674,8 +689,6 @@ document.addEventListener('click', async e => {
   const next = el.dataset.next;
   switch (act) {
     case 'lang': S.lang = v; save(); render(); break;
-    case 'setlang': S.lang = v; save(); go(next.slice(1)); break;
-    case 'setlevel': S.level = v; S.filters.level = 'all'; save(); go(next.slice(1)); break;
     case 'setpath': S.path = v; S.onboarded = true; save(); if (location.hash === next) render(); else go(next.slice(1)); break;
     case 'finishwelcome': S.onboarded = true; save(); go('/'); break;
     case 'rewelcome': S.onboarded = false; save(); go('/welcome'); break;
@@ -685,14 +698,22 @@ document.addEventListener('click', async e => {
     case 'donenext': S.done[id] = S.done[id] || Date.now(); save(); break;
     case 'labdone': S.labsDone[id] ? delete S.labsDone[id] : (S.labsDone[id] = Date.now()); save(); keepScroll(render); break;
     case 'ivrate': S.iv[id] = v; save(); { const d = el.closest('details'); keepScroll(render); setTimeout(() => { const nd = document.getElementById(d.id); if (nd) nd.open = true; }); } break;
-    case 'pick': {
+    case 'sel': {
       if (!QZ || QZ.res[QZ.i]) return;
+      QZ.sel = +v;
+      el.parentElement.querySelectorAll('.opt').forEach(b => { const on = b === el; b.classList.toggle('chosen', on); b.setAttribute('aria-checked', String(on)); });
+      const cb = app.querySelector('[data-act=qcheck]'); if (cb) cb.disabled = false;
+      break;
+    }
+    case 'qcheck': {
+      if (!QZ || QZ.res[QZ.i] || QZ.sel == null) return;
       const it = QZ.items[QZ.i];
-      recordAnswer(+v === it.q.answer, { pick: +v });
+      recordAnswer(QZ.sel === it.q.answer, { pick: QZ.sel });
+      QZ.sel = null;
       keepScroll(render); break;
     }
     case 'giveup': recordAnswer(false, { input: '' }); keepScroll(render); break;
-    case 'qnext': QZ.i++; render(); break;
+    case 'qnext': QZ.i++; QZ.sel = null; render(); break;
     case 'quizagain': await startQuiz(QZ.topics, QZ.level, QZ.n, QZ.role); render(); break;
     case 'quizwrongnow': {
       const ids = QZ.items.filter((_, i) => !(QZ.res[i] && QZ.res[i].ok)).map(x => x.q.id);
@@ -722,6 +743,11 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
+  if (el.type === 'radio' && el.closest('.rcards')) {
+    el.closest('.rcards').querySelectorAll('.rcard').forEach(c => c.classList.toggle('on', c.contains(el)));
+    const nb = el.form && el.form.querySelector('.wnext');
+    if (nb) nb.disabled = false;
+  }
   if (el.dataset.act === 'labstep') {
     const arr = S.labSteps[el.dataset.id] || [];
     arr[+el.dataset.i] = el.checked;
@@ -739,6 +765,16 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('submit', async e => {
   const f = e.target;
+  if (f.id === 'welcomeform') {
+    e.preventDefault();
+    const v = (f.querySelector('input[name=v]:checked') || {}).value;
+    if (!v) return;
+    const step = f.dataset.step;
+    if (step === 'lang') { S.lang = v; save(); go('/welcome?s=level'); }
+    else if (step === 'level') { S.level = v; S.filters.level = 'all'; save(); go('/welcome?s=path'); }
+    else { S.path = v; S.onboarded = true; save(); go('/path/' + v); }
+    return;
+  }
   if (f.id === 'cmdform') {
     e.preventDefault();
     const val = f.querySelector('input').value;

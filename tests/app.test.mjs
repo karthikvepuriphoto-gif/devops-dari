@@ -44,12 +44,25 @@ await import(path.join(ROOT, 'js/app.js'));
 await settle();
 check(w.location.hash === '#/welcome', 'first visit should go to welcome, got ' + w.location.hash);
 badRender('welcome');
-// onboarding
-w.document.querySelector('[data-act=setlang][data-v=te]').click(); await settle();
+// onboarding: pick an option, then Next
+async function wizardPick(v) {
+  const input = app().querySelector(`input[name=v][value="${v}"]`);
+  check(input, 'wizard option ' + v);
+  input.checked = true; input.dispatchEvent(new w.Event('change', { bubbles: true }));
+  check(input.closest('.rcard').classList.contains('on'), 'picked card highlighted ' + v);
+  const nb = app().querySelector('.wnext');
+  check(!nb.disabled, 'Next enabled after pick ' + v);
+  app().querySelector('#welcomeform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+  await settle();
+}
+check(w.document.body.classList.contains('wizard'), 'wizard hides chrome');
+check(app().querySelectorAll('.rcard').length === 3, 'three language cards');
+await wizardPick('te');
 check(w.location.hash.startsWith('#/welcome?s=level'), 'after lang -> level step');
-w.document.querySelector('[data-act=setlevel][data-v=beginner]').click(); await settle();
-check(app().querySelectorAll('[data-act=setpath]').length === 9, 'nine paths offered');
-w.document.querySelector('[data-act=setpath][data-v=devops]').click(); await settle();
+await wizardPick('beginner');
+check(app().querySelectorAll('.rcard').length === 9, 'nine paths offered');
+check(app().querySelector('.wnext').disabled, 'Next disabled before picking a path');
+await wizardPick('devops');
 check(w.location.hash === '#/path/devops', 'path chosen -> path page');
 badRender('path devops');
 await nav('#/'); badRender('home');
@@ -109,8 +122,11 @@ for (const c of cat) {
     const q = t.quiz.find(x => norm(qtxt) === norm(x.q.te)) || t.quiz.find(x => norm(qtxt).includes(norm(x.q.te)));
     if (!q) { fail.push(`${c.id}: could not match question ${qtxt.slice(0, 60)}`); break; }
     if (q.type === 'mcq') {
-      const btns = [...app().querySelectorAll('[data-act=pick]')];
+      const btns = [...app().querySelectorAll('[data-act=sel]')];
+      check(app().querySelector('[data-act=qcheck]').disabled, 'Check disabled before choosing');
       btns.find(b => +b.dataset.v === q.answer).click();
+      check(!app().querySelector('[data-act=qcheck]').disabled, 'Check enabled after choosing');
+      app().querySelector('[data-act=qcheck]').click();
     } else {
       app().querySelector('#cmdin').value = '  ' + q.accept[q.accept.length - 1] + '  ';
       app().querySelector('#cmdform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
@@ -127,12 +143,13 @@ for (const c of cat) {
 // wrong answers flow
 await nav('#/quiz?topics=linux&level=beginner&n=3&auto=1');
 for (let i = 0; i < 3; i++) {
-  const pick = app().querySelector('[data-act=pick]');
+  const pick = app().querySelector('[data-act=sel]');
   if (pick) { // click a wrong option
-    const all = [...app().querySelectorAll('[data-act=pick]')];
+    const all = [...app().querySelectorAll('[data-act=sel]')];
     const t = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics/linux.json')));
     const q = t.quiz.find(x => app().querySelector('.qtext').textContent.includes(x.q.te.replace(/`|\*\*/g, '').slice(0, 25)));
     all.find(b => +b.dataset.v !== q.answer).click();
+    app().querySelector('[data-act=qcheck]').click();
   } else {
     app().querySelector('#cmdin').value = 'wrong command';
     app().querySelector('#cmdform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
