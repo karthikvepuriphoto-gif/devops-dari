@@ -194,6 +194,12 @@ if (ivlink) { await nav(ivlink.getAttribute('href')); badRender('search -> inter
 // progress, about, topics
 for (const h of ['#/progress', '#/about', '#/topics', '#/paths']) { await nav(h); badRender(h); }
 
+// menu labels follow one language
+const navText = () => [...w.document.querySelectorAll('.nav.bottom small')].map(x => x.textContent).join('|');
+w.document.querySelector('[data-lang=te]').click(); await settle();
+check(navText() === 'హోమ్|దారులు|అంశాలు|క్విజ్|ఇంటర్వ్యూ|ప్రగతి', 'telugu menu: ' + navText());
+w.document.querySelector('[data-lang=both]').click(); await settle();
+check(w.document.querySelectorAll('.nav.bottom .nav-te').length === 6 && w.document.querySelectorAll('.nav.bottom .nav-en').length === 6, 'both menu shows en + te for all items');
 // english UI spot check
 w.document.querySelector('[data-lang=en]').click(); await settle();
 await nav('#/'); check(app().textContent.includes('Continue'), 'english home');

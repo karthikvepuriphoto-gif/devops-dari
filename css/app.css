@@ -294,3 +294,18 @@ body.wizard { padding-bottom: 0; }
   .langs button { padding: 6px 7px; font-size: .8rem; }
 }
 .topsearch input, .searchform input, .cmdin { font-size: 16px; } /* stops iPhone zooming into inputs */
+
+/* In "both" mode, short labels inside buttons, chips and tabs sit on one line: "Next · తర్వాత" */
+.btn .bi, .chip .bi, .tab .bi, .pill .bi, .lvl .bi, .back .bi, .nav .bi, .foot .bi, .opt .bi, .quizhead .bi, .wfoot .bi { display: inline; }
+.btn .bi-te, .chip .bi-te, .tab .bi-te, .pill .bi-te, .lvl .bi-te, .back .bi-te, .nav .bi-te, .foot .bi-te, .quizhead .bi-te, .wfoot .bi-te { color: inherit; font-size: inherit; }
+.btn .bi-te::before, .chip .bi-te::before, .tab .bi-te::before, .pill .bi-te::before, .lvl .bi-te::before, .back .bi-te::before, .nav .bi-te::before, .foot .bi-te::before, .quizhead .bi-te::before, .wfoot .bi-te::before { content: " · "; }
+.nav.bottom .bi-te { display: none; }
+.opt .bi { display: inline-flex; }
+
+/* Menu labels in Both mode: English with Telugu underneath */
+.nav-en, .nav-te { display: block; line-height: 1.2; }
+.nav-te { font-size: .9em; opacity: .85; }
+.nav.desk a .nav-en, .nav.desk a .nav-te, .foot .nav-en, .foot .nav-te { display: inline; }
+.nav.desk a .nav-te::before, .foot .nav-te::before { content: " · "; }
+.nav.bottom a small { text-align: center; }
+.nav.bottom a .nav-te { font-size: .62rem; }

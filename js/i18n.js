@@ -1,4 +1,16 @@
 // Interface words in English and Telugu.
+// Menu words: one language at a time (Telugu mode = all Telugu, Both = English with Telugu underneath)
+export const NAV = {
+  home: { en: 'Home', te: 'హోమ్' },
+  paths: { en: 'Paths', te: 'దారులు' },
+  topics: { en: 'Topics', te: 'అంశాలు' },
+  quiz: { en: 'Quiz', te: 'క్విజ్' },
+  interview: { en: 'Interview', te: 'ఇంటర్వ్యూ' },
+  projects: { en: 'Projects', te: 'ప్రాజెక్టులు' },
+  progress: { en: 'Progress', te: 'ప్రగతి' },
+  about: { en: 'About & sources', te: 'App గురించి, sources' },
+};
+
 export const UI = {
   appName: { en: 'DevOps Dari', te: 'DevOps దారి' },
   tagline: { en: 'Learn DevOps and cloud for your next job, in English and Telugu.', te: 'మీ next job కోసం DevOps, cloud నేర్చుకోండి — English లో, తెలుగు లో.' },

@@ -1,5 +1,5 @@
 import { md, esc, inline, codeBlock } from './md.js';
-import { UI } from './i18n.js';
+import { UI, NAV } from './i18n.js';
 
 /* ---------------- state ---------------- */
 const KEY = 'devops-dari.v1';
@@ -43,13 +43,13 @@ const L = () => S.lang;
 function T(bi) { // short text, HTML
   if (bi == null) return '';
   if (typeof bi === 'string') return esc(bi);
-  if (L() === 'both') return bi.en === bi.te ? inline(bi.en) : `<span class="bi"><span lang="en">${inline(bi.en)}</span><span lang="te" class="bi-te">${inline(bi.te)}</span></span>`;
+  if (L() === 'both') return (bi.en === bi.te || bi.te.includes(bi.en)) ? inline(bi.te) : `<span class="bi"><span lang="en">${inline(bi.en)}</span><span lang="te" class="bi-te">${inline(bi.te)}</span></span>`;
   return inline(bi[L()] || bi.en);
 }
 function P(bi) { // plain text for attributes
   if (bi == null) return '';
   if (typeof bi === 'string') return bi;
-  return L() === 'both' ? (bi.en === bi.te ? bi.en : `${bi.en} / ${bi.te}`) : (bi[L()] || bi.en);
+  return L() === 'both' ? (bi.en === bi.te || bi.te.includes(bi.en) ? bi.te : `${bi.en} / ${bi.te}`) : (bi[L()] || bi.en);
 }
 function M(bi) { // long markdown text
   if (!bi) return '';
@@ -57,6 +57,7 @@ function M(bi) { // long markdown text
   return `<div lang="${L()}">${md(bi[L()] || bi.en)}</div>`;
 }
 const u = k => T(UI[k]);
+const nv = k => (L() === 'both' ? `${esc(NAV[k].en)} <span class="bi-te" lang="te">· ${esc(NAV[k].te)}</span>` : esc(NAV[k][L()]));
 const up = k => P(UI[k]);
 const lvl = l => `<span class="lvl lvl-${l}">${u(l)}</span>`;
 
@@ -111,6 +112,10 @@ function updateChrome(route) {
   const map = { home: 'home', paths: 'paths', path: 'paths', topics: 'topics', topic: 'topics', quiz: 'quiz', interview: 'interview', progress: 'progress', projects: 'projects', project: 'projects' };
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === map[route]));
   document.querySelectorAll('[data-ui]').forEach(el => { el.innerHTML = u(el.dataset.ui); });
+  document.querySelectorAll('[data-navlabel]').forEach(el => {
+    const w = NAV[el.dataset.navlabel];
+    el.innerHTML = L() === 'both' ? `<span class="nav-en">${esc(w.en)}</span><span class="nav-te" lang="te">${esc(w.te)}</span>` : esc(w[L()]);
+  });
   const s = document.getElementById('q');
   if (s) s.placeholder = up('searchHint');
 }
@@ -154,7 +159,7 @@ async function viewWelcome(query) {
   const step = WSTEPS.includes(query.get('s')) ? query.get('s') : 'lang';
   const n = WSTEPS.indexOf(step);
   const dots = `<div class="wdots" aria-label="${n + 1} / 3">${WSTEPS.map((_, i) => `<span class="${i <= n ? 'on' : ''}"></span>`).join('')}</div>`;
-  const nextLabel = step === 'path' ? u('start') : u('next');
+  const nextLabel = step === 'lang' ? 'Next · తర్వాత' : step === 'path' ? u('start') : u('next');
   const footer = `<div class="wfoot">
       ${n > 0 ? `<a class="btn ghost" href="#/welcome?s=${WSTEPS[n - 1]}">← ${u('back')}</a>` : '<span></span>'}
       <button class="btn wnext" type="submit" ${step === 'path' && !S.path ? 'disabled' : ''}>${nextLabel} →</button>
@@ -222,12 +227,12 @@ async function viewHome() {
   <section class="hero"><h1>${u('appName')}</h1><p class="lead">${u('tagline')}</p></section>
   ${cont}
   <section class="quick">
-    <a class="tile" href="#/paths"><span>🛤️</span><b>${u('paths')}</b><small>${T({ en: 'Step-by-step by job role', te: 'Job role వారీగా step-by-step' })}</small></a>
-    <a class="tile" href="#/topics"><span>📚</span><b>${u('topics')}</b><small>${cat.length} ${T({ en: 'tools and skills', te: 'tools, skills' })}</small></a>
-    <a class="tile" href="#/quiz"><span>✅</span><b>${u('quiz')}</b><small>${T({ en: 'Test yourself', te: 'మిమ్మల్ని మీరు test చేసుకోండి' })}</small></a>
-    <a class="tile" href="#/interview"><span>🎤</span><b>${u('interview')}</b><small>${T({ en: 'Mock interview Q&A', te: 'Mock interview Q&A' })}</small></a>
-    <a class="tile" href="#/projects"><span>🛠️</span><b>${u('projects')}</b><small>${T({ en: 'Build real things for your resume', te: 'Resume కోసం real projects' })}</small></a>
-    <a class="tile" href="#/progress"><span>📈</span><b>${u('progress')}</b><small>${doneLessons}/${totalLessons} ${u('lessonsDone')}${wrongCount ? ` · ${wrongCount} ${u('toReview')}` : ''}</small></a>
+    <a class="tile" href="#/paths"><span>🛤️</span><b>${nv('paths')}</b><small>${T({ en: 'Step-by-step by job role', te: 'Job role వారీగా step-by-step' })}</small></a>
+    <a class="tile" href="#/topics"><span>📚</span><b>${nv('topics')}</b><small>${cat.length} ${T({ en: 'tools and skills', te: 'tools, skills' })}</small></a>
+    <a class="tile" href="#/quiz"><span>✅</span><b>${nv('quiz')}</b><small>${T({ en: 'Test yourself', te: 'మిమ్మల్ని మీరు test చేసుకోండి' })}</small></a>
+    <a class="tile" href="#/interview"><span>🎤</span><b>${nv('interview')}</b><small>${T({ en: 'Mock interview Q&A', te: 'Mock interview Q&A' })}</small></a>
+    <a class="tile" href="#/projects"><span>🛠️</span><b>${nv('projects')}</b><small>${T({ en: 'Build real things for your resume', te: 'Resume కోసం real projects' })}</small></a>
+    <a class="tile" href="#/progress"><span>📈</span><b>${nv('progress')}</b><small>${doneLessons}/${totalLessons} ${u('lessonsDone')}${wrongCount ? ` · ${wrongCount} ${u('toReview')}` : ''}</small></a>
   </section>
   <section class="card note"><p class="small">ℹ️ ${u('accuracy')}</p><p class="small">📱 ${u('install')}</p></section>
   ${topicGrid(cat)}`;
