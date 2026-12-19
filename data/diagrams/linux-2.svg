@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Reading permissions: -rwxr-xr--">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Reading permissions: -rwxr-xr--</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Reading permissions: -rwxr-xr--</text>
+<rect x="110" y="70" width="54" height="70" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="137" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">-</text>
+<rect x="180" y="70" width="54" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="207" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">r</text>
+<rect x="238" y="70" width="54" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="265" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">w</text>
+<rect x="296" y="70" width="54" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="323" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">x</text>
+<rect x="366" y="70" width="54" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="393" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">r</text>
+<rect x="424" y="70" width="54" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="451" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">-</text>
+<rect x="482" y="70" width="54" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="509" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">x</text>
+<rect x="552" y="70" width="54" height="70" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="579" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">r</text>
+<rect x="610" y="70" width="54" height="70" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="637" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">-</text>
+<rect x="668" y="70" width="54" height="70" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="695" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" fill="#1c2430" text-anchor="middle" font-weight="700">-</text>
+<text x="137" y="175" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#5d6877" text-anchor="middle" font-weight="700">Type</text>
+<text x="265" y="175" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="700">Owner (u)</text>
+<text x="265" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle">4+2+1 = 7</text>
+<text x="451" y="175" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#b45309" text-anchor="middle" font-weight="700">Group (g)</text>
+<text x="451" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle">4+0+1 = 5</text>
+<text x="637" y="175" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700">Others (o)</text>
+<text x="637" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle">4+0+0 = 4</text>
+<text x="137" y="206" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">file</text>
+<rect x="45" y="240" width="210" height="46" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="150" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700" xml:space="preserve">r = 4  read</text>
+<rect x="295" y="240" width="210" height="46" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="400" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700" xml:space="preserve">w = 2  write</text>
+<rect x="545" y="240" width="210" height="46" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="650" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700" xml:space="preserve">x = 1  run</text>
+<rect x="200" y="320" width="400" height="60" rx="12" fill="#1c2430"/>
+<text x="400" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">chmod 754 deploy.sh</text>
+<text x="400" y="418" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#5d6877" text-anchor="middle">Add the numbers in each group to get the chmod digits</text>
+</svg>

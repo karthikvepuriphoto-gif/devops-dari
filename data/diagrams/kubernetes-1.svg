@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Kubernetes: control plane and worker nodes">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Kubernetes: control plane and worker nodes</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Kubernetes: control plane and worker nodes</text>
+<rect x="15" y="200" width="105" height="60" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="67.5" y="224.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">kubectl</text>
+<text x="67.5" y="247.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">you</text>
+<rect x="150" y="62" width="270" height="370" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="164" y="88" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#0f766e" text-anchor="start" font-weight="700">Control plane</text>
+<rect x="170" y="102" width="230" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="285.0" y="129.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">API server</text>
+<text x="285.0" y="152.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">front door</text>
+<rect x="170" y="182" width="230" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="285.0" y="209.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">etcd</text>
+<text x="285.0" y="232.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">cluster data</text>
+<rect x="170" y="262" width="230" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="285.0" y="289.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Scheduler</text>
+<text x="285.0" y="312.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">picks a node</text>
+<rect x="170" y="342" width="230" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="285.0" y="369.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Controller mgr</text>
+<text x="285.0" y="392.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">fixes drift</text>
+<rect x="460" y="62" width="320" height="180" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="474" y="88" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#b45309" text-anchor="start" font-weight="700">Worker node 1</text>
+<rect x="478" y="106" width="135" height="46" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+<text x="545.5" y="135.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">kubelet</text>
+<rect x="627" y="106" width="135" height="46" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+<text x="694.5" y="134.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">kube-proxy</text>
+<rect x="478" y="168" width="135" height="54" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="545.5" y="201.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Pod</text>
+<rect x="627" y="168" width="135" height="54" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="694.5" y="201.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Pod</text>
+<rect x="460" y="252" width="320" height="180" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="474" y="278" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#b45309" text-anchor="start" font-weight="700">Worker node 2</text>
+<rect x="478" y="296" width="135" height="46" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+<text x="545.5" y="325.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">kubelet</text>
+<rect x="627" y="296" width="135" height="46" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+<text x="694.5" y="324.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">kube-proxy</text>
+<rect x="478" y="358" width="135" height="54" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="545.5" y="391.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Pod</text>
+<rect x="627" y="358" width="135" height="54" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="694.5" y="391.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Pod</text>
+<path d="M120 230 L120 135 L166 135" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M400 135 L474 129" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M400 135 L440 135 L440 319 L474 319" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Who manages what? On-prem, IaaS, PaaS, SaaS">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Who manages what? On-prem, IaaS, PaaS, SaaS</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Who manages what? On-prem, IaaS, PaaS, SaaS</text>
+<text x="255" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">On-prem</text>
+<text x="255" y="100" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">own server</text>
+<text x="405" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">IaaS</text>
+<text x="405" y="100" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">EC2, VM</text>
+<text x="555" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">PaaS</text>
+<text x="555" y="100" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">App Engine</text>
+<text x="705" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">SaaS</text>
+<text x="705" y="100" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Gmail, Jira</text>
+<text x="170" y="147" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="end" font-weight="700">Application</text>
+<rect x="190" y="116" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="255" y="146" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="340" y="116" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="405" y="146" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="490" y="116" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="555" y="146" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="640" y="116" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="705" y="146" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<text x="170" y="203" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="end" font-weight="700">Data</text>
+<rect x="190" y="172" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="255" y="202" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="340" y="172" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="405" y="202" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="490" y="172" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="555" y="202" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="640" y="172" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="705" y="202" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<text x="170" y="259" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="end" font-weight="700">Runtime</text>
+<rect x="190" y="228" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="255" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="340" y="228" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="405" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="490" y="228" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="555" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<rect x="640" y="228" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="705" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<text x="170" y="315" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="end" font-weight="700">OS</text>
+<rect x="190" y="284" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="255" y="314" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="340" y="284" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="405" y="314" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="490" y="284" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="555" y="314" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<rect x="640" y="284" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="705" y="314" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<text x="170" y="371" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="end" font-weight="700">Hardware</text>
+<rect x="190" y="340" width="130" height="48" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="255" y="370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">You</text>
+<rect x="340" y="340" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="405" y="370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<rect x="490" y="340" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="555" y="370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<rect x="640" y="340" width="130" height="48" rx="12" fill="#0f766e"/>
+<text x="705" y="370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Provider</text>
+<rect x="230" y="410" width="22" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="262" y="427" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="start">You manage</text>
+<rect x="430" y="410" width="22" height="22" rx="5" fill="#0f766e"/>
+<text x="462" y="427" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="start">Cloud provider manages</text>
+</svg>

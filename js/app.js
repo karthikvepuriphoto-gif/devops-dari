@@ -1,5 +1,5 @@
-import { md, esc, inline, codeBlock } from './md.js?v=8';
-import { UI, NAV } from './i18n.js?v=8';
+import { md, esc, inline, codeBlock } from './md.js?v=9';
+import { UI, NAV } from './i18n.js?v=9';
 
 /* ---------------- state ---------------- */
 const KEY = 'devops-dari.v1';
@@ -37,6 +37,8 @@ const catalog = () => getJSON('data/catalog.json');
 const paths = () => getJSON('data/paths.json');
 const projects = () => getJSON('data/projects.json');
 const videos = () => getJSON('data/videos.json');
+const videoNotes = () => getJSON('data/video-notes.json');
+const diagrams = () => getJSON('data/diagrams.json');
 const topic = id => getJSON(`data/topics/${id}.json`);
 
 /* ---------------- language helpers ---------------- */
@@ -335,15 +337,16 @@ async function viewTopic(id, tab, query) {
   let body = '';
   if (tab === 'learn') {
     const items = t.lessons.filter(passLevel).filter(passRole);
-    body = filterBar(t) + LEVELS.filter(l => items.some(x => x.level === l)).map(l => `
+    const dg = await diagrams();
+    body = diagramsHtml(dg[id]) + filterBar(t) + LEVELS.filter(l => items.some(x => x.level === l)).map(l => `
       <h3 class="lvl-head">${lvl(l)}</h3><ol class="lesson-list">
       ${items.filter(x => x.level === l).map(x => `<li><a class="lesson-row${S.done[x.id] ? ' done' : ''}" href="#/topic/${id}/lesson/${x.id}">
         <span class="check">${S.done[x.id] ? '✓' : ''}</span><span class="lt">${T(x.title)}${x.roles ? `<small class="roles">${x.roles.map(r => P(UI['role_' + r])).join(' · ')}</small>` : ''}</span><span class="small muted">${x.minutes || ''} ${x.minutes ? u('minutes') : ''}</span></a></li>`).join('')}
       </ol>`).join('') || `<p>${u('noItems')}</p>`;
   } else if (tab === 'videos') {
-    const vs = await videos();
+    const [vs, notes, dg] = await Promise.all([videos(), videoNotes(), diagrams()]);
     const items = (vs[id] || []).filter(v => S.vlang === 'all' || v.lang === S.vlang).filter(passRole).map(v => ({ ...v, topic: id }));
-    body = `<p class="small">${u('videosIntro')}</p>${videoControls(true)}${videoList(items, null, vs) || `<p>${u('noVideos')}</p>`}`;
+    body = `<p class="small">${u('videosIntro')}</p>${diagramsHtml(dg[id])}${videoControls(true)}${videoList(items, null, vs, notes) || `<p>${u('noVideos')}</p>`}`;
   } else if (tab === 'practice') {
     const items = t.labs.filter(passLevel).filter(passRole);
     body = filterBar(t) + (items.map(x => `<a class="card lab-row${S.labsDone[x.id] ? ' done' : ''}" href="#/topic/${id}/lab/${x.id}">
@@ -614,8 +617,9 @@ async function viewIvRun() {
 
 /* ---- videos ---- */
 const capDefault = () => (L() === 'en' ? 'en' : 'te');
-function embedUrl(v) {
+function embedUrl(v, start) {
   const p = new URLSearchParams({ rel: '0', playsinline: '1' });
+  if (start != null) { if (start > 0) p.set('start', String(start)); p.set('autoplay', '1'); }
   const cap = S.cap || capDefault();
   if (cap !== 'off') { p.set('cc_load_policy', '1'); p.set('cc_lang_pref', cap); p.set('hl', cap); }
   const base = 'https://www.youtube-nocookie.com/embed/';
@@ -637,7 +641,7 @@ function videoControls(withLang) {
     </div>
   </div>`;
 }
-function videoList(items, cat, all) {
+function videoList(items, cat, all, notes) {
   if (!items.length) return '';
   return `<div class="vgrid">${items.map(v => {
     const c = cat && cat.find(x => x.id === v.topic);
@@ -658,24 +662,48 @@ function videoList(items, cat, all) {
         <h3>${esc(v.title)}</h3><p class="small muted">${esc(v.channel || '')}${v.length ? ` · ${esc(v.length)}` : ''}</p>
         ${langLine}
         <p class="small">${T(v.note)}</p>
+        ${notesHtml(v, notes)}
         <a class="small" href="${watchUrl(v)}" target="_blank" rel="noopener noreferrer">↗ ${u('openYoutube')}</a></div>
     </article>`;
   }).join('')}</div>`;
 }
-function playInto(frame, type, id) {
-  frame.innerHTML = `<iframe src="${embedUrl({ type, id })}" title="YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+const fmtTime = t => { const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+function notesHtml(v, notes) {
+  const n = notes && notes[v.id];
+  const key = esc(v.type + ':' + v.id);
+  if (!n || !n.points || !n.points.length) {
+    return `<p class="small muted vnone">📝 ${T({ en: "We couldn't read what this video covers yet, so it has no notes. The topic's lessons and pictures cover the same ideas.", te: 'ఈ video లో ఏమేమి ఉన్నాయో ఇంకా చదవలేకపోయాం, అందుకే notes లేవు. ఈ topic lessons, pictures లో అవే ideas ఉన్నాయి.' })}</p>`;
+  }
+  const outline = n.outline && n.outline.length && v.type === 'video' ? `<h4>⏱️ ${T({ en: 'Outline: tap a time to jump there', te: 'Outline: time మీద tap చేస్తే అక్కడికి వెళ్తుంది' })}</h4>
+    <ol class="voutline">${n.outline.map(o => `<li><button class="vseek" data-act="vseek" data-key="${key}" data-type="${v.type}" data-id="${esc(v.id)}" data-t="${o.t}">${fmtTime(o.t)}</button> <span>${T(o)}</span></li>`).join('')}</ol>` : '';
+  return `<details class="vnotes"><summary>📝 ${T({ en: 'Key points and outline', te: 'ముఖ్యమైన points, outline' })}</summary>
+    <h4>${T({ en: 'Key points', te: 'ముఖ్యమైన points' })}</h4>
+    <ul class="vpoints">${n.points.map(q => `<li>${T(q)}</li>`).join('')}</ul>
+    ${outline}
+    <p class="tiny muted">${T({ en: "Our own notes, written from the video's chapters and description, not the maker's words. The Telugu is machine-written and not yet reviewed.", te: 'ఇవి మా సొంత notes — video chapters, description చూసి రాశాం, video తయారు చేసినవాళ్ళ మాటలు కాదు. తెలుగు machine తో రాసింది, ఇంకా review చేయలేదు.' })}</p>
+  </details>`;
+}
+function diagramsHtml(list) {
+  if (!list || !list.length) return '';
+  return `<section class="diagrams"><h3>🖼️ ${T({ en: 'Picture it', te: 'Picture లో చూడండి' })}</h3><div class="dgrid">${list.map(d => `<figure class="diagram">
+    <a href="${esc(d.file)}" target="_blank" rel="noopener"><img src="${esc(d.file)}" alt="${esc(P(d.title))}" loading="lazy"></a>
+    <figcaption><b>${T(d.title)}</b><br><span class="small">${T(d.caption)}</span></figcaption></figure>`).join('')}</div>
+    <p class="tiny muted">${T({ en: 'Tap a picture to open it full size.', te: 'Picture మీద tap చేస్తే పెద్దగా open అవుతుంది.' })}</p></section>`;
+}
+function playInto(frame, type, id, start) {
+  frame.innerHTML = `<iframe src="${embedUrl({ type, id }, start)}" title="YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
   frame.dataset.type = type; frame.dataset.id = id; frame.classList.add('playing');
 }
 async function viewVideos(query) {
-  const [vs, cat] = await Promise.all([videos(), catalog()]);
+  const [vs, cat, notes] = await Promise.all([videos(), catalog(), videoNotes()]);
   const t = query.get('t') || 'all';
   const items = [];
   for (const c of cat) if (t === 'all' || t === c.id) for (const v of vs[c.id] || []) if (S.vlang === 'all' || v.lang === S.vlang) items.push({ ...v, topic: c.id });
   const total = Object.values(vs).reduce((n, a) => n + a.length, 0);
   return `<h1>🎬 ${nv('videos')}</h1><p>${u('videosIntro')} <span class="muted small">(${total})</span></p>
     <div class="chips topicchips"><a class="chip${t === 'all' ? ' on' : ''}" href="#/videos">${u('allTopicsChip')}</a>${cat.map(c => `<a class="chip${t === c.id ? ' on' : ''}" href="#/videos?t=${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')}</div>
-    ${videoControls(true)}${videoList(items, cat, vs) || `<p>${u('noVideos')}</p>`}`;
+    ${videoControls(true)}${videoList(items, cat, vs, notes) || `<p>${u('noVideos')}</p>`}`;
 }
 
 /* ---- projects ---- */
@@ -819,6 +847,11 @@ document.addEventListener('click', async e => {
       if (location.hash === '#/interview/run') render(); else go('/interview/run'); break;
     }
     case 'vplay': playInto(el.closest('.vframe'), el.dataset.type, el.dataset.id); break;
+    case 'vseek': {
+      const card = el.closest('.vcard'); const frame = card && card.querySelector('.vframe');
+      if (frame) { playInto(frame, el.dataset.type, el.dataset.id, +el.dataset.t); frame.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      break;
+    }
     case 'vlang': S.vlang = v; save(); keepScroll(render); break;
     case 'vcap': {
       S.cap = v; save();

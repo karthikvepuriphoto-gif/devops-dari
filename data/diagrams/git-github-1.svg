@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Git's three areas, plus GitHub">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Git's three areas, plus GitHub</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Git's three areas, plus GitHub</text>
+<rect x="35" y="140" width="145" height="120" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="107.5" y="195.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Working Dir</text>
+<text x="107.5" y="218.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">your edits</text>
+<rect x="230" y="140" width="145" height="120" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="302.5" y="195.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Staging</text>
+<text x="302.5" y="218.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">ready to save</text>
+<rect x="425" y="140" width="145" height="120" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="497.5" y="195.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Local Repo</text>
+<text x="497.5" y="218.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">commits (.git)</text>
+<rect x="620" y="140" width="145" height="120" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="692.5" y="195.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Remote</text>
+<text x="692.5" y="218.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">GitHub</text>
+<rect x="155.5" y="89.0" width="99" height="30" rx="15.0" fill="#1c2430"/>
+<text x="205.0" y="109.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#ffffff" text-anchor="middle">git add</text>
+<path d="M180 200 L226 200" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="336.0" y="89.0" width="128" height="30" rx="15.0" fill="#1c2430"/>
+<text x="400.0" y="109.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#ffffff" text-anchor="middle">git commit</text>
+<path d="M375 200 L421 200" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="540.5" y="89.0" width="109" height="30" rx="15.0" fill="#1c2430"/>
+<text x="595.0" y="109.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#ffffff" text-anchor="middle">git push</text>
+<path d="M570 200 L616 200" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M740 260 L740 340 L107 340 L107 266" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="278.5" y="325.0" width="243" height="30" rx="15.0" fill="#0f766e"/>
+<text x="400" y="345.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">git pull  /  git clone</text>
+<text x="302" y="300" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#5d6877" text-anchor="middle" font-weight="700">Your laptop</text>
+<text x="670" y="300" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#5d6877" text-anchor="middle" font-weight="700">Internet</text>
+<text x="400" y="405" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle">Check where your changes are any time with: git status</text>
+</svg>

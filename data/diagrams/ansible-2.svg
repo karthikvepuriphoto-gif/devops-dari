@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Inside a playbook, and why re-runs are safe">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Inside a playbook, and why re-runs are safe</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Inside a playbook, and why re-runs are safe</text>
+<rect x="30" y="68" width="320" height="58" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="190.0" y="103.65" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">Play: hosts web</text>
+<line x1="48" y1="126" x2="48" y2="176" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="48" y1="176" x2="70" y2="176" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="70" y="150" width="280" height="52" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="210.0" y="181.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">apt: install nginx</text>
+<line x1="48" y1="126" x2="48" y2="240" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="48" y1="240" x2="70" y2="240" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="70" y="214" width="280" height="52" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="210.0" y="245.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">template: config</text>
+<line x1="48" y1="126" x2="48" y2="304" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="48" y1="304" x2="70" y2="304" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="70" y="278" width="280" height="52" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="210.0" y="309.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">service: start</text>
+<rect x="70" y="356" width="280" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="210.0" y="387.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">handler: restart</text>
+<path d="M350 240 C 390 240 390 382 354 382" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ah-a)"/>
+<text x="388" y="316" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#b45309" text-anchor="start" font-weight="700">notify</text>
+<text x="600" y="86" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Run it twice</text>
+<rect x="455" y="110" width="305" height="96" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="607.5" y="152.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">1st run</text>
+<text x="607.5" y="175.12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#5d6877" text-anchor="middle">changed = 3</text>
+<rect x="455" y="230" width="305" height="96" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="607.5" y="272.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">2nd run</text>
+<text x="607.5" y="295.12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#5d6877" text-anchor="middle" xml:space="preserve">changed = 0   ok = 3</text>
+<text x="600" y="362" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle">Same end result every time:</text>
+<text x="600" y="390" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#15803d" text-anchor="middle" font-weight="700">this is idempotence</text>
+</svg>

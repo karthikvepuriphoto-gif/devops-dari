@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Prometheus pulls metrics, then alerts">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Prometheus pulls metrics, then alerts</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Prometheus pulls metrics, then alerts</text>
+<rect x="20" y="80" width="180" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="110.0" y="109.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">App</text>
+<text x="110.0" y="132.12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#5d6877" text-anchor="middle">/metrics</text>
+<path d="M200 115 L286 230" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="20" y="180" width="180" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="110.0" y="209.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Node exporter</text>
+<text x="110.0" y="232.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">server stats</text>
+<path d="M200 215 L286 230" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="20" y="280" width="180" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="110.0" y="309.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">MySQL exporter</text>
+<text x="110.0" y="332.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">database</text>
+<path d="M200 315 L286 230" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="66.0" y="380.0" width="168" height="30" rx="15.0" fill="#0f766e"/>
+<text x="150" y="400.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">pulled every 15s</text>
+<rect x="290" y="110" width="230" height="250" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="304" y="136" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#0f766e" text-anchor="start" font-weight="700">Prometheus</text>
+<rect x="310" y="160" width="190" height="74" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="405.0" y="191.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">TSDB</text>
+<text x="405.0" y="214.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">stores samples</text>
+<rect x="310" y="260" width="190" height="74" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="405.0" y="291.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Alert rules</text>
+<text x="405.0" y="314.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">CPU &gt; 90%</text>
+<rect x="580" y="70" width="190" height="70" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="675.0" y="99.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Grafana</text>
+<text x="675.0" y="122.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">PromQL queries</text>
+<rect x="580" y="205" width="190" height="76" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="675.0" y="237.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Alertmanager</text>
+<text x="675.0" y="260.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">group, route</text>
+<rect x="580" y="340" width="190" height="70" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="675.0" y="369.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Slack, email</text>
+<text x="675.0" y="392.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">PagerDuty</text>
+<path d="M580 105 L524 150" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-g)"/>
+<path d="M500 297 L576 250" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-r)"/>
+<path d="M675 281 L675 336" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-r)"/>
+</svg>

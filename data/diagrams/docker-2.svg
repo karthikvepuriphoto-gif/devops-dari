@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Image layers and the build cache">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Image layers and the build cache</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Image layers and the build cache</text>
+<rect x="140" y="72" width="440" height="46" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="360" y="101" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Container layer (writable)</text>
+<rect x="611.5" y="80.0" width="117" height="30" rx="15.0" fill="#2563eb"/>
+<text x="670" y="100.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">read-write</text>
+<rect x="140" y="124" width="440" height="46" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="360" y="153" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700" xml:space="preserve">COPY . .   (your code)</text>
+<rect x="624.5" y="132.0" width="91" height="30" rx="15.0" fill="#f59e0b"/>
+<text x="670" y="152.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">rebuilt</text>
+<rect x="140" y="176" width="440" height="46" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="360" y="205" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">RUN pip install</text>
+<rect x="628.5" y="184.0" width="83" height="30" rx="15.0" fill="#15803d"/>
+<text x="670" y="204.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">cached</text>
+<rect x="140" y="228" width="440" height="46" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="360" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">COPY requirements.txt</text>
+<rect x="628.5" y="236.0" width="83" height="30" rx="15.0" fill="#15803d"/>
+<text x="670" y="256.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">cached</text>
+<rect x="140" y="280" width="440" height="46" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="360" y="309" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">WORKDIR /app</text>
+<rect x="628.5" y="288.0" width="83" height="30" rx="15.0" fill="#15803d"/>
+<text x="670" y="308.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">cached</text>
+<rect x="140" y="332" width="440" height="46" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="360" y="361" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">FROM python:3.12-slim</text>
+<rect x="628.5" y="340.0" width="83" height="30" rx="15.0" fill="#15803d"/>
+<text x="670" y="360.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">cached</text>
+<path d="M90 380 L90 80" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<text x="74" y="230" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="700" transform="rotate(-90 74 230)">build order</text>
+<text x="400" y="416" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#5d6877" text-anchor="middle">Copy your code last so the slow steps stay cached</text>
+</svg>

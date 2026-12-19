@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="CI vs Continuous Delivery vs Deployment">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>CI vs Continuous Delivery vs Deployment</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">CI vs Continuous Delivery vs Deployment</text>
+<rect x="32" y="80" width="128" height="86" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="96.0" y="117.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Commit</text>
+<text x="96.0" y="140.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">git push</text>
+<rect x="184" y="80" width="128" height="86" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="248.0" y="117.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Build</text>
+<text x="248.0" y="140.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">compile</text>
+<rect x="336" y="80" width="128" height="86" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="400.0" y="117.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Test</text>
+<text x="400.0" y="140.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">automated</text>
+<rect x="488" y="80" width="128" height="86" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="552.0" y="117.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Staging</text>
+<text x="552.0" y="140.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">test server</text>
+<rect x="640" y="80" width="128" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="704.0" y="117.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Production</text>
+<text x="704.0" y="140.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">real users</text>
+<path d="M160 123 L180 123" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M312 123 L332 123" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M464 123 L484 123" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M616 123 L636 123" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="32" y="215" width="432" height="46" rx="12" fill="#0f766e"/>
+<text x="248" y="244" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">Continuous Integration (CI)</text>
+<rect x="32" y="280" width="736" height="46" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="300" y="309" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Continuous Delivery: always ready</text>
+<rect x="619.0" y="288.0" width="134" height="30" rx="15.0" fill="#f59e0b"/>
+<text x="686" y="308.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">a person OKs</text>
+<rect x="32" y="345" width="736" height="46" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="300" y="374" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Continuous Deployment: fully automatic</text>
+<rect x="619.0" y="353.0" width="134" height="30" rx="15.0" fill="#15803d"/>
+<text x="686" y="373.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">auto to prod</text>
+<text x="400" y="425" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#5d6877" text-anchor="middle">Each idea goes one step further than the one above it</text>
+</svg>

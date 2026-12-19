@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="The DevOps loop: from idea to monitoring">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>The DevOps loop: from idea to monitoring</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">The DevOps loop: from idea to monitoring</text>
+<rect x="40" y="90" width="160" height="92" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="120.0" y="130.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Plan</text>
+<text x="120.0" y="153.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Jira</text>
+<rect x="230" y="90" width="160" height="92" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="310.0" y="130.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Code</text>
+<text x="310.0" y="153.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Git, GitHub</text>
+<rect x="420" y="90" width="160" height="92" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="500.0" y="130.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Build + Test</text>
+<text x="500.0" y="153.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Jenkins</text>
+<rect x="610" y="90" width="160" height="92" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="690.0" y="130.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Package</text>
+<text x="690.0" y="153.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Docker</text>
+<path d="M200 136 L226 136" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M390 136 L416 136" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M580 136 L606 136" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="610" y="260" width="160" height="92" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="690.0" y="300.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Store</text>
+<text x="690.0" y="323.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Nexus, JFrog</text>
+<rect x="420" y="260" width="160" height="92" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="500.0" y="300.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Deploy</text>
+<text x="500.0" y="323.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Kubernetes</text>
+<rect x="230" y="260" width="160" height="92" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="310.0" y="300.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Monitor</text>
+<text x="310.0" y="323.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Prometheus</text>
+<rect x="40" y="260" width="160" height="92" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="120.0" y="300.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Feedback</text>
+<text x="120.0" y="323.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Grafana, alerts</text>
+<path d="M690 182 L690 256" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M610 306 L584 306" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<path d="M420 306 L394 306" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<path d="M230 306 L204 306" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<path d="M120 260 L120 186" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<rect x="344.0" y="207.0" width="312" height="30" rx="15.0" fill="#f1f5f9"/>
+<text x="500" y="227.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">Infra as code: Terraform, Ansible</text>
+<text x="400" y="405" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#5d6877" text-anchor="middle">The loop never stops: every release teaches the next plan</text>
+</svg>

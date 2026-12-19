@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Kafka: producers, partitions, consumer group">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Kafka: producers, partitions, consumer group</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Kafka: producers, partitions, consumer group</text>
+<rect x="15" y="130" width="140" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="85.0" y="159.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Producer</text>
+<text x="85.0" y="182.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">order app</text>
+<rect x="15" y="260" width="140" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="85.0" y="289.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Producer</text>
+<text x="85.0" y="312.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">payment app</text>
+<rect x="185" y="62" width="395" height="370" rx="12" fill="#f1f5f9" stroke="#0f766e" stroke-width="2"/>
+<text x="199" y="88" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#0f766e" text-anchor="start" font-weight="700">Topic: orders</text>
+<rect x="200" y="105" width="365" height="82" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="212" y="135" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="start" font-weight="700">Broker 1</text>
+<text x="212" y="163" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#0f766e" text-anchor="start" font-weight="700">P0</text>
+<rect x="300" y="127" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="318" y="153" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">0</text>
+<rect x="342" y="127" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="360" y="153" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">1</text>
+<rect x="384" y="127" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="402" y="153" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">2</text>
+<rect x="426" y="127" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="444" y="153" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">3</text>
+<rect x="468" y="127" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="486" y="153" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">4</text>
+<rect x="510" y="127" width="36" height="40" rx="6" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="528" y="153" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<rect x="200" y="210" width="365" height="82" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="212" y="240" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="start" font-weight="700">Broker 2</text>
+<text x="212" y="268" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#0f766e" text-anchor="start" font-weight="700">P1</text>
+<rect x="300" y="232" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="318" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">0</text>
+<rect x="342" y="232" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="360" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">1</text>
+<rect x="384" y="232" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="402" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">2</text>
+<rect x="426" y="232" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="444" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">3</text>
+<rect x="468" y="232" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="486" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">4</text>
+<rect x="510" y="232" width="36" height="40" rx="6" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="528" y="258" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<rect x="200" y="315" width="365" height="82" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="212" y="345" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="start" font-weight="700">Broker 3</text>
+<text x="212" y="373" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#0f766e" text-anchor="start" font-weight="700">P2</text>
+<rect x="300" y="337" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="318" y="363" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">0</text>
+<rect x="342" y="337" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="360" y="363" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">1</text>
+<rect x="384" y="337" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="402" y="363" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">2</text>
+<rect x="426" y="337" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="444" y="363" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">3</text>
+<rect x="468" y="337" width="36" height="40" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="486" y="363" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle" font-weight="700">4</text>
+<rect x="510" y="337" width="36" height="40" rx="6" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="528" y="363" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<path d="M155 165 L196 146" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<path d="M155 295 L196 251" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<path d="M155 295 L196 356" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<rect x="605" y="80" width="180" height="335" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="619" y="106" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#0f766e" text-anchor="start" font-weight="700">Consumer group</text>
+<rect x="620" y="120" width="150" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="695.0" y="147.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Consumer 1</text>
+<text x="695.0" y="170.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">reads P0</text>
+<path d="M552 146 L616 153" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="620" y="218" width="150" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="695.0" y="245.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Consumer 2</text>
+<text x="695.0" y="268.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">reads P1</text>
+<path d="M552 251 L616 251" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="620" y="316" width="150" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="695.0" y="343.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Consumer 3</text>
+<text x="695.0" y="366.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">reads P2</text>
+<path d="M552 356 L616 349" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+</svg>

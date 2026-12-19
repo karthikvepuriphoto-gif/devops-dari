@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Dockerfile to image to running container">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Dockerfile to image to running container</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Dockerfile to image to running container</text>
+<rect x="30" y="150" width="140" height="110" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="100.0" y="200.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Dockerfile</text>
+<text x="100.0" y="223.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">instructions</text>
+<rect x="230" y="150" width="140" height="110" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="300.0" y="200.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Image</text>
+<text x="300.0" y="223.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">read-only</text>
+<rect x="430" y="150" width="140" height="110" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="500.0" y="200.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Registry</text>
+<text x="500.0" y="223.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">Hub, ECR</text>
+<rect x="630" y="150" width="140" height="110" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="700.0" y="200.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Container</text>
+<text x="700.0" y="223.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">running app</text>
+<rect x="126.5" y="97.0" width="147" height="30" rx="15.0" fill="#1c2430"/>
+<text x="200.0" y="117.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#ffffff" text-anchor="middle">docker build</text>
+<path d="M170 205 L226 205" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="331.0" y="97.0" width="138" height="30" rx="15.0" fill="#1c2430"/>
+<text x="400.0" y="117.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#ffffff" text-anchor="middle">docker push</text>
+<path d="M370 205 L426 205" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="536.0" y="97.0" width="128" height="30" rx="15.0" fill="#1c2430"/>
+<text x="600.0" y="117.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#ffffff" text-anchor="middle">docker run</text>
+<path d="M570 205 L626 205" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M300 260 L300 330 L700 330 L700 266" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ah-g)"/>
+<rect x="357.0" y="315.0" width="286" height="30" rx="15.0" fill="#f1f5f9"/>
+<text x="500" y="335.6" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">docker run on the same machine</text>
+<text x="400" y="410" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle">One image can start many identical containers</text>
+</svg>

@@ -1,0 +1,434 @@
+{
+ "devops-basics": [
+  {
+   "file": "data/diagrams/devops-basics-1.svg",
+   "title": {
+    "en": "The DevOps loop: from idea to monitoring",
+    "te": "DevOps loop: idea నుంచి monitoring వరకు"
+   },
+   "caption": {
+    "en": "Work is planned in Jira, coded in Git, built and tested by Jenkins, packed with Docker, stored in Nexus or JFrog, deployed to Kubernetes and watched with Prometheus and Grafana. What you learn from monitoring goes back into the next plan.",
+    "te": "పని Jira లో plan చేస్తారు, Git లో code రాస్తారు, Jenkins build చేసి test చేస్తుంది, Docker తో pack చేస్తారు, Nexus లేదా JFrog లో store చేస్తారు, Kubernetes లో deploy చేస్తారు, Prometheus, Grafana తో గమనిస్తారు. Monitoring లో తెలిసిన విషయాలు మళ్ళీ తర్వాతి plan కి వెళ్తాయి."
+   }
+  },
+  {
+   "file": "data/diagrams/devops-basics-2.svg",
+   "title": {
+    "en": "CI vs Continuous Delivery vs Deployment",
+    "te": "CI, Continuous Delivery, Continuous Deployment తేడా"
+   },
+   "caption": {
+    "en": "CI builds and tests every change automatically. Continuous Delivery keeps every change ready to release, but a person clicks the button for production; Continuous Deployment sends it to production automatically.",
+    "te": "CI ప్రతి change ని automatic గా build చేసి test చేస్తుంది. Continuous Delivery లో ప్రతి change release కి ready గా ఉంటుంది, కానీ production కి పంపడానికి ఒక మనిషి OK చెప్పాలి. Continuous Deployment లో అది production కి automatic గా వెళ్ళిపోతుంది."
+   }
+  }
+ ],
+ "linux": [
+  {
+   "file": "data/diagrams/linux-1.svg",
+   "title": {
+    "en": "Linux folders: everything starts at /",
+    "te": "Linux folders: అన్నీ / నుంచే మొదలవుతాయి"
+   },
+   "caption": {
+    "en": "Linux has one tree that starts at the root folder /. Config lives in /etc, users' files in /home, logs in /var/log and programs in /bin and /usr.",
+    "te": "Linux లో ఒకే ఒక tree ఉంటుంది, అది root folder / నుంచి మొదలవుతుంది. Config files /etc లో, users files /home లో, logs /var/log లో, programs /bin మరియు /usr లో ఉంటాయి."
+   }
+  },
+  {
+   "file": "data/diagrams/linux-2.svg",
+   "title": {
+    "en": "Reading permissions: -rwxr-xr--",
+    "te": "Permissions ఎలా చదవాలి: -rwxr-xr--"
+   },
+   "caption": {
+    "en": "After the first character come three groups of rwx: owner, group and others. Add r=4, w=2, x=1 in each group to get the number, so rwx r-x r-- becomes chmod 754.",
+    "te": "మొదటి అక్షరం తర్వాత rwx మూడు groups గా వస్తాయి: owner, group, others. ప్రతి group లో r=4, w=2, x=1 కలిపితే number వస్తుంది. అందుకే rwx r-x r-- అంటే chmod 754."
+   }
+  }
+ ],
+ "git-github": [
+  {
+   "file": "data/diagrams/git-github-1.svg",
+   "title": {
+    "en": "Git's three areas, plus GitHub",
+    "te": "Git లో మూడు areas, ఇంకా GitHub"
+   },
+   "caption": {
+    "en": "You edit files in the working directory, choose what to save with git add, save a snapshot with git commit, and share it on GitHub with git push. git pull brings your team's changes back to you.",
+    "te": "మీరు working directory లో files edit చేస్తారు, git add తో ఏది save చేయాలో select చేస్తారు, git commit తో snapshot save చేస్తారు, git push తో GitHub లో share చేస్తారు. git pull మీ team చేసిన changes ని మీ దగ్గరికి తీసుకువస్తుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/git-github-2.svg",
+   "title": {
+    "en": "Branches: work safely, then merge",
+    "te": "Branches: safe గా పని చేసి, తర్వాత merge చేయండి"
+   },
+   "caption": {
+    "en": "A feature branch lets you work without breaking main. When your work is reviewed in a pull request, it is merged back and a merge commit joins the two lines.",
+    "te": "Feature branch వల్ల main ని పాడు చేయకుండా పని చేయొచ్చు. Pull request లో review అయిన తర్వాత branch ని main లోకి merge చేస్తారు, ఒక merge commit రెండు lines ని కలుపుతుంది."
+   }
+  }
+ ],
+ "python": [
+  {
+   "file": "data/diagrams/python-1.svg",
+   "title": {
+    "en": "Python for DevOps: the libraries you use most",
+    "te": "DevOps కోసం Python: ఎక్కువగా వాడే libraries"
+   },
+   "caption": {
+    "en": "A few libraries cover most DevOps scripts: os and pathlib for files, subprocess to run commands, requests for APIs, json and yaml for config, boto3 for AWS and logging for logs.",
+    "te": "ఎక్కువ DevOps scripts కి కొన్ని libraries చాలు: files కోసం os, pathlib; commands run చేయడానికి subprocess; APIs కోసం requests; config కోసం json, yaml; AWS కోసం boto3; logs కోసం logging."
+   }
+  },
+  {
+   "file": "data/diagrams/python-2.svg",
+   "title": {
+    "en": "A health-check script, step by step",
+    "te": "Health-check script, step by step"
+   },
+   "caption": {
+    "en": "The script runs on a schedule, reads its config, calls the API and checks the answer. If all is fine it logs OK; if not, it logs the error, sends an alert and exits with code 1.",
+    "te": "ఈ script schedule ప్రకారం run అవుతుంది, config చదువుతుంది, API ని call చేసి answer check చేస్తుంది. అంతా బాగుంటే OK అని log రాస్తుంది. లేకపోతే error log రాసి, alert పంపి, exit code 1 తో ఆగిపోతుంది."
+   }
+  }
+ ],
+ "cloud-fundamentals": [
+  {
+   "file": "data/diagrams/cloud-fundamentals-1.svg",
+   "title": {
+    "en": "Who manages what? On-prem, IaaS, PaaS, SaaS",
+    "te": "ఎవరు ఏది చూసుకుంటారు? On-prem, IaaS, PaaS, SaaS"
+   },
+   "caption": {
+    "en": "Amber means you manage that layer, teal means the cloud provider does. Moving from on-prem to SaaS, the provider takes over more and more of the work.",
+    "te": "Amber రంగు అంటే ఆ layer మీరు చూసుకోవాలి, teal రంగు అంటే cloud provider చూసుకుంటుంది. On-prem నుంచి SaaS వైపు వెళ్తున్న కొద్దీ provider ఎక్కువ పని తీసుకుంటుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/cloud-fundamentals-2.svg",
+   "title": {
+    "en": "Region > VPC > Zones > Subnets",
+    "te": "Region > VPC > Zones > Subnets"
+   },
+   "caption": {
+    "en": "A region holds several zones. Your VPC is a private network across the zones of one region, and each subnet sits in one zone: public subnets face the internet, private ones do not.",
+    "te": "ఒక region లో చాలా zones ఉంటాయి. మీ VPC అనేది ఆ region లోని zones అంతటా ఉండే private network. ప్రతి subnet ఒక zone లోనే ఉంటుంది: public subnets internet కి open, private subnets కావు."
+   }
+  }
+ ],
+ "aws": [
+  {
+   "file": "data/diagrams/aws-1.svg",
+   "title": {
+    "en": "AWS building blocks for beginners",
+    "te": "Beginners కోసం AWS building blocks"
+   },
+   "caption": {
+    "en": "Most AWS work uses a few services: EC2 and Lambda to run code, S3 and EBS to store data, RDS and DynamoDB for databases, VPC and Route 53 for networking, IAM for access and CloudWatch to watch it all.",
+    "te": "ఎక్కువ AWS పనికి కొన్ని services చాలు: code run చేయడానికి EC2, Lambda; data store చేయడానికి S3, EBS; databases కోసం RDS, DynamoDB; networking కోసం VPC, Route 53; access కోసం IAM; అన్నీ గమనించడానికి CloudWatch."
+   }
+  },
+  {
+   "file": "data/diagrams/aws-2.svg",
+   "title": {
+    "en": "A classic AWS web app inside a VPC",
+    "te": "VPC లో ఒక సాధారణ AWS web app"
+   },
+   "caption": {
+    "en": "Users come in through the Internet Gateway to the load balancer in the public subnet. The app servers and the database stay in private subnets, and the NAT gateway lets them reach the internet for updates only.",
+    "te": "Users Internet Gateway ద్వారా public subnet లో ఉన్న load balancer కి వస్తారు. App servers, database private subnets లో ఉంటాయి. NAT gateway ద్వారా అవి updates కోసం మాత్రమే internet కి వెళ్ళగలవు."
+   }
+  }
+ ],
+ "gcp": [
+  {
+   "file": "data/diagrams/gcp-1.svg",
+   "title": {
+    "en": "Google Cloud: organisation, folders, projects",
+    "te": "Google Cloud: organization, folders, projects"
+   },
+   "caption": {
+    "en": "Google Cloud is a tree: the organisation holds folders, folders hold projects, and every resource lives in a project. A role given high in the tree applies to everything below it.",
+    "te": "Google Cloud ఒక tree లాగా ఉంటుంది: organization లో folders, folders లో projects, ప్రతి resource ఒక project లో ఉంటుంది. Tree లో పైన ఇచ్చిన role కింద ఉన్న అన్నిటికీ వర్తిస్తుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/gcp-2.svg",
+   "title": {
+    "en": "A global VPC with regional subnets",
+    "te": "Global VPC, regional subnets"
+   },
+   "caption": {
+    "en": "In Google Cloud one VPC spans the world, while each subnet belongs to one region. A global load balancer sends users to the nearest region, and Cloud Run runs containers without servers to manage.",
+    "te": "Google Cloud లో ఒక VPC ప్రపంచమంతా ఉంటుంది, కానీ ప్రతి subnet ఒక region కే చెందుతుంది. Global load balancer users ని దగ్గరి region కి పంపుతుంది. Cloud Run లో servers manage చేయకుండానే containers run అవుతాయి."
+   }
+  }
+ ],
+ "docker": [
+  {
+   "file": "data/diagrams/docker-1.svg",
+   "title": {
+    "en": "Dockerfile to image to running container",
+    "te": "Dockerfile నుంచి image, image నుంచి container"
+   },
+   "caption": {
+    "en": "docker build turns a Dockerfile into an image, docker push stores the image in a registry, and docker run starts a container from it. One image can start many identical containers.",
+    "te": "docker build ఒక Dockerfile ని image గా మారుస్తుంది, docker push ఆ image ని registry లో పెడుతుంది, docker run దాని నుంచి container start చేస్తుంది. ఒకే image నుంచి ఒకేలాంటి చాలా containers start చేయొచ్చు."
+   }
+  },
+  {
+   "file": "data/diagrams/docker-2.svg",
+   "title": {
+    "en": "Image layers and the build cache",
+    "te": "Image layers మరియు build cache"
+   },
+   "caption": {
+    "en": "Each Dockerfile step makes a layer, built from the bottom up. If a step has not changed, Docker reuses the cached layer, so copy your code last and the slow install step stays cached.",
+    "te": "Dockerfile లో ప్రతి step ఒక layer అవుతుంది, కింద నుంచి పైకి build అవుతుంది. ఒక step మారకపోతే Docker cache లో ఉన్న layer నే మళ్ళీ వాడుతుంది. అందుకే code ని చివర్లో copy చేస్తే slow గా ఉండే install step cache లోనే ఉంటుంది."
+   }
+  }
+ ],
+ "kubernetes": [
+  {
+   "file": "data/diagrams/kubernetes-1.svg",
+   "title": {
+    "en": "Kubernetes: control plane and worker nodes",
+    "te": "Kubernetes: control plane, worker nodes"
+   },
+   "caption": {
+    "en": "kubectl talks to the API server in the control plane, which stores state in etcd, picks nodes with the scheduler and fixes drift with controllers. The kubelet on each worker node runs the Pods.",
+    "te": "kubectl control plane లోని API server తో మాట్లాడుతుంది. Control plane state ని etcd లో పెడుతుంది, scheduler తో node ని ఎంచుకుంటుంది, controllers తో తేడాలను సరిచేస్తుంది. ప్రతి worker node లోని kubelet Pods ని run చేస్తుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/kubernetes-2.svg",
+   "title": {
+    "en": "Deployment, ReplicaSet, Pods and a Service",
+    "te": "Deployment, ReplicaSet, Pods, Service"
+   },
+   "caption": {
+    "en": "A Deployment creates a ReplicaSet, which keeps the right number of Pods running. A Service gives users one stable address and finds the Pods by their label.",
+    "te": "Deployment ఒక ReplicaSet ని create చేస్తుంది, అది కావలసినన్ని Pods ఎప్పుడూ run అయ్యేలా చూస్తుంది. Service users కి ఒక stable address ఇస్తుంది, Pods ని వాటి label తో కనుక్కుంటుంది."
+   }
+  }
+ ],
+ "jenkins": [
+  {
+   "file": "data/diagrams/jenkins-1.svg",
+   "title": {
+    "en": "A Jenkins pipeline, stage by stage",
+    "te": "Jenkins pipeline, stage by stage"
+   },
+   "caption": {
+    "en": "A git push triggers the pipeline written in the Jenkinsfile. It runs checkout, build, test, image, push and deploy in order, and the post section tells the team about success or failure.",
+    "te": "git push చేయగానే Jenkinsfile లో రాసిన pipeline start అవుతుంది. Checkout, build, test, image, push, deploy ఒకదాని తర్వాత ఒకటి run అవుతాయి. Post section success అయినా failure అయినా team కి తెలియజేస్తుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/jenkins-2.svg",
+   "title": {
+    "en": "Controller and agents: who does the work",
+    "te": "Controller, agents: పని ఎవరు చేస్తారు"
+   },
+   "caption": {
+    "en": "The controller shows the UI, keeps the queue and decides where each job runs. The agents do the real build work, so adding agents lets you run more builds at once.",
+    "te": "Controller UI చూపిస్తుంది, queue ని చూసుకుంటుంది, ప్రతి job ఎక్కడ run అవ్వాలో నిర్ణయిస్తుంది. అసలు build పని agents చేస్తాయి. ఎక్కువ agents add చేస్తే ఒకేసారి ఎక్కువ builds run చేయొచ్చు."
+   }
+  }
+ ],
+ "terraform": [
+  {
+   "file": "data/diagrams/terraform-1.svg",
+   "title": {
+    "en": "Terraform workflow: write, init, plan, apply",
+    "te": "Terraform workflow: write, init, plan, apply"
+   },
+   "caption": {
+    "en": "Write your resources in .tf files, run init to download providers, plan to preview the changes and apply to make them. Terraform remembers what it built in the state file.",
+    "te": "మీ resources ని .tf files లో రాయండి. init providers ని download చేస్తుంది, plan ఏ changes వస్తాయో ముందే చూపిస్తుంది, apply వాటిని నిజంగా చేస్తుంది. Terraform తను ఏం build చేసిందో state file లో గుర్తుపెట్టుకుంటుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/terraform-2.svg",
+   "title": {
+    "en": "How plan decides what to change",
+    "te": "plan ఏం మార్చాలో ఎలా నిర్ణయిస్తుంది"
+   },
+   "caption": {
+    "en": "Terraform compares what your code wants with what already exists. The plan lists what to create (+), what to leave alone and what to destroy (-); apply then makes the cloud match your code.",
+    "te": "మీ code ఏం కావాలంటోందో, ఇప్పటికే ఏం ఉందో Terraform పోల్చి చూస్తుంది. ఏది create (+) చేయాలి, ఏది అలాగే వదిలేయాలి, ఏది destroy (-) చేయాలో plan చూపిస్తుంది. తర్వాత apply cloud ని మీ code లాగా మారుస్తుంది."
+   }
+  }
+ ],
+ "ansible": [
+  {
+   "file": "data/diagrams/ansible-1.svg",
+   "title": {
+    "en": "Ansible: one control node, many servers",
+    "te": "Ansible: ఒక control node, చాలా servers"
+   },
+   "caption": {
+    "en": "Ansible runs on one control node. It reads the inventory to know which servers to manage and the playbook to know what to do, then connects to each server over SSH. No agent is needed on the servers.",
+    "te": "Ansible ఒక control node మీద run అవుతుంది. ఏ servers ని manage చేయాలో inventory నుంచి, ఏం చేయాలో playbook నుంచి తెలుసుకుంటుంది. తర్వాత ప్రతి server కి SSH ద్వారా connect అవుతుంది. Servers మీద agent install చేయాల్సిన అవసరం లేదు."
+   }
+  },
+  {
+   "file": "data/diagrams/ansible-2.svg",
+   "title": {
+    "en": "Inside a playbook, and why re-runs are safe",
+    "te": "Playbook లోపల ఏముంటుంది, మళ్ళీ run చేస్తే ఎందుకు safe"
+   },
+   "caption": {
+    "en": "A play picks the hosts and lists tasks; each task uses a module. A handler runs only when a task notifies it. The second run changes nothing because everything is already right: that is idempotence.",
+    "te": "ఒక play hosts ని ఎంచుకుని tasks list చేస్తుంది, ప్రతి task ఒక module వాడుతుంది. ఏదైనా task notify చేసినప్పుడే handler run అవుతుంది. రెండోసారి run చేస్తే అంతా ఇప్పటికే సరిగ్గా ఉంది కాబట్టి ఏమీ మారదు. దీన్నే idempotence అంటారు."
+   }
+  }
+ ],
+ "prometheus": [
+  {
+   "file": "data/diagrams/prometheus-1.svg",
+   "title": {
+    "en": "Prometheus pulls metrics, then alerts",
+    "te": "Prometheus metrics pull చేస్తుంది, తర్వాత alert ఇస్తుంది"
+   },
+   "caption": {
+    "en": "Prometheus pulls metrics from your app and exporters every few seconds and stores them in its time-series database. Alert rules send problems to Alertmanager, which routes them to Slack or email; Grafana draws the graphs.",
+    "te": "Prometheus కొన్ని seconds కి ఒకసారి మీ app నుంచి, exporters నుంచి metrics pull చేసి తన time-series database లో store చేస్తుంది. Alert rules problems ని Alertmanager కి పంపుతాయి, అది Slack లేదా email కి పంపుతుంది. Graphs ని Grafana చూపిస్తుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/prometheus-2.svg",
+   "title": {
+    "en": "Reading a Prometheus metric",
+    "te": "Prometheus metric ని ఎలా చదవాలి"
+   },
+   "caption": {
+    "en": "Every metric has a name, labels in curly brackets and a value. PromQL functions like rate() turn a counter into something useful, such as requests per second.",
+    "te": "ప్రతి metric కి ఒక name, curly brackets లో labels, ఒక value ఉంటాయి. rate() లాంటి PromQL functions ఒక counter ని requests per second లాంటి ఉపయోగపడే number గా మారుస్తాయి."
+   }
+  }
+ ],
+ "grafana": [
+  {
+   "file": "data/diagrams/grafana-1.svg",
+   "title": {
+    "en": "Grafana: data sources to dashboards to alerts",
+    "te": "Grafana: data sources, dashboards, alerts"
+   },
+   "caption": {
+    "en": "Grafana connects to data sources such as Prometheus, Loki and MySQL and shows them as panels on a dashboard. Alert rules watch the same data and send messages to a contact point like Slack.",
+    "te": "Grafana Prometheus, Loki, MySQL లాంటి data sources కి connect అయ్యి, వాటిని dashboard లో panels గా చూపిస్తుంది. Alert rules అదే data ని గమనించి Slack లాంటి contact point కి message పంపుతాయి."
+   }
+  },
+  {
+   "file": "data/diagrams/grafana-2.svg",
+   "title": {
+    "en": "How a Grafana alert fires and gets to you",
+    "te": "Grafana alert ఎలా fire అయ్యి మీ దగ్గరికి వస్తుంది"
+   },
+   "caption": {
+    "en": "The rule checks a query every minute. When the condition is true the alert is Pending, and if it stays true for 5 minutes it starts Firing; a notification policy then sends it to Slack or email.",
+    "te": "Rule ప్రతి minute ఒక query ని check చేస్తుంది. Condition true అయితే alert Pending లో ఉంటుంది. 5 minutes అలాగే true గా ఉంటే Firing అవుతుంది. తర్వాత notification policy దాన్ని Slack లేదా email కి పంపుతుంది."
+   }
+  }
+ ],
+ "kafka": [
+  {
+   "file": "data/diagrams/kafka-1.svg",
+   "title": {
+    "en": "Kafka: producers, partitions, consumer group",
+    "te": "Kafka: producers, partitions, consumer group"
+   },
+   "caption": {
+    "en": "Producers write messages to a topic, which is split into partitions spread across brokers. Each message gets an offset number, and in a consumer group each partition is read by one consumer.",
+    "te": "Producers ఒక topic కి messages రాస్తారు. ఆ topic partitions గా విడిపోయి వేర్వేరు brokers మీద ఉంటుంది. ప్రతి message కి ఒక offset number వస్తుంది. Consumer group లో ప్రతి partition ని ఒక consumer మాత్రమే చదువుతుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/kafka-2.svg",
+   "title": {
+    "en": "Replication: leaders and followers",
+    "te": "Replication: leaders, followers"
+   },
+   "caption": {
+    "en": "Each partition has a leader that takes the writes and followers on other brokers that keep copies. If a broker fails, a follower becomes the new leader and no data is lost.",
+    "te": "ప్రతి partition కి ఒక leader ఉంటుంది, writes అన్నీ దానికే వెళ్తాయి. వేరే brokers మీద ఉండే followers copies పెట్టుకుంటాయి. ఒక broker పడిపోతే ఒక follower కొత్త leader అవుతుంది, data పోదు."
+   }
+  }
+ ],
+ "nexus": [
+  {
+   "file": "data/diagrams/nexus-1.svg",
+   "title": {
+    "en": "Nexus repositories: hosted, proxy, group",
+    "te": "Nexus repositories: hosted, proxy, group"
+   },
+   "caption": {
+    "en": "Hosted repositories keep your own builds, proxy repositories cache packages from the internet, and a group joins them behind one URL. Maven, npm and Docker clients only need that one URL.",
+    "te": "Hosted repositories మీ సొంత builds ని పెట్టుకుంటాయి, proxy repositories internet నుంచి వచ్చే packages ని cache చేస్తాయి, group వాటన్నిటినీ ఒకే URL వెనుక కలుపుతుంది. Maven, npm, Docker clients కి ఆ ఒక్క URL చాలు."
+   }
+  },
+  {
+   "file": "data/diagrams/nexus-2.svg",
+   "title": {
+    "en": "Why a proxy repo saves time",
+    "te": "Proxy repo ఎందుకు time save చేస్తుంది"
+   },
+   "caption": {
+    "en": "The first time a package is asked for, the proxy fetches it from the internet and keeps a copy. After that it is served straight from Nexus, which is faster and keeps builds working when the internet is slow.",
+    "te": "ఒక package మొదటిసారి అడిగినప్పుడు proxy దాన్ని internet నుంచి తెచ్చి ఒక copy పెట్టుకుంటుంది. ఆ తర్వాత Nexus నుంచే నేరుగా వస్తుంది. ఇది fast గా ఉంటుంది, internet slow గా ఉన్నా builds ఆగవు."
+   }
+  }
+ ],
+ "jfrog": [
+  {
+   "file": "data/diagrams/jfrog-1.svg",
+   "title": {
+    "en": "Artifactory: local, remote and virtual repos",
+    "te": "Artifactory: local, remote, virtual repos"
+   },
+   "caption": {
+    "en": "Local repositories hold your own files, remote repositories cache public ones, and a virtual repository gives one URL for both. CI uploads builds to a local repository and records build info.",
+    "te": "Local repositories మీ సొంత files ని పెట్టుకుంటాయి, remote repositories public packages ని cache చేస్తాయి, virtual repository రెండింటికీ ఒకే URL ఇస్తుంది. CI builds ని local repository కి upload చేసి build info record చేస్తుంది."
+   }
+  },
+  {
+   "file": "data/diagrams/jfrog-2.svg",
+   "title": {
+    "en": "Promote one build from dev to production",
+    "te": "ఒకే build ని dev నుంచి production కి promote చేయడం"
+   },
+   "caption": {
+    "en": "The same build moves from dev to staging to prod repositories once tests pass and the Xray scan is clean. Nothing is rebuilt, so what you tested is exactly what goes live.",
+    "te": "Tests pass అయ్యి, Xray scan clean గా వచ్చాక అదే build dev నుంచి staging కి, staging నుంచి prod repository కి వెళ్తుంది. మళ్ళీ build చేయరు, కాబట్టి మీరు test చేసిందే live కి వెళ్తుంది."
+   }
+  }
+ ],
+ "jira": [
+  {
+   "file": "data/diagrams/jira-1.svg",
+   "title": {
+    "en": "A Jira board: tickets move left to right",
+    "te": "Jira board: tickets ఎడమ నుంచి కుడికి కదులుతాయి"
+   },
+   "caption": {
+    "en": "Each ticket has a key like DEV-12 and moves across the board from To Do to In Progress, In Review and Done. Each move is called a transition.",
+    "te": "ప్రతి ticket కి DEV-12 లాంటి key ఉంటుంది. అది board మీద To Do నుంచి In Progress, In Review, Done కి కదులుతుంది. ఇలా ఒక status నుంచి ఇంకో status కి కదలడాన్ని transition అంటారు."
+   }
+  },
+  {
+   "file": "data/diagrams/jira-2.svg",
+   "title": {
+    "en": "The Scrum sprint cycle in Jira",
+    "te": "Jira లో Scrum sprint cycle"
+   },
+   "caption": {
+    "en": "The team picks tickets from the backlog in sprint planning, works for about two weeks with a short daily stand-up, shows the work in the review and talks about improvements in the retro. Then the next sprint starts.",
+    "te": "Sprint planning లో team backlog నుంచి tickets ఎంచుకుంటుంది. సుమారు రెండు వారాలు పని చేస్తుంది, ప్రతి రోజు చిన్న stand-up meeting ఉంటుంది. Review లో చేసిన పని చూపిస్తారు, retro లో ఎలా improve అవ్వాలో మాట్లాడుకుంటారు. తర్వాత కొత్త sprint మొదలవుతుంది."
+   }
+  }
+ ]
+}

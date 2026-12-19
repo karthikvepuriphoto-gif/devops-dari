@@ -14,7 +14,8 @@ Every lesson, lab, quiz question, interview answer and button is in English and 
 - **Mock interview mode:** one question at a time; say the answer out loud, then compare. Mark "I knew it" or "Practise again".
 - **Quiz mode:** pick topics, level and length. Wrong answers are saved so you can practise them again.
 - **6 portfolio projects** that join the tools together (CI/CD to Kubernetes, Terraform + Ansible, monitoring stack, Kafka pipeline, Jira-driven delivery, portfolio site), each with steps, the labs that help, and how to talk about it in an interview.
-- **Video library:** 75 free YouTube courses and talks picked per topic (20 in Telugu), playable inside the app, with a subtitle switch (Telugu / English / off). Listed in `data/videos.json`.
+- **Video library:** 75 free YouTube courses and talks picked per topic (20 in Telugu), playable inside the app, with a subtitle switch (Telugu / English / off). Listed in `data/videos.json`. Each video says whether it is in Telugu, shows how to get Telugu subtitles, and has our own key points in English and Telugu (`data/video-notes.json`, written from the video's chapters or description, never copied). Where the maker lists chapters, a tappable outline jumps the player to that part.
+- **Pictures:** 36 simple diagrams we drew (2 per topic) on the Learn and Videos tabs (`data/diagrams/`).
 - **Feedback form** link (Jotform) in the header, footer and at the end of lessons, labs, quizzes and interviews.
 - **Search** across all lessons, questions, commands and videos, in both languages.
 - **Progress** saved on the device, with backup and restore. Works offline after the first visit and can be added to the home screen.

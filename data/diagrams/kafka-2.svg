@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Replication: leaders and followers">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Replication: leaders and followers</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Replication: leaders and followers</text>
+<rect x="300" y="62" width="200" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="400.0" y="94.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Producer</text>
+<rect x="40" y="150" width="220" height="210" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="54" y="176" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="start" font-weight="700">Broker 1</text>
+<rect x="60" y="196" width="180" height="58" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="150.0" y="231.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">P0 leader</text>
+<rect x="60" y="274" width="180" height="58" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="150.0" y="308.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">P2 follower</text>
+<rect x="290" y="150" width="220" height="210" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="304" y="176" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="start" font-weight="700">Broker 2</text>
+<rect x="310" y="196" width="180" height="58" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="400.0" y="231.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">P1 leader</text>
+<rect x="310" y="274" width="180" height="58" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="400.0" y="308.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">P0 follower</text>
+<rect x="540" y="150" width="220" height="210" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="554" y="176" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="start" font-weight="700">Broker 3</text>
+<rect x="560" y="196" width="180" height="58" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="650.0" y="231.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">P2 leader</text>
+<rect x="560" y="274" width="180" height="58" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="650.0" y="308.95" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle" font-weight="700">P1 follower</text>
+<line x1="400" y1="114" x2="400" y2="132" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150" y1="132" x2="650" y2="132" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 132 L150 192" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<path d="M400 132 L400 192" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<path d="M650 132 L650 192" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+<path d="M240 225 L306 300" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ah-t)"/>
+<path d="M490 225 L556 300" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ah-t)"/>
+<path d="M740 225 L775 225 L775 385 L140 385 L140 336" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ah-t)"/>
+<text x="400" y="428" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="middle">If Broker 1 dies, the P0 copy on Broker 2 takes over</text>
+</svg>

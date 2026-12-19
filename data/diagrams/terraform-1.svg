@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Terraform workflow: write, init, plan, apply">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Terraform workflow: write, init, plan, apply</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Terraform workflow: write, init, plan, apply</text>
+<rect x="30" y="90" width="165" height="92" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="112.5" y="131.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">Write</text>
+<text x="112.5" y="154.12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#5d6877" text-anchor="middle">main.tf</text>
+<rect x="220" y="90" width="165" height="92" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="302.5" y="131.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">init</text>
+<text x="302.5" y="154.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">get providers</text>
+<rect x="410" y="90" width="165" height="92" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="492.5" y="131.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">plan</text>
+<text x="492.5" y="154.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">show the diff</text>
+<rect x="600" y="90" width="165" height="92" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="682.5" y="131.0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" fill="#1c2430" text-anchor="middle" font-weight="700">apply</text>
+<text x="682.5" y="154.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">make changes</text>
+<path d="M195 136 L216 136" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M385 136 L406 136" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M575 136 L596 136" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<rect x="290" y="280" width="230" height="76" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="405.0" y="312.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">State file</text>
+<text x="405.0" y="335.12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#5d6877" text-anchor="middle">terraform.tfstate</text>
+<rect x="600" y="280" width="170" height="76" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="685.0" y="312.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">AWS / GCP</text>
+<text x="685.0" y="335.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">real resources</text>
+<path d="M470 280 L480 186" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ah-a)"/>
+<text x="400" y="238" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#b45309" text-anchor="end" font-weight="700">plan reads</text>
+<path d="M660 182 L510 276" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-gr)"/>
+<text x="620" y="238" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#15803d" text-anchor="start" font-weight="700">updates</text>
+<path d="M700 182 L700 276" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-gr)"/>
+<text x="405" y="384" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#5d6877" text-anchor="middle">Team tip: keep state in S3 or GCS with locking</text>
+<text x="405" y="416" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#5d6877" text-anchor="middle">terraform destroy removes it all when you finish practice</text>
+</svg>

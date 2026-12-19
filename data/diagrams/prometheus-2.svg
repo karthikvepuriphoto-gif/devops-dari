@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Reading a Prometheus metric">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Reading a Prometheus metric</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Reading a Prometheus metric</text>
+<rect x="30" y="66" width="740" height="70" rx="12" fill="#1c2430"/>
+<text x="60" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#ffffff"><tspan fill="#5eead4">http_requests_total</tspan><tspan fill="#fbbf24">{method="GET",status="200"}</tspan><tspan> </tspan><tspan font-weight="700">1027</tspan></text>
+<line x1="174" y1="140" x2="174" y2="158" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="174" y="180" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="700">metric name</text>
+<line x1="450" y1="140" x2="450" y2="158" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+<text x="450" y="180" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#b45309" text-anchor="middle" font-weight="700">labels</text>
+<line x1="648" y1="140" x2="648" y2="158" stroke="#1c2430" stroke-width="2.5" stroke-linecap="round"/>
+<text x="648" y="180" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">value</text>
+<rect x="30" y="205" width="740" height="56" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="50" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#0f766e" text-anchor="start" font-weight="700">rate(http_requests_total[5m])</text>
+<text x="750" y="240" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#1c2430" text-anchor="end">= requests per second</text>
+<text x="30" y="300" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="start" font-weight="700">Four metric types</text>
+<rect x="30" y="315" width="170" height="110" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="115" y="350" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" fill="#1c2430" text-anchor="middle" font-weight="700">Counter</text>
+<text x="115" y="378" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">only goes up</text>
+<text x="115" y="404" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">e.g. requests</text>
+<rect x="220" y="315" width="170" height="110" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="305" y="350" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" fill="#1c2430" text-anchor="middle" font-weight="700">Gauge</text>
+<text x="305" y="378" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">up and down</text>
+<text x="305" y="404" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">e.g. memory</text>
+<rect x="410" y="315" width="170" height="110" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="495" y="350" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" fill="#1c2430" text-anchor="middle" font-weight="700">Histogram</text>
+<text x="495" y="378" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">buckets</text>
+<text x="495" y="404" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">e.g. latency</text>
+<rect x="600" y="315" width="170" height="110" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="685" y="350" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" fill="#1c2430" text-anchor="middle" font-weight="700">Summary</text>
+<text x="685" y="378" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">quantiles</text>
+<text x="685" y="404" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">e.g. latency</text>
+</svg>

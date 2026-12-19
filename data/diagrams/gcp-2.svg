@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="A global VPC with regional subnets">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>A global VPC with regional subnets</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">A global VPC with regional subnets</text>
+<rect x="15" y="55" width="770" height="385" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="29" y="81" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="start" font-weight="700">Project: shop-prod</text>
+<rect x="300" y="72" width="200" height="50" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="400.0" y="103.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">Global LB</text>
+<rect x="35" y="150" width="560" height="275" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="49" y="176" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#0f766e" text-anchor="start" font-weight="700">VPC network (global)</text>
+<rect x="55" y="188" width="255" height="222" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="69" y="214" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#5d6877" text-anchor="start" font-weight="700">asia-south1</text>
+<rect x="70" y="228" width="225" height="165" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="182" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#0f766e" text-anchor="middle">subnet 10.10.0.0/20</text>
+<rect x="85" y="290" width="90" height="60" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="130.0" y="326.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">VM</text>
+<rect x="190" y="290" width="90" height="60" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="235.0" y="326.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">GKE</text>
+<rect x="325" y="188" width="255" height="222" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="339" y="214" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#5d6877" text-anchor="start" font-weight="700">us-central1</text>
+<rect x="340" y="228" width="225" height="165" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="452" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#0f766e" text-anchor="middle">subnet 10.20.0.0/20</text>
+<rect x="355" y="290" width="90" height="60" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="400.0" y="326.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">VM</text>
+<rect x="460" y="290" width="90" height="60" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="505.0" y="326.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">VM</text>
+<rect x="615" y="200" width="150" height="72" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="690.0" y="230.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Cloud Run</text>
+<text x="690.0" y="253.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">serverless</text>
+<rect x="615" y="320" width="150" height="72" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="690.0" y="350.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">Cloud SQL</text>
+<text x="690.0" y="373.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">managed DB</text>
+<path d="M360 122 L182 224" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M440 122 L452 224" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M500 105 L690 105 L690 196" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-t)"/>
+<path d="M690 272 L690 316" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-a)"/>
+</svg>

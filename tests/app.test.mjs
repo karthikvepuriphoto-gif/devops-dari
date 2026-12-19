@@ -209,6 +209,15 @@ await nav('#/topic/docker/videos');
 check(app().querySelector('.howto') && app().querySelector('.howto').textContent.includes('Auto-translate'), 'how-to for Telugu subtitles shown');
 check(app().querySelectorAll('.vlang.te').length === vids.docker.filter(v => v.lang === 'te').length, 'telugu videos labelled');
 check([...app().querySelectorAll('.vcard')].filter(c => c.querySelector('.vlang.en')).every(c => c.querySelector('a[href*="open=v-"]')), 'english videos point to a telugu video on docker');
+const notes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/video-notes.json')));
+const dgs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/diagrams.json')));
+check(app().querySelectorAll('.diagram img').length === dgs.docker.length, 'docker diagrams shown');
+check(dgs.docker.every(d => fs.existsSync(path.join(ROOT, d.file))), 'diagram files exist');
+check(app().querySelectorAll('.vnotes').length === vids.docker.filter(v => notes[v.id] && notes[v.id].points.length).length, 'notes per docker video');
+const seek = app().querySelector('[data-act=vseek]');
+check(seek, 'outline seek buttons present');
+if (seek) { const tt = seek.dataset.t; seek.click(); await settle(); const f = seek.closest('.vcard').querySelector('iframe'); check(f && (tt === '0' || f.src.includes('start=' + tt)) && f.src.includes('autoplay=1'), 'seek loads player at time'); }
+await nav('#/topic/docker/learn'); check(app().querySelectorAll('.diagram').length === dgs.docker.length, 'diagrams on learn tab');
 await nav('#/topic/gcp/videos'); check(app().textContent.includes('ఇంకా Telugu video దొరకలేదు'), 'gcp says no telugu video yet');
 await nav('#/topic/docker/videos');
 app().querySelector('[data-act=vplay]').click(); await settle();

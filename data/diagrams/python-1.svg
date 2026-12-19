@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Python for DevOps: the libraries you use most">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<title>Python for DevOps: the libraries you use most</title>
+<defs>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+<marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+<marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+<marker id="ah-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/></marker>
+</defs>
+<text x="400" y="40" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#1c2430" text-anchor="middle">Python for DevOps: the libraries you use most</text>
+<circle cx="400" cy="255" r="66" fill="#0f766e"/>
+<text x="400" y="263" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700">Python</text>
+<rect x="40" y="90" width="170" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="125.0" y="119.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">os / pathlib</text>
+<text x="125.0" y="142.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">files, folders</text>
+<line x1="210" y1="125" x2="340" y2="211.25" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="40" y="215" width="170" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="125.0" y="244.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">subprocess</text>
+<text x="125.0" y="267.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">run commands</text>
+<line x1="210" y1="250" x2="340" y2="255.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="40" y="340" width="170" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="125.0" y="369.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">json / yaml</text>
+<text x="125.0" y="392.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">read config</text>
+<line x1="210" y1="375" x2="340" y2="298.75" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="590" y="90" width="170" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="675.0" y="119.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">requests</text>
+<text x="675.0" y="142.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">call REST APIs</text>
+<line x1="590" y1="125" x2="460" y2="211.25" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="590" y="215" width="170" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="675.0" y="244.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">boto3</text>
+<text x="675.0" y="267.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">control AWS</text>
+<line x1="590" y1="250" x2="460" y2="255.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="590" y="340" width="170" height="70" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="675.0" y="369.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle" font-weight="700">logging</text>
+<text x="675.0" y="392.12" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">write logs</text>
+<line x1="590" y1="375" x2="460" y2="298.75" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="400" y="380" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#5d6877" text-anchor="middle">pip install requests boto3</text>
+<text x="400" y="408" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#5d6877" text-anchor="middle">inside a virtual env (venv)</text>
+</svg>

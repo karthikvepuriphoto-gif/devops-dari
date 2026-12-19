@@ -351,3 +351,19 @@ body.wizard { padding-bottom: 0; }
 .vlang.te { background: #fef3c7; color: #92400e; }
 .vlang.en { background: var(--brand-soft); color: var(--ink); }
 @media (prefers-color-scheme: dark) { .vlang.te { background: #3a2c0c; color: #fcd34d; } }
+
+/* Video notes and diagrams */
+.vnotes { margin: 8px 0; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.vnotes summary { cursor: pointer; padding: 9px 0; font-weight: 600; font-size: .92rem; }
+.vnotes h4 { margin: .6em 0 .3em; font-size: .92rem; }
+.vpoints { padding-left: 1.2em; font-size: .92rem; }
+.voutline { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+.voutline li { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; }
+.vseek { font-family: var(--mono); font-size: .82rem; border: 1px solid var(--brand); color: var(--brand); background: var(--brand-soft); border-radius: 7px; padding: 3px 7px; cursor: pointer; min-width: 58px; min-height: 30px; }
+.vnone { margin: .5em 0; }
+.diagrams { margin: 8px 0 14px; }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.diagram { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.diagram img { width: 100%; height: auto; display: block; background: #fff; }
+.diagram figcaption { padding: 8px 12px 12px; }
+@media (max-width: 600px) { .dgrid { grid-template-columns: 1fr; } }
