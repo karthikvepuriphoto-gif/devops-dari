@@ -1,0 +1,1595 @@
+{
+ "id": "gcp",
+ "name": "Google Cloud (GCP)",
+ "icon": "🔷",
+ "group": "cloud",
+ "summary": {
+  "en": "Google Cloud (GCP) is Google's public cloud. It rents out the same kind of infrastructure that runs Google Search and YouTube: virtual machines, storage, networks, managed Kubernetes (GKE), serverless containers (Cloud Run) and data tools like BigQuery.",
+  "te": "Google Cloud (GCP) అంటే Google public cloud. Google Search, YouTube ని run చేసే లాంటి infrastructure నే ఇది అద్దెకు ఇస్తుంది: virtual machines, storage, networks, managed Kubernetes (GKE), serverless containers (Cloud Run), BigQuery లాంటి data tools."
+ },
+ "whyJobs": {
+  "en": "Many product companies, startups and data/AI teams in Hyderabad and Bengaluru run on GCP, and multi-cloud job posts often ask for \"AWS or GCP\". GCP is strong in Kubernetes (GKE was born from Google's Borg), serverless containers and data. If you already know AWS, learning GCP's names and its project/IAM model makes you a multi-cloud candidate, which stands out in interviews.",
+  "te": "Hyderabad, Bengaluru లో చాలా product companies, startups, data/AI teams GCP మీద run అవుతాయి. Multi-cloud job posts లో తరచూ \"AWS or GCP\" అని అడుగుతారు. Kubernetes (GKE Google Borg నుంచి పుట్టింది), serverless containers, data లో GCP strong. మీకు ఇప్పటికే AWS తెలిస్తే, GCP names, దాని project/IAM model నేర్చుకుంటే multi-cloud candidate అవుతారు, interviews లో అది బాగా కనిపిస్తుంది."
+ },
+ "prereqs": [
+  "cloud-fundamentals",
+  "linux"
+ ],
+ "lessons": [
+  {
+   "id": "gcp-b1",
+   "level": "beginner",
+   "minutes": 6,
+   "title": {
+    "en": "What is Google Cloud? Projects, regions and zones",
+    "te": "Google Cloud అంటే ఏంటి? Projects, regions, zones"
+   },
+   "body": {
+    "en": "Google Cloud works like any public cloud: you rent computers, storage and networks over the internet and pay for what you use. What makes GCP feel different at first is how it **organises** things.\n\n### The resource hierarchy\nThink of a company's office files: the company cabinet, department drawers, and folders inside.\n- **Organization**: the top node, tied to a company domain (for example `example.com`) through Google Workspace or Cloud Identity. A personal Gmail account has no organization, and that is fine for learning.\n- **Folders**: optional groups such as `Engineering`, `Finance`, `Prod`, `Non-prod`.\n- **Projects**: the most important unit. **Every resource lives in exactly one project.** A project has a billing account, enabled APIs, IAM permissions and quotas. Deleting a project deletes everything in it.\n- **Resources**: VMs, buckets, databases and so on.\n\nA project has three identifiers: a **name** (just a label), a **project ID** (globally unique, you choose it, cannot change), and a **project number** (assigned by Google). Commands use the project ID.\n\nPermissions set on a folder or organization are **inherited** by the projects below it.\n\n### Where things run\n- A **region** is a geographic area such as `asia-south1` (Mumbai) or `asia-south2` (Delhi) or `us-central1` (Iowa).\n- A **zone** is a deployment area inside a region, such as `asia-south1-a`. Spread important apps across zones.\n- Resources are **zonal** (a VM, a persistent disk), **regional** (a subnet, a regional managed instance group, Cloud Run service) or **global** (a VPC network, firewall rules, global load balancer, images).\n\n### APIs must be enabled\nIn GCP each service is an API that you **enable per project**, for example `compute.googleapis.com`. If a command fails with \"API not enabled\", enable it and try again.\n\n### Ways to use GCP\n- **Console** (website), **Cloud Shell** (free browser terminal), **gcloud CLI**, client libraries, and **Terraform** for real projects.\n\n> Habit: create one project per lab or per environment (for example `dari-lab-1`). When you finish, shutting down the project removes everything in it.",
+    "te": "Google Cloud కూడా మిగతా public clouds లాగానే: computers, storage, networks ని internet ద్వారా అద్దెకు తీసుకుని, వాడినంతకే pay చేస్తారు. మొదట్లో GCP వేరేగా అనిపించేది అది విషయాలను ఎలా **organise** చేస్తుందో అందులో.\n\n### Resource hierarchy\nఒక company office files ని ఊహించుకోండి: company cabinet, department drawers, లోపల folders.\n- **Organization**: పైన ఉండే node, Google Workspace లేదా Cloud Identity ద్వారా company domain (ఉదా: `example.com`) కి కట్టుబడి ఉంటుంది. Personal Gmail account కి organization ఉండదు, నేర్చుకోవడానికి అది సరిపోతుంది.\n- **Folders**: `Engineering`, `Finance`, `Prod`, `Non-prod` లాంటి optional groups.\n- **Projects**: అతి ముఖ్యమైన unit. **ప్రతి resource సరిగ్గా ఒక project లోనే ఉంటుంది.** Project కి billing account, enable చేసిన APIs, IAM permissions, quotas ఉంటాయి. Project delete చేస్తే అందులో ఉన్నవన్నీ delete అవుతాయి.\n- **Resources**: VMs, buckets, databases మొదలైనవి.\n\nProject కి మూడు identifiers ఉంటాయి: **name** (just label), **project ID** (globally unique, మీరే ఎంచుకుంటారు, మార్చలేరు), **project number** (Google ఇస్తుంది). Commands project ID వాడతాయి.\n\nFolder లేదా organization మీద పెట్టిన permissions, కింద ఉన్న projects కి **inherit** అవుతాయి.\n\n### ఎక్కడ run అవుతాయి\n- **Region** అంటే geographic area, ఉదా: `asia-south1` (Mumbai), `asia-south2` (Delhi), `us-central1` (Iowa).\n- **Zone** అంటే region లోపల ఒక deployment area, ఉదా: `asia-south1-a`. ముఖ్యమైన apps ని zones మధ్య spread చేయండి.\n- Resources **zonal** (VM, persistent disk), **regional** (subnet, regional managed instance group, Cloud Run service), లేదా **global** (VPC network, firewall rules, global load balancer, images) గా ఉంటాయి.\n\n### APIs enable చేయాలి\nGCP లో ప్రతి service ఒక API, దాన్ని **ప్రతి project కి enable** చేయాలి, ఉదా: `compute.googleapis.com`. Command \"API not enabled\" అని fail అయితే, enable చేసి మళ్ళీ try చేయండి.\n\n### GCP ని వాడే మార్గాలు\n- **Console** (website), **Cloud Shell** (free browser terminal), **gcloud CLI**, client libraries, నిజమైన projects కి **Terraform**.\n\n> అలవాటు: ప్రతి lab కి లేదా environment కి ఒక project create చేయండి (ఉదా: `dari-lab-1`). పని అయిపోయాక project shut down చేస్తే అందులో ఉన్నవన్నీ పోతాయి."
+   }
+  },
+  {
+   "id": "gcp-b2",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Billing, the free trial, Free Tier and budget alerts",
+    "te": "Billing, free trial, Free Tier, budget alerts — డబ్బులు safe గా"
+   },
+   "body": {
+    "en": "### How billing works\nA **Cloud Billing account** holds your payment method. Projects are **linked** to a billing account; a project without billing can only use free services. One billing account can pay for many projects.\n\n### The free offers (check the official page before each lab)\n- **Free Trial**: new customers get **USD 300 of credit for 90 days**. The trial does **not** upgrade itself into a paid account; you must click Activate. If you do not upgrade, when the 90 days end or the credit is spent, resources stop and you get a short grace period to upgrade before they are deleted. Some things (like GPUs) are not available during the trial.\n- **Free Tier (always free, monthly, per billing account)**, for example:\n  - Compute Engine: one **e2-micro** VM in `us-west1`, `us-central1` or `us-east1`, with 30 GB of **standard** persistent disk.\n  - Cloud Storage: 5 GB of regional storage in those US regions.\n  - Cloud Run: 2 million requests plus compute time.\n  - Cloud Run functions: 2 million invocations.\n  - Pub/Sub: 10 GiB of messages. Artifact Registry: 0.5 GB of storage.\n  - Cloud Build: 2,500 build-minutes (e2-standard-2 in the default pool).\n  - GKE: the cluster management fee for one Autopilot or zonal Standard cluster (you still pay for the nodes/pods).\n  - Cloud Shell: free, with 5 GB of home-directory storage.\n\n> Traps: the free VM is only free in those three US regions, the console's default **balanced** disk is not the free **standard** disk, and an external IP address is charged per hour. Asia regions are not in the always-free list.\n\n### Budgets and alerts\nIn **Billing → Budgets & alerts**, create a budget (for example USD 5) with alerts at 50%, 90% and 100%. Important: **a budget only sends alerts; it does not stop spending.** To really cap spend you would connect the budget to Pub/Sub and a function that disables billing — an advanced pattern.\n\n### Other safety habits\n- Use a **separate project** per lab and **shut it down** afterwards.\n- Check **Billing → Reports** weekly, grouped by project and SKU.\n- Never share a service account key; prefer not to create keys at all.",
+    "te": "### Billing ఎలా పని చేస్తుంది\n**Cloud Billing account** లో మీ payment method ఉంటుంది. Projects ని billing account కి **link** చేస్తారు; billing లేని project free services మాత్రమే వాడగలదు. ఒక billing account చాలా projects కి pay చేయొచ్చు.\n\n### Free offers (ప్రతి lab ముందు official page check చేయండి)\n- **Free Trial**: కొత్త customers కి **90 రోజులకి USD 300 credit** వస్తుంది. Trial తనంతట తానే paid account గా upgrade **అవ్వదు**; మీరు Activate click చేయాలి. Upgrade చేయకపోతే, 90 రోజులు అయిపోయినా లేదా credit అయిపోయినా resources ఆగిపోతాయి, delete అయ్యే ముందు upgrade చేసుకోడానికి కొంచెం grace period ఇస్తారు. Trial లో కొన్ని (ఉదా: GPUs) దొరకవు.\n- **Free Tier (always free, ప్రతి నెలా, ప్రతి billing account కి)**, ఉదాహరణకి:\n  - Compute Engine: `us-west1`, `us-central1` లేదా `us-east1` లో ఒక **e2-micro** VM, 30 GB **standard** persistent disk తో.\n  - Cloud Storage: ఆ US regions లో 5 GB regional storage.\n  - Cloud Run: 2 million requests, compute time.\n  - Cloud Run functions: 2 million invocations.\n  - Pub/Sub: 10 GiB messages. Artifact Registry: 0.5 GB storage.\n  - Cloud Build: 2,500 build-minutes (default pool లో e2-standard-2).\n  - GKE: ఒక Autopilot లేదా zonal Standard cluster కి cluster management fee (nodes/pods కి మాత్రం pay చేయాలి).\n  - Cloud Shell: free, 5 GB home-directory storage తో.\n\n> Traps: free VM ఆ మూడు US regions లోనే free, console default **balanced** disk free **standard** disk కాదు, external IP address కి గంటకి charge పడుతుంది. Asia regions always-free list లో లేవు.\n\n### Budgets, alerts\n**Billing → Budgets & alerts** లో budget create చేయండి (ఉదా: USD 5), 50%, 90%, 100% దగ్గర alerts తో. ముఖ్యం: **budget alerts మాత్రమే పంపుతుంది; ఖర్చుని ఆపదు.** నిజంగా spend cap చేయాలంటే budget ని Pub/Sub కి, billing disable చేసే function కి connect చేయాలి — అది advanced pattern.\n\n### ఇంకా safety అలవాట్లు\n- ప్రతి lab కి **వేరే project** వాడి, తర్వాత **shut down** చేయండి.\n- ప్రతి వారం **Billing → Reports** ని project, SKU వారీగా check చేయండి.\n- Service account key ఎవరికీ share చేయకండి; వీలైతే keys అసలు create చేయకండి."
+   }
+  },
+  {
+   "id": "gcp-b3",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Cloud Shell and the gcloud CLI",
+    "te": "Cloud Shell, gcloud CLI వాడటం"
+   },
+   "body": {
+    "en": "### Cloud Shell: your free practice machine\nClick the **Activate Cloud Shell** icon in the console and you get a Linux terminal in the browser with `gcloud`, `kubectl`, `terraform`, `docker`, `git` and Python already installed, plus an editor. It is free. Limits to remember: about 50 hours of use per week, sessions end after 12 hours, 5 GB of persistent home directory, and the home directory is deleted if you do not use Cloud Shell for 120 days. Anything outside your home directory disappears when the session ends.\n\n### gcloud basics\nCommands follow a pattern: `gcloud GROUP [SUBGROUP] ACTION --flags`.\n```\ngcloud compute instances list\ngcloud storage buckets list\ngcloud run services list\n```\n- `--help` on any command shows examples.\n- `--format` changes output: `--format=json`, `--format=\"table(name,zone)\"`, `--format=\"value(name)\"` (good for scripts).\n- `--filter` narrows results: `--filter=\"status=RUNNING\"`.\n\n### Configuration\ngcloud remembers your account, project and default region/zone in a **configuration**.\n```\ngcloud config list\ngcloud config set project my-project-id\ngcloud config set compute/region asia-south1\ngcloud config set compute/zone asia-south1-a\n```\nYou can keep several configurations (for example `dev` and `prod`) and switch with `gcloud config configurations activate dev`.\n\n### Logging in on your laptop\n- `gcloud auth login` logs **you** in for the gcloud CLI.\n- `gcloud auth application-default login` creates **Application Default Credentials** for code and tools like Terraform running on your laptop.\nOn Cloud Shell you are already logged in.\n\n### Enabling APIs\n```\ngcloud services list --enabled\ngcloud services enable compute.googleapis.com run.googleapis.com\n```\n\n### Other CLIs you will meet\n- `gcloud storage` is the modern command for Cloud Storage (older tutorials use `gsutil`).\n- `bq` for BigQuery.\n- `kubectl` for GKE clusters, after `gcloud container clusters get-credentials`.\n\n> Tip: put `--quiet` on delete commands in scripts to skip the \"Do you want to continue?\" prompt — but only after you are sure the target is right.",
+    "te": "### Cloud Shell: మీ free practice machine\nConsole లో **Activate Cloud Shell** icon click చేస్తే, browser లోనే Linux terminal వస్తుంది. అందులో `gcloud`, `kubectl`, `terraform`, `docker`, `git`, Python ముందే install అయి ఉంటాయి, ఒక editor కూడా ఉంటుంది. ఇది free. గుర్తుంచుకోవాల్సిన limits: వారానికి సుమారు 50 గంటలు, ఒక session 12 గంటల తర్వాత ఆగిపోతుంది, 5 GB persistent home directory, 120 రోజులు Cloud Shell వాడకపోతే home directory delete అవుతుంది. Home directory బయట ఉన్నవన్నీ session అయిపోగానే పోతాయి.\n\n### gcloud basics\nCommands ఒక pattern follow అవుతాయి: `gcloud GROUP [SUBGROUP] ACTION --flags`.\n```\ngcloud compute instances list\ngcloud storage buckets list\ngcloud run services list\n```\n- ఏ command కైనా `--help` examples చూపిస్తుంది.\n- `--format` output మారుస్తుంది: `--format=json`, `--format=\"table(name,zone)\"`, `--format=\"value(name)\"` (scripts కి బాగుంటుంది).\n- `--filter` results తగ్గిస్తుంది: `--filter=\"status=RUNNING\"`.\n\n### Configuration\ngcloud మీ account, project, default region/zone ని ఒక **configuration** లో గుర్తుంచుకుంటుంది.\n```\ngcloud config list\ngcloud config set project my-project-id\ngcloud config set compute/region asia-south1\ngcloud config set compute/zone asia-south1-a\n```\nచాలా configurations (ఉదా: `dev`, `prod`) ఉంచుకుని `gcloud config configurations activate dev` తో switch అవ్వొచ్చు.\n\n### మీ laptop లో login\n- `gcloud auth login` gcloud CLI కి **మిమ్మల్ని** login చేస్తుంది.\n- `gcloud auth application-default login` మీ laptop లో run అయ్యే code, Terraform లాంటి tools కోసం **Application Default Credentials** create చేస్తుంది.\nCloud Shell లో మీరు ఇప్పటికే login అయి ఉంటారు.\n\n### APIs enable చేయడం\n```\ngcloud services list --enabled\ngcloud services enable compute.googleapis.com run.googleapis.com\n```\n\n### మీకు ఎదురయ్యే ఇతర CLIs\n- Cloud Storage కి modern command `gcloud storage` (పాత tutorials `gsutil` వాడతాయి).\n- BigQuery కి `bq`.\n- GKE clusters కి `gcloud container clusters get-credentials` తర్వాత `kubectl`.\n\n> Tip: scripts లో delete commands కి `--quiet` పెడితే \"Do you want to continue?\" prompt రాదు — కానీ target సరైనదే అని confirm అయిన తర్వాతే."
+   }
+  },
+  {
+   "id": "gcp-b4",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "IAM in Google Cloud: principals, roles and service accounts",
+    "te": "Google Cloud లో IAM: principals, roles, service accounts"
+   },
+   "body": {
+    "en": "IAM answers **who** can do **what** on **which resource**. In GCP you never attach permissions directly to a person. You **grant a role to a principal on a resource**. That grant is called a **binding**, and the list of bindings on a resource is its **IAM policy**.\n\n### Principals (who)\n- **Google account** (a person: `kiran@gmail.com`)\n- **Google group** (best practice: grant roles to groups, not individuals)\n- **Service account** (an identity for an app or VM)\n- **Google Workspace / Cloud Identity domain**\n- Federated identities (workforce and workload identity pools)\n\n### Roles (what)\nA role is a bundle of permissions like `compute.instances.start`.\n- **Basic roles**: Owner, Editor, Viewer. Very broad; avoid them in real projects.\n- **Predefined roles**: made by Google per service, for example `roles/storage.objectViewer`, `roles/compute.instanceAdmin.v1`, `roles/run.developer`. Use these most of the time.\n- **Custom roles**: your own list of permissions when no predefined role fits.\n\n### Where (resource)\nYou can grant at the organization, folder, project or individual resource (for example one bucket). Grants **inherit downward** and add up. A role granted at the organization applies to every project. In general, permissions only add; **deny policies** exist for special guardrails.\n\n### Service accounts\nA service account is a \"robot user\" for code. Examples: the identity a VM, a Cloud Run service or a CI pipeline runs as.\n- Create **one service account per app** with only the roles it needs.\n- The **default compute service account** may have broad Editor access in older or personal projects; do not rely on it for production.\n- **Avoid service account keys** (downloaded JSON files). They do not expire and are a top cause of breaches. Instead attach the service account to the resource, use **Workload Identity Federation** for GitHub Actions or other clouds, and **Workload Identity** for GKE pods.\n- `roles/iam.serviceAccountUser` lets a person deploy something that runs **as** a service account — grant it carefully.\n\n### Commands\n```\ngcloud projects get-iam-policy my-project\ngcloud projects add-iam-policy-binding my-project \\\n  --member=\"group:devs@example.com\" --role=\"roles/viewer\"\ngcloud iam service-accounts create app-sa --display-name=\"App runtime\"\n```\n\n> Interview line: \"least privilege, groups not users, predefined roles not basic roles, no service account keys.\"",
+    "te": "IAM, **ఎవరు**, **ఏ resource** మీద, **ఏం** చేయొచ్చు అనే దానికి answer. GCP లో permissions ని నేరుగా ఒక వ్యక్తికి attach చేయరు. **ఒక resource మీద, ఒక principal కి, ఒక role grant చేస్తారు.** ఆ grant ని **binding** అంటారు, ఒక resource మీద ఉన్న bindings list దాని **IAM policy**.\n\n### Principals (ఎవరు)\n- **Google account** (ఒక వ్యక్తి: `kiran@gmail.com`)\n- **Google group** (best practice: roles ని వ్యక్తులకి కాదు, groups కి ఇవ్వడం)\n- **Service account** (app లేదా VM కి identity)\n- **Google Workspace / Cloud Identity domain**\n- Federated identities (workforce, workload identity pools)\n\n### Roles (ఏం)\nRole అంటే `compute.instances.start` లాంటి permissions bundle.\n- **Basic roles**: Owner, Editor, Viewer. చాలా broad; నిజమైన projects లో avoid చేయండి.\n- **Predefined roles**: ప్రతి service కి Google తయారు చేసినవి, ఉదా: `roles/storage.objectViewer`, `roles/compute.instanceAdmin.v1`, `roles/run.developer`. ఎక్కువ సార్లు ఇవే వాడండి.\n- **Custom roles**: ఏ predefined role సరిపోకపోతే మీ సొంత permissions list.\n\n### ఎక్కడ (resource)\nOrganization, folder, project లేదా ఒక్క resource (ఉదా: ఒక bucket) మీద grant చేయొచ్చు. Grants **కిందకి inherit** అవుతాయి, కలుస్తాయి. Organization మీద ఇచ్చిన role ప్రతి project కి apply అవుతుంది. సాధారణంగా permissions add మాత్రమే అవుతాయి; ప్రత్యేక guardrails కోసం **deny policies** ఉన్నాయి.\n\n### Service accounts\nService account అంటే code కోసం \"robot user\". ఉదా: VM, Cloud Run service, CI pipeline ఏ identity తో run అవుతాయో అది.\n- **ప్రతి app కి ఒక service account**, దానికి కావాల్సిన roles మాత్రమే.\n- పాత లేదా personal projects లో **default compute service account** కి broad Editor access ఉండొచ్చు; production కి దాని మీద ఆధారపడకండి.\n- **Service account keys avoid చేయండి** (download చేసిన JSON files). అవి expire అవ్వవు, breaches కి top కారణం. బదులుగా service account ని resource కి attach చేయండి, GitHub Actions లేదా వేరే clouds కి **Workload Identity Federation**, GKE pods కి **Workload Identity** వాడండి.\n- `roles/iam.serviceAccountUser` ఉంటే ఒక వ్యక్తి service account **గా** run అయ్యేది deploy చేయగలరు — జాగ్రత్తగా ఇవ్వండి.\n\n### Commands\n```\ngcloud projects get-iam-policy my-project\ngcloud projects add-iam-policy-binding my-project \\\n  --member=\"group:devs@example.com\" --role=\"roles/viewer\"\ngcloud iam service-accounts create app-sa --display-name=\"App runtime\"\n```\n\n> Interview line: \"least privilege, users కాదు groups, basic కాదు predefined roles, service account keys వద్దు.\""
+   }
+  },
+  {
+   "id": "gcp-m1",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Compute Engine: VMs, disks, startup scripts and instance groups",
+    "te": "Compute Engine: VMs, disks, startup scripts, instance groups తో servers"
+   },
+   "body": {
+    "en": "**Compute Engine** gives you virtual machines, like EC2 on AWS.\n\n### Choosing a VM\n- **Machine family/type**: `e2` (cost-optimised general purpose; `e2-micro` is in the free tier), `n2`/`n4` (balanced general purpose), `c3`/`c4` (compute-heavy), `m` (memory-heavy), `a`/`g` (GPUs). Custom machine types let you pick vCPU and memory yourself.\n- **Image**: public images like `debian-12` from the `debian-cloud` project, Ubuntu, Rocky Linux, Windows; or your own **custom image**. Use **image families** to always get the latest patched version.\n- **Boot disk**: a **Persistent Disk** or **Hyperdisk**. Types: standard (HDD, cheapest), balanced (SSD, console default), SSD. Disks are zonal; **snapshots** back them up and can be scheduled.\n- **Network**: VPC, subnet, internal IP, optional external IP.\n- **Service account and scopes**: the identity the VM uses to call Google APIs. Prefer a dedicated service account with only the roles needed.\n\n### Metadata and startup scripts\nInstance **metadata** holds key-value pairs. The special key `startup-script` runs at every boot, which is how you install software automatically (like AWS user data).\n```\ngcloud compute instances create web-1 --zone=us-central1-a \\\n  --machine-type=e2-micro --image-family=debian-12 --image-project=debian-cloud \\\n  --metadata-from-file=startup-script=startup.sh\n```\n\n### Connecting\n- `gcloud compute ssh VM_NAME` creates and pushes SSH keys for you.\n- **OS Login** ties SSH access to IAM roles instead of loose keys.\n- **IAP TCP forwarding** (`--tunnel-through-iap`) lets you SSH to VMs **without external IPs**: allow `35.235.240.0/20` on port 22 in the firewall.\n\n### Pricing ideas\n- Per-second billing, with automatic **sustained use discounts** on some families for VMs that run most of the month.\n- **Committed use discounts** for 1 or 3 years.\n- **Spot VMs**: big discount, can be stopped at any time. Good for batch and CI.\n\n### Managed Instance Groups (MIGs)\nA MIG creates identical VMs from an **instance template**. It gives:\n- **Autoscaling** on CPU, load-balancer usage or custom metrics.\n- **Autohealing** with health checks (recreates broken VMs).\n- **Regional MIGs** spread VMs across zones.\n- **Rolling updates** to a new template.\nMIGs sit behind a load balancer for a scalable web tier, like an AWS Auto Scaling group.",
+    "te": "**Compute Engine** virtual machines ఇస్తుంది, AWS లో EC2 లాగా.\n\n### VM ఎంచుకోవడం\n- **Machine family/type**: `e2` (cost-optimised general purpose; `e2-micro` free tier లో ఉంది), `n2`/`n4` (balanced general purpose), `c3`/`c4` (compute ఎక్కువ), `m` (memory ఎక్కువ), `a`/`g` (GPUs). Custom machine types లో vCPU, memory మీరే ఎంచుకోవచ్చు.\n- **Image**: `debian-cloud` project నుంచి `debian-12` లాంటి public images, Ubuntu, Rocky Linux, Windows; లేదా మీ సొంత **custom image**. ఎప్పుడూ latest patched version రావడానికి **image families** వాడండి.\n- **Boot disk**: **Persistent Disk** లేదా **Hyperdisk**. Types: standard (HDD, చవక), balanced (SSD, console default), SSD. Disks zonal; **snapshots** వాటిని backup చేస్తాయి, schedule కూడా చేయొచ్చు.\n- **Network**: VPC, subnet, internal IP, కావాలంటే external IP.\n- **Service account, scopes**: Google APIs ని call చేయడానికి VM వాడే identity. కావాల్సిన roles మాత్రమే ఉన్న dedicated service account మంచిది.\n\n### Metadata, startup scripts\nInstance **metadata** లో key-value pairs ఉంటాయి. `startup-script` అనే special key ప్రతి boot లో run అవుతుంది, software ని automatic గా install చేయడానికి ఇదే దారి (AWS user data లాగా).\n```\ngcloud compute instances create web-1 --zone=us-central1-a \\\n  --machine-type=e2-micro --image-family=debian-12 --image-project=debian-cloud \\\n  --metadata-from-file=startup-script=startup.sh\n```\n\n### Connect అవ్వడం\n- `gcloud compute ssh VM_NAME` మీ కోసం SSH keys create చేసి push చేస్తుంది.\n- **OS Login** SSH access ని విడి keys కి కాకుండా IAM roles కి కడుతుంది.\n- **IAP TCP forwarding** (`--tunnel-through-iap`) తో **external IPs లేని** VMs కి కూడా SSH అవ్వొచ్చు: firewall లో port 22 మీద `35.235.240.0/20` allow చేయాలి.\n\n### Pricing ideas\n- Per-second billing, నెలలో ఎక్కువ రోజులు run అయ్యే VMs కి కొన్ని families లో automatic **sustained use discounts**.\n- 1 లేదా 3 ఏళ్ళకి **committed use discounts**.\n- **Spot VMs**: పెద్ద discount, ఎప్పుడైనా stop అవ్వొచ్చు. Batch, CI కి బాగుంటాయి.\n\n### Managed Instance Groups (MIGs)\nMIG ఒక **instance template** నుంచి ఒకేలాంటి VMs create చేస్తుంది. ఇది ఇస్తుంది:\n- CPU, load-balancer usage లేదా custom metrics మీద **Autoscaling**.\n- Health checks తో **Autohealing** (పాడైన VMs ని మళ్ళీ create చేస్తుంది).\n- **Regional MIGs** VMs ని zones మధ్య spread చేస్తాయి.\n- కొత్త template కి **Rolling updates**.\nScalable web tier కోసం MIGs load balancer వెనకాల ఉంటాయి, AWS Auto Scaling group లాగా."
+   }
+  },
+  {
+   "id": "gcp-m2",
+   "level": "intermediate",
+   "minutes": 7,
+   "title": {
+    "en": "Cloud Storage: buckets, classes, lifecycle and access",
+    "te": "Cloud Storage: buckets, classes, lifecycle, access నేర్చుకుందాం"
+   },
+   "body": {
+    "en": "**Cloud Storage** is GCP's object storage, like Amazon S3. Files are **objects** inside **buckets**, addressed as `gs://bucket-name/path/file`.\n\n### Bucket basics\n- Bucket names are **globally unique**.\n- **Location type**: **region** (for example `asia-south1`), **dual-region**, or **multi-region** (`US`, `EU`, `ASIA`). Wider locations give more availability at higher cost.\n- **Storage classes**: **Standard** (hot data), **Nearline** (about once a month), **Coldline** (about once a quarter), **Archive** (about once a year). Colder classes have cheaper storage, retrieval fees and minimum storage durations. **Autoclass** can move objects automatically based on access.\n\n### Access control\n- Use **uniform bucket-level access** so permissions come only from IAM (no per-object ACLs). This is the modern default.\n- **Public access prevention** blocks anyone from making data public by mistake.\n- Common roles: `roles/storage.objectViewer`, `roles/storage.objectCreator`, `roles/storage.objectAdmin`, `roles/storage.admin`.\n- **Signed URLs** give time-limited access to one object without a Google account.\n\n### Data protection and cost\n- **Object versioning** keeps older generations when objects are overwritten or deleted.\n- **Soft delete** keeps deleted objects for a retention window (7 days by default) so you can restore them.\n- **Lifecycle rules**: delete or change class by age, version count and more. Example: move logs to Coldline after 30 days, delete after 365.\n- **Retention policies** and **bucket lock** for compliance (write once, read many).\n- Encryption at rest is always on; you can use customer-managed keys in Cloud KMS.\n\n### CLI\n```\ngcloud storage buckets create gs://my-unique-bucket --location=us-central1 --uniform-bucket-level-access\ngcloud storage cp report.pdf gs://my-unique-bucket/\ngcloud storage ls gs://my-unique-bucket/\ngcloud storage rsync ./site gs://my-unique-bucket --recursive\n```\n\n### Static websites\nYou can serve a website from a bucket, but for HTTPS on your own domain you put an **external Application Load Balancer** with a backend bucket and **Cloud CDN** in front. For simple sites, Firebase Hosting or Cloud Run is often easier.\n\n> Interview: \"How do you share one private file with a vendor for one day?\" → a signed URL, not making the bucket public.",
+    "te": "**Cloud Storage** GCP object storage, Amazon S3 లాగా. Files **buckets** లోపల **objects**, address `gs://bucket-name/path/file` లాగా ఉంటుంది.\n\n### Bucket basics\n- Bucket names **globally unique**.\n- **Location type**: **region** (ఉదా: `asia-south1`), **dual-region**, లేదా **multi-region** (`US`, `EU`, `ASIA`). Location ఎంత పెద్దదైతే availability అంత ఎక్కువ, cost కూడా ఎక్కువ.\n- **Storage classes**: **Standard** (hot data), **Nearline** (నెలకి ఒకసారి), **Coldline** (మూడు నెలలకి ఒకసారి), **Archive** (ఏడాదికి ఒకసారి). Cold classes లో storage చవక, కానీ retrieval fees, minimum storage durations ఉంటాయి. **Autoclass** access ని బట్టి objects ని automatic గా move చేస్తుంది.\n\n### Access control\n- **Uniform bucket-level access** వాడండి, అప్పుడు permissions IAM నుంచి మాత్రమే వస్తాయి (per-object ACLs ఉండవు). ఇదే modern default.\n- **Public access prevention** పొరపాటున data public చేయడాన్ని block చేస్తుంది.\n- Common roles: `roles/storage.objectViewer`, `roles/storage.objectCreator`, `roles/storage.objectAdmin`, `roles/storage.admin`.\n- **Signed URLs** Google account లేకుండానే ఒక object కి time-limited access ఇస్తాయి.\n\n### Data protection, cost\n- **Object versioning** objects overwrite లేదా delete అయినప్పుడు పాత generations ఉంచుతుంది.\n- **Soft delete** delete అయిన objects ని retention window (default 7 రోజులు) వరకు ఉంచుతుంది, restore చేసుకోవచ్చు.\n- **Lifecycle rules**: age, version count మొదలైన వాటిని బట్టి delete లేదా class మార్చడం. ఉదా: 30 రోజుల తర్వాత logs ని Coldline కి, 365 తర్వాత delete.\n- Compliance కోసం **retention policies**, **bucket lock** (write once, read many).\n- Encryption at rest ఎప్పుడూ on; Cloud KMS లో customer-managed keys వాడొచ్చు.\n\n### CLI\n```\ngcloud storage buckets create gs://my-unique-bucket --location=us-central1 --uniform-bucket-level-access\ngcloud storage cp report.pdf gs://my-unique-bucket/\ngcloud storage ls gs://my-unique-bucket/\ngcloud storage rsync ./site gs://my-unique-bucket --recursive\n```\n\n### Static websites\nBucket నుంచి website serve చేయొచ్చు, కానీ మీ సొంత domain మీద HTTPS కోసం ముందు backend bucket తో **external Application Load Balancer**, **Cloud CDN** పెట్టాలి. Simple sites కి Firebase Hosting లేదా Cloud Run తరచూ easy.\n\n> Interview: \"ఒక private file ని vendor కి ఒక రోజు కోసం ఎలా share చేస్తారు?\" → signed URL, bucket ని public చేయడం కాదు."
+   }
+  },
+  {
+   "id": "gcp-m3",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "VPC networking and load balancing in Google Cloud",
+    "te": "Google Cloud లో VPC networking, load balancing"
+   },
+   "body": {
+    "en": "### The big difference from AWS\nIn GCP a **VPC network is global**. One VPC can have subnets in Mumbai, Iowa and Frankfurt, and VMs in them talk over Google's private backbone using internal IPs. **Subnets are regional** (not zonal as in AWS), so one subnet covers all zones of its region.\n\n- **Auto mode** VPC creates a subnet in every region automatically (the `default` network is auto mode). Good for learning, bad for production because the IP ranges are fixed and can overlap.\n- **Custom mode** VPC: you create only the subnets you want with your own ranges. Use this at work.\n- Subnets can have **secondary ranges**, used by GKE for pods and services.\n\n### Firewall rules\n- Firewall rules belong to the **VPC network** (global) and are **stateful**.\n- Each rule has direction (ingress/egress), priority (lower number wins), action (allow/deny), source/destination ranges, protocols/ports and **targets**.\n- Targets can be **network tags** (`http-server`) or, better, **service accounts**.\n- Every VPC has implied rules: deny all ingress, allow all egress. The `default` network also comes with broad pre-made rules (including SSH from anywhere) — delete or tighten them.\n- Newer **network firewall policies** and **hierarchical firewall policies** (at folder/org level) let central teams enforce rules.\n\n### Getting out and getting in\n- VMs without external IPs reach the internet through **Cloud NAT** (a managed, regional NAT on Cloud Router). Billed by the hour and by data.\n- **Private Google Access** lets VMs without external IPs reach Google APIs (Cloud Storage, BigQuery) privately.\n- **Shared VPC**: a host project owns the network; service projects use its subnets. Central network team, many app teams.\n- **VPC Network Peering** connects two VPCs (not transitive). **Cloud VPN** and **Cloud Interconnect** connect to on-premises.\n\n### Cloud Load Balancing\n- **External Application Load Balancer** (HTTP/HTTPS, layer 7): can be **global** with a single anycast IP, sends users to the nearest healthy backend across regions, integrates with **Cloud CDN** and **Cloud Armor** (WAF/DDoS). Backends: MIGs, network endpoint groups (GKE, Cloud Run via serverless NEGs), backend buckets.\n- **Internal Application Load Balancer** for private HTTP services.\n- **Network Load Balancers** (passthrough or proxy, layer 4) for TCP/UDP.\n\n> Debug order for \"my VM can't be reached\": external IP present? firewall ingress rule matching the VM's tag or service account? priority of a deny rule? app listening on the right port? For outgoing problems: external IP or Cloud NAT?",
+    "te": "### AWS తో పెద్ద తేడా\nGCP లో **VPC network global**. ఒక VPC లో Mumbai, Iowa, Frankfurt లో subnets ఉండొచ్చు, వాటిలోని VMs Google private backbone మీద internal IPs తో మాట్లాడుకుంటాయి. **Subnets regional** (AWS లో లాగా zonal కాదు), కాబట్టి ఒక subnet తన region లోని అన్ని zones ని cover చేస్తుంది.\n\n- **Auto mode** VPC ప్రతి region లో automatic గా subnet create చేస్తుంది (`default` network auto mode). నేర్చుకోవడానికి బాగుంటుంది, production కి కాదు, ఎందుకంటే IP ranges fixed, overlap అవ్వొచ్చు.\n- **Custom mode** VPC: మీకు కావాల్సిన subnets మాత్రమే మీ సొంత ranges తో create చేస్తారు. Work లో ఇదే వాడండి.\n- Subnets కి **secondary ranges** ఉండొచ్చు, GKE pods, services కోసం వాడుతుంది.\n\n### Firewall rules\n- Firewall rules **VPC network** (global) కి చెందుతాయి, **stateful**.\n- ప్రతి rule కి direction (ingress/egress), priority (తక్కువ number గెలుస్తుంది), action (allow/deny), source/destination ranges, protocols/ports, **targets** ఉంటాయి.\n- Targets **network tags** (`http-server`) కావచ్చు, లేదా ఇంకా మంచిది **service accounts**.\n- ప్రతి VPC లో implied rules ఉంటాయి: అన్ని ingress deny, అన్ని egress allow. `default` network తో పాటు broad ready-made rules కూడా వస్తాయి (ఎక్కడి నుంచైనా SSH తో సహా) — వాటిని delete చేయండి లేదా tight చేయండి.\n- కొత్త **network firewall policies**, **hierarchical firewall policies** (folder/org level) తో central teams rules enforce చేయొచ్చు.\n\n### బయటకి వెళ్ళడం, లోపలికి రావడం\n- External IPs లేని VMs **Cloud NAT** (Cloud Router మీద managed, regional NAT) ద్వారా internet కి వెళ్తాయి. గంటకి, data కి bill.\n- **Private Google Access** వల్ల external IPs లేని VMs Google APIs (Cloud Storage, BigQuery) ని private గా reach అవుతాయి.\n- **Shared VPC**: network ఒక host project దగ్గర ఉంటుంది; service projects దాని subnets వాడతాయి. Central network team, చాలా app teams.\n- **VPC Network Peering** రెండు VPCs ని connect చేస్తుంది (transitive కాదు). **Cloud VPN**, **Cloud Interconnect** on-premises కి connect చేస్తాయి.\n\n### Cloud Load Balancing\n- **External Application Load Balancer** (HTTP/HTTPS, layer 7): ఒకే anycast IP తో **global** గా ఉండొచ్చు, users ని regions మధ్య దగ్గర ఉన్న healthy backend కి పంపుతుంది, **Cloud CDN**, **Cloud Armor** (WAF/DDoS) తో integrate అవుతుంది. Backends: MIGs, network endpoint groups (GKE, serverless NEGs ద్వారా Cloud Run), backend buckets.\n- Private HTTP services కి **Internal Application Load Balancer**.\n- TCP/UDP కి **Network Load Balancers** (passthrough లేదా proxy, layer 4).\n\n> \"నా VM reach అవ్వట్లేదు\" అంటే debug order: external IP ఉందా? VM tag లేదా service account కి match అయ్యే firewall ingress rule ఉందా? deny rule priority? app సరైన port మీద listen చేస్తోందా? బయటకి వెళ్ళే problems కి: external IP లేదా Cloud NAT ఉందా?"
+   }
+  },
+  {
+   "id": "gcp-m4",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Serverless and containers: Cloud Run, Cloud Run functions, GKE, Artifact Registry, Cloud Build",
+    "te": "Serverless, containers తో apps: Cloud Run, Cloud Run functions, GKE, Artifact Registry, Cloud Build"
+   },
+   "body": {
+    "en": "### Cloud Run — the GCP favourite\nGive Cloud Run a **container image**, and it gives you an HTTPS URL. It scales from **zero** to many instances based on requests, and you pay only while requests are being handled (with request-based billing). Any language works, as long as the container listens on the port in the `PORT` environment variable (8080 by default).\n- **Services** handle HTTP requests; **jobs** run tasks to completion (batch, migrations).\n- Every deploy creates an immutable **revision**. You can split traffic between revisions (for example 90/10 canary) and roll back instantly.\n- Settings: concurrency (requests per instance), min/max instances (min > 0 avoids cold starts but costs money), CPU/memory, service account, secrets from Secret Manager, VPC access.\n- `--allow-unauthenticated` makes a service public; otherwise callers need `roles/run.invoker`.\n\n### Cloud Run functions\nPreviously called **Cloud Functions**, now part of Cloud Run. You write just a function (Python, Node.js, Go, Java...) and it runs on events: HTTP, Pub/Sub messages, Cloud Storage uploads, Eventarc events. Good for glue code.\n\n### GKE — managed Kubernetes\n- **Autopilot** mode: Google manages the nodes, scaling and security hardening; you deploy pods and pay for the pod resources you request. Recommended default for most teams.\n- **Standard** mode: you manage node pools (machine types, autoscaling, upgrades) and pay per node. Choose it when you need special node settings, GPUs with custom setups, or tight control.\n- Features to name in interviews: release channels for upgrades, **Workload Identity** (pods use IAM service accounts without keys), private clusters, regional clusters for HA, cluster autoscaler, Config Sync/Policy Controller.\n```\ngcloud container clusters create-auto my-cluster --region=asia-south1\ngcloud container clusters get-credentials my-cluster --region=asia-south1\nkubectl get nodes\n```\n\n### Artifact Registry\nStores Docker images and language packages (Maven, npm, Python) per region, for example `asia-south1-docker.pkg.dev/PROJECT/REPO/IMAGE:TAG`. It replaces the retired Container Registry. Supports vulnerability scanning and cleanup policies.\n\n### Cloud Build\nA serverless CI service. A `cloudbuild.yaml` lists steps, each step runs in a container:\n```\nsteps:\n- name: gcr.io/cloud-builders/docker\n  args: ['build', '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/repo/app:$SHORT_SHA', '.']\nimages: ['us-central1-docker.pkg.dev/$PROJECT_ID/repo/app:$SHORT_SHA']\n```\nTriggers start builds on GitHub pushes or pull requests. **Cloud Deploy** adds managed delivery pipelines (dev → staging → prod) for GKE and Cloud Run.\n\n> Choosing: small event code → Cloud Run functions; containerised web/API → Cloud Run; many services needing Kubernetes features → GKE Autopilot; full OS control → Compute Engine.",
+    "te": "### Cloud Run — GCP లో అందరికీ ఇష్టమైనది\nCloud Run కి ఒక **container image** ఇస్తే, అది మీకు HTTPS URL ఇస్తుంది. Requests ని బట్టి **zero** నుంచి చాలా instances వరకు scale అవుతుంది, requests handle అవుతున్నప్పుడే pay చేస్తారు (request-based billing లో). Container `PORT` environment variable లో ఉన్న port మీద (default 8080) listen చేస్తే చాలు, ఏ language అయినా పని చేస్తుంది.\n- **Services** HTTP requests handle చేస్తాయి; **jobs** tasks ని పూర్తయ్యే వరకు run చేస్తాయి (batch, migrations).\n- ప్రతి deploy ఒక immutable **revision** create చేస్తుంది. Revisions మధ్య traffic split చేయొచ్చు (ఉదా: 90/10 canary), వెంటనే rollback చేయొచ్చు.\n- Settings: concurrency (ఒక instance కి requests), min/max instances (min > 0 అయితే cold starts ఉండవు కానీ డబ్బులు ఖర్చు), CPU/memory, service account, Secret Manager నుంచి secrets, VPC access.\n- `--allow-unauthenticated` service ని public చేస్తుంది; లేకపోతే callers కి `roles/run.invoker` కావాలి.\n\n### Cloud Run functions\nఇంతకు ముందు **Cloud Functions** అనేవారు, ఇప్పుడు Cloud Run లో భాగం. కేవలం ఒక function (Python, Node.js, Go, Java...) రాస్తారు, అది events మీద run అవుతుంది: HTTP, Pub/Sub messages, Cloud Storage uploads, Eventarc events. Glue code కి బాగుంటుంది.\n\n### GKE — managed Kubernetes\n- **Autopilot** mode: nodes, scaling, security hardening Google manage చేస్తుంది; మీరు pods deploy చేసి, request చేసిన pod resources కి pay చేస్తారు. ఎక్కువ teams కి recommended default.\n- **Standard** mode: node pools (machine types, autoscaling, upgrades) మీరే manage చేసి, node వారీగా pay చేస్తారు. ప్రత్యేక node settings, custom setups తో GPUs, tight control కావాలంటే ఇది.\n- Interviews లో చెప్పాల్సిన features: upgrades కోసం release channels, **Workload Identity** (pods keys లేకుండా IAM service accounts వాడతాయి), private clusters, HA కోసం regional clusters, cluster autoscaler, Config Sync/Policy Controller.\n```\ngcloud container clusters create-auto my-cluster --region=asia-south1\ngcloud container clusters get-credentials my-cluster --region=asia-south1\nkubectl get nodes\n```\n\n### Artifact Registry\nDocker images, language packages (Maven, npm, Python) ని region వారీగా store చేస్తుంది, ఉదా: `asia-south1-docker.pkg.dev/PROJECT/REPO/IMAGE:TAG`. Retire అయిన Container Registry ని ఇది replace చేస్తుంది. Vulnerability scanning, cleanup policies support చేస్తుంది.\n\n### Cloud Build\nServerless CI service. `cloudbuild.yaml` లో steps ఉంటాయి, ప్రతి step ఒక container లో run అవుతుంది:\n```\nsteps:\n- name: gcr.io/cloud-builders/docker\n  args: ['build', '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/repo/app:$SHORT_SHA', '.']\nimages: ['us-central1-docker.pkg.dev/$PROJECT_ID/repo/app:$SHORT_SHA']\n```\nGitHub pushes లేదా pull requests మీద triggers builds start చేస్తాయి. **Cloud Deploy** GKE, Cloud Run కి managed delivery pipelines (dev → staging → prod) add చేస్తుంది.\n\n> ఎంచుకోవడం: చిన్న event code → Cloud Run functions; containerised web/API → Cloud Run; Kubernetes features కావాల్సిన చాలా services → GKE Autopilot; పూర్తి OS control → Compute Engine."
+   }
+  },
+  {
+   "id": "gcp-m5",
+   "level": "intermediate",
+   "minutes": 7,
+   "title": {
+    "en": "Data and messaging: Cloud SQL, Firestore, BigQuery and Pub/Sub",
+    "te": "Data, messaging కోసం: Cloud SQL, Firestore, BigQuery, Pub/Sub"
+   },
+   "body": {
+    "en": "A DevOps engineer does not need to be a database expert, but must know which managed service fits which job and how to run it safely.\n\n### Cloud SQL\nManaged **MySQL, PostgreSQL and SQL Server** (like AWS RDS).\n- Automated backups, point-in-time recovery, maintenance windows.\n- **High availability** configuration: a standby in another zone with automatic failover (regional instance).\n- **Read replicas**, including cross-region replicas.\n- Connect privately using **private IP** (Private Service Access) or use the **Cloud SQL Auth Proxy / connectors**, which handle TLS and IAM-based auth. Avoid open public IPs with `0.0.0.0/0`.\n- Store passwords in **Secret Manager**.\n- **AlloyDB** is a high-performance PostgreSQL-compatible option (like Aurora).\n\n### Other databases in one line each\n- **Firestore**: serverless NoSQL document database for web/mobile apps.\n- **Bigtable**: wide-column NoSQL for huge, high-throughput workloads (time series, IoT).\n- **Spanner**: globally distributed relational database with strong consistency.\n- **Memorystore**: managed Redis/Valkey/Memcached for caching.\n- **BigQuery**: serverless data warehouse; you run SQL over terabytes and pay per data scanned (or per capacity). Logs are often exported here for analysis.\n\n### Pub/Sub\nAn asynchronous messaging service (like SNS + SQS combined, or a managed Kafka-style bus without partitions to manage).\n- A **publisher** sends messages to a **topic**.\n- Each **subscription** gets its own copy of every message. Subscribers can **pull** or receive **push** to an HTTPS endpoint (for example a Cloud Run service).\n- Messages must be **acknowledged**; unacknowledged ones are redelivered, so consumers must be **idempotent** (safe to process twice).\n- **Dead-letter topics** catch messages that keep failing; **ordering keys** keep order where needed.\n```\ngcloud pubsub topics create orders\ngcloud pubsub subscriptions create orders-sub --topic=orders\ngcloud pubsub topics publish orders --message='{\"id\":1}'\ngcloud pubsub subscriptions pull orders-sub --auto-ack --limit=5\n```\n\n> Scenario: \"Image uploads should create thumbnails without slowing the upload.\" → upload to Cloud Storage, event to Pub/Sub/Eventarc, a Cloud Run function resizes it. Decoupling with a queue is the key idea.",
+    "te": "DevOps engineer database expert అవ్వాల్సిన అవసరం లేదు, కానీ ఏ managed service ఏ పనికి సరిపోతుందో, దాన్ని safe గా ఎలా run చేయాలో తెలియాలి.\n\n### Cloud SQL\nManaged **MySQL, PostgreSQL, SQL Server** (AWS RDS లాగా).\n- Automated backups, point-in-time recovery, maintenance windows.\n- **High availability** configuration: వేరే zone లో standby, automatic failover తో (regional instance).\n- **Read replicas**, cross-region replicas తో సహా.\n- **Private IP** (Private Service Access) తో private గా connect అవ్వండి, లేదా TLS, IAM-based auth చూసుకునే **Cloud SQL Auth Proxy / connectors** వాడండి. `0.0.0.0/0` తో open public IPs avoid చేయండి.\n- Passwords ని **Secret Manager** లో ఉంచండి.\n- **AlloyDB** high-performance PostgreSQL-compatible option (Aurora లాగా).\n\n### మిగతా databases ఒక్కో line లో\n- **Firestore**: web/mobile apps కి serverless NoSQL document database.\n- **Bigtable**: చాలా పెద్ద, high-throughput workloads (time series, IoT) కి wide-column NoSQL.\n- **Spanner**: strong consistency తో globally distributed relational database.\n- **Memorystore**: caching కోసం managed Redis/Valkey/Memcached.\n- **BigQuery**: serverless data warehouse; terabytes మీద SQL run చేసి, scan చేసిన data కి (లేదా capacity కి) pay చేస్తారు. Analysis కోసం logs ని తరచూ ఇక్కడికి export చేస్తారు.\n\n### Pub/Sub\nAsynchronous messaging service (SNS + SQS కలిపినట్టు, లేదా partitions manage చేయక్కర్లేని managed Kafka-style bus).\n- **Publisher** messages ని ఒక **topic** కి పంపుతుంది.\n- ప్రతి **subscription** కి ప్రతి message కి సొంత copy వస్తుంది. Subscribers **pull** చేయొచ్చు, లేదా HTTPS endpoint కి (ఉదా: Cloud Run service) **push** అందుకోవచ్చు.\n- Messages ని **acknowledge** చేయాలి; acknowledge కానివి మళ్ళీ deliver అవుతాయి, కాబట్టి consumers **idempotent** గా ఉండాలి (రెండు సార్లు process చేసినా safe).\n- పదే పదే fail అయ్యే messages ని **dead-letter topics** పట్టుకుంటాయి; అవసరమైన చోట **ordering keys** order ని ఉంచుతాయి.\n```\ngcloud pubsub topics create orders\ngcloud pubsub subscriptions create orders-sub --topic=orders\ngcloud pubsub topics publish orders --message='{\"id\":1}'\ngcloud pubsub subscriptions pull orders-sub --auto-ack --limit=5\n```\n\n> Scenario: \"Image uploads, upload ని slow చేయకుండా thumbnails create చేయాలి.\" → Cloud Storage కి upload, Pub/Sub/Eventarc కి event, Cloud Run function resize చేస్తుంది. Queue తో decouple చేయడమే key idea."
+   }
+  },
+  {
+   "id": "gcp-a1",
+   "level": "advanced",
+   "minutes": 8,
+   "title": {
+    "en": "Observability: Cloud Logging, Cloud Monitoring, alerting and SLOs",
+    "te": "Observability: Cloud Logging, Cloud Monitoring, alerting, SLOs తో system ని చూడటం"
+   },
+   "body": {
+    "en": "Google's operations suite (once called Stackdriver) is built in.\n\n### Cloud Logging\n- Logs from GCP services arrive automatically: Cloud Run, GKE, load balancers, Cloud SQL. For Compute Engine VMs, install the **Ops Agent** to collect system and application logs and metrics.\n- **Audit logs**: **Admin Activity** (always on, free, who changed what), **Data Access** (off by default for most services, can be costly), **System Event** and **Policy Denied**. These are GCP's answer to AWS CloudTrail.\n- **Log Router** and **sinks** send logs to buckets with custom retention, to BigQuery for analysis, to Pub/Sub for SIEM tools, or exclude noisy logs to save money.\n- Query with the Logging query language:\n```\ngcloud logging read 'resource.type=\"cloud_run_revision\" AND severity>=ERROR' --limit=20 --freshness=1h\n```\n- **Log-based metrics** turn log patterns (for example \"payment failed\") into metrics you can alert on.\n\n### Cloud Monitoring\n- Metrics from all services, dashboards, uptime checks from multiple locations, and **Managed Service for Prometheus** for Kubernetes workloads using PromQL.\n- **Alerting policies**: a condition (for example 5xx rate > 2% for 5 minutes) + notification channels (email, Slack, PagerDuty, Pub/Sub, webhooks) + documentation for the on-call engineer.\n- **Error Reporting** groups application exceptions; **Cloud Trace** shows request latency across services; **Cloud Profiler** shows CPU/memory hot spots.\n\n### SLOs — the SRE way\nGoogle popularised Site Reliability Engineering. Key words:\n- **SLI**: a measured indicator, such as the proportion of requests that succeed in under 300 ms.\n- **SLO**: the target, such as 99.9% over 28 days.\n- **Error budget**: the allowed failure (0.1%). When it is burning fast, slow down releases and fix reliability; when there is budget left, ship faster.\n- Alert on **burn rate** (how fast the budget is being consumed) instead of on every CPU spike; this reduces alert fatigue.\nCloud Monitoring can define SLOs for services and alert on burn rate.\n\n> Interview tip: separate **symptoms** (users see errors/latency — page someone) from **causes** (high CPU — a ticket or dashboard). Page only for user impact.",
+    "te": "Google operations suite (ఒకప్పుడు Stackdriver అనేవారు) ముందే built-in గా ఉంటుంది.\n\n### Cloud Logging\n- GCP services నుంచి logs automatic గా వస్తాయి: Cloud Run, GKE, load balancers, Cloud SQL. Compute Engine VMs కి system, application logs, metrics collect చేయడానికి **Ops Agent** install చేయాలి.\n- **Audit logs**: **Admin Activity** (ఎప్పుడూ on, free, ఎవరు ఏం మార్చారు), **Data Access** (చాలా services కి default గా off, ఖర్చు ఎక్కువ అవ్వొచ్చు), **System Event**, **Policy Denied**. AWS CloudTrail కి GCP answer ఇవే.\n- **Log Router**, **sinks** logs ని custom retention ఉన్న buckets కి, analysis కోసం BigQuery కి, SIEM tools కోసం Pub/Sub కి పంపుతాయి, లేదా డబ్బులు save చేయడానికి noisy logs ని exclude చేస్తాయి.\n- Logging query language తో query:\n```\ngcloud logging read 'resource.type=\"cloud_run_revision\" AND severity>=ERROR' --limit=20 --freshness=1h\n```\n- **Log-based metrics** log patterns ని (ఉదా: \"payment failed\") alert పెట్టగలిగే metrics గా మారుస్తాయి.\n\n### Cloud Monitoring\n- అన్ని services నుంచి metrics, dashboards, చాలా locations నుంచి uptime checks, Kubernetes workloads కి PromQL వాడే **Managed Service for Prometheus**.\n- **Alerting policies**: ఒక condition (ఉదా: 5 నిమిషాల పాటు 5xx rate > 2%) + notification channels (email, Slack, PagerDuty, Pub/Sub, webhooks) + on-call engineer కోసం documentation.\n- **Error Reporting** application exceptions ని group చేస్తుంది; **Cloud Trace** services మధ్య request latency చూపిస్తుంది; **Cloud Profiler** CPU/memory hot spots చూపిస్తుంది.\n\n### SLOs — SRE పద్ధతి\nSite Reliability Engineering ని Google popular చేసింది. Key words:\n- **SLI**: measure చేసే indicator, ఉదా: 300 ms లోపు succeed అయిన requests శాతం.\n- **SLO**: target, ఉదా: 28 రోజుల్లో 99.9%.\n- **Error budget**: allow చేసిన failure (0.1%). అది fast గా అయిపోతుంటే releases slow చేసి reliability fix చేయాలి; budget మిగిలి ఉంటే fast గా ship చేయొచ్చు.\n- ప్రతి CPU spike మీద కాకుండా **burn rate** (budget ఎంత fast గా ఖర్చవుతోంది) మీద alert పెట్టండి; alert fatigue తగ్గుతుంది.\nCloud Monitoring లో services కి SLOs define చేసి burn rate మీద alert పెట్టొచ్చు.\n\n> Interview tip: **symptoms** (users కి errors/latency — ఎవరినైనా page చేయాలి) ని **causes** (high CPU — ticket లేదా dashboard) నుంచి వేరు చేయండి. User impact ఉన్నప్పుడే page చేయండి."
+   }
+  },
+  {
+   "id": "gcp-a2",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Terraform on GCP, organisation design and keyless automation",
+    "te": "GCP మీద Terraform, organisation design, keys లేని automation"
+   },
+   "body": {
+    "en": "### Terraform is the standard IaC tool on GCP\nGoogle's own **Deployment Manager** has reached end of support and will be turned down; Google recommends **Infrastructure Manager**, a managed service that runs Terraform for you, or Terraform in your own pipelines. Google publishes the `google` and `google-beta` providers and the **Cloud Foundation Toolkit** modules.\n\nA minimal configuration:\n```\nterraform {\n  required_providers {\n    google = { source = \"hashicorp/google\" }\n  }\n  backend \"gcs\" {\n    bucket = \"my-tf-state-bucket\"\n    prefix = \"network/prod\"\n  }\n}\n\nprovider \"google\" {\n  project = var.project_id\n  region  = \"asia-south1\"\n}\n\nresource \"google_storage_bucket\" \"logs\" {\n  name                        = \"${var.project_id}-logs\"\n  location                    = \"ASIA-SOUTH1\"\n  uniform_bucket_level_access = true\n}\n```\n- The **GCS backend** stores state in a bucket and supports **state locking** natively. Turn on object versioning for the state bucket.\n- Locally, Terraform uses your **Application Default Credentials** (`gcloud auth application-default login`). In CI, use **Workload Identity Federation**.\n- Enable required APIs in Terraform with `google_project_service`.\n\n### Organisation design (landing zone)\n- Folders per environment or business unit (`prod`, `non-prod`, `shared`), projects per app per environment.\n- **Organization Policy Service** sets guardrails, for example: restrict resource locations to India regions, disable service account key creation, require OS Login, block external IPs on VMs, restrict which domains can be granted IAM roles. (Like AWS SCPs, but for resource configuration.)\n- **Shared VPC** from a central network host project; **hierarchical firewall policies** at folder level.\n- Central **log sinks** at the organisation level to a logging project; **Security Command Center** for findings.\n- Billing: budgets per project, labels (`team`, `env`) for cost reports, billing export to BigQuery.\n\n### Keyless CI/CD with Workload Identity Federation\nGitHub Actions, GitLab, Jenkins on another cloud, or AWS workloads can exchange their own identity token (OIDC) for a short-lived Google token. You create a **workload identity pool** and **provider**, restrict it with an attribute condition (for example only your GitHub repository), and allow it to impersonate a deploy service account. No JSON key is ever downloaded.\n\n> Senior answer pattern: \"Everything in Terraform, plans reviewed in PRs, applied by a CI service account via Workload Identity Federation, guardrails enforced by org policies, and state in a versioned GCS bucket per environment.\"",
+    "te": "### GCP మీద standard IaC tool Terraform\nGoogle సొంత **Deployment Manager** end of support కి చేరుకుంది, turn down అవుతుంది; Google **Infrastructure Manager** (మీ కోసం Terraform run చేసే managed service) లేదా మీ సొంత pipelines లో Terraform recommend చేస్తుంది. Google `google`, `google-beta` providers, **Cloud Foundation Toolkit** modules publish చేస్తుంది.\n\nMinimal configuration:\n```\nterraform {\n  required_providers {\n    google = { source = \"hashicorp/google\" }\n  }\n  backend \"gcs\" {\n    bucket = \"my-tf-state-bucket\"\n    prefix = \"network/prod\"\n  }\n}\n\nprovider \"google\" {\n  project = var.project_id\n  region  = \"asia-south1\"\n}\n\nresource \"google_storage_bucket\" \"logs\" {\n  name                        = \"${var.project_id}-logs\"\n  location                    = \"ASIA-SOUTH1\"\n  uniform_bucket_level_access = true\n}\n```\n- **GCS backend** state ని bucket లో store చేస్తుంది, **state locking** natively support చేస్తుంది. State bucket కి object versioning on చేయండి.\n- Local గా Terraform మీ **Application Default Credentials** (`gcloud auth application-default login`) వాడుతుంది. CI లో **Workload Identity Federation** వాడండి.\n- కావాల్సిన APIs ని Terraform లోనే `google_project_service` తో enable చేయండి.\n\n### Organisation design (landing zone)\n- Environment లేదా business unit కి folders (`prod`, `non-prod`, `shared`), ప్రతి app కి ప్రతి environment కి projects.\n- **Organization Policy Service** guardrails పెడుతుంది, ఉదా: resource locations ని India regions కి restrict చేయడం, service account key creation disable, OS Login తప్పనిసరి, VMs కి external IPs block, IAM roles ఏ domains కి ఇవ్వొచ్చో restrict. (AWS SCPs లాగా, కానీ resource configuration కోసం.)\n- Central network host project నుంచి **Shared VPC**; folder level లో **hierarchical firewall policies**.\n- Organisation level లో logging project కి central **log sinks**; findings కోసం **Security Command Center**.\n- Billing: ప్రతి project కి budgets, cost reports కోసం labels (`team`, `env`), BigQuery కి billing export.\n\n### Workload Identity Federation తో keys లేని CI/CD\nGitHub Actions, GitLab, వేరే cloud మీద Jenkins, లేదా AWS workloads తమ సొంత identity token (OIDC) ని short-lived Google token తో మార్చుకోవచ్చు. మీరు **workload identity pool**, **provider** create చేసి, attribute condition తో restrict చేసి (ఉదా: మీ GitHub repository మాత్రమే), deploy service account ని impersonate చేయడానికి allow చేస్తారు. JSON key ఎప్పుడూ download అవ్వదు.\n\n> Senior answer pattern: \"అంతా Terraform లో, PRs లో plans review, Workload Identity Federation ద్వారా CI service account apply చేస్తుంది, org policies తో guardrails, ప్రతి environment కి versioned GCS bucket లో state.\""
+   }
+  },
+  {
+   "id": "gcp-a3",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "From AWS to GCP, and troubleshooting scenarios",
+    "te": "AWS నుంచి GCP కి, troubleshooting scenarios"
+   },
+   "body": {
+    "en": "### Name mapping (AWS → Google Cloud)\n- EC2 → **Compute Engine**; Auto Scaling group → **Managed Instance Group**\n- S3 → **Cloud Storage**; EBS → **Persistent Disk / Hyperdisk**; EFS → **Filestore**\n- VPC (regional) → **VPC (global, regional subnets)**; Security groups → **VPC firewall rules / policies**; NAT gateway → **Cloud NAT**\n- ELB (ALB/NLB) → **Cloud Load Balancing**; CloudFront → **Cloud CDN**; Route 53 → **Cloud DNS**; WAF/Shield → **Cloud Armor**\n- IAM users/roles → **Google accounts, groups and service accounts with IAM roles**; Organizations + SCPs → **Resource Manager + Organization Policies**\n- RDS → **Cloud SQL**; Aurora → **AlloyDB**; DynamoDB → **Firestore / Bigtable**; Redshift → **BigQuery**; ElastiCache → **Memorystore**\n- Lambda → **Cloud Run functions**; ECS/Fargate → **Cloud Run**; EKS → **GKE**; ECR → **Artifact Registry**\n- SQS/SNS → **Pub/Sub**; EventBridge → **Eventarc / Cloud Scheduler**\n- CloudWatch → **Cloud Monitoring + Cloud Logging**; CloudTrail → **Cloud Audit Logs**\n- CloudFormation → **Terraform / Infrastructure Manager**; CodeBuild/CodePipeline → **Cloud Build / Cloud Deploy**\n- Secrets Manager → **Secret Manager**; KMS → **Cloud KMS**\n\n### Mindset differences\n- Projects are the container for everything (AWS uses accounts).\n- VPCs are global; subnets regional.\n- Service accounts are both identities and resources (you grant people permission to *use* them).\n- Many services (Cloud Run, BigQuery, GKE Autopilot) are serverless by default.\n\n### Troubleshooting scenarios\n1. **\"PERMISSION_DENIED\" from a Cloud Run service calling Cloud Storage**: which service account does the service run as (`gcloud run services describe`)? Does it have a role on that bucket? Did an org policy or VPC Service Controls perimeter block it? Check the audit log entry for the exact permission.\n2. **\"API has not been used in project … or it is disabled\"**: enable the API with `gcloud services enable` and wait a minute.\n3. **VM cannot reach the internet**: no external IP and no Cloud NAT for that region/subnet; or an egress deny firewall rule.\n4. **Load balancer returns 502**: backends unhealthy — health-check firewall rule missing (allow Google's health-check ranges `35.191.0.0/16` and `130.211.0.0/22`), wrong port, or app not ready.\n5. **GKE pods stuck Pending**: not enough capacity or quota, unschedulable requests, or (Standard) node pool autoscaling limits. `kubectl describe pod` shows the reason.\n6. **\"Quota exceeded\"**: check **IAM & Admin → Quotas**, request an increase, or use another region.\n7. **Terraform says the resource already exists**: it was created outside Terraform — import it with an `import` block or `terraform import`.",
+    "te": "### Name mapping (AWS → Google Cloud)\n- EC2 → **Compute Engine**; Auto Scaling group → **Managed Instance Group**\n- S3 → **Cloud Storage**; EBS → **Persistent Disk / Hyperdisk**; EFS → **Filestore**\n- VPC (regional) → **VPC (global, regional subnets)**; Security groups → **VPC firewall rules / policies**; NAT gateway → **Cloud NAT**\n- ELB (ALB/NLB) → **Cloud Load Balancing**; CloudFront → **Cloud CDN**; Route 53 → **Cloud DNS**; WAF/Shield → **Cloud Armor**\n- IAM users/roles → **IAM roles తో Google accounts, groups, service accounts**; Organizations + SCPs → **Resource Manager + Organization Policies**\n- RDS → **Cloud SQL**; Aurora → **AlloyDB**; DynamoDB → **Firestore / Bigtable**; Redshift → **BigQuery**; ElastiCache → **Memorystore**\n- Lambda → **Cloud Run functions**; ECS/Fargate → **Cloud Run**; EKS → **GKE**; ECR → **Artifact Registry**\n- SQS/SNS → **Pub/Sub**; EventBridge → **Eventarc / Cloud Scheduler**\n- CloudWatch → **Cloud Monitoring + Cloud Logging**; CloudTrail → **Cloud Audit Logs**\n- CloudFormation → **Terraform / Infrastructure Manager**; CodeBuild/CodePipeline → **Cloud Build / Cloud Deploy**\n- Secrets Manager → **Secret Manager**; KMS → **Cloud KMS**\n\n### Mindset తేడాలు\n- అన్నిటికీ container projects (AWS లో accounts).\n- VPCs global; subnets regional.\n- Service accounts identities కూడా, resources కూడా (వాటిని *వాడటానికి* ప్రజలకి permission ఇస్తారు).\n- చాలా services (Cloud Run, BigQuery, GKE Autopilot) default గానే serverless.\n\n### Troubleshooting scenarios\n1. **Cloud Run service Cloud Storage ని call చేస్తే \"PERMISSION_DENIED\"**: service ఏ service account తో run అవుతోంది (`gcloud run services describe`)? ఆ bucket మీద దానికి role ఉందా? Org policy లేదా VPC Service Controls perimeter block చేసిందా? Exact permission కోసం audit log entry చూడండి.\n2. **\"API has not been used in project … or it is disabled\"**: `gcloud services enable` తో API enable చేసి ఒక నిమిషం wait చేయండి.\n3. **VM internet కి reach అవ్వట్లేదు**: external IP లేదు, ఆ region/subnet కి Cloud NAT కూడా లేదు; లేదా egress deny firewall rule.\n4. **Load balancer 502 ఇస్తోంది**: backends unhealthy — health-check firewall rule లేదు (Google health-check ranges `35.191.0.0/16`, `130.211.0.0/22` allow చేయాలి), తప్పు port, లేదా app ready కాలేదు.\n5. **GKE pods Pending లో ఇరుక్కుపోయాయి**: capacity లేదా quota సరిపోలేదు, schedule చేయలేని requests, లేదా (Standard) node pool autoscaling limits. `kubectl describe pod` కారణం చూపిస్తుంది.\n6. **\"Quota exceeded\"**: **IAM & Admin → Quotas** check చేసి, increase request చేయండి, లేదా వేరే region వాడండి.\n7. **Terraform resource already exists అంటోంది**: అది Terraform బయట create అయింది — `import` block లేదా `terraform import` తో import చేయండి."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "gcp-lab1",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Safe start: a lab project, a budget alert and gcloud in Cloud Shell",
+    "te": "Safe start: lab project, budget alert, Cloud Shell లో gcloud"
+   },
+   "goal": {
+    "en": "Create a dedicated project for your labs, link it to billing, set a budget with alerts, and learn the gcloud configuration commands you will use every day.",
+    "te": "మీ labs కోసం వేరే project create చేసి, billing కి link చేసి, alerts తో budget పెట్టి, రోజూ వాడే gcloud configuration commands నేర్చుకోవడం."
+   },
+   "where": {
+    "en": "Google Cloud console and Cloud Shell (free). A new account on the Free Trial (USD 300 credit for 90 days) is ideal. Nothing in this lab costs money.",
+    "te": "Google Cloud console, Cloud Shell (free). Free Trial (90 రోజులకి USD 300 credit) లో ఉన్న కొత్త account ఉంటే బెస్ట్. ఈ lab లో ఏదీ డబ్బులు ఖర్చు కాదు."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Open the console, click **Activate Cloud Shell** (top right), and check who you are and which billing accounts you can use.",
+      "te": "Console open చేసి, **Activate Cloud Shell** (పైన కుడివైపు) click చేసి, మీరు ఎవరో, ఏ billing accounts వాడొచ్చో check చేయండి."
+     },
+     "cmd": "gcloud auth list\ngcloud billing accounts list"
+    },
+    {
+     "text": {
+      "en": "Create a project with a unique ID and link it to your billing account (copy the `ACCOUNT_ID` from the previous output, format `XXXXXX-XXXXXX-XXXXXX`).",
+      "te": "Unique ID తో project create చేసి, మీ billing account కి link చేయండి (ముందు output నుంచి `ACCOUNT_ID` copy చేయండి, format `XXXXXX-XXXXXX-XXXXXX`)."
+     },
+     "cmd": "PROJECT_ID=dari-lab-$RANDOM\ngcloud projects create $PROJECT_ID --name=\"DevOps Dari labs\"\nBILLING=XXXXXX-XXXXXX-XXXXXX\ngcloud billing projects link $PROJECT_ID --billing-account=$BILLING\ngcloud config set project $PROJECT_ID\necho \"My lab project is $PROJECT_ID\""
+    },
+    {
+     "text": {
+      "en": "Create a budget of USD 5 with alerts at 50%, 90% and 100%. The easy way: **Billing → Budgets & alerts → Create budget**, scope it to your project, set the amount, keep the default email alerts to billing admins. Or from Cloud Shell (enable the Budget API first):",
+      "te": "50%, 90%, 100% దగ్గర alerts తో USD 5 budget create చేయండి. Easy దారి: **Billing → Budgets & alerts → Create budget**, scope ని మీ project కి పెట్టి, amount set చేసి, billing admins కి default email alerts అలాగే ఉంచండి. లేదా Cloud Shell నుంచి (ముందు Budget API enable చేయండి):"
+     },
+     "cmd": "gcloud services enable billingbudgets.googleapis.com\ngcloud billing budgets create --billing-account=$BILLING --display-name=\"dari-5-usd\" --budget-amount=5USD --threshold-rule=percent=0.5 --threshold-rule=percent=0.9 --threshold-rule=percent=1.0\ngcloud billing budgets list --billing-account=$BILLING"
+    },
+    {
+     "text": {
+      "en": "Remember: **a budget alerts you; it does not stop spending.** Your real protection is cleaning up after every lab.",
+      "te": "గుర్తుంచుకోండి: **budget మీకు alert ఇస్తుంది; ఖర్చుని ఆపదు.** ప్రతి lab తర్వాత clean up చేయడమే అసలైన protection."
+     }
+    },
+    {
+     "text": {
+      "en": "Set default region and zone (use a free-tier US region for VMs), then look at your configuration and enabled APIs.",
+      "te": "Default region, zone set చేయండి (VMs కోసం free-tier US region), తర్వాత మీ configuration, enable అయిన APIs చూడండి."
+     },
+     "cmd": "gcloud config set compute/region us-central1\ngcloud config set compute/zone us-central1-a\ngcloud config list\ngcloud services list --enabled"
+    },
+    {
+     "text": {
+      "en": "Try a few read-only commands with formatting and filtering.",
+      "te": "Formatting, filtering తో కొన్ని read-only commands try చేయండి."
+     },
+     "cmd": "gcloud projects list --format=\"table(projectId,name,projectNumber)\"\ngcloud projects describe $PROJECT_ID --format=\"value(lifecycleState)\"\ngcloud compute regions list --filter=\"name~asia\" --format=\"value(name)\""
+    },
+    {
+     "text": {
+      "en": "Clean-up: keep the project and budget for the next labs. When you finish all GCP labs, shut the project down (it is deleted after a 30-day recovery window): `gcloud projects delete $PROJECT_ID`.",
+      "te": "Clean-up: తర్వాత labs కోసం project, budget ఉంచండి. అన్ని GCP labs పూర్తయ్యాక project shut down చేయండి (30 రోజుల recovery window తర్వాత delete అవుతుంది): `gcloud projects delete $PROJECT_ID`."
+     }
+    }
+   ],
+   "check": {
+    "en": "`gcloud config list` shows your project and `us-central1-a`; `gcloud billing budgets list` shows `dari-5-usd`; the compute region listing ran (if it asked to enable the Compute Engine API, that is normal — say yes).",
+    "te": "`gcloud config list` మీ project, `us-central1-a` చూపించాలి; `gcloud billing budgets list` లో `dari-5-usd` కనిపించాలి; compute region listing run అయింది (Compute Engine API enable చేయమని అడిగితే అది normal — yes చెప్పండి)."
+   }
+  },
+  {
+   "id": "gcp-lab2",
+   "level": "beginner",
+   "minutes": 20,
+   "title": {
+    "en": "Cloud Storage: bucket, versioning and a lifecycle rule",
+    "te": "Cloud Storage: bucket, versioning, lifecycle rule తో practice"
+   },
+   "goal": {
+    "en": "Create a private bucket with uniform access, upload files, see object versions after an overwrite, add a lifecycle rule, and delete it all.",
+    "te": "Uniform access తో private bucket create చేసి, files upload చేసి, overwrite తర్వాత object versions చూసి, lifecycle rule add చేసి, అన్నీ delete చేయడం."
+   },
+   "where": {
+    "en": "Cloud Shell in your lab project. A few KB in `us-central1` is inside the always-free 5 GB of regional storage.",
+    "te": "మీ lab project లో Cloud Shell. `us-central1` లో కొన్ని KB always-free 5 GB regional storage లోపలే."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a uniquely named bucket in a free-tier region with uniform bucket-level access and public access prevention.",
+      "te": "Free-tier region లో uniform bucket-level access, public access prevention తో unique పేరున్న bucket create చేయండి."
+     },
+     "cmd": "BUCKET=dari-$(gcloud config get-value project)-$RANDOM\ngcloud storage buckets create gs://$BUCKET --location=us-central1 --uniform-bucket-level-access --public-access-prevention\ngcloud storage buckets describe gs://$BUCKET --format=\"yaml(name,location,storageClass)\""
+    },
+    {
+     "text": {
+      "en": "Upload a file and list the bucket.",
+      "te": "ఒక file upload చేసి bucket list చేయండి."
+     },
+     "cmd": "echo \"version 1\" > notes.txt\ngcloud storage cp notes.txt gs://$BUCKET/\ngcloud storage ls -l gs://$BUCKET/"
+    },
+    {
+     "text": {
+      "en": "Turn on versioning, overwrite the file, and list **all** generations with `-a`.",
+      "te": "Versioning on చేసి, file overwrite చేసి, `-a` తో **అన్ని** generations list చేయండి."
+     },
+     "cmd": "gcloud storage buckets update gs://$BUCKET --versioning\necho \"version 2\" > notes.txt\ngcloud storage cp notes.txt gs://$BUCKET/\ngcloud storage ls -a gs://$BUCKET/\ngcloud storage cat gs://$BUCKET/notes.txt"
+    },
+    {
+     "text": {
+      "en": "Add a lifecycle rule: delete noncurrent (old) versions 7 days after they become noncurrent. This keeps versioning from growing your bill forever.",
+      "te": "Lifecycle rule add చేయండి: noncurrent (పాత) versions noncurrent అయిన 7 రోజుల తర్వాత delete. Versioning వల్ల bill ఎప్పటికీ పెరగకుండా ఇది ఆపుతుంది."
+     },
+     "cmd": "cat > lifecycle.json << 'EOF'\n{\"rule\": [{\"action\": {\"type\": \"Delete\"}, \"condition\": {\"daysSinceNoncurrentTime\": 7}}]}\nEOF\ngcloud storage buckets update gs://$BUCKET --lifecycle-file=lifecycle.json\ngcloud storage buckets describe gs://$BUCKET --format=\"json(lifecycle_config)\""
+    },
+    {
+     "text": {
+      "en": "Clean-up: delete every object version and the bucket, then confirm it is gone.",
+      "te": "Clean-up: ప్రతి object version, bucket delete చేసి, పోయిందని confirm చేయండి."
+     },
+     "cmd": "gcloud storage rm --recursive --all-versions gs://$BUCKET\ngcloud storage buckets list --filter=\"name:$BUCKET\" --format=\"value(name)\""
+    }
+   ],
+   "check": {
+    "en": "`gcloud storage ls -a` showed two generations of `notes.txt` (`#` followed by a number), `cat` printed \"version 2\", the lifecycle rule appeared in `describe`, and the final list command printed nothing.",
+    "te": "`gcloud storage ls -a` లో `notes.txt` కి రెండు generations (`#` తర్వాత ఒక number) కనిపించాలి, `cat` \"version 2\" print చేయాలి, `describe` లో lifecycle rule కనిపించాలి, చివరి list command ఏమీ print చేయకూడదు."
+   }
+  },
+  {
+   "id": "gcp-lab3",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Compute Engine web server with a startup script and a firewall rule",
+    "te": "Startup script, firewall rule తో Compute Engine web server"
+   },
+   "goal": {
+    "en": "Launch an e2-micro VM that installs nginx at boot, open port 80 only to VMs with a network tag, test it, SSH in with gcloud, then delete everything.",
+    "te": "Boot అప్పుడే nginx install చేసే e2-micro VM launch చేసి, network tag ఉన్న VMs కి మాత్రమే port 80 open చేసి, test చేసి, gcloud తో SSH అయ్యి, తర్వాత అన్నీ delete చేయడం."
+   },
+   "where": {
+    "en": "Cloud Shell in your lab project, `us-central1` (a free-tier region). The e2-micro VM and a 10 GB **standard** disk fall under the always-free tier, but the **external IP address is billed per hour** — a few cents, covered by trial credit. Delete within an hour.",
+    "te": "మీ lab project లో Cloud Shell, `us-central1` (free-tier region). e2-micro VM, 10 GB **standard** disk always-free tier లోకి వస్తాయి, కానీ **external IP address కి గంటకి bill పడుతుంది** — కొన్ని cents, trial credit లో cover అవుతుంది. ఒక గంటలో delete చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Enable the Compute Engine API (takes a minute the first time).",
+      "te": "Compute Engine API enable చేయండి (మొదటిసారి ఒక నిమిషం పడుతుంది)."
+     },
+     "cmd": "gcloud services enable compute.googleapis.com"
+    },
+    {
+     "text": {
+      "en": "Write the startup script.",
+      "te": "Startup script రాయండి."
+     },
+     "cmd": "cat > startup.sh << 'EOF'\n#!/bin/bash\napt-get update\napt-get install -y nginx\necho \"Hello from DevOps Dari on $(hostname)\" > /var/www/html/index.html\nsystemctl enable --now nginx\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create the VM with the `http-server` tag and a standard boot disk.",
+      "te": "`http-server` tag, standard boot disk తో VM create చేయండి."
+     },
+     "cmd": "gcloud compute instances create dari-web --zone=us-central1-a --machine-type=e2-micro --image-family=debian-12 --image-project=debian-cloud --boot-disk-size=10GB --boot-disk-type=pd-standard --tags=http-server --metadata-from-file=startup-script=startup.sh"
+    },
+    {
+     "text": {
+      "en": "Create a firewall rule that allows TCP 80 only to instances tagged `http-server`.",
+      "te": "`http-server` tag ఉన్న instances కి మాత్రమే TCP 80 allow చేసే firewall rule create చేయండి."
+     },
+     "cmd": "gcloud compute firewall-rules create dari-allow-http --network=default --direction=INGRESS --action=ALLOW --rules=tcp:80 --target-tags=http-server --source-ranges=0.0.0.0/0"
+    },
+    {
+     "text": {
+      "en": "Get the external IP and test (wait a minute or two for the startup script).",
+      "te": "External IP తీసుకుని test చేయండి (startup script కోసం ఒకటి రెండు నిమిషాలు wait చేయండి)."
+     },
+     "cmd": "IP=$(gcloud compute instances describe dari-web --zone=us-central1-a --format='get(networkInterfaces[0].accessConfigs[0].natIP)')\necho $IP\ncurl http://$IP"
+    },
+    {
+     "text": {
+      "en": "SSH with gcloud (it creates keys for you) and look at the startup script's log. The `default` network has a pre-made SSH rule; in real projects you would use IAP instead of SSH from anywhere.",
+      "te": "gcloud తో SSH అవ్వండి (keys మీ కోసం create చేస్తుంది), startup script log చూడండి. `default` network లో ముందే SSH rule ఉంటుంది; నిజమైన projects లో ఎక్కడి నుంచైనా SSH బదులు IAP వాడతారు."
+     },
+     "cmd": "gcloud compute ssh dari-web --zone=us-central1-a --command='systemctl is-active nginx; sudo journalctl -u google-startup-scripts --no-pager | tail -5'"
+    },
+    {
+     "text": {
+      "en": "Clean-up: delete the VM (its boot disk is deleted with it) and the firewall rule, then confirm.",
+      "te": "Clean-up: VM delete చేయండి (దాని boot disk కూడా దానితో పాటు delete అవుతుంది), firewall rule delete చేసి, confirm చేయండి."
+     },
+     "cmd": "gcloud compute instances delete dari-web --zone=us-central1-a --quiet\ngcloud compute firewall-rules delete dari-allow-http --quiet\ngcloud compute instances list\ngcloud compute disks list"
+    }
+   ],
+   "check": {
+    "en": "`curl http://$IP` printed \"Hello from DevOps Dari on dari-web\", the SSH command printed `active`, and after clean-up both `instances list` and `disks list` are empty.",
+    "te": "`curl http://$IP` \"Hello from DevOps Dari on dari-web\" print చేయాలి, SSH command `active` print చేయాలి, clean-up తర్వాత `instances list`, `disks list` రెండూ empty గా ఉండాలి."
+   }
+  },
+  {
+   "id": "gcp-lab4",
+   "level": "intermediate",
+   "minutes": 20,
+   "title": {
+    "en": "Deploy a container to Cloud Run and split traffic between revisions",
+    "te": "Cloud Run కి container deploy చేసి, revisions మధ్య traffic split చేయండి"
+   },
+   "goal": {
+    "en": "Deploy Google's public sample container to Cloud Run, get an HTTPS URL, deploy a second revision, send 50% of traffic to each, read the logs, and delete the service.",
+    "te": "Google public sample container ని Cloud Run కి deploy చేసి, HTTPS URL పొంది, రెండో revision deploy చేసి, ఒక్కో దానికి 50% traffic పంపి, logs చదివి, service delete చేయడం."
+   },
+   "where": {
+    "en": "Cloud Shell in your lab project. A few test requests are far inside Cloud Run's free monthly requests and compute time.",
+    "te": "మీ lab project లో Cloud Shell. కొన్ని test requests Cloud Run free monthly requests, compute time లో చాలా లోపలే ఉంటాయి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Enable the Cloud Run API and deploy the sample image as a public service.",
+      "te": "Cloud Run API enable చేసి, sample image ని public service గా deploy చేయండి."
+     },
+     "cmd": "gcloud services enable run.googleapis.com\ngcloud run deploy hello --image=us-docker.pkg.dev/cloudrun/container/hello --region=us-central1 --allow-unauthenticated"
+    },
+    {
+     "text": {
+      "en": "Get the URL and call it.",
+      "te": "URL తీసుకుని call చేయండి."
+     },
+     "cmd": "URL=$(gcloud run services describe hello --region=us-central1 --format='value(status.url)')\necho $URL\ncurl -s $URL | head -20"
+    },
+    {
+     "text": {
+      "en": "Deploy a second revision with a changed setting (an environment variable and a memory limit) but send it no traffic yet.",
+      "te": "మార్చిన setting (environment variable, memory limit) తో రెండో revision deploy చేయండి, కానీ ఇంకా దానికి traffic పంపకండి."
+     },
+     "cmd": "gcloud run deploy hello --image=us-docker.pkg.dev/cloudrun/container/hello --region=us-central1 --update-env-vars=RELEASE=v2 --memory=256Mi --no-traffic\ngcloud run revisions list --service=hello --region=us-central1"
+    },
+    {
+     "text": {
+      "en": "Split traffic 50/50 between the two revisions (copy the revision names from the list), then check the split.",
+      "te": "రెండు revisions మధ్య traffic 50/50 split చేయండి (list నుంచి revision names copy చేయండి), తర్వాత split check చేయండి."
+     },
+     "cmd": "OLD=$(gcloud run revisions list --service=hello --region=us-central1 --sort-by=metadata.creationTimestamp --format='value(metadata.name)' | head -1)\nNEW=$(gcloud run revisions list --service=hello --region=us-central1 --sort-by=~metadata.creationTimestamp --format='value(metadata.name)' | head -1)\ngcloud run services update-traffic hello --region=us-central1 --to-revisions=$OLD=50,$NEW=50\ngcloud run services describe hello --region=us-central1 --format='yaml(status.traffic)'"
+    },
+    {
+     "text": {
+      "en": "Read recent request logs for the service.",
+      "te": "Service recent request logs చదవండి."
+     },
+     "cmd": "gcloud logging read 'resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"hello\"' --limit=5 --format='value(timestamp,httpRequest.status)'"
+    },
+    {
+     "text": {
+      "en": "Roll forward to 100% on the latest revision, then clean up.",
+      "te": "Latest revision కి 100% roll forward చేసి, తర్వాత clean up చేయండి."
+     },
+     "cmd": "gcloud run services update-traffic hello --region=us-central1 --to-latest\ngcloud run services delete hello --region=us-central1 --quiet\ngcloud run services list"
+    }
+   ],
+   "check": {
+    "en": "`curl` returned the sample page's HTML, `revisions list` showed two revisions, the traffic section showed 50 and 50 percent, and after clean-up `gcloud run services list` is empty.",
+    "te": "`curl` sample page HTML ఇవ్వాలి, `revisions list` రెండు revisions చూపించాలి, traffic section లో 50, 50 percent కనిపించాలి, clean-up తర్వాత `gcloud run services list` empty గా ఉండాలి."
+   }
+  },
+  {
+   "id": "gcp-lab5",
+   "level": "advanced",
+   "minutes": 45,
+   "title": {
+    "en": "Mini CI/CD: Cloud Build → Artifact Registry → Cloud Run with its own service account",
+    "te": "Mini CI/CD: Cloud Build → Artifact Registry → Cloud Run, సొంత service account తో"
+   },
+   "goal": {
+    "en": "Build your own container image with Cloud Build, store it in Artifact Registry, deploy it to Cloud Run running as a least-privilege service account, release v2 as a tagged revision (blue/green), switch traffic, and clean up every piece.",
+    "te": "Cloud Build తో మీ సొంత container image build చేసి, Artifact Registry లో store చేసి, least-privilege service account గా run అయ్యే Cloud Run కి deploy చేసి, v2 ని tagged revision గా (blue/green) release చేసి, traffic switch చేసి, ప్రతి piece clean up చేయడం."
+   },
+   "where": {
+    "en": "Cloud Shell in your lab project. Cloud Build minutes, a tiny image in Artifact Registry and Cloud Run requests stay within the free tier; the source upload bucket costs a fraction of a cent. Delete everything at the end.",
+    "te": "మీ lab project లో Cloud Shell. Cloud Build minutes, Artifact Registry లో చిన్న image, Cloud Run requests free tier లోనే ఉంటాయి; source upload bucket cent లో చిన్న భాగం. చివర్లో అన్నీ delete చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Enable the APIs and create a Docker repository.",
+      "te": "APIs enable చేసి, Docker repository create చేయండి."
+     },
+     "cmd": "PROJECT_ID=$(gcloud config get-value project)\nREGION=us-central1\ngcloud services enable cloudbuild.googleapis.com artifactregistry.googleapis.com run.googleapis.com\ngcloud artifacts repositories create dari-repo --repository-format=docker --location=$REGION\nIMAGE=$REGION-docker.pkg.dev/$PROJECT_ID/dari-repo/web"
+    },
+    {
+     "text": {
+      "en": "Write a tiny app: an nginx image serving one page.",
+      "te": "చిన్న app రాయండి: ఒక page serve చేసే nginx image."
+     },
+     "cmd": "mkdir -p ~/dari-web && cd ~/dari-web\necho '<h1>DevOps Dari v1 (blue)</h1>' > index.html\ncat > Dockerfile << 'EOF'\nFROM nginx:alpine\nCOPY index.html /usr/share/nginx/html/index.html\nEOF"
+    },
+    {
+     "text": {
+      "en": "Build in the cloud and push to Artifact Registry in one command. If the build fails with a permission error, read the service account named in the error and grant it `roles/artifactregistry.writer` and `roles/logging.logWriter` on the project.",
+      "te": "ఒకే command తో cloud లో build చేసి Artifact Registry కి push చేయండి. Build permission error తో fail అయితే, error లో ఉన్న service account చదివి, దానికి project మీద `roles/artifactregistry.writer`, `roles/logging.logWriter` grant చేయండి."
+     },
+     "cmd": "gcloud builds submit --tag=$IMAGE:v1 .\ngcloud artifacts docker images list $REGION-docker.pkg.dev/$PROJECT_ID/dari-repo"
+    },
+    {
+     "text": {
+      "en": "Create a dedicated runtime service account. It needs no roles, because this app calls no Google APIs — that is least privilege.",
+      "te": "Dedicated runtime service account create చేయండి. దీనికి ఏ roles అవసరం లేదు, ఎందుకంటే ఈ app ఏ Google APIs ని call చేయదు — అదే least privilege."
+     },
+     "cmd": "gcloud iam service-accounts create dari-run-sa --display-name=\"Dari Cloud Run runtime\"\nSA=dari-run-sa@$PROJECT_ID.iam.gserviceaccount.com"
+    },
+    {
+     "text": {
+      "en": "Deploy v1 running as that service account. nginx listens on port 80, so tell Cloud Run with `--port`.",
+      "te": "ఆ service account గా run అయ్యేలా v1 deploy చేయండి. nginx port 80 మీద listen చేస్తుంది, కాబట్టి `--port` తో Cloud Run కి చెప్పండి."
+     },
+     "cmd": "gcloud run deploy dari-web --image=$IMAGE:v1 --region=$REGION --service-account=$SA --port=80 --allow-unauthenticated\nURL=$(gcloud run services describe dari-web --region=$REGION --format='value(status.url)')\ncurl -s $URL"
+    },
+    {
+     "text": {
+      "en": "Build v2 and deploy it **without traffic** under the tag `green`. Cloud Run gives the tag its own URL so you can test it before users see it.",
+      "te": "v2 build చేసి, `green` tag తో **traffic లేకుండా** deploy చేయండి. Cloud Run tag కి సొంత URL ఇస్తుంది, users చూసే ముందే test చేయొచ్చు."
+     },
+     "cmd": "echo '<h1>DevOps Dari v2 (green)</h1>' > index.html\ngcloud builds submit --tag=$IMAGE:v2 .\ngcloud run deploy dari-web --image=$IMAGE:v2 --region=$REGION --service-account=$SA --port=80 --no-traffic --tag=green\ngcloud run services describe dari-web --region=$REGION --format='yaml(status.traffic)'\ncurl -s $URL"
+    },
+    {
+     "text": {
+      "en": "Test the green URL shown in the traffic section (it looks like `https://green---dari-web-...run.app`). When it is good, move all traffic to the latest revision. Rolling back would be the same command pointing to the old revision.",
+      "te": "Traffic section లో కనిపించే green URL test చేయండి (`https://green---dari-web-...run.app` లాగా ఉంటుంది). బాగుంటే, అన్ని traffic latest revision కి move చేయండి. Rollback అంటే పాత revision ని point చేసే అదే command."
+     },
+     "cmd": "gcloud run services update-traffic dari-web --region=$REGION --to-latest\ncurl -s $URL"
+    },
+    {
+     "text": {
+      "en": "Clean-up every piece: the service, the repository (with its images), the service account, and the bucket Cloud Build used for source uploads.",
+      "te": "ప్రతి piece clean-up చేయండి: service, repository (images తో), service account, Cloud Build source uploads కోసం వాడిన bucket."
+     },
+     "cmd": "gcloud run services delete dari-web --region=$REGION --quiet\ngcloud artifacts repositories delete dari-repo --location=$REGION --quiet\ngcloud iam service-accounts delete $SA --quiet\ngcloud storage rm --recursive gs://${PROJECT_ID}_cloudbuild\ngcloud run services list; gcloud artifacts repositories list"
+    }
+   ],
+   "check": {
+    "en": "The service URL first returned \"v1 (blue)\"; after the tagged deploy it still returned v1 while the green URL returned v2; after `--to-latest` the main URL returned \"v2 (green)\". After clean-up, both list commands are empty. You can now explain blue/green and least-privilege runtime identities with your own example.",
+    "te": "Service URL మొదట \"v1 (blue)\" ఇవ్వాలి; tagged deploy తర్వాత కూడా v1 ఇవ్వాలి, green URL v2 ఇవ్వాలి; `--to-latest` తర్వాత main URL \"v2 (green)\" ఇవ్వాలి. Clean-up తర్వాత రెండు list commands empty. ఇప్పుడు blue/green, least-privilege runtime identities ని మీ సొంత example తో explain చేయగలరు."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "gcp-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "In Google Cloud, every resource (VM, bucket, database) belongs to exactly one…",
+    "te": "Google Cloud లో ప్రతి resource (VM, bucket, database) సరిగ్గా ఒక దేనికి చెందుతుంది?"
+   },
+   "options": [
+    {
+     "en": "Zone",
+     "te": "Zone"
+    },
+    {
+     "en": "Folder",
+     "te": "Folder"
+    },
+    {
+     "en": "Project",
+     "te": "Project"
+    },
+    {
+     "en": "Billing account",
+     "te": "Billing account"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Projects are the basic container for resources, APIs, IAM and billing. Folders and the organization group projects; zones are locations.",
+    "te": "Resources, APIs, IAM, billing కి basic container project. Folders, organization projects ని group చేస్తాయి; zones locations."
+   }
+  },
+  {
+   "id": "gcp-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does a Cloud Billing budget do when spending reaches 100%?",
+    "te": "ఖర్చు 100% చేరుకున్నప్పుడు Cloud Billing budget ఏం చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "It sends alerts, but it does not stop resources or spending",
+     "te": "Alerts పంపుతుంది, కానీ resources ని లేదా ఖర్చుని ఆపదు"
+    },
+    {
+     "en": "It shuts down every VM automatically",
+     "te": "ప్రతి VM ని automatic గా shut down చేస్తుంది"
+    },
+    {
+     "en": "It deletes the project",
+     "te": "Project ని delete చేస్తుంది"
+    },
+    {
+     "en": "It blocks all new API calls",
+     "te": "కొత్త API calls అన్నీ block చేస్తుంది"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Budgets only notify (email, Pub/Sub). To cap spend automatically you must build an action yourself, for example a function that disables billing when a Pub/Sub budget message arrives.",
+    "te": "Budgets notify మాత్రమే చేస్తాయి (email, Pub/Sub). Spend ని automatic గా cap చేయాలంటే action మీరే build చేయాలి, ఉదా: Pub/Sub budget message వచ్చినప్పుడు billing disable చేసే function."
+   }
+  },
+  {
+   "id": "gcp-q3",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the gcloud command that sets the active project to `my-project`.",
+    "te": "Active project ని `my-project` గా set చేసే gcloud command type చేయండి."
+   },
+   "accept": [
+    "gcloud config set project my-project",
+    "gcloud config set core/project my-project"
+   ],
+   "explain": {
+    "en": "`gcloud config set project PROJECT_ID` stores the default project in the active configuration, so you don't need `--project` on every command.",
+    "te": "`gcloud config set project PROJECT_ID` default project ని active configuration లో store చేస్తుంది, అప్పుడు ప్రతి command కి `--project` అవసరం లేదు."
+   }
+  },
+  {
+   "id": "gcp-q4",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Where is the always-free e2-micro VM free?",
+    "te": "Always-free e2-micro VM ఎక్కడ free?"
+   },
+   "options": [
+    {
+     "en": "In every region worldwide",
+     "te": "ప్రపంచంలో ప్రతి region లో"
+    },
+    {
+     "en": "Only in asia-south1 (Mumbai)",
+     "te": "asia-south1 (Mumbai) లో మాత్రమే"
+    },
+    {
+     "en": "Only in Europe",
+     "te": "Europe లో మాత్రమే"
+    },
+    {
+     "en": "Only in us-west1, us-central1 and us-east1",
+     "te": "us-west1, us-central1, us-east1 లో మాత్రమే"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "The Free Tier e2-micro (with 30 GB of standard persistent disk) is limited to these three US regions. Elsewhere you pay normal prices.",
+    "te": "Free Tier e2-micro (30 GB standard persistent disk తో) ఈ మూడు US regions కి మాత్రమే. వేరే చోట normal prices."
+   }
+  },
+  {
+   "id": "gcp-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which IAM roles should you avoid in real projects because they are very broad?",
+    "te": "చాలా broad కాబట్టి నిజమైన projects లో ఏ IAM roles avoid చేయాలి?"
+   },
+   "options": [
+    {
+     "en": "Predefined roles such as roles/storage.objectViewer",
+     "te": "roles/storage.objectViewer లాంటి predefined roles"
+    },
+    {
+     "en": "Basic roles: Owner, Editor and Viewer",
+     "te": "Basic roles: Owner, Editor, Viewer"
+    },
+    {
+     "en": "Custom roles with a few permissions",
+     "te": "కొన్ని permissions తో custom roles"
+    },
+    {
+     "en": "Roles granted to groups",
+     "te": "Groups కి ఇచ్చిన roles"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Basic roles cover almost every service. Least privilege means predefined (or custom) roles for the specific job, granted to groups.",
+    "te": "Basic roles దాదాపు ప్రతి service ని cover చేస్తాయి. Least privilege అంటే ఆ పనికి సరిపోయే predefined (లేదా custom) roles, groups కి ఇవ్వడం."
+   }
+  },
+  {
+   "id": "gcp-q6",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the gcloud command that lists the Compute Engine VM instances in the current project.",
+    "te": "Current project లో Compute Engine VM instances ని list చేసే gcloud command type చేయండి."
+   },
+   "accept": [
+    "gcloud compute instances list"
+   ],
+   "explain": {
+    "en": "`gcloud compute instances list` shows name, zone, machine type, IPs and status. Add `--filter` or `--format` to narrow the output.",
+    "te": "`gcloud compute instances list` name, zone, machine type, IPs, status చూపిస్తుంది. Output తగ్గించడానికి `--filter` లేదా `--format` add చేయండి."
+   }
+  },
+  {
+   "id": "gcp-q7",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Why is Cloud Shell a good place for beginners to practise?",
+    "te": "Beginners practise చేయడానికి Cloud Shell ఎందుకు మంచి place?"
+   },
+   "options": [
+    {
+     "en": "It gives unlimited free VMs",
+     "te": "Unlimited free VMs ఇస్తుంది"
+    },
+    {
+     "en": "It runs only on your own laptop",
+     "te": "మీ laptop లో మాత్రమే run అవుతుంది"
+    },
+    {
+     "en": "It is a free browser terminal with gcloud, kubectl and terraform already installed",
+     "te": "gcloud, kubectl, terraform ముందే install అయి ఉన్న free browser terminal"
+    },
+    {
+     "en": "It automatically deletes your projects",
+     "te": "మీ projects ని automatic గా delete చేస్తుంది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Cloud Shell is free (with weekly usage limits) and comes authenticated with tools pre-installed and 5 GB of persistent home storage.",
+    "te": "Cloud Shell free (వారపు usage limits తో), ముందే authenticate అయి, tools install అయి, 5 GB persistent home storage తో వస్తుంది."
+   }
+  },
+  {
+   "id": "gcp-q8",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "How is a GCP VPC different from an AWS VPC?",
+    "te": "GCP VPC, AWS VPC కంటే ఎలా వేరు?"
+   },
+   "options": [
+    {
+     "en": "GCP VPCs are zonal and subnets are global",
+     "te": "GCP VPCs zonal, subnets global"
+    },
+    {
+     "en": "GCP VPCs are global and subnets are regional",
+     "te": "GCP VPCs global, subnets regional"
+    },
+    {
+     "en": "GCP has no subnets",
+     "te": "GCP లో subnets ఉండవు"
+    },
+    {
+     "en": "GCP VPCs cannot have firewall rules",
+     "te": "GCP VPCs కి firewall rules ఉండవు"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "One GCP VPC spans all regions; each subnet lives in one region and covers all its zones. In AWS, a VPC is regional and each subnet is in one AZ.",
+    "te": "ఒక GCP VPC అన్ని regions ని cover చేస్తుంది; ప్రతి subnet ఒక region లో ఉండి దాని అన్ని zones ని cover చేస్తుంది. AWS లో VPC regional, ప్రతి subnet ఒక AZ లో."
+   }
+  },
+  {
+   "id": "gcp-q9",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "VMs without external IP addresses need to download packages from the internet. What do you add?",
+    "te": "External IP addresses లేని VMs internet నుంచి packages download చేయాలి. ఏం add చేస్తారు?"
+   },
+   "options": [
+    {
+     "en": "A firewall rule allowing all ingress",
+     "te": "అన్ని ingress allow చేసే firewall rule"
+    },
+    {
+     "en": "VPC Network Peering",
+     "te": "VPC Network Peering"
+    },
+    {
+     "en": "An internal load balancer",
+     "te": "Internal load balancer"
+    },
+    {
+     "en": "Cloud NAT on a Cloud Router for that region",
+     "te": "ఆ region కి Cloud Router మీద Cloud NAT"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Cloud NAT gives outbound-only internet access to private VMs. Private Google Access is the separate setting for reaching Google APIs privately.",
+    "te": "Cloud NAT private VMs కి outbound-only internet access ఇస్తుంది. Google APIs ని private గా reach అవ్వడానికి Private Google Access వేరే setting."
+   }
+  },
+  {
+   "id": "gcp-q10",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that copies the local file `app.log` to the bucket `my-logs` using the modern Cloud Storage CLI.",
+    "te": "Modern Cloud Storage CLI వాడి local file `app.log` ని `my-logs` bucket కి copy చేసే command type చేయండి."
+   },
+   "accept": [
+    "gcloud storage cp app.log gs://my-logs/",
+    "gcloud storage cp app.log gs://my-logs",
+    "gcloud storage cp app.log gs://my-logs/app.log",
+    "gcloud storage cp ./app.log gs://my-logs/"
+   ],
+   "explain": {
+    "en": "`gcloud storage cp SOURCE gs://BUCKET/` uploads files. Older material uses `gsutil cp`, which works the same way.",
+    "te": "`gcloud storage cp SOURCE gs://BUCKET/` files upload చేస్తుంది. పాత material `gsutil cp` వాడుతుంది, అదే విధంగా పని చేస్తుంది."
+   }
+  },
+  {
+   "id": "gcp-q11",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "GKE Autopilot vs Standard: which statement is true?",
+    "te": "GKE Autopilot vs Standard: ఏ statement నిజం?"
+   },
+   "options": [
+    {
+     "en": "In Autopilot Google manages the nodes and you pay for the resources your pods request",
+     "te": "Autopilot లో nodes ని Google manage చేస్తుంది, మీ pods request చేసిన resources కి pay చేస్తారు"
+    },
+    {
+     "en": "Autopilot needs you to choose machine types for every node pool",
+     "te": "Autopilot లో ప్రతి node pool కి machine types మీరే ఎంచుకోవాలి"
+    },
+    {
+     "en": "Standard mode has no nodes at all",
+     "te": "Standard mode లో nodes అసలు ఉండవు"
+    },
+    {
+     "en": "Autopilot cannot run Deployments",
+     "te": "Autopilot Deployments run చేయలేదు"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Autopilot removes node management and bills per pod resource requests. Standard gives you control of node pools and bills per node.",
+    "te": "Autopilot node management ని తీసేసి, pod resource requests వారీగా bill చేస్తుంది. Standard node pools control మీకు ఇచ్చి, node వారీగా bill చేస్తుంది."
+   }
+  },
+  {
+   "id": "gcp-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What is the new name of Google Cloud Functions?",
+    "te": "Google Cloud Functions కొత్త పేరు ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "App Engine functions",
+     "te": "App Engine functions"
+    },
+    {
+     "en": "Firebase Run",
+     "te": "Firebase Run"
+    },
+    {
+     "en": "Cloud Run functions",
+     "te": "Cloud Run functions"
+    },
+    {
+     "en": "Cloud Lambda",
+     "te": "Cloud Lambda"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "In 2024 Google brought Cloud Functions into Cloud Run and renamed it Cloud Run functions. Older docs and interviewers may still say \"Cloud Functions\".",
+    "te": "2024 లో Google Cloud Functions ని Cloud Run లోకి తెచ్చి, Cloud Run functions అని పేరు మార్చింది. పాత docs, interviewers ఇంకా \"Cloud Functions\" అనొచ్చు."
+   }
+  },
+  {
+   "id": "gcp-q13",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the gcloud command that enables the Cloud Run API (`run.googleapis.com`) in the current project.",
+    "te": "Current project లో Cloud Run API (`run.googleapis.com`) enable చేసే gcloud command type చేయండి."
+   },
+   "accept": [
+    "gcloud services enable run.googleapis.com"
+   ],
+   "explain": {
+    "en": "APIs are enabled per project with `gcloud services enable SERVICE`. You can list several services in one command.",
+    "te": "APIs ని ప్రతి project కి `gcloud services enable SERVICE` తో enable చేస్తారు. ఒకే command లో చాలా services ఇవ్వొచ్చు."
+   }
+  },
+  {
+   "id": "gcp-q14",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "In Pub/Sub, why must subscribers be idempotent?",
+    "te": "Pub/Sub లో subscribers ఎందుకు idempotent గా ఉండాలి?"
+   },
+   "options": [
+    {
+     "en": "Because Pub/Sub deletes messages before delivery",
+     "te": "Pub/Sub delivery ముందే messages delete చేస్తుంది కాబట్టి"
+    },
+    {
+     "en": "Because a message can be delivered more than once if it is not acknowledged in time",
+     "te": "Time లోపు acknowledge కాకపోతే ఒక message ఒకటి కంటే ఎక్కువ సార్లు deliver అవ్వొచ్చు కాబట్టి"
+    },
+    {
+     "en": "Because topics allow only one subscriber",
+     "te": "Topics ఒకే subscriber ని allow చేస్తాయి కాబట్టి"
+    },
+    {
+     "en": "Because messages are always delivered in strict order",
+     "te": "Messages ఎప్పుడూ strict order లో deliver అవుతాయి కాబట్టి"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Pub/Sub guarantees at-least-once delivery by default. Processing the same message twice must not cause damage (for example, charging a customer twice).",
+    "te": "Pub/Sub default గా at-least-once delivery guarantee చేస్తుంది. ఒకే message రెండు సార్లు process అయినా నష్టం జరగకూడదు (ఉదా: customer కి రెండు సార్లు charge)."
+   }
+  },
+  {
+   "id": "gcp-q15",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A GitHub Actions workflow must deploy to GCP. What is the recommended authentication?",
+    "te": "ఒక GitHub Actions workflow GCP కి deploy చేయాలి. Recommended authentication ఏది?"
+   },
+   "options": [
+    {
+     "en": "Download a service account JSON key and store it as a repository secret",
+     "te": "Service account JSON key download చేసి repository secret గా పెట్టడం"
+    },
+    {
+     "en": "Use your personal Google password in the workflow",
+     "te": "Workflow లో మీ personal Google password వాడటం"
+    },
+    {
+     "en": "Grant the Owner role to allUsers",
+     "te": "allUsers కి Owner role ఇవ్వడం"
+    },
+    {
+     "en": "Workload Identity Federation with a pool/provider restricted to the repository, impersonating a deploy service account",
+     "te": "Repository కి restrict చేసిన pool/provider తో Workload Identity Federation, deploy service account ని impersonate చేస్తూ"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Workload Identity Federation exchanges GitHub's OIDC token for short-lived Google credentials, so no long-lived key exists. Org policies can even block key creation.",
+    "te": "Workload Identity Federation GitHub OIDC token ని short-lived Google credentials తో మారుస్తుంది, కాబట్టి long-lived key అసలు ఉండదు. Org policies key creation ని block కూడా చేయొచ్చు."
+   }
+  },
+  {
+   "id": "gcp-q16",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Your external Application Load Balancer shows all backends unhealthy, but the app works when you curl the VM directly. What is the most likely cause?",
+    "te": "మీ external Application Load Balancer అన్ని backends unhealthy చూపిస్తోంది, కానీ VM ని నేరుగా curl చేస్తే app పని చేస్తోంది. ఎక్కువ అవకాశం ఉన్న కారణం?"
+   },
+   "options": [
+    {
+     "en": "No firewall rule allows Google's health-check ranges (35.191.0.0/16 and 130.211.0.0/22) to the backend port",
+     "te": "Backend port కి Google health-check ranges (35.191.0.0/16, 130.211.0.0/22) ని allow చేసే firewall rule లేదు"
+    },
+    {
+     "en": "The bucket is not public",
+     "te": "Bucket public కాదు"
+    },
+    {
+     "en": "Cloud NAT is missing",
+     "te": "Cloud NAT లేదు"
+    },
+    {
+     "en": "The project has no folder",
+     "te": "Project కి folder లేదు"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Health checks come from Google's specific IP ranges. Without an ingress rule for them, every backend looks unhealthy even though the app is fine.",
+    "te": "Health checks Google specific IP ranges నుంచి వస్తాయి. వాటికి ingress rule లేకపోతే, app బాగున్నా ప్రతి backend unhealthy గా కనిపిస్తుంది."
+   }
+  },
+  {
+   "id": "gcp-q17",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Which service sets guardrails such as \"resources may only be created in Indian regions\" or \"service account keys cannot be created\" across a whole organization?",
+    "te": "మొత్తం organization అంతా \"resources India regions లో మాత్రమే create చేయాలి\" లేదా \"service account keys create చేయకూడదు\" లాంటి guardrails ఏ service పెడుతుంది?"
+   },
+   "options": [
+    {
+     "en": "Cloud Monitoring",
+     "te": "Cloud Monitoring"
+    },
+    {
+     "en": "Cloud Build",
+     "te": "Cloud Build"
+    },
+    {
+     "en": "Organization Policy Service",
+     "te": "Organization Policy Service"
+    },
+    {
+     "en": "Cloud DNS",
+     "te": "Cloud DNS"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Organization policies (constraints) restrict how resources can be configured across folders and projects. IAM controls who; org policies control what configurations are allowed.",
+    "te": "Organization policies (constraints) folders, projects అంతా resources ఎలా configure చేయొచ్చో restrict చేస్తాయి. IAM ఎవరు అనేది control చేస్తుంది; org policies ఏ configurations allow అనేది control చేస్తాయి."
+   }
+  },
+  {
+   "id": "gcp-q18",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the gcloud command that fetches credentials for the GKE cluster `prod-gke` in region `asia-south1` so kubectl can use it.",
+    "te": "kubectl వాడగలిగేలా `asia-south1` region లో `prod-gke` GKE cluster కి credentials తీసుకునే gcloud command type చేయండి."
+   },
+   "accept": [
+    "gcloud container clusters get-credentials prod-gke --region=asia-south1",
+    "gcloud container clusters get-credentials prod-gke --region asia-south1",
+    "gcloud container clusters get-credentials --region=asia-south1 prod-gke"
+   ],
+   "explain": {
+    "en": "`get-credentials` writes a kubeconfig entry for the cluster. Use `--zone` for zonal clusters and `--region` for regional or Autopilot clusters.",
+    "te": "`get-credentials` cluster కి kubeconfig entry రాస్తుంది. Zonal clusters కి `--zone`, regional లేదా Autopilot clusters కి `--region` వాడండి."
+   }
+  },
+  {
+   "id": "gcp-q19",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Which Cloud Audit Logs type is always on and records who changed configuration (for example, deleted a firewall rule)?",
+    "te": "ఏ Cloud Audit Logs type ఎప్పుడూ on లో ఉండి, ఎవరు configuration మార్చారో (ఉదా: firewall rule delete చేశారు) record చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Data Access audit logs",
+     "te": "Data Access audit logs"
+    },
+    {
+     "en": "Admin Activity audit logs",
+     "te": "Admin Activity audit logs"
+    },
+    {
+     "en": "VPC Flow Logs",
+     "te": "VPC Flow Logs"
+    },
+    {
+     "en": "Billing export",
+     "te": "Billing export"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Admin Activity logs are always enabled and free; they capture configuration changes. Data Access logs (reads of data) are mostly off by default and can be large.",
+    "te": "Admin Activity logs ఎప్పుడూ enable అయి ఉంటాయి, free; configuration changes capture చేస్తాయి. Data Access logs (data reads) ఎక్కువగా default గా off, పెద్దవిగా ఉండొచ్చు."
+   }
+  },
+  {
+   "id": "gcp-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Your SLO is 99.9% of requests succeeding over 28 days. What is the error budget?",
+    "te": "మీ SLO 28 రోజుల్లో 99.9% requests succeed అవ్వడం. Error budget ఎంత?"
+   },
+   "options": [
+    {
+     "en": "99.9% of requests may fail",
+     "te": "99.9% requests fail అవ్వొచ్చు"
+    },
+    {
+     "en": "0.01% of requests may fail",
+     "te": "0.01% requests fail అవ్వొచ్చు"
+    },
+    {
+     "en": "There is no budget at 99.9%",
+     "te": "99.9% దగ్గర budget ఉండదు"
+    },
+    {
+     "en": "0.1% of requests may fail in that window",
+     "te": "ఆ window లో 0.1% requests fail అవ్వొచ్చు"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Error budget = 100% − SLO = 0.1%. Alerting on how fast this budget burns is the SRE way to page only for real user impact.",
+    "te": "Error budget = 100% − SLO = 0.1%. ఈ budget ఎంత fast గా ఖర్చవుతోందో దాని మీద alert పెట్టడం, నిజమైన user impact కి మాత్రమే page చేసే SRE పద్ధతి."
+   }
+  },
+  {
+   "id": "gcp-q21",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the gcloud command that sends 100% of traffic for the Cloud Run service `api` in `us-central1` to the latest revision.",
+    "te": "`us-central1` లో `api` Cloud Run service traffic 100% ని latest revision కి పంపే gcloud command type చేయండి."
+   },
+   "accept": [
+    "gcloud run services update-traffic api --region=us-central1 --to-latest",
+    "gcloud run services update-traffic api --region us-central1 --to-latest",
+    "gcloud run services update-traffic api --to-latest --region=us-central1",
+    "gcloud run services update-traffic api --to-latest --region us-central1"
+   ],
+   "explain": {
+    "en": "`update-traffic` controls traffic splits. `--to-revisions=REV=PERCENT,...` sets an exact split; `--to-latest` sends everything to the newest revision.",
+    "te": "`update-traffic` traffic splits ని control చేస్తుంది. `--to-revisions=REV=PERCENT,...` exact split set చేస్తుంది; `--to-latest` అంతా కొత్త revision కి పంపుతుంది."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "gcp-i1",
+   "level": "beginner",
+   "q": {
+    "en": "Explain the Google Cloud resource hierarchy.",
+    "te": "Google Cloud resource hierarchy explain చేయండి."
+   },
+   "a": {
+    "en": "At the top is the **Organization**, linked to a company domain through Cloud Identity or Google Workspace. Under it are optional **Folders** (for departments or environments), then **Projects**, and inside projects the actual **resources** such as VMs and buckets.\n\nThe project is the key unit: every resource belongs to one project, and billing, enabled APIs, quotas and IAM are managed per project. Each project has a name, a unique project ID and a project number.\n\nIAM policies are **inherited downward**: a role granted on a folder applies to all projects inside it. Organization policies also flow down. This lets a central team set guardrails once at the top while app teams work in their own projects. A personal account without an organization simply has projects at the top level.",
+    "te": "పైన **Organization** ఉంటుంది, Cloud Identity లేదా Google Workspace ద్వారా company domain కి link అయి ఉంటుంది. దాని కింద optional **Folders** (departments లేదా environments కోసం), తర్వాత **Projects**, projects లోపల VMs, buckets లాంటి అసలైన **resources**.\n\nKey unit project: ప్రతి resource ఒక project కి చెందుతుంది, billing, enable చేసిన APIs, quotas, IAM ప్రతి project కి manage అవుతాయి. ప్రతి project కి name, unique project ID, project number ఉంటాయి.\n\nIAM policies **కిందకి inherit** అవుతాయి: ఒక folder మీద ఇచ్చిన role దాని లోపల అన్ని projects కి apply అవుతుంది. Organization policies కూడా కిందకి వెళ్తాయి. దీని వల్ల central team ఒకసారి పైన guardrails పెడితే, app teams వాళ్ళ సొంత projects లో పని చేసుకోవచ్చు. Organization లేని personal account లో projects నేరుగా top level లో ఉంటాయి."
+   }
+  },
+  {
+   "id": "gcp-i2",
+   "level": "beginner",
+   "q": {
+    "en": "What free options does Google Cloud offer for learning, and how do you avoid unexpected charges?",
+    "te": "నేర్చుకోవడానికి Google Cloud ఏ free options ఇస్తుంది? Unexpected charges ఎలా avoid చేస్తారు?"
+   },
+   "a": {
+    "en": "New customers get a **Free Trial** with USD 300 of credit for 90 days; it does not auto-upgrade to paid. There is also an always-free **Free Tier** with monthly limits, such as one e2-micro VM in three US regions, 5 GB of regional Cloud Storage in US regions, Cloud Run and Cloud Run functions requests, and free **Cloud Shell**.\n\nTo avoid charges:\n- Create **budgets with alerts**, remembering they only alert, they do not stop spend.\n- Use a **separate project per lab** and delete it afterwards.\n- Watch for things that bill by the hour: external IPs, Cloud NAT, load balancers, Cloud SQL, GKE nodes, and balanced disks instead of standard ones.\n- Prefer serverless (Cloud Run scales to zero).\n- Check **Billing reports** by project and SKU each week.",
+    "te": "కొత్త customers కి 90 రోజులకి USD 300 credit తో **Free Trial** వస్తుంది; అది automatic గా paid కి upgrade అవ్వదు. Monthly limits తో always-free **Free Tier** కూడా ఉంది, ఉదా: మూడు US regions లో ఒక e2-micro VM, US regions లో 5 GB regional Cloud Storage, Cloud Run, Cloud Run functions requests, free **Cloud Shell**.\n\nCharges avoid చేయడానికి:\n- **Alerts తో budgets** create చేయాలి, అవి alert మాత్రమే చేస్తాయి, ఖర్చు ఆపవు అని గుర్తుంచుకోవాలి.\n- **ప్రతి lab కి వేరే project** వాడి, తర్వాత delete చేయాలి.\n- గంటకి bill పడేవి గమనించాలి: external IPs, Cloud NAT, load balancers, Cloud SQL, GKE nodes, standard బదులు balanced disks.\n- Serverless కి ప్రాధాన్యత (Cloud Run zero కి scale అవుతుంది).\n- ప్రతి వారం project, SKU వారీగా **Billing reports** check చేయాలి."
+   }
+  },
+  {
+   "id": "gcp-i3",
+   "level": "beginner",
+   "q": {
+    "en": "What is a service account, and what are the best practices for using one?",
+    "te": "Service account అంటే ఏంటి? దాన్ని వాడటానికి best practices ఏంటి?"
+   },
+   "a": {
+    "en": "A service account is a non-human identity used by applications, VMs, Cloud Run services, pipelines and so on to call Google Cloud APIs. It is also a resource, so you control who may **use** or **impersonate** it.\n\nBest practices:\n- **One service account per application/workload**, with only the predefined roles it needs (least privilege).\n- Do not rely on the **default compute service account**, which may have broad Editor access in older or personal projects.\n- **Avoid downloadable keys.** Attach the service account to the resource, use **Workload Identity** for GKE pods and **Workload Identity Federation** for GitHub Actions or other clouds. Organizations often block key creation with an org policy.\n- Grant `roles/iam.serviceAccountUser` and `roles/iam.serviceAccountTokenCreator` carefully, because they let people act as the account.\n- Review unused permissions with IAM recommender and audit logs.",
+    "te": "Service account అంటే applications, VMs, Cloud Run services, pipelines మొదలైనవి Google Cloud APIs ని call చేయడానికి వాడే మనిషి కాని identity. ఇది resource కూడా, కాబట్టి దాన్ని ఎవరు **use** లేదా **impersonate** చేయొచ్చో మీరు control చేస్తారు.\n\nBest practices:\n- **ప్రతి application/workload కి ఒక service account**, దానికి కావాల్సిన predefined roles మాత్రమే (least privilege).\n- **Default compute service account** మీద ఆధారపడకూడదు, పాత లేదా personal projects లో దానికి broad Editor access ఉండొచ్చు.\n- **Download చేసే keys avoid చేయాలి.** Service account ని resource కి attach చేయాలి, GKE pods కి **Workload Identity**, GitHub Actions లేదా వేరే clouds కి **Workload Identity Federation**. Organizations తరచూ org policy తో key creation block చేస్తాయి.\n- `roles/iam.serviceAccountUser`, `roles/iam.serviceAccountTokenCreator` జాగ్రత్తగా ఇవ్వాలి, ఎందుకంటే వాటితో ప్రజలు ఆ account లాగా act చేయొచ్చు.\n- IAM recommender, audit logs తో వాడని permissions review చేయాలి."
+   }
+  },
+  {
+   "id": "gcp-i4",
+   "level": "beginner",
+   "q": {
+    "en": "What are basic, predefined and custom roles in Google Cloud IAM?",
+    "te": "Google Cloud IAM లో basic, predefined, custom roles అంటే ఏంటి?"
+   },
+   "a": {
+    "en": "A role is a collection of permissions; you grant a role to a principal on a resource.\n- **Basic roles** (Owner, Editor, Viewer) existed before modern IAM. They apply across almost all services, so they are far too broad for production. Owner can even manage IAM and billing.\n- **Predefined roles** are maintained by Google per service and job, for example `roles/storage.objectViewer`, `roles/run.developer`, `roles/compute.networkAdmin`. Google updates them when new permissions appear. They are the default choice.\n- **Custom roles** are lists of permissions you define at the project or organization level when no predefined role is narrow enough. You must maintain them yourself as services change.\n\nGood practice: grant predefined roles to **groups**, at the **lowest level** that works (a bucket rather than the whole project), and review with the IAM recommender.",
+    "te": "Role అంటే permissions collection; ఒక resource మీద ఒక principal కి role grant చేస్తారు.\n- **Basic roles** (Owner, Editor, Viewer) modern IAM కంటే ముందు నుంచి ఉన్నాయి. దాదాపు అన్ని services కి apply అవుతాయి, కాబట్టి production కి చాలా broad. Owner IAM, billing ని కూడా manage చేయగలదు.\n- **Predefined roles** ని Google ప్రతి service కి, ప్రతి పనికి maintain చేస్తుంది, ఉదా: `roles/storage.objectViewer`, `roles/run.developer`, `roles/compute.networkAdmin`. కొత్త permissions వచ్చినప్పుడు Google వాటిని update చేస్తుంది. Default choice ఇవే.\n- **Custom roles** ఏ predefined role సరిపడా narrow గా లేకపోతే, project లేదా organization level లో మీరు define చేసే permissions lists. Services మారినప్పుడు వాటిని మీరే maintain చేయాలి.\n\nమంచి practice: predefined roles ని **groups** కి, పని చేసే **అతి తక్కువ level** లో (మొత్తం project కాకుండా ఒక bucket) ఇవ్వడం, IAM recommender తో review చేయడం."
+   }
+  },
+  {
+   "id": "gcp-i5",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between zonal, regional and global resources? Give examples.",
+    "te": "Zonal, regional, global resources మధ్య తేడా ఏంటి? Examples ఇవ్వండి."
+   },
+   "a": {
+    "en": "- **Zonal** resources live in one zone and fail with it: a Compute Engine VM, a zonal persistent disk, a zonal GKE cluster's control plane.\n- **Regional** resources are spread across the zones of one region: a subnet, a regional managed instance group, a Cloud Run service, a regional GKE cluster, a regional persistent disk, a Cloud SQL HA instance.\n- **Global** resources are not tied to a region: a VPC network, firewall rules, images, snapshots (stored multi-regionally by default), and the global external Application Load Balancer with its single anycast IP.\n\nThis matters for availability: to survive a zone failure, use regional services or spread zonal resources across zones; to serve users worldwide, use global load balancing with backends in several regions.",
+    "te": "- **Zonal** resources ఒక zone లో ఉంటాయి, ఆ zone తో పాటే fail అవుతాయి: Compute Engine VM, zonal persistent disk, zonal GKE cluster control plane.\n- **Regional** resources ఒక region లోని zones అంతా spread అవుతాయి: subnet, regional managed instance group, Cloud Run service, regional GKE cluster, regional persistent disk, Cloud SQL HA instance.\n- **Global** resources ఏ region కీ కట్టుబడి ఉండవు: VPC network, firewall rules, images, snapshots (default గా multi-regional గా store అవుతాయి), ఒకే anycast IP తో global external Application Load Balancer.\n\nAvailability కి ఇది ముఖ్యం: zone failure తట్టుకోవాలంటే regional services వాడాలి లేదా zonal resources ని zones మధ్య spread చేయాలి; ప్రపంచమంతా users కి serve చేయాలంటే చాలా regions లో backends తో global load balancing."
+   }
+  },
+  {
+   "id": "gcp-i6",
+   "level": "beginner",
+   "q": {
+    "en": "How would you host a simple containerised web app on Google Cloud as cheaply as possible?",
+    "te": "Simple containerised web app ని Google Cloud లో వీలైనంత చవకగా ఎలా host చేస్తారు?"
+   },
+   "a": {
+    "en": "I would use **Cloud Run**:\n1. Write a Dockerfile; the app listens on `$PORT`.\n2. Build with **Cloud Build** (`gcloud builds submit`) and store the image in **Artifact Registry**.\n3. `gcloud run deploy` with a dedicated service account, `--allow-unauthenticated` if it is public.\n4. Keep **min instances at 0** so it scales to zero when idle; with request-based billing you pay only while handling requests, and low traffic fits inside the free tier.\n5. Put secrets in **Secret Manager**, map a custom domain, and add Cloud Monitoring uptime checks and alerts.\n\nA VM would run 24×7 and need patching; GKE is more than a single small app needs. Cloud Run gives HTTPS, autoscaling, revisions and rollbacks with almost no operations work.",
+    "te": "నేను **Cloud Run** వాడతాను:\n1. Dockerfile రాయాలి; app `$PORT` మీద listen చేయాలి.\n2. **Cloud Build** (`gcloud builds submit`) తో build చేసి, image ని **Artifact Registry** లో store చేయాలి.\n3. Dedicated service account తో `gcloud run deploy`, public అయితే `--allow-unauthenticated`.\n4. **Min instances 0** ఉంచాలి, idle గా ఉన్నప్పుడు zero కి scale అవుతుంది; request-based billing లో requests handle చేసేటప్పుడే pay చేస్తారు, తక్కువ traffic free tier లోనే సరిపోతుంది.\n5. Secrets ని **Secret Manager** లో పెట్టి, custom domain map చేసి, Cloud Monitoring uptime checks, alerts add చేయాలి.\n\nVM 24×7 run అవుతుంది, patching కావాలి; ఒక చిన్న app కి GKE అవసరానికి మించినది. Cloud Run దాదాపు operations పని లేకుండానే HTTPS, autoscaling, revisions, rollbacks ఇస్తుంది."
+   }
+  },
+  {
+   "id": "gcp-i7",
+   "level": "beginner",
+   "q": {
+    "en": "You know AWS. Map the main AWS services to their Google Cloud equivalents.",
+    "te": "మీకు AWS తెలుసు. ముఖ్యమైన AWS services ని వాటి Google Cloud equivalents తో map చేయండి."
+   },
+   "a": {
+    "en": "- EC2 → Compute Engine; Auto Scaling group → managed instance group\n- S3 → Cloud Storage; EBS → Persistent Disk/Hyperdisk\n- VPC → VPC (but global, with regional subnets); security groups → VPC firewall rules\n- ELB → Cloud Load Balancing; CloudFront → Cloud CDN; Route 53 → Cloud DNS\n- IAM → IAM (roles granted to principals on resources; service accounts for apps)\n- RDS → Cloud SQL; Aurora → AlloyDB; DynamoDB → Firestore/Bigtable; Redshift → BigQuery\n- Lambda → Cloud Run functions; ECS/Fargate → Cloud Run; EKS → GKE; ECR → Artifact Registry\n- SQS/SNS → Pub/Sub\n- CloudWatch → Cloud Monitoring and Cloud Logging; CloudTrail → Cloud Audit Logs\n- CloudFormation → Terraform / Infrastructure Manager; CodeBuild → Cloud Build\n- Secrets Manager → Secret Manager; KMS → Cloud KMS\n- AWS account → Google Cloud project; Organizations/SCPs → Resource Manager/organization policies",
+    "te": "- EC2 → Compute Engine; Auto Scaling group → managed instance group\n- S3 → Cloud Storage; EBS → Persistent Disk/Hyperdisk\n- VPC → VPC (కానీ global, regional subnets తో); security groups → VPC firewall rules\n- ELB → Cloud Load Balancing; CloudFront → Cloud CDN; Route 53 → Cloud DNS\n- IAM → IAM (resources మీద principals కి roles grant; apps కి service accounts)\n- RDS → Cloud SQL; Aurora → AlloyDB; DynamoDB → Firestore/Bigtable; Redshift → BigQuery\n- Lambda → Cloud Run functions; ECS/Fargate → Cloud Run; EKS → GKE; ECR → Artifact Registry\n- SQS/SNS → Pub/Sub\n- CloudWatch → Cloud Monitoring, Cloud Logging; CloudTrail → Cloud Audit Logs\n- CloudFormation → Terraform / Infrastructure Manager; CodeBuild → Cloud Build\n- Secrets Manager → Secret Manager; KMS → Cloud KMS\n- AWS account → Google Cloud project; Organizations/SCPs → Resource Manager/organization policies"
+   }
+  },
+  {
+   "id": "gcp-i8",
+   "level": "intermediate",
+   "q": {
+    "en": "How do firewall rules work in a GCP VPC?",
+    "te": "GCP VPC లో firewall rules ఎలా పని చేస్తాయి?"
+   },
+   "a": {
+    "en": "VPC firewall rules are defined on the **network** (global) and enforced at each VM's network interface. They are **stateful**: if traffic is allowed in, the reply is allowed out.\n\nEach rule has: direction (ingress or egress), **priority** (0–65535, lower number = higher priority), action (allow or deny), sources or destinations (IP ranges, tags, service accounts), protocols and ports, and **targets** (all instances, instances with a **network tag**, or instances running as a **service account** — the last is the most secure).\n\nEvery VPC has two implied rules at the lowest priority: deny all ingress and allow all egress. The `default` network adds broad rules (SSH, RDP, ICMP from anywhere), which I remove in real projects.\n\nFor central control there are **hierarchical firewall policies** at the org/folder level and **network firewall policies**. I enable **firewall rules logging** when debugging and use Connectivity Tests to check paths.",
+    "te": "VPC firewall rules **network** (global) మీద define అవుతాయి, ప్రతి VM network interface దగ్గర enforce అవుతాయి. ఇవి **stateful**: traffic లోపలికి allow అయితే reply బయటకి allow అవుతుంది.\n\nప్రతి rule లో: direction (ingress లేదా egress), **priority** (0–65535, తక్కువ number = ఎక్కువ priority), action (allow లేదా deny), sources లేదా destinations (IP ranges, tags, service accounts), protocols, ports, **targets** (అన్ని instances, **network tag** ఉన్న instances, లేదా ఒక **service account** గా run అయ్యే instances — చివరిది most secure).\n\nప్రతి VPC లో lowest priority తో రెండు implied rules ఉంటాయి: అన్ని ingress deny, అన్ని egress allow. `default` network broad rules (ఎక్కడి నుంచైనా SSH, RDP, ICMP) add చేస్తుంది, నిజమైన projects లో నేను వాటిని తీసేస్తాను.\n\nCentral control కోసం org/folder level లో **hierarchical firewall policies**, **network firewall policies** ఉన్నాయి. Debug చేసేటప్పుడు **firewall rules logging** on చేసి, paths check చేయడానికి Connectivity Tests వాడతాను."
+   }
+  },
+  {
+   "id": "gcp-i9",
+   "level": "intermediate",
+   "q": {
+    "en": "Cloud Run, GKE or Compute Engine — how do you decide?",
+    "te": "Cloud Run, GKE లేదా Compute Engine — ఎలా decide చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Cloud Run**: stateless HTTP services, APIs, event handlers and jobs packaged as containers. Scales to zero, pay per use, almost no ops. Limits: request timeouts, no privileged access to the host, best for stateless workloads.\n- **GKE (Autopilot first)**: many microservices that need Kubernetes features — service mesh, operators, StatefulSets, custom networking, DaemonSets, Helm-based ecosystem, or portability across clouds. More power, more to operate (upgrades, policies, observability).\n- **Compute Engine**: legacy or vendor software that needs a full OS, special kernels or licences, very long-running stateful processes, or lift-and-shift migrations. You patch and scale it yourself (MIGs help).\n\nI would start with the simplest option that meets the requirements — usually Cloud Run — and move to GKE when the number of services or platform needs justify it.",
+    "te": "- **Cloud Run**: containers గా package చేసిన stateless HTTP services, APIs, event handlers, jobs. Zero కి scale అవుతుంది, వాడినంతకే pay, దాదాపు ops లేదు. Limits: request timeouts, host కి privileged access లేదు, stateless workloads కి బెస్ట్.\n- **GKE (ముందు Autopilot)**: Kubernetes features కావాల్సిన చాలా microservices — service mesh, operators, StatefulSets, custom networking, DaemonSets, Helm ecosystem, లేదా clouds మధ్య portability. Power ఎక్కువ, operate చేయాల్సింది కూడా ఎక్కువ (upgrades, policies, observability).\n- **Compute Engine**: పూర్తి OS, special kernels లేదా licences కావాల్సిన legacy లేదా vendor software, చాలా సేపు run అయ్యే stateful processes, lift-and-shift migrations. Patch, scale మీరే చేయాలి (MIGs help చేస్తాయి).\n\nRequirements తీర్చే అతి simple option తో మొదలుపెడతాను — సాధారణంగా Cloud Run — services సంఖ్య లేదా platform అవసరాలు justify చేసినప్పుడు GKE కి move అవుతాను."
+   }
+  },
+  {
+   "id": "gcp-i10",
+   "level": "intermediate",
+   "q": {
+    "en": "How do VMs without external IPs reach the internet and Google APIs?",
+    "te": "External IPs లేని VMs internet ని, Google APIs ని ఎలా reach అవుతాయి?"
+   },
+   "a": {
+    "en": "Two separate features:\n- **Cloud NAT**: a managed, regional NAT service configured on a **Cloud Router**. It lets VMs (and GKE nodes) with only internal IPs open **outbound** connections to the internet, for OS updates or external APIs, while no inbound connections are possible. You choose which subnets use it and can reserve static NAT IPs if partners need to allow-list you. It is billed per hour and per GB processed.\n- **Private Google Access**: a subnet setting that lets internal-only VMs reach Google APIs and services (Cloud Storage, BigQuery, Artifact Registry) over Google's network without NAT or external IPs.\n\nFor stronger isolation, **Private Service Connect** gives private endpoints for Google APIs or other services, and **VPC Service Controls** builds a perimeter to reduce data exfiltration. For admin access to such VMs I use **IAP TCP forwarding** instead of public SSH.",
+    "te": "రెండు వేరే features:\n- **Cloud NAT**: **Cloud Router** మీద configure చేసే managed, regional NAT service. Internal IPs మాత్రమే ఉన్న VMs (GKE nodes కూడా) OS updates లేదా external APIs కోసం internet కి **outbound** connections open చేయొచ్చు, inbound connections మాత్రం అసాధ్యం. ఏ subnets వాడాలో మీరు ఎంచుకుంటారు, partners allow-list చేయాలంటే static NAT IPs reserve చేయొచ్చు. గంటకి, process చేసిన GB కి bill.\n- **Private Google Access**: internal-only VMs, NAT లేదా external IPs లేకుండానే Google network మీద Google APIs, services (Cloud Storage, BigQuery, Artifact Registry) ని reach అవ్వనిచ్చే subnet setting.\n\nఇంకా బలమైన isolation కి, **Private Service Connect** Google APIs లేదా వేరే services కి private endpoints ఇస్తుంది, **VPC Service Controls** data exfiltration తగ్గించడానికి perimeter build చేస్తుంది. అలాంటి VMs కి admin access కోసం public SSH బదులు **IAP TCP forwarding** వాడతాను."
+   }
+  },
+  {
+   "id": "gcp-i11",
+   "level": "intermediate",
+   "q": {
+    "en": "How would you set up CI/CD for a Cloud Run service?",
+    "te": "Cloud Run service కి CI/CD ఎలా set up చేస్తారు?"
+   },
+   "a": {
+    "en": "1. **Source** in GitHub. A **Cloud Build trigger** (or GitHub Actions authenticated with Workload Identity Federation) runs on pull requests and merges.\n2. **CI steps**: lint and unit tests, build the image, scan it, and push to **Artifact Registry** tagged with the commit SHA — never only `latest`.\n3. **CD**: deploy to a staging Cloud Run service, run smoke tests, then promote to production. **Cloud Deploy** can manage the dev → staging → prod pipeline with approvals.\n4. **Safe release**: deploy the new revision with `--no-traffic` and a tag, test the tag URL, then shift traffic gradually (10% → 50% → 100%) while watching error rate and latency alerts. Rollback is one `update-traffic` command.\n5. **Security**: the pipeline's service account has only `run.developer`, `artifactregistry.writer` and `iam.serviceAccountUser` on the runtime account; the runtime service account has only what the app needs; secrets come from Secret Manager.\n6. **Infra** (service settings, IAM, domains) lives in Terraform.",
+    "te": "1. **Source** GitHub లో. **Cloud Build trigger** (లేదా Workload Identity Federation తో authenticate అయిన GitHub Actions) pull requests, merges మీద run అవుతుంది.\n2. **CI steps**: lint, unit tests, image build, scan, commit SHA tag తో **Artifact Registry** కి push — ఎప్పుడూ `latest` ఒక్కటే కాదు.\n3. **CD**: staging Cloud Run service కి deploy, smoke tests, తర్వాత production కి promote. Approvals తో dev → staging → prod pipeline ని **Cloud Deploy** manage చేయొచ్చు.\n4. **Safe release**: కొత్త revision ని `--no-traffic`, tag తో deploy చేసి, tag URL test చేసి, error rate, latency alerts చూస్తూ traffic ని కొంచెం కొంచెంగా (10% → 50% → 100%) shift చేయడం. Rollback ఒక్క `update-traffic` command.\n5. **Security**: pipeline service account కి `run.developer`, `artifactregistry.writer`, runtime account మీద `iam.serviceAccountUser` మాత్రమే; runtime service account కి app కి కావాల్సింది మాత్రమే; secrets Secret Manager నుంచి.\n6. **Infra** (service settings, IAM, domains) Terraform లో."
+   }
+  },
+  {
+   "id": "gcp-i12",
+   "level": "intermediate",
+   "q": {
+    "en": "Explain Pub/Sub and a situation where you would use it.",
+    "te": "Pub/Sub explain చేసి, దాన్ని ఏ situation లో వాడతారో చెప్పండి."
+   },
+   "a": {
+    "en": "Pub/Sub is a fully managed, global, asynchronous messaging service. Publishers send messages to a **topic**; each **subscription** on that topic receives every message, delivered by **pull** or **push** (HTTPS to, for example, a Cloud Run service). Messages must be **acknowledged**; delivery is at-least-once by default, so consumers must be idempotent. Features include dead-letter topics, retry policies, ordering keys, filtering, and exactly-once delivery for pull subscriptions when enabled.\n\nExample: an e-commerce order service publishes `order-created`. Separate subscriptions feed the email service, the inventory service and an analytics pipeline into BigQuery. The order API stays fast even if email is slow, each consumer scales independently, and a failing consumer does not lose messages — they wait or go to a dead-letter topic.",
+    "te": "Pub/Sub fully managed, global, asynchronous messaging service. Publishers messages ని **topic** కి పంపుతారు; ఆ topic మీద ప్రతి **subscription** ప్రతి message అందుకుంటుంది, **pull** లేదా **push** (ఉదా: Cloud Run service కి HTTPS) ద్వారా. Messages **acknowledge** చేయాలి; default గా delivery at-least-once, కాబట్టి consumers idempotent గా ఉండాలి. Features: dead-letter topics, retry policies, ordering keys, filtering, enable చేస్తే pull subscriptions కి exactly-once delivery.\n\nExample: e-commerce order service `order-created` publish చేస్తుంది. వేరే వేరే subscriptions email service, inventory service, BigQuery లోకి analytics pipeline కి feed చేస్తాయి. Email slow గా ఉన్నా order API fast గానే ఉంటుంది, ప్రతి consumer independent గా scale అవుతుంది, fail అవుతున్న consumer messages పోగొట్టుకోదు — అవి wait చేస్తాయి లేదా dead-letter topic కి వెళ్తాయి."
+   }
+  },
+  {
+   "id": "gcp-i13",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you give a GKE workload access to Cloud Storage securely?",
+    "te": "GKE workload కి Cloud Storage access ని secure గా ఎలా ఇస్తారు?"
+   },
+   "a": {
+    "en": "Use **Workload Identity Federation for GKE** (often just called Workload Identity), not node service account permissions and not JSON keys in Kubernetes Secrets.\n1. Enable Workload Identity on the cluster (Autopilot has it on by default).\n2. Create a **Kubernetes service account** for the app in its namespace.\n3. Grant IAM roles directly to that Kubernetes service account's principal (for example `roles/storage.objectViewer` on the specific bucket), or bind it to a Google service account that has those roles.\n4. Set the pod's `serviceAccountName` to that Kubernetes service account.\n\nNow the pod gets short-lived Google credentials automatically through the metadata server. Permissions are per workload, not per node, so one compromised pod cannot use another app's access, and there is no key to leak or rotate.",
+    "te": "**Workload Identity Federation for GKE** (తరచూ Workload Identity అంటారు) వాడాలి, node service account permissions కాదు, Kubernetes Secrets లో JSON keys కాదు.\n1. Cluster మీద Workload Identity enable చేయాలి (Autopilot లో default గా on).\n2. App namespace లో దానికి **Kubernetes service account** create చేయాలి.\n3. ఆ Kubernetes service account principal కి నేరుగా IAM roles ఇవ్వాలి (ఉదా: specific bucket మీద `roles/storage.objectViewer`), లేదా ఆ roles ఉన్న Google service account కి bind చేయాలి.\n4. Pod `serviceAccountName` ని ఆ Kubernetes service account గా set చేయాలి.\n\nఇప్పుడు pod కి metadata server ద్వారా automatic గా short-lived Google credentials వస్తాయి. Permissions node వారీగా కాదు, workload వారీగా, కాబట్టి ఒక pod compromise అయినా వేరే app access వాడలేదు, leak లేదా rotate చేయాల్సిన key లేదు."
+   }
+  },
+  {
+   "id": "gcp-i14",
+   "level": "intermediate",
+   "q": {
+    "en": "A Cloud SQL database must be reachable only by your application. How do you set it up?",
+    "te": "Cloud SQL database మీ application కి మాత్రమే reachable గా ఉండాలి. ఎలా set up చేస్తారు?"
+   },
+   "a": {
+    "en": "- Create the instance with **private IP** only (Private Service Access or Private Service Connect) in the app's VPC; no public IP, or if a public IP is required, no authorised networks and connections only through the **Cloud SQL Auth Proxy/connectors**.\n- Applications connect through the **Cloud SQL connectors or Auth Proxy**, which use the app's service account with `roles/cloudsql.client` and encrypt traffic. Consider **IAM database authentication** so no static password is needed.\n- If passwords are used, store them in **Secret Manager** and grant the app's service account `secretAccessor` on that secret only.\n- Turn on **high availability**, automated backups and point-in-time recovery; enable deletion protection.\n- For Cloud Run, use Direct VPC egress or a Serverless VPC Access connector to reach the private IP.\n- Audit with Cloud Audit Logs and set alerts on CPU, storage and connections.",
+    "te": "- App VPC లో **private IP** మాత్రమే తో (Private Service Access లేదా Private Service Connect) instance create చేయాలి; public IP వద్దు, public IP తప్పనిసరి అయితే authorised networks లేకుండా, **Cloud SQL Auth Proxy/connectors** ద్వారా మాత్రమే connections.\n- Applications **Cloud SQL connectors లేదా Auth Proxy** ద్వారా connect అవుతాయి, అవి `roles/cloudsql.client` ఉన్న app service account వాడి traffic encrypt చేస్తాయి. Static password అవసరం లేకుండా **IAM database authentication** consider చేయాలి.\n- Passwords వాడితే, **Secret Manager** లో store చేసి, app service account కి ఆ secret మీద మాత్రమే `secretAccessor` ఇవ్వాలి.\n- **High availability**, automated backups, point-in-time recovery on చేయాలి; deletion protection enable చేయాలి.\n- Cloud Run నుంచి private IP reach అవ్వడానికి Direct VPC egress లేదా Serverless VPC Access connector వాడాలి.\n- Cloud Audit Logs తో audit, CPU, storage, connections మీద alerts."
+   }
+  },
+  {
+   "id": "gcp-i15",
+   "level": "advanced",
+   "q": {
+    "en": "Design a landing zone for a company moving to Google Cloud.",
+    "te": "Google Cloud కి move అవుతున్న company కి landing zone design చేయండి."
+   },
+   "a": {
+    "en": "- **Identity**: Cloud Identity/Workspace synced with the company directory, SSO, 2-step verification; IAM roles granted to **groups**.\n- **Hierarchy**: Organization → folders such as `bootstrap`, `common` (logging, networking, security), `prod`, `non-prod`, `sandbox`; one project per app per environment, created by Terraform (project factory).\n- **Guardrails**: organization policies — allowed locations, no service account keys, uniform bucket-level access, OS Login, no default network, restricted external IPs, domain-restricted sharing.\n- **Networking**: **Shared VPC** host projects per environment, custom-mode subnets, Cloud NAT, Private Google Access, hierarchical firewall policies, Cloud Interconnect or VPN to on-premises.\n- **Security**: Security Command Center, organization-level log sinks to a locked logging project/BigQuery, VPC Service Controls for sensitive data, Cloud KMS.\n- **Delivery**: all of this in Terraform (Google's Cloud Foundation Fabric or the Terraform example foundation are good references), applied by CI with Workload Identity Federation.\n- **FinOps**: budgets per project, labels, billing export to BigQuery, dashboards per team.",
+    "te": "- **Identity**: company directory తో sync అయిన Cloud Identity/Workspace, SSO, 2-step verification; IAM roles **groups** కి.\n- **Hierarchy**: Organization → `bootstrap`, `common` (logging, networking, security), `prod`, `non-prod`, `sandbox` లాంటి folders; ప్రతి app కి ప్రతి environment కి ఒక project, Terraform (project factory) తో create.\n- **Guardrails**: organization policies — allowed locations, service account keys వద్దు, uniform bucket-level access, OS Login, default network వద్దు, external IPs restrict, domain-restricted sharing.\n- **Networking**: ప్రతి environment కి **Shared VPC** host projects, custom-mode subnets, Cloud NAT, Private Google Access, hierarchical firewall policies, on-premises కి Cloud Interconnect లేదా VPN.\n- **Security**: Security Command Center, lock చేసిన logging project/BigQuery కి organization-level log sinks, sensitive data కి VPC Service Controls, Cloud KMS.\n- **Delivery**: ఇదంతా Terraform లో (Google Cloud Foundation Fabric లేదా Terraform example foundation మంచి references), Workload Identity Federation తో CI apply చేస్తుంది.\n- **FinOps**: ప్రతి project కి budgets, labels, BigQuery కి billing export, ప్రతి team కి dashboards."
+   }
+  },
+  {
+   "id": "gcp-i16",
+   "level": "advanced",
+   "q": {
+    "en": "A Cloud Run service returns 403 PERMISSION_DENIED when it reads from a Cloud Storage bucket. How do you troubleshoot?",
+    "te": "ఒక Cloud Run service Cloud Storage bucket నుంచి read చేసేటప్పుడు 403 PERMISSION_DENIED ఇస్తోంది. ఎలా troubleshoot చేస్తారు?"
+   },
+   "a": {
+    "en": "1. **Which identity?** `gcloud run services describe SERVICE --format='value(spec.template.spec.serviceAccountName)'`. If empty, it is the default compute service account — a common surprise.\n2. **Which permission?** The error or the **Cloud Audit Logs** entry (Policy Denied / Data Access) shows the exact permission, such as `storage.objects.get`, and the resource.\n3. **Is it granted?** Check the bucket's IAM policy (`gcloud storage buckets get-iam-policy gs://BUCKET`) and project-level bindings. Use **Policy Troubleshooter** to explain why access is denied.\n4. **Other blockers**: a **deny policy**, an **organization policy**, a **VPC Service Controls** perimeter (the error mentions VPC-SC), or a CMEK key where the service account lacks `cloudkms.cryptoKeyEncrypterDecrypter`.\n5. **Fix** with the least-privilege role (for example `roles/storage.objectViewer` on that bucket only), deploy, and confirm.\n6. **Prevent**: manage the binding in Terraform alongside the service so it cannot drift.",
+    "te": "1. **ఏ identity?** `gcloud run services describe SERVICE --format='value(spec.template.spec.serviceAccountName)'`. Empty అయితే, default compute service account — common surprise.\n2. **ఏ permission?** Error లేదా **Cloud Audit Logs** entry (Policy Denied / Data Access) exact permission, ఉదా: `storage.objects.get`, resource చూపిస్తుంది.\n3. **Grant అయిందా?** Bucket IAM policy (`gcloud storage buckets get-iam-policy gs://BUCKET`), project-level bindings check చేయాలి. Access ఎందుకు deny అయిందో explain చేయడానికి **Policy Troubleshooter** వాడాలి.\n4. **ఇతర blockers**: **deny policy**, **organization policy**, **VPC Service Controls** perimeter (error లో VPC-SC అని ఉంటుంది), లేదా service account కి `cloudkms.cryptoKeyEncrypterDecrypter` లేని CMEK key.\n5. **Fix**: least-privilege role తో (ఉదా: ఆ bucket మీద మాత్రమే `roles/storage.objectViewer`), deploy చేసి confirm చేయాలి.\n6. **Prevent**: binding ని service తో పాటు Terraform లో manage చేయాలి, అప్పుడు drift అవ్వదు."
+   }
+  },
+  {
+   "id": "gcp-i17",
+   "level": "advanced",
+   "q": {
+    "en": "How would you design a globally available web application on Google Cloud?",
+    "te": "Google Cloud మీద globally available web application ఎలా design చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Edge**: a **global external Application Load Balancer** with one anycast IP, a Google-managed TLS certificate, **Cloud CDN** for cacheable content and **Cloud Armor** for WAF and DDoS rules.\n- **Compute**: backends in at least two regions — Cloud Run services through serverless NEGs, or regional GKE clusters / regional MIGs. The load balancer sends each user to the nearest healthy backend and fails over automatically.\n- **Data**: choose by consistency needs — **Spanner** for global strong consistency, Firestore multi-region, or Cloud SQL/AlloyDB with cross-region replicas and a failover runbook. Static assets in a multi-region Cloud Storage bucket.\n- **Async work** through Pub/Sub, which is global.\n- **Operations**: SLOs per user journey, burn-rate alerts, uptime checks from several continents, centralised logs.\n- **Delivery**: Terraform for all regions, progressive rollouts region by region, and regular failover tests.",
+    "te": "- **Edge**: ఒకే anycast IP, Google-managed TLS certificate తో **global external Application Load Balancer**, cache చేయగలిగే content కి **Cloud CDN**, WAF, DDoS rules కి **Cloud Armor**.\n- **Compute**: కనీసం రెండు regions లో backends — serverless NEGs ద్వారా Cloud Run services, లేదా regional GKE clusters / regional MIGs. Load balancer ప్రతి user ని దగ్గర ఉన్న healthy backend కి పంపి, automatic గా failover చేస్తుంది.\n- **Data**: consistency అవసరాన్ని బట్టి — global strong consistency కి **Spanner**, Firestore multi-region, లేదా cross-region replicas, failover runbook తో Cloud SQL/AlloyDB. Static assets multi-region Cloud Storage bucket లో.\n- **Async work** global అయిన Pub/Sub ద్వారా.\n- **Operations**: ప్రతి user journey కి SLOs, burn-rate alerts, చాలా continents నుంచి uptime checks, centralised logs.\n- **Delivery**: అన్ని regions కి Terraform, region by region progressive rollouts, తరచూ failover tests."
+   }
+  },
+  {
+   "id": "gcp-i18",
+   "level": "advanced",
+   "q": {
+    "en": "How do you manage Terraform state and permissions for many GCP projects?",
+    "te": "చాలా GCP projects కి Terraform state, permissions ఎలా manage చేస్తారు?"
+   },
+   "a": {
+    "en": "- **State**: a GCS backend bucket in a dedicated \"bootstrap/seed\" project, with **object versioning**, uniform access, and access limited to the CI service accounts. Separate state per environment and per component (`prefix = \"prod/network\"`, `prod/app`), so a mistake has a small blast radius and plans stay fast. GCS locks state natively.\n- **Identity**: no personal credentials in pipelines. Each pipeline (for example one per environment) uses **Workload Identity Federation** to impersonate its own Terraform service account that has only the roles needed for its scope (for example network admin on the host project). Humans get read-only access to prod and run plans locally with impersonation.\n- **Process**: PR → `fmt`/`validate`/tflint/policy checks (for example Checkov or OPA/conftest) → plan posted for review → approval → apply from CI only. Drift detection with scheduled plans.\n- **Modules**: versioned internal modules or Google's Cloud Foundation Fabric modules, pinned provider versions with a lock file.",
+    "te": "- **State**: dedicated \"bootstrap/seed\" project లో GCS backend bucket, **object versioning**, uniform access తో, access CI service accounts కి మాత్రమే. ప్రతి environment కి, ప్రతి component కి వేరే state (`prefix = \"prod/network\"`, `prod/app`), అప్పుడు mistake blast radius చిన్నది, plans fast గా ఉంటాయి. GCS natively state lock చేస్తుంది.\n- **Identity**: pipelines లో personal credentials వద్దు. ప్రతి pipeline (ఉదా: environment కి ఒకటి) **Workload Identity Federation** తో తన సొంత Terraform service account ని impersonate చేస్తుంది, దానికి తన scope కి కావాల్సిన roles మాత్రమే (ఉదా: host project మీద network admin). మనుషులకి prod లో read-only access, impersonation తో local గా plans run చేస్తారు.\n- **Process**: PR → `fmt`/`validate`/tflint/policy checks (ఉదా: Checkov లేదా OPA/conftest) → review కోసం plan post → approval → CI నుంచి మాత్రమే apply. Scheduled plans తో drift detection.\n- **Modules**: versioned internal modules లేదా Google Cloud Foundation Fabric modules, lock file తో pinned provider versions."
+   }
+  },
+  {
+   "id": "gcp-i19",
+   "level": "advanced",
+   "q": {
+    "en": "What are SLIs, SLOs and error budgets, and how would you alert on them in Google Cloud?",
+    "te": "SLIs, SLOs, error budgets అంటే ఏంటి? Google Cloud లో వాటి మీద ఎలా alert పెడతారు?"
+   },
+   "a": {
+    "en": "- **SLI**: a measurement of user experience, for example the ratio of HTTP requests that return non-5xx within 300 ms.\n- **SLO**: the target for that SLI over a window, for example 99.9% over 28 days.\n- **Error budget**: what is left — 0.1% of requests can fail. It turns reliability into a shared decision: if the budget is spent, the team pauses risky releases and works on reliability; if not, it can move faster.\n\nIn Google Cloud I define the service and SLO in **Cloud Monitoring** (load-balancer or Cloud Run request metrics work well as SLIs), then create **burn-rate alerts**: a fast-burn alert (for example 2% of the monthly budget in 1 hour) that pages the on-call, and a slow-burn alert (for example 10% in a few days) that creates a ticket. This catches real user impact and avoids alerting on every CPU spike.",
+    "te": "- **SLI**: user experience కొలత, ఉదా: 300 ms లోపు non-5xx return చేసిన HTTP requests ratio.\n- **SLO**: ఒక window లో ఆ SLI కి target, ఉదా: 28 రోజుల్లో 99.9%.\n- **Error budget**: మిగిలినది — 0.1% requests fail అవ్వొచ్చు. ఇది reliability ని అందరి decision గా మారుస్తుంది: budget అయిపోతే team risky releases ఆపి reliability మీద పని చేస్తుంది; లేకపోతే fast గా వెళ్ళొచ్చు.\n\nGoogle Cloud లో service, SLO ని **Cloud Monitoring** లో define చేస్తాను (load-balancer లేదా Cloud Run request metrics SLIs గా బాగా పని చేస్తాయి), తర్వాత **burn-rate alerts** create చేస్తాను: on-call ని page చేసే fast-burn alert (ఉదా: 1 గంటలో monthly budget లో 2%), ticket create చేసే slow-burn alert (ఉదా: కొన్ని రోజుల్లో 10%). ఇది నిజమైన user impact ని పట్టుకుంటుంది, ప్రతి CPU spike మీద alert రాకుండా చేస్తుంది."
+   }
+  },
+  {
+   "id": "gcp-i20",
+   "level": "advanced",
+   "q": {
+    "en": "GKE pods are stuck in Pending after a deployment. How do you investigate?",
+    "te": "Deployment తర్వాత GKE pods Pending లో ఇరుక్కుపోయాయి. ఎలా investigate చేస్తారు?"
+   },
+   "a": {
+    "en": "1. `kubectl describe pod POD` and read **Events** — the scheduler states the reason.\n2. Common reasons:\n   - **Insufficient cpu/memory**: requests are larger than any node's free capacity. In Standard, check that the **cluster autoscaler** is on and the node pool max is not reached; in Autopilot, check that requests are within allowed ranges and quotas.\n   - **Quota exceeded** in the project or region (CPUs, IP addresses, persistent disks) — check Quotas and the autoscaler events in Cloud Logging.\n   - **Node selectors, affinity, taints** with no matching nodes.\n   - **PersistentVolumeClaim** not bound: wrong StorageClass or zone mismatch for a zonal disk.\n   - **IP exhaustion** in the pod secondary range of the subnet.\n3. Check recent changes in the deployment (larger requests, new nodeSelector) with `kubectl rollout history`.\n4. Fix the cause, then add alerts on unschedulable pods and quota usage so it is caught earlier next time.",
+    "te": "1. `kubectl describe pod POD` run చేసి **Events** చదవాలి — scheduler కారణం చెప్తుంది.\n2. Common కారణాలు:\n   - **Insufficient cpu/memory**: requests ఏ node free capacity కంటే అయినా ఎక్కువ. Standard లో **cluster autoscaler** on లో ఉందా, node pool max చేరలేదా check చేయాలి; Autopilot లో requests allowed ranges, quotas లోపల ఉన్నాయా check చేయాలి.\n   - Project లేదా region లో **Quota exceeded** (CPUs, IP addresses, persistent disks) — Quotas, Cloud Logging లో autoscaler events check చేయాలి.\n   - Match అయ్యే nodes లేని **node selectors, affinity, taints**.\n   - **PersistentVolumeClaim** bound కాలేదు: తప్పు StorageClass లేదా zonal disk కి zone mismatch.\n   - Subnet pod secondary range లో **IP exhaustion**.\n3. `kubectl rollout history` తో deployment లో recent changes (పెద్ద requests, కొత్త nodeSelector) check చేయాలి.\n4. కారణం fix చేసి, unschedulable pods, quota usage మీద alerts add చేయాలి, తర్వాతసారి ముందే పట్టుకోవచ్చు."
+   }
+  },
+  {
+   "id": "gcp-i21",
+   "level": "advanced",
+   "q": {
+    "en": "How do you reduce the Google Cloud bill for a growing company?",
+    "te": "పెరుగుతున్న company కి Google Cloud bill ఎలా తగ్గిస్తారు?"
+   },
+   "a": {
+    "en": "- **Visibility first**: billing export to BigQuery, labels on every resource (`team`, `env`, `app`), budgets per project, and a monthly review of the top cost items.\n- **Compute**: rightsize with **Recommender** suggestions; scale to zero with Cloud Run; use **Spot VMs** for batch/CI; **committed use discounts** for steady workloads; stop dev environments at night; GKE Autopilot or node auto-provisioning to avoid idle nodes.\n- **Storage**: lifecycle rules and Autoclass, delete old snapshots and unattached disks, set log bucket retention and **exclusion filters** for noisy logs.\n- **Network**: keep chatty services in the same region, use Cloud CDN, reduce cross-region and internet egress, check Cloud NAT data.\n- **Data**: BigQuery partitioning and clustering, avoid `SELECT *`, consider capacity pricing for heavy steady use.\n- **Guardrails**: org policies on allowed machine types/regions, and anomaly alerts so surprises are caught in days, not at month end.",
+    "te": "- **ముందు visibility**: BigQuery కి billing export, ప్రతి resource కి labels (`team`, `env`, `app`), ప్రతి project కి budgets, top cost items monthly review.\n- **Compute**: **Recommender** suggestions తో rightsize; Cloud Run తో zero కి scale; batch/CI కి **Spot VMs**; steady workloads కి **committed use discounts**; రాత్రి dev environments stop; idle nodes లేకుండా GKE Autopilot లేదా node auto-provisioning.\n- **Storage**: lifecycle rules, Autoclass, పాత snapshots, attach కాని disks delete, log bucket retention, noisy logs కి **exclusion filters**.\n- **Network**: ఎక్కువ మాట్లాడుకునే services ని ఒకే region లో, Cloud CDN, cross-region, internet egress తగ్గించడం, Cloud NAT data check.\n- **Data**: BigQuery partitioning, clustering, `SELECT *` avoid, heavy steady use కి capacity pricing consider.\n- **Guardrails**: allowed machine types/regions మీద org policies, anomaly alerts, అప్పుడు surprises నెల చివర కాకుండా రోజుల్లోనే దొరుకుతాయి."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "gcloud init",
+   "desc": {
+    "en": "First-time setup on a laptop: log in and choose a default project and region.",
+    "te": "Laptop లో first-time setup: login అయ్యి default project, region ఎంచుకోవడం."
+   }
+  },
+  {
+   "cmd": "gcloud config list / gcloud config set project PROJECT_ID",
+   "desc": {
+    "en": "Show the active configuration; set the default project.",
+    "te": "Active configuration చూపించడం; default project set చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud config configurations create dev && gcloud config configurations activate dev",
+   "desc": {
+    "en": "Keep separate settings (account, project, region) for each environment and switch between them.",
+    "te": "ప్రతి environment కి వేరే settings (account, project, region) ఉంచి, వాటి మధ్య switch అవ్వడం."
+   }
+  },
+  {
+   "cmd": "gcloud auth application-default login",
+   "desc": {
+    "en": "Create Application Default Credentials so Terraform and SDKs on your laptop can call Google APIs.",
+    "te": "మీ laptop లో Terraform, SDKs Google APIs ని call చేయగలిగేలా Application Default Credentials create చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud services enable compute.googleapis.com run.googleapis.com",
+   "desc": {
+    "en": "Enable one or more APIs in the current project.",
+    "te": "Current project లో ఒకటి లేదా ఎక్కువ APIs enable చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud compute instances list --filter=\"status=RUNNING\" --format=\"table(name,zone,status)\"",
+   "desc": {
+    "en": "List only running VMs as a small table.",
+    "te": "Run అవుతున్న VMs ని మాత్రమే చిన్న table గా list చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud compute ssh VM_NAME --zone=ZONE --tunnel-through-iap",
+   "desc": {
+    "en": "SSH to a VM, even one without an external IP, through Identity-Aware Proxy.",
+    "te": "Identity-Aware Proxy ద్వారా VM కి SSH, external IP లేనిదైనా సరే."
+   }
+  },
+  {
+   "cmd": "gcloud compute firewall-rules list --format=\"table(name,network,direction,sourceRanges.list(),allowed[].map().firewall_rule().list(),targetTags.list())\"",
+   "desc": {
+    "en": "Review firewall rules with their sources, ports and target tags.",
+    "te": "Firewall rules ని sources, ports, target tags తో review చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud storage ls -a gs://BUCKET/ / gcloud storage rsync ./dir gs://BUCKET/dir --recursive",
+   "desc": {
+    "en": "List all object versions; sync a local folder to a bucket.",
+    "te": "అన్ని object versions list చేయడం; local folder ని bucket కి sync చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud projects add-iam-policy-binding PROJECT_ID --member=\"serviceAccount:SA_EMAIL\" --role=\"roles/ROLE\"",
+   "desc": {
+    "en": "Grant a role to a principal on a project (prefer granting on the specific resource when possible).",
+    "te": "Project మీద ఒక principal కి role grant చేయడం (వీలైతే specific resource మీద grant చేయడం మంచిది)."
+   }
+  },
+  {
+   "cmd": "gcloud run deploy SERVICE --image=IMAGE --region=REGION --service-account=SA_EMAIL",
+   "desc": {
+    "en": "Deploy a container to Cloud Run as a specific service account.",
+    "te": "ఒక specific service account గా Cloud Run కి container deploy చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud builds submit --tag=REGION-docker.pkg.dev/PROJECT/REPO/IMAGE:TAG .",
+   "desc": {
+    "en": "Build the Dockerfile in the current folder with Cloud Build and push to Artifact Registry.",
+    "te": "Current folder లో Dockerfile ని Cloud Build తో build చేసి Artifact Registry కి push చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud container clusters get-credentials CLUSTER --region=REGION",
+   "desc": {
+    "en": "Configure kubectl for a GKE cluster.",
+    "te": "GKE cluster కి kubectl configure చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud logging read 'severity>=ERROR' --freshness=1h --limit=20",
+   "desc": {
+    "en": "Read the latest error logs from the project.",
+    "te": "Project నుంచి latest error logs చదవడం."
+   }
+  },
+  {
+   "cmd": "gcloud pubsub topics publish TOPIC --message='hello'",
+   "desc": {
+    "en": "Publish a test message to a Pub/Sub topic.",
+    "te": "Pub/Sub topic కి test message publish చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud billing budgets list --billing-account=ACCOUNT_ID",
+   "desc": {
+    "en": "List the budgets on a billing account.",
+    "te": "Billing account మీద ఉన్న budgets list చేయడం."
+   }
+  },
+  {
+   "cmd": "gcloud projects delete PROJECT_ID",
+   "desc": {
+    "en": "Shut down a project and everything in it (recoverable for 30 days). The cleanest lab clean-up.",
+    "te": "Project ని, అందులో ఉన్నవన్నీ shut down చేయడం (30 రోజుల వరకు recover చేయొచ్చు). అతి clean lab clean-up."
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "Free Google Cloud features and trial offer",
+   "url": "https://docs.cloud.google.com/free",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The official list of the USD 300 Free Trial and the always-free Free Tier limits. Check it before every lab.",
+    "te": "USD 300 Free Trial, always-free Free Tier limits official list. ప్రతి lab ముందు check చేయండి."
+   }
+  },
+  {
+   "title": "Google Skills (formerly Google Cloud Skills Boost)",
+   "url": "https://www.skills.google/",
+   "kind": "course",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Google's learning platform with courses, hands-on labs in temporary projects and skill badges. Many courses are free; labs use credits, and Google runs no-cost credit programmes.",
+    "te": "Courses, temporary projects లో hands-on labs, skill badges ఉన్న Google learning platform. చాలా courses free; labs credits వాడతాయి, Google no-cost credit programmes నడుపుతుంది."
+   }
+  },
+  {
+   "title": "gcloud CLI cheat sheet",
+   "url": "https://docs.cloud.google.com/sdk/docs/cheatsheet",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "One-page list of the most used gcloud commands. Keep it open while doing the labs.",
+    "te": "ఎక్కువగా వాడే gcloud commands ఒకే page లో. Labs చేసేటప్పుడు open చేసి ఉంచండి."
+   }
+  },
+  {
+   "title": "Cloud Shell quotas and limits",
+   "url": "https://docs.cloud.google.com/shell/docs/limitations",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Weekly hours, session length and home-directory rules for the free Cloud Shell practice machine.",
+    "te": "Free Cloud Shell practice machine కి weekly hours, session length, home-directory rules."
+   }
+  },
+  {
+   "title": "Compare AWS and Azure services to Google Cloud",
+   "url": "https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official product mapping table. Very useful if you learned AWS first.",
+    "te": "Official product mapping table. మీరు ముందు AWS నేర్చుకుంటే చాలా ఉపయోగం."
+   }
+  },
+  {
+   "title": "Cloud Functions is now Cloud Run functions (Google Cloud blog)",
+   "url": "https://cloud.google.com/blog/products/serverless/google-cloud-functions-is-now-cloud-run-functions",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Explains the rename and how functions now run on Cloud Run, so older tutorials make sense.",
+    "te": "Rename ని, functions ఇప్పుడు Cloud Run మీద ఎలా run అవుతాయో explain చేస్తుంది, పాత tutorials అర్థం అవుతాయి."
+   }
+  },
+  {
+   "title": "Terraform on Google Cloud documentation",
+   "url": "https://docs.cloud.google.com/docs/terraform",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Google's guides for using Terraform with GCP: setup, best practices, state in Cloud Storage, and samples.",
+    "te": "GCP తో Terraform వాడటానికి Google guides: setup, best practices, Cloud Storage లో state, samples."
+   }
+  },
+  {
+   "title": "Associate Cloud Engineer certification",
+   "url": "https://cloud.google.com/learn/certification/cloud-engineer",
+   "kind": "cert",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The first hands-on GCP certification (recommended 6+ months of experience). The exam is paid; the exam guide on the page is free.",
+    "te": "మొదటి hands-on GCP certification (6+ నెలల experience recommended). Exam కి fee ఉంటుంది; page లో exam guide free."
+   }
+  },
+  {
+   "title": "Professional Cloud DevOps Engineer certification",
+   "url": "https://cloud.google.com/certification/cloud-devops-engineer",
+   "kind": "cert",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Professional-level exam on SRE, CI/CD and operations in Google Cloud (recommended 3+ years of industry experience). Check the page for the current exam guide version.",
+    "te": "Google Cloud లో SRE, CI/CD, operations మీద professional-level exam (3+ ఏళ్ళ industry experience recommended). Current exam guide version కోసం page check చేయండి."
+   }
+  }
+ ],
+ "credits": []
+}

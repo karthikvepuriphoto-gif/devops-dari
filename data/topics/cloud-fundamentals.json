@@ -1,0 +1,1761 @@
+{
+  "id": "cloud-fundamentals",
+  "name": "Cloud Fundamentals",
+  "icon": "☁️",
+  "group": "cloud",
+  "summary": {
+    "en": "Cloud computing means renting servers, storage, databases and networks over the internet and paying only for what you use. These lessons explain the ideas that are the same on AWS, Google Cloud and Azure.",
+    "te": "Cloud computing అంటే servers, storage, databases, networks ని internet ద్వారా అద్దెకి తీసుకుని, వాడినంత వరకే డబ్బులు కట్టడం. AWS, Google Cloud, Azure అన్నిటిలో ఒకేలా ఉండే ideas ని ఈ lessons explain చేస్తాయి."
+  },
+  "whyJobs": {
+    "en": "Most companies now run their applications on a public cloud, so nearly every DevOps, SRE and cloud job post asks for hands-on AWS, GCP or Azure skills. Interviewers check concepts first: IAM, VPCs and subnets, high availability, scaling, backups and cost control. If you understand these ideas once, learning any provider becomes much faster.",
+    "te": "ఈ రోజుల్లో చాలా companies తమ applications ని public cloud మీద run చేస్తున్నాయి, అందుకే దాదాపు ప్రతి DevOps, SRE, cloud job post లో AWS, GCP లేదా Azure hands-on skills అడుగుతారు. Interviewers ముందు concepts check చేస్తారు: IAM, VPCs, subnets, high availability, scaling, backups, cost control. ఈ ideas ఒక్కసారి అర్థమైతే, ఏ provider అయినా చాలా fast గా నేర్చుకోవచ్చు."
+  },
+  "prereqs": [
+    "devops-basics"
+  ],
+  "lessons": [
+    {
+      "id": "cloud-fundamentals-b1",
+      "level": "beginner",
+      "minutes": 7,
+      "title": {
+        "en": "What is cloud computing?",
+        "te": "Cloud computing అంటే ఏమిటి?"
+      },
+      "body": {
+        "en": "Think about water at home. You can dig your own borewell, buy a motor and a tank, and repair everything yourself. Or you can take a municipal connection and pay for the water you use. **Cloud computing** is the second way, for computers.\n\nBefore the cloud, a company that needed servers had to buy hardware, wait weeks for delivery, rent space in a data centre, and pay for power and staff, even if the servers sat idle at night. With the cloud, you open a website or run one command and get a server in about a minute. When you no longer need it, you delete it and stop paying.\n\n### Five things that make something \"cloud\" (from the NIST definition)\n- **On-demand self-service**: you create resources yourself, no phone call or purchase order.\n- **Broad network access**: use it from anywhere over the internet.\n- **Resource pooling**: the provider shares huge data centres among many customers.\n- **Rapid elasticity**: grow or shrink quickly, even automatically.\n- **Measured service**: you pay by the hour, second, gigabyte or request, like an electricity meter.\n\n### Deployment models\n- **Public cloud**: AWS, Google Cloud (GCP), Microsoft Azure, Oracle Cloud and others. Shared by everyone, rented by the minute.\n- **Private cloud**: cloud-style self-service inside a company's own data centre.\n- **Hybrid cloud**: some systems on-premises, some in a public cloud, connected together (common in banks).\n- **Multi-cloud**: using more than one public cloud provider.\n\n### Main benefits and the catch\nBenefits: no big upfront cost, speed, global reach, and managed services so you do not run everything yourself. The catch: costs can grow quietly if nobody watches them, and you still need skills to design and secure your setup.\n\n> Simple line for interviews: \"Cloud is on-demand IT resources over the internet with pay-as-you-go pricing.\"",
+        "te": "ఇంట్లో నీళ్ళ గురించి ఆలోచించండి. మీరే borewell తవ్వించి, motor, tank కొని, అన్నీ మీరే repair చేసుకోవచ్చు. లేదా municipal connection తీసుకుని వాడిన నీళ్ళకి bill కట్టొచ్చు. Computers కి రెండో పద్ధతే **cloud computing**.\n\nCloud ముందు, servers కావాల్సిన company hardware కొనాలి, delivery కి వారాలు wait చేయాలి, data centre లో space అద్దెకి తీసుకోవాలి, రాత్రి servers ఖాళీగా ఉన్నా power కి, staff కి డబ్బులు కట్టాలి. Cloud తో ఒక website open చేసి లేదా ఒక command run చేసి సుమారు ఒక నిమిషంలో server తెచ్చుకోవచ్చు. అవసరం లేనప్పుడు delete చేస్తే డబ్బులు కట్టడం ఆగిపోతుంది.\n\n### ఏదైనా \"cloud\" అవ్వడానికి ఐదు లక్షణాలు (NIST definition నుంచి)\n- **On-demand self-service**: resources మీరే create చేసుకుంటారు, phone call లేదా purchase order అక్కర్లేదు.\n- **Broad network access**: internet ద్వారా ఎక్కడి నుంచైనా వాడొచ్చు.\n- **Resource pooling**: provider పెద్ద పెద్ద data centres ని చాలా మంది customers మధ్య పంచుతుంది.\n- **Rapid elasticity**: త్వరగా పెంచొచ్చు, తగ్గించొచ్చు, automatic గా కూడా.\n- **Measured service**: గంట, second, gigabyte లేదా request బట్టి pay చేస్తారు, current meter లాగా.\n\n### Deployment models\n- **Public cloud**: AWS, Google Cloud (GCP), Microsoft Azure, Oracle Cloud మొదలైనవి. అందరూ share చేసుకుంటారు, నిమిషాల లెక్కన అద్దె.\n- **Private cloud**: company సొంత data centre లోపల cloud-style self-service.\n- **Hybrid cloud**: కొన్ని systems on-premises లో, కొన్ని public cloud లో, connect అయి ఉంటాయి (banks లో common).\n- **Multi-cloud**: ఒకటి కంటే ఎక్కువ public cloud providers వాడటం.\n\n### Main benefits, catch\nBenefits: పెద్ద upfront cost లేదు, speed, global reach, managed services వల్ల అన్నీ మీరే run చేయాల్సిన అవసరం లేదు. Catch: ఎవరూ గమనించకపోతే costs నిశ్శబ్దంగా పెరిగిపోతాయి, మీ setup ని design చేసి secure చేయడానికి skills ఇంకా కావాలి.\n\n> Interview కి simple line: \"Cloud అంటే internet ద్వారా on-demand IT resources, pay-as-you-go pricing తో.\""
+      }
+    },
+    {
+      "id": "cloud-fundamentals-b2",
+      "level": "beginner",
+      "minutes": 7,
+      "title": {
+        "en": "IaaS, PaaS, SaaS and serverless",
+        "te": "IaaS, PaaS, SaaS, serverless – తేడా ఏమిటి"
+      },
+      "body": {
+        "en": "Cloud services are grouped by **how much the provider manages for you**. A food example makes it easy.\n\n- **On-premises** = cooking at home from scratch. You buy the stove, gas, vegetables, and you clean up. You manage everything.\n- **IaaS (Infrastructure as a Service)** = renting a kitchen. The provider gives the building, stove and gas (servers, storage, network). You still choose the recipe and cook: you install the operating system patches, runtime and app. Examples: AWS EC2, Google Compute Engine, Azure Virtual Machines.\n- **PaaS (Platform as a Service)** = a ready-to-cook kit. You only add your recipe (your code); the provider runs the servers, OS and runtime, and scales them. Examples: Google App Engine, AWS Elastic Beanstalk, Azure App Service, managed databases like Amazon RDS or Cloud SQL.\n- **SaaS (Software as a Service)** = eating at a restaurant. You just use the finished software in a browser. Examples: Gmail, Microsoft 365, Jira Cloud, Salesforce.\n\n### Serverless and FaaS\n**Serverless** does not mean there are no servers. It means you never see or manage them, you pay only when your code runs, and it scales to zero when idle. **FaaS (Function as a Service)** runs small functions on events: AWS Lambda, Azure Functions, Google Cloud Run functions. Serverless containers (Google Cloud Run, AWS Fargate, Azure Container Apps) run whole containers the same way.\n\n### Who manages what\n```\n             App/Data  Runtime  OS   Servers/Network\nOn-premises    You      You     You      You\nIaaS           You      You     You    Provider\nPaaS           You    Provider Provider Provider\nSaaS         Provider Provider Provider Provider\n```\n(Even in SaaS, you still own your data and user access settings.)\n\n> DevOps engineers work mostly with IaaS, PaaS, containers and serverless. Choose the highest level that fits: less to manage means fewer things to break at 2 a.m.",
+        "te": "**Provider మీ కోసం ఎంత manage చేస్తుంది** అనే దాన్ని బట్టి cloud services ని groups చేస్తారు. Food example తో easy గా అర్థమవుతుంది.\n\n- **On-premises** = ఇంట్లో మొదటి నుంచి వంట చేయడం. Stove, gas, కూరగాయలు మీరే కొంటారు, clean కూడా మీరే చేస్తారు. అన్నీ మీరే manage చేస్తారు.\n- **IaaS (Infrastructure as a Service)** = ఒక kitchen అద్దెకి తీసుకోవడం. Building, stove, gas (servers, storage, network) provider ఇస్తుంది. Recipe ఎంచుకుని వండేది మీరే: operating system patches, runtime, app మీరే install చేస్తారు. Examples: AWS EC2, Google Compute Engine, Azure Virtual Machines.\n- **PaaS (Platform as a Service)** = ready-to-cook kit. మీరు మీ recipe (మీ code) మాత్రమే add చేస్తారు; servers, OS, runtime ని provider run చేసి scale చేస్తుంది. Examples: Google App Engine, AWS Elastic Beanstalk, Azure App Service, Amazon RDS లేదా Cloud SQL లాంటి managed databases.\n- **SaaS (Software as a Service)** = restaurant లో తినడం. తయారైన software ని browser లో వాడటమే. Examples: Gmail, Microsoft 365, Jira Cloud, Salesforce.\n\n### Serverless, FaaS\n**Serverless** అంటే servers లేవని కాదు. వాటిని మీరు ఎప్పుడూ చూడరు, manage చేయరు, మీ code run అయినప్పుడే pay చేస్తారు, ఖాళీగా ఉంటే zero కి scale అవుతుంది. **FaaS (Function as a Service)** events వచ్చినప్పుడు చిన్న functions run చేస్తుంది: AWS Lambda, Azure Functions, Google Cloud Run functions. Serverless containers (Google Cloud Run, AWS Fargate, Azure Container Apps) పూర్తి containers ని ఇదే విధంగా run చేస్తాయి.\n\n### ఎవరు ఏది manage చేస్తారు\n```\n             App/Data  Runtime  OS   Servers/Network\nOn-premises    You      You     You      You\nIaaS           You      You     You    Provider\nPaaS           You    Provider Provider Provider\nSaaS         Provider Provider Provider Provider\n```\n(SaaS లో కూడా మీ data, user access settings మీ బాధ్యతే.)\n\n> DevOps engineers ఎక్కువగా IaaS, PaaS, containers, serverless తో పని చేస్తారు. సరిపోయే అత్యధిక level ఎంచుకోండి: manage చేయాల్సింది తక్కువైతే, రాత్రి 2 గంటలకి break అయ్యేవి కూడా తక్కువ."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-b3",
+      "level": "beginner",
+      "minutes": 6,
+      "title": {
+        "en": "Regions, availability zones and edge locations",
+        "te": "Regions, availability zones, edge locations అంటే ఏమిటి"
+      },
+      "body": {
+        "en": "Cloud providers have data centres all over the world. They are organised in layers, and choosing the right place is one of your first decisions.\n\n### Region\nA **region** is a geographic area, like Mumbai, Hyderabad, Singapore or Northern Virginia. Each region is independent. Names look like `ap-south-1` (AWS Mumbai), `ap-south-2` (AWS Hyderabad), `asia-south1` (Google Cloud Mumbai) or `centralindia` (Azure Pune).\n\n### Availability zone (AZ)\nInside a region there are usually three or more **availability zones**. Each zone is one or more separate data centres with its own power, cooling and network, a few kilometres apart, linked by very fast private connections. Think of a hospital with three separate buildings: if one building loses power, the others keep working. If you put your app servers in **two or more zones**, a single data centre failure does not take you down. This is the base of high availability.\n\n### Edge locations\nMany smaller sites near users, used by the **CDN** (content delivery network) to cache images, videos and web pages close to people, so pages load faster. Examples: Amazon CloudFront, Cloud CDN, Azure Front Door.\n\n### How to choose a region\n1. **Latency**: close to your users (Indian users → an Indian region).\n2. **Law and compliance**: some data must stay inside a country.\n3. **Services**: not every service or machine type exists in every region.\n4. **Price**: the same server can cost different amounts in different regions.\n\n### Global, regional and zonal resources\nSome resources live in **one zone** (a VM, a disk), some in a **region** (most databases, load balancers, Google Cloud subnets), and some are **global** (IAM users and roles, DNS zones). Knowing this helps you design for failure.\n\n> A whole region going down is rare but has happened. Important systems keep backups or standby copies in a second region.",
+        "te": "Cloud providers కి ప్రపంచమంతా data centres ఉన్నాయి. అవి layers గా organise అయి ఉంటాయి, సరైన place ఎంచుకోవడం మీ మొదటి decisions లో ఒకటి.\n\n### Region\n**Region** అంటే ఒక geographic area, Mumbai, Hyderabad, Singapore, Northern Virginia లాంటివి. ప్రతి region independent. Names ఇలా ఉంటాయి: `ap-south-1` (AWS Mumbai), `ap-south-2` (AWS Hyderabad), `asia-south1` (Google Cloud Mumbai), `centralindia` (Azure Pune).\n\n### Availability zone (AZ)\nఒక region లోపల సాధారణంగా మూడు లేదా ఎక్కువ **availability zones** ఉంటాయి. ప్రతి zone ఒకటి లేదా ఎక్కువ వేరు వేరు data centres, సొంత power, cooling, network తో, కొన్ని కిలోమీటర్ల దూరంలో, చాలా fast private connections తో link అయి ఉంటాయి. మూడు వేరు వేరు buildings ఉన్న hospital లా ఊహించుకోండి: ఒక building లో power పోయినా మిగతావి పని చేస్తాయి. మీ app servers ని **రెండు లేదా ఎక్కువ zones** లో పెడితే, ఒక data centre fail అయినా మీ app down అవ్వదు. High availability కి ఇదే base.\n\n### Edge locations\nUsers కి దగ్గరగా ఉండే చాలా చిన్న sites, వీటిని **CDN** (content delivery network) images, videos, web pages ని జనాలకి దగ్గరలో cache చేయడానికి వాడుతుంది, pages fast గా load అవుతాయి. Examples: Amazon CloudFront, Cloud CDN, Azure Front Door.\n\n### Region ఎలా ఎంచుకోవాలి\n1. **Latency**: మీ users కి దగ్గరగా (Indian users → Indian region).\n2. **Law, compliance**: కొంత data దేశం లోపలే ఉండాలి.\n3. **Services**: ప్రతి service, machine type ప్రతి region లో ఉండదు.\n4. **Price**: ఒకే server వేరు వేరు regions లో వేరు వేరు ధరలు ఉండొచ్చు.\n\n### Global, regional, zonal resources\nకొన్ని resources **ఒక zone** లో ఉంటాయి (VM, disk), కొన్ని **region** లో (చాలా databases, load balancers, Google Cloud subnets), కొన్ని **global** (IAM users, roles, DNS zones). ఇది తెలిస్తే failure కోసం design చేయడం easy.\n\n> మొత్తం region down అవ్వడం అరుదు, కానీ జరిగింది. ముఖ్యమైన systems రెండో region లో backups లేదా standby copies ఉంచుతాయి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-b4",
+      "level": "beginner",
+      "minutes": 8,
+      "title": {
+        "en": "The building blocks: compute, storage, networking and databases",
+        "te": "Building blocks: compute, storage, networking, databases – నాలుగు ముఖ్య భాగాలు"
+      },
+      "body": {
+        "en": "Every cloud, however big its menu, is built from four kinds of blocks.\n\n### 1. Compute (where code runs)\n- **Virtual machines (VMs)**: a rented computer with CPU, memory and an OS. You pick a size (\"instance type\" or \"machine type\").\n- **Containers**: lighter packages of an app, run on Kubernetes or a container service.\n- **Serverless functions**: small pieces of code that run on events.\n\n### 2. Storage (where data sits)\n- **Object storage**: unlimited \"buckets\" of files (objects) reached over HTTP: Amazon S3, Google Cloud Storage, Azure Blob Storage. Great for backups, images, logs, static websites. Very durable and cheap.\n- **Block storage**: a virtual hard disk attached to one VM: Amazon EBS, Google Persistent Disk/Hyperdisk, Azure Managed Disks. Needed for the OS and databases on VMs.\n- **File storage**: a shared network folder many servers can mount at once: Amazon EFS, Google Filestore, Azure Files.\n- **Archive tiers**: very cheap storage for data you rarely read (but slower and with retrieval costs).\n\n### 3. Networking (how things talk)\n- **VPC / virtual network**: your private network in the cloud, split into **subnets**.\n- **Firewall rules / security groups**: decide which traffic is allowed.\n- **Load balancers**: spread traffic over many servers.\n- **DNS** and **CDN** services.\n\n### 4. Databases\n- **Relational (SQL)**: tables with fixed columns, joins, transactions. Managed versions: Amazon RDS/Aurora, Cloud SQL, Azure SQL Database. Good for orders, payments, users.\n- **NoSQL**: flexible formats and huge scale: key-value or document stores like Amazon DynamoDB, Firestore, Azure Cosmos DB. Good for sessions, catalogues, IoT data.\n- **Caches**: in-memory stores like Redis (ElastiCache, Memorystore) for very fast reads.\n\nA **managed** database means the provider handles installation, patching, backups and failover; you handle the schema, queries and access.\n\n> Typical simple web app: a load balancer → two VMs or containers in two zones → a managed SQL database, with images in object storage and a CDN in front.",
+        "te": "ఏ cloud అయినా, దాని menu ఎంత పెద్దదైనా, నాలుగు రకాల blocks తోనే build అయి ఉంటుంది.\n\n### 1. Compute (code ఎక్కడ run అవుతుంది)\n- **Virtual machines (VMs)**: CPU, memory, OS ఉన్న అద్దె computer. ఒక size (\"instance type\" లేదా \"machine type\") ఎంచుకుంటారు.\n- **Containers**: app ని light గా pack చేసినవి, Kubernetes లేదా container service మీద run అవుతాయి.\n- **Serverless functions**: events వచ్చినప్పుడు run అయ్యే చిన్న code pieces.\n\n### 2. Storage (data ఎక్కడ ఉంటుంది)\n- **Object storage**: HTTP ద్వారా reach అయ్యే files (objects) తో unlimited \"buckets\": Amazon S3, Google Cloud Storage, Azure Blob Storage. Backups, images, logs, static websites కి బాగుంటుంది. చాలా durable, చవక.\n- **Block storage**: ఒక VM కి attach అయ్యే virtual hard disk: Amazon EBS, Google Persistent Disk/Hyperdisk, Azure Managed Disks. VMs మీద OS కి, databases కి కావాలి.\n- **File storage**: చాలా servers ఒకేసారి mount చేయగలిగే shared network folder: Amazon EFS, Google Filestore, Azure Files.\n- **Archive tiers**: అరుదుగా చదివే data కి చాలా చవక storage (కానీ slow, retrieval costs ఉంటాయి).\n\n### 3. Networking (అవి ఎలా మాట్లాడుకుంటాయి)\n- **VPC / virtual network**: cloud లో మీ private network, **subnets** గా విభజిస్తారు.\n- **Firewall rules / security groups**: ఏ traffic allow అవ్వాలో decide చేస్తాయి.\n- **Load balancers**: traffic ని చాలా servers మీద పంచుతాయి.\n- **DNS**, **CDN** services.\n\n### 4. Databases\n- **Relational (SQL)**: fixed columns ఉన్న tables, joins, transactions. Managed versions: Amazon RDS/Aurora, Cloud SQL, Azure SQL Database. Orders, payments, users కి బాగుంటాయి.\n- **NoSQL**: flexible formats, చాలా పెద్ద scale: Amazon DynamoDB, Firestore, Azure Cosmos DB లాంటి key-value లేదా document stores. Sessions, catalogues, IoT data కి బాగుంటాయి.\n- **Caches**: చాలా fast reads కోసం Redis (ElastiCache, Memorystore) లాంటి in-memory stores.\n\n**Managed** database అంటే installation, patching, backups, failover ని provider చూసుకుంటుంది; schema, queries, access మీరు చూసుకుంటారు.\n\n> Typical simple web app: load balancer → రెండు zones లో రెండు VMs లేదా containers → managed SQL database, images object storage లో, ముందు CDN."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-b5",
+      "level": "beginner",
+      "minutes": 8,
+      "title": {
+        "en": "Free tiers and avoiding surprise bills",
+        "te": "Free tiers, అనుకోని bills రాకుండా ఎలా చూసుకోవాలి"
+      },
+      "body": {
+        "en": "Many beginners create a cloud account, try a few things, forget to delete them, and get a bill weeks later. Protect yourself from day one.\n\n### The current free offers (checked December 2026; always confirm on the official page)\n- **AWS**: new accounts get up to **US$200 in credits** ($100 at sign-up and up to $100 more by completing starter activities). On the **Free plan** you are not charged; it ends after **6 months** or when credits run out. You then upgrade to a paid plan or the account is closed (data is kept 90 days). Some services also have \"always free\" monthly limits.\n- **Google Cloud**: **US$300 credit for 90 days** for new customers, and you are not billed during the trial unless you upgrade. There is also an **always-free tier**, for example one e2-micro VM per month in certain US regions.\n- **Azure**: **US$200 credit for 30 days**, plus some services free for 12 months and others always free up to monthly limits.\n\n### Safety checklist (do this before anything else)\n1. **Turn on MFA** (an authenticator app) for the main/root account. Stolen cloud accounts are used for crypto mining and can create huge bills.\n2. **Do not use the root/owner login daily.** Create a separate admin user with MFA.\n3. **Create a budget alert**: AWS Budgets has a \"Zero spend budget\" template; Google Cloud and Azure have budgets with email alerts at 50%, 90% and 100%.\n4. **Never put access keys in GitHub.** Bots scan public repos within minutes.\n5. **Stick to free-tier sizes** (small instances, small disks) and one region.\n6. **Delete everything after a lab**: VMs, disks, snapshots, load balancers, NAT gateways, public IPs and databases. A stopped VM can still charge for its disk and IP.\n7. **Tag resources** (e.g. `owner=me, purpose=lab`) so you can find leftovers.\n8. Check the **billing page weekly**.\n\n### Things that surprise people\nNAT gateways, load balancers, managed Kubernetes control planes, idle databases, data transfer out to the internet, and public IPv4 addresses all cost money even when \"nothing is running\".\n\n> Budgets only **alert** you; most do not stop spending by themselves. The habit that really saves money is deleting what you create.",
+        "te": "చాలా మంది beginners cloud account create చేసి, కొన్ని try చేసి, delete చేయడం మర్చిపోతారు, వారాల తర్వాత bill వస్తుంది. మొదటి రోజు నుంచే మిమ్మల్ని మీరు protect చేసుకోండి.\n\n### ప్రస్తుత free offers (December 2026 లో check చేశాం; official page లో ఎప్పుడూ confirm చేసుకోండి)\n- **AWS**: కొత్త accounts కి **US$200 వరకు credits** (sign-up లో $100, starter activities పూర్తి చేస్తే ఇంకా $100 వరకు). **Free plan** లో charge చేయరు; అది **6 నెలల** తర్వాత లేదా credits అయిపోగానే ముగుస్తుంది. తర్వాత paid plan కి upgrade చేయాలి, లేకపోతే account close అవుతుంది (data 90 రోజులు ఉంచుతారు). కొన్ని services కి \"always free\" monthly limits కూడా ఉన్నాయి.\n- **Google Cloud**: కొత్త customers కి **90 రోజులకి US$300 credit**, upgrade చేస్తే తప్ప trial లో bill చేయరు. **Always-free tier** కూడా ఉంది, ఉదా: కొన్ని US regions లో నెలకి ఒక e2-micro VM.\n- **Azure**: **30 రోజులకి US$200 credit**, కొన్ని services 12 నెలలు free, మరికొన్ని monthly limits వరకు always free.\n\n### Safety checklist (ఏదైనా చేసే ముందు ఇది చేయండి)\n1. Main/root account కి **MFA on చేయండి** (authenticator app). దొంగిలించిన cloud accounts ని crypto mining కి వాడతారు, పెద్ద bills వస్తాయి.\n2. **Root/owner login ని రోజూ వాడకండి.** MFA తో వేరే admin user create చేయండి.\n3. **Budget alert create చేయండి**: AWS Budgets లో \"Zero spend budget\" template ఉంది; Google Cloud, Azure లో 50%, 90%, 100% దగ్గర email alerts తో budgets ఉన్నాయి.\n4. **Access keys ని GitHub లో ఎప్పుడూ పెట్టకండి.** Bots public repos ని నిమిషాల్లో scan చేస్తాయి.\n5. **Free-tier sizes** (చిన్న instances, చిన్న disks), ఒకే region వాడండి.\n6. **Lab అయిపోగానే అన్నీ delete చేయండి**: VMs, disks, snapshots, load balancers, NAT gateways, public IPs, databases. Stop చేసిన VM కూడా దాని disk కి, IP కి charge చేయొచ్చు.\n7. **Resources కి tags పెట్టండి** (ఉదా: `owner=me, purpose=lab`), మిగిలిపోయినవి కనిపెట్టొచ్చు.\n8. **Billing page ని ప్రతి వారం** check చేయండి.\n\n### జనాలకి shock ఇచ్చేవి\nNAT gateways, load balancers, managed Kubernetes control planes, idle databases, internet కి data transfer out, public IPv4 addresses – \"ఏమీ run అవ్వట్లేదు\" అనుకున్నా ఇవన్నీ డబ్బులు తీసుకుంటాయి.\n\n> Budgets మీకు **alert** మాత్రమే చేస్తాయి; చాలావరకు spending ని తమంతట తాము ఆపవు. నిజంగా డబ్బులు save చేసే అలవాటు, మీరు create చేసింది delete చేయడమే."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-i1",
+      "level": "intermediate",
+      "minutes": 7,
+      "title": {
+        "en": "The shared responsibility model",
+        "te": "Shared responsibility model – ఎవరి బాధ్యత ఏది"
+      },
+      "body": {
+        "en": "\"We are on the cloud, so security is the provider's job\" is a dangerous mistake. Security is **shared**, and the line moves depending on the service type.\n\n### The simple rule\n- The provider is responsible for **security OF the cloud**: physical data centres, guards, hardware, the global network, and the virtualisation layer.\n- You are responsible for **security IN the cloud**: your data, who can access it, how you configure services, and (for VMs) the operating system and apps.\n\nThink of renting a flat in a gated community. The builder secures the gate, walls and lift. You lock your own door, decide who gets a key, and do not leave valuables on the balcony.\n\n### How it changes with the service type\n- **IaaS (a VM)**: you patch the OS, configure the firewall/security group, install and secure the app, encrypt disks, manage users and keys.\n- **PaaS / managed database**: the provider patches the OS and database engine; you still control network access, users, passwords, encryption settings and backups retention.\n- **SaaS**: the provider runs almost everything; you manage user accounts, permissions, MFA and what data you put in.\n\n**Always yours, in every model**: your data, identities and access (IAM), and the configuration choices you make.\n\n### Real incidents are usually on the customer side\nCommon causes of cloud breaches:\n- An object storage bucket made public by mistake.\n- Access keys committed to a public GitHub repo.\n- A database or SSH port open to `0.0.0.0/0` (the whole internet).\n- Over-powerful permissions (\"everyone is admin\").\n- Unpatched VMs.\n\n### Tools that help you do your part\nCloud security posture tools (AWS Security Hub, Google Security Command Center, Microsoft Defender for Cloud), audit logs (CloudTrail, Cloud Audit Logs, Azure Activity Log), encryption with managed keys, and policy guardrails (AWS Organizations SCPs, Google organization policies, Azure Policy).\n\n> Interview line: \"The provider secures the infrastructure; we secure our data, identities and configurations. The more managed the service, the less we patch, but access and data are always ours.\"",
+        "te": "\"మనం cloud లో ఉన్నాం, security provider పని\" అనుకోవడం dangerous mistake. Security **shared**, service type బట్టి line మారుతుంది.\n\n### Simple rule\n- Provider బాధ్యత **security OF the cloud**: physical data centres, guards, hardware, global network, virtualisation layer.\n- మీ బాధ్యత **security IN the cloud**: మీ data, దాన్ని ఎవరు access చేయగలరు, services ని ఎలా configure చేస్తారు, (VMs కి) operating system, apps.\n\nGated community లో flat అద్దెకి తీసుకున్నట్టు అనుకోండి. Builder gate, గోడలు, lift ని secure చేస్తాడు. మీ door మీరే lock చేసుకోవాలి, key ఎవరికి ఇవ్వాలో మీరే decide చేయాలి, విలువైనవి balcony లో వదలకూడదు.\n\n### Service type బట్టి ఎలా మారుతుంది\n- **IaaS (ఒక VM)**: OS patch చేయడం, firewall/security group configure చేయడం, app install చేసి secure చేయడం, disks encrypt చేయడం, users, keys manage చేయడం మీ పని.\n- **PaaS / managed database**: OS, database engine ని provider patch చేస్తుంది; network access, users, passwords, encryption settings, backups retention మీ control లోనే ఉంటాయి.\n- **SaaS**: దాదాపు అంతా provider run చేస్తుంది; user accounts, permissions, MFA, మీరు పెట్టే data మీరు manage చేస్తారు.\n\n**ప్రతి model లోనూ ఎప్పుడూ మీదే**: మీ data, identities, access (IAM), మీరు తీసుకునే configuration choices.\n\n### Real incidents సాధారణంగా customer వైపే\nCloud breaches కి common causes:\n- పొరపాటున public చేసిన object storage bucket.\n- Public GitHub repo లో commit చేసిన access keys.\n- `0.0.0.0/0` (మొత్తం internet) కి open చేసిన database లేదా SSH port.\n- అవసరానికి మించిన permissions (\"అందరూ admin\").\n- Patch చేయని VMs.\n\n### మీ భాగం చేయడానికి help చేసే tools\nCloud security posture tools (AWS Security Hub, Google Security Command Center, Microsoft Defender for Cloud), audit logs (CloudTrail, Cloud Audit Logs, Azure Activity Log), managed keys తో encryption, policy guardrails (AWS Organizations SCPs, Google organization policies, Azure Policy).\n\n> Interview line: \"Provider infrastructure ని secure చేస్తుంది; మేము మా data, identities, configurations ని secure చేస్తాం. Service ఎంత managed అయితే అంత తక్కువ patch చేస్తాం, కానీ access, data ఎప్పుడూ మావే.\""
+      }
+    },
+    {
+      "id": "cloud-fundamentals-i2",
+      "level": "intermediate",
+      "minutes": 9,
+      "title": {
+        "en": "IAM: identities, roles, policies and least privilege",
+        "te": "IAM: identities, roles, policies, least privilege అంటే ఏమిటి"
+      },
+      "body": {
+        "en": "**IAM (Identity and Access Management)** answers one question for every request: **who** is asking, and are they **allowed** to do **this action** on **this resource**? Every cloud has IAM, with slightly different words.\n\n### The pieces\n- **Identity (principal)**: a human user, a group of users, or a machine identity. Machine identities are called **roles** in AWS, **service accounts** in Google Cloud, and **managed identities / service principals** in Azure.\n- **Permission**: one action, like \"read objects in a bucket\" (`s3:GetObject`, `storage.objects.get`).\n- **Policy / role binding**: a document that grants permissions to an identity, usually on specific resources.\n- **Root / owner account**: the all-powerful login created at sign-up. Protect it with MFA and lock it away.\n\n### A small AWS-style policy (JSON)\n```\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::dari-reports/*\"\n  }]\n}\n```\nIt allows reading files in one bucket and nothing else. In Google Cloud the same idea is a role (e.g. `roles/storage.objectViewer`) bound to a member on a bucket or project.\n\n### Golden rules\n1. **Least privilege**: give only the permissions needed, on only the resources needed. Start small, add when required.\n2. **Use groups or roles**, not permissions attached to each person.\n3. **MFA for every human**, especially admins.\n4. **No long-lived keys when you can avoid them**: apps on cloud VMs, containers or functions should use attached roles/service accounts, which get short-lived credentials automatically. CI/CD (GitHub Actions, GitLab) can use **OIDC federation** instead of stored keys.\n5. **Explicit deny wins**: in AWS, a Deny anywhere overrides any Allow.\n6. **Review regularly**: remove unused users and permissions; check audit logs.\n\n### Authentication vs authorisation\n- **Authentication (AuthN)**: proving who you are (password + MFA, key, token).\n- **Authorisation (AuthZ)**: deciding what you may do (policies).\n\n> Interview scenario: \"A developer needs to read logs in production.\" Give them a read-only logging role, ideally time-limited, not admin.",
+        "te": "**IAM (Identity and Access Management)** ప్రతి request కి ఒక ప్రశ్నకి answer ఇస్తుంది: **ఎవరు** అడుగుతున్నారు, **ఈ resource** మీద **ఈ action** చేయడానికి వాళ్ళకి **permission** ఉందా? ప్రతి cloud లో IAM ఉంటుంది, పదాలు కొంచెం వేరుగా ఉంటాయి.\n\n### Pieces\n- **Identity (principal)**: ఒక human user, users group, లేదా machine identity. Machine identities ని AWS లో **roles**, Google Cloud లో **service accounts**, Azure లో **managed identities / service principals** అంటారు.\n- **Permission**: ఒక action, \"bucket లో objects చదవడం\" లాంటిది (`s3:GetObject`, `storage.objects.get`).\n- **Policy / role binding**: ఒక identity కి, సాధారణంగా specific resources మీద, permissions ఇచ్చే document.\n- **Root / owner account**: sign-up అప్పుడు create అయ్యే అన్ని powers ఉన్న login. MFA తో protect చేసి, దాచి పెట్టండి.\n\n### ఒక చిన్న AWS-style policy (JSON)\n```\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::dari-reports/*\"\n  }]\n}\n```\nఇది ఒక bucket లో files చదవడానికి మాత్రమే allow చేస్తుంది, ఇంకేమీ కాదు. Google Cloud లో ఇదే idea ఒక role (ఉదా: `roles/storage.objectViewer`), దాన్ని ఒక bucket లేదా project మీద member కి bind చేస్తారు.\n\n### Golden rules\n1. **Least privilege**: అవసరమైన permissions మాత్రమే, అవసరమైన resources మీద మాత్రమే ఇవ్వండి. చిన్నగా start చేసి, అవసరమైనప్పుడు add చేయండి.\n2. ప్రతి వ్యక్తికి permissions attach చేయకుండా **groups లేదా roles వాడండి**.\n3. **ప్రతి మనిషికి MFA**, ముఖ్యంగా admins కి.\n4. **వీలైనంత వరకు long-lived keys వద్దు**: cloud VMs, containers, functions మీద ఉన్న apps attached roles/service accounts వాడాలి, వాటికి short-lived credentials automatic గా వస్తాయి. CI/CD (GitHub Actions, GitLab) stored keys బదులు **OIDC federation** వాడొచ్చు.\n5. **Explicit deny గెలుస్తుంది**: AWS లో ఎక్కడైనా Deny ఉంటే, అది ఏ Allow నైనా override చేస్తుంది.\n6. **Regular గా review**: వాడని users, permissions తీసేయండి; audit logs check చేయండి.\n\n### Authentication vs authorisation\n- **Authentication (AuthN)**: మీరు ఎవరో prove చేయడం (password + MFA, key, token).\n- **Authorisation (AuthZ)**: మీరు ఏం చేయొచ్చో decide చేయడం (policies).\n\n> Interview scenario: \"ఒక developer కి production లో logs చదవాలి.\" Admin కాదు, read-only logging role ఇవ్వండి, వీలైతే time-limited గా."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-i3",
+      "level": "intermediate",
+      "minutes": 10,
+      "title": {
+        "en": "VPCs, subnets and CIDR made simple",
+        "te": "VPC, subnets, CIDR – సులభంగా"
+      },
+      "body": {
+        "en": "A **VPC** (Virtual Private Cloud; Azure calls it a VNet) is your own private network inside the cloud. You decide its IP range, split it into **subnets**, and control traffic in and out.\n\n### CIDR notation\nAn IP range is written as `address/prefix`, for example `10.0.0.0/16`. An IPv4 address has 32 bits; the prefix says how many bits are **fixed** (the network part). The rest are free for hosts.\n\nNumber of addresses = 2^(32 − prefix):\n```\n/16 → 2^16 = 65,536 addresses   (10.0.0.0 – 10.0.255.255)\n/20 → 2^12 = 4,096\n/24 → 2^8  = 256                (10.0.1.0 – 10.0.1.255)\n/26 → 64      /27 → 32      /28 → 16\n/32 → exactly 1 address\n/0  → everything (0.0.0.0/0 = \"the whole internet\")\n```\nA smaller prefix number means a **bigger** network. Clouds reserve a few addresses in every subnet (AWS reserves 5, Google Cloud 4), so a /24 subnet in AWS has 251 usable addresses.\n\n### Public and private subnets\n- **Public subnet**: has a route to an **internet gateway**. Put load balancers and bastion hosts here.\n- **Private subnet**: no direct route from the internet. Put app servers and databases here. To download updates they go out through a **NAT gateway** (outbound only).\n\n### A classic design\n```\nVPC 10.0.0.0/16 (region: Mumbai)\n  Zone A: public 10.0.1.0/24 | app 10.0.11.0/24 | db 10.0.21.0/24\n  Zone B: public 10.0.2.0/24 | app 10.0.12.0/24 | db 10.0.22.0/24\n```\n(In AWS and Azure a subnet sits in one zone; in Google Cloud a subnet is regional and spans zones.)\n\n### Traffic controls\n- **Route tables** decide where packets go (local, internet gateway, NAT, VPN).\n- **Security groups** (AWS) / **firewall rules** (GCP) / **NSGs** (Azure) allow or block ports and sources. AWS security groups are **stateful**: if a request is allowed in, the reply is allowed out automatically.\n- **Network ACLs** (AWS) are optional, **stateless** subnet-level rules.\n\n### Connecting networks\nVPC peering, VPN to the office, dedicated links (Direct Connect, Cloud Interconnect, ExpressRoute), and private endpoints to reach cloud services without the internet. Plan CIDRs so they **do not overlap** with other VPCs or the office network, or you cannot connect them later.\n\n> Rule of thumb: only the load balancer is public; SSH only from a bastion, VPN or the provider's session tools; databases only from the app subnet.",
+        "te": "**VPC** (Virtual Private Cloud; Azure లో VNet అంటారు) అంటే cloud లోపల మీ సొంత private network. దాని IP range మీరే decide చేస్తారు, **subnets** గా విభజిస్తారు, లోపలికి బయటికి వెళ్ళే traffic ని control చేస్తారు.\n\n### CIDR notation\nIP range ని `address/prefix` గా రాస్తారు, ఉదా: `10.0.0.0/16`. IPv4 address లో 32 bits ఉంటాయి; prefix ఎన్ని bits **fixed** (network part) అని చెబుతుంది. మిగతావి hosts కి free.\n\nAddresses సంఖ్య = 2^(32 − prefix):\n```\n/16 → 2^16 = 65,536 addresses   (10.0.0.0 – 10.0.255.255)\n/20 → 2^12 = 4,096\n/24 → 2^8  = 256                (10.0.1.0 – 10.0.1.255)\n/26 → 64      /27 → 32      /28 → 16\n/32 → exactly 1 address\n/0  → everything (0.0.0.0/0 = \"the whole internet\")\n```\nPrefix number చిన్నదైతే network **పెద్దది**. Clouds ప్రతి subnet లో కొన్ని addresses reserve చేస్తాయి (AWS 5, Google Cloud 4), అందుకే AWS లో /24 subnet కి 251 usable addresses.\n\n### Public, private subnets\n- **Public subnet**: **internet gateway** కి route ఉంటుంది. Load balancers, bastion hosts ఇక్కడ పెడతారు.\n- **Private subnet**: internet నుంచి direct route ఉండదు. App servers, databases ఇక్కడ పెడతారు. Updates download చేయడానికి **NAT gateway** ద్వారా బయటికి వెళ్తాయి (outbound మాత్రమే).\n\n### ఒక classic design\n```\nVPC 10.0.0.0/16 (region: Mumbai)\n  Zone A: public 10.0.1.0/24 | app 10.0.11.0/24 | db 10.0.21.0/24\n  Zone B: public 10.0.2.0/24 | app 10.0.12.0/24 | db 10.0.22.0/24\n```\n(AWS, Azure లో subnet ఒక zone లో ఉంటుంది; Google Cloud లో subnet regional, zones అంతటా ఉంటుంది.)\n\n### Traffic controls\n- **Route tables** packets ఎక్కడికి వెళ్ళాలో decide చేస్తాయి (local, internet gateway, NAT, VPN).\n- **Security groups** (AWS) / **firewall rules** (GCP) / **NSGs** (Azure) ports, sources ని allow లేదా block చేస్తాయి. AWS security groups **stateful**: ఒక request లోపలికి allow అయితే, reply బయటికి automatic గా allow అవుతుంది.\n- **Network ACLs** (AWS) optional, **stateless** subnet-level rules.\n\n### Networks connect చేయడం\nVPC peering, office కి VPN, dedicated links (Direct Connect, Cloud Interconnect, ExpressRoute), internet లేకుండా cloud services ని reach అవ్వడానికి private endpoints. CIDRs ని వేరే VPCs తో, office network తో **overlap అవ్వకుండా** plan చేయండి, లేకపోతే తర్వాత connect చేయలేరు.\n\n> Rule of thumb: load balancer మాత్రమే public; SSH bastion, VPN లేదా provider session tools నుంచి మాత్రమే; databases app subnet నుంచి మాత్రమే."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-i4",
+      "level": "intermediate",
+      "minutes": 8,
+      "title": {
+        "en": "Scaling and high availability",
+        "te": "Scaling, high availability ఎలా సాధించాలి"
+      },
+      "body": {
+        "en": "### Scaling: handling more load\n- **Vertical scaling (scale up)**: give one server more CPU and memory. Easy, but there is a size limit, it usually needs a restart, and it is still one point of failure.\n- **Horizontal scaling (scale out)**: add more servers behind a load balancer. Almost no limit and better for availability, but the app must be **stateless**: no user sessions or uploaded files kept only on one server's disk. Keep sessions in a cache or database and files in object storage.\n\n### Auto scaling\nCloud groups of VMs (AWS Auto Scaling groups, Google managed instance groups, Azure virtual machine scale sets) and Kubernetes (Horizontal Pod Autoscaler) can add or remove copies automatically:\n- **Target tracking**: \"keep average CPU near 60%\".\n- **Scheduled**: \"add servers at 9 a.m. on weekdays\".\n- Set a **minimum** (for availability, at least 2) and a **maximum** (to protect your bill).\n- New servers must start ready to serve: use a **launch template / image** and startup scripts, never manual setup.\n\n### High availability (HA)\nHA means the service keeps working when parts fail. Main techniques:\n- **No single point of failure**: at least two of everything important.\n- **Spread across availability zones**: servers in 2-3 zones behind a load balancer.\n- **Health checks** so the load balancer and auto scaler replace broken instances automatically.\n- **Managed databases in multi-AZ / high-availability mode**: a standby copy in another zone with automatic failover.\n- **Read replicas** for read-heavy workloads.\n\n### Availability numbers\n99.9% (\"three nines\") allows about 8.8 hours of downtime a year; 99.99% about 53 minutes a year. Each extra nine costs much more effort and money, so match the target to business need.\n\n### HA is not the same as DR or backup\n- **HA** survives small failures (a server, a zone) automatically, within the region.\n- **Disaster recovery (DR)** recovers from big failures (a region, data corruption).\n- **Backups** protect against deletion and corruption; a replicated database happily replicates a `DROP TABLE` too.\n\n> Interview line: \"Stateless app tier in an auto scaling group across three AZs behind a load balancer, multi-AZ managed database, sessions in Redis, static files in object storage behind a CDN.\"",
+        "te": "### Scaling: ఎక్కువ load ని handle చేయడం\n- **Vertical scaling (scale up)**: ఒకే server కి ఎక్కువ CPU, memory ఇవ్వడం. Easy, కానీ size limit ఉంటుంది, సాధారణంగా restart కావాలి, ఇంకా single point of failure గానే ఉంటుంది.\n- **Horizontal scaling (scale out)**: load balancer వెనక ఇంకా servers add చేయడం. దాదాపు limit లేదు, availability కి better, కానీ app **stateless** గా ఉండాలి: user sessions లేదా upload అయిన files ఒక్క server disk మీద మాత్రమే ఉండకూడదు. Sessions ని cache లేదా database లో, files ని object storage లో ఉంచండి.\n\n### Auto scaling\nCloud VM groups (AWS Auto Scaling groups, Google managed instance groups, Azure virtual machine scale sets), Kubernetes (Horizontal Pod Autoscaler) copies ని automatic గా add, remove చేయగలవు:\n- **Target tracking**: \"average CPU ని 60% దగ్గర ఉంచు\".\n- **Scheduled**: \"weekdays ఉదయం 9 కి servers add చేయి\".\n- **Minimum** (availability కి, కనీసం 2), **maximum** (మీ bill ని కాపాడటానికి) set చేయండి.\n- కొత్త servers start అవ్వగానే serve చేయడానికి ready గా ఉండాలి: **launch template / image**, startup scripts వాడండి, manual setup ఎప్పుడూ వద్దు.\n\n### High availability (HA)\nHA అంటే parts fail అయినా service పని చేస్తూనే ఉండటం. Main techniques:\n- **Single point of failure లేకుండా**: ముఖ్యమైన ప్రతిదీ కనీసం రెండు.\n- **Availability zones అంతటా spread**: load balancer వెనక 2-3 zones లో servers.\n- **Health checks**, load balancer, auto scaler broken instances ని automatic గా replace చేస్తాయి.\n- **Multi-AZ / high-availability mode లో managed databases**: వేరే zone లో standby copy, automatic failover తో.\n- Read ఎక్కువ ఉండే workloads కి **read replicas**.\n\n### Availability numbers\n99.9% (\"three nines\") ఏడాదికి సుమారు 8.8 గంటల downtime allow చేస్తుంది; 99.99% ఏడాదికి సుమారు 53 నిమిషాలు. ప్రతి extra nine కి చాలా ఎక్కువ effort, డబ్బులు కావాలి, అందుకే target ని business need కి match చేయండి.\n\n### HA అంటే DR లేదా backup కాదు\n- **HA** చిన్న failures (ఒక server, ఒక zone) ని region లోపలే automatic గా తట్టుకుంటుంది.\n- **Disaster recovery (DR)** పెద్ద failures (ఒక region, data corruption) నుంచి recover అవుతుంది.\n- **Backups** deletion, corruption నుంచి కాపాడతాయి; replicated database `DROP TABLE` ని కూడా సంతోషంగా replicate చేస్తుంది.\n\n> Interview line: \"మూడు AZs అంతటా auto scaling group లో stateless app tier, load balancer వెనక, multi-AZ managed database, Redis లో sessions, CDN వెనక object storage లో static files.\""
+      }
+    },
+    {
+      "id": "cloud-fundamentals-i5",
+      "level": "intermediate",
+      "minutes": 8,
+      "title": {
+        "en": "AWS vs Google Cloud vs Azure: the service name map",
+        "te": "AWS vs Google Cloud vs Azure: service names పోలిక"
+      },
+      "body": {
+        "en": "The three big clouds offer very similar building blocks with different names. Learn the idea once, then map the name. (Based on Google Cloud's official comparison page and each provider's docs; product names change sometimes, so check before an interview.)\n\n```\nNeed                    AWS                     Google Cloud            Azure\n----------------------  ----------------------  ----------------------  -------------------------\nVirtual machines        EC2                     Compute Engine          Virtual Machines\nVM auto scaling         Auto Scaling groups     Managed instance groups VM Scale Sets\nObject storage          S3                      Cloud Storage           Blob Storage\nBlock disks             EBS                     Persistent Disk/Hyperdisk Managed Disks\nShared files            EFS                     Filestore               Azure Files\nPrivate network         VPC                     VPC                     Virtual Network (VNet)\nLoad balancer           Elastic Load Balancing  Cloud Load Balancing    Load Balancer/App Gateway\nDNS                     Route 53                Cloud DNS               Azure DNS\nCDN                     CloudFront              Cloud CDN               Front Door\nIdentity & access       IAM / IAM Identity Ctr  Cloud IAM               Microsoft Entra ID + RBAC\nRelational DB           RDS, Aurora             Cloud SQL, AlloyDB      Azure SQL, DB for PostgreSQL\nNoSQL                   DynamoDB                Firestore, Bigtable     Cosmos DB\nCache (Redis)           ElastiCache             Memorystore             Azure Cache for Redis*\nFunctions (FaaS)        Lambda                  Cloud Run functions     Azure Functions\nServerless containers   ECS/EKS on Fargate      Cloud Run               Container Apps\nManaged Kubernetes      EKS                     GKE                     AKS\nContainer registry      ECR                     Artifact Registry       Container Registry\nMessaging / events      SQS, SNS, Kinesis, MSK  Pub/Sub, Managed Kafka  Service Bus, Event Hubs\nData warehouse          Redshift                BigQuery                Synapse / Fabric\nMonitoring & logs       CloudWatch              Cloud Monitoring/Logging Azure Monitor\nAudit logs              CloudTrail              Cloud Audit Logs        Activity Log\nSecrets                 Secrets Manager         Secret Manager          Key Vault\nEncryption keys         KMS                     Cloud KMS               Key Vault\nNative IaC              CloudFormation          Infrastructure Manager  ARM / Bicep\nCLI                     aws                     gcloud                  az\n```\n*Microsoft is moving Redis customers to Azure Managed Redis.\n\n### Tips\n- **Terraform works with all three**, which is why it is so popular in job posts.\n- Names that trick people: Google's \"Cloud Functions\" is now called **Cloud Run functions**; Azure Active Directory is now **Microsoft Entra ID**.\n- In interviews, if you only know one cloud, say so and map the concept: \"I used S3; in GCP that would be Cloud Storage.\"\n- Free-tier practice: pick **one** provider for depth, and learn the others' names from this table.",
+        "te": "మూడు పెద్ద clouds దాదాపు ఒకే రకమైన building blocks ఇస్తాయి, names మాత్రమే వేరు. Idea ఒక్కసారి నేర్చుకోండి, తర్వాత name map చేయండి. (Google Cloud official comparison page, ప్రతి provider docs ఆధారంగా; product names అప్పుడప్పుడు మారతాయి, interview ముందు check చేయండి.)\n\n```\nNeed                    AWS                     Google Cloud            Azure\n----------------------  ----------------------  ----------------------  -------------------------\nVirtual machines        EC2                     Compute Engine          Virtual Machines\nVM auto scaling         Auto Scaling groups     Managed instance groups VM Scale Sets\nObject storage          S3                      Cloud Storage           Blob Storage\nBlock disks             EBS                     Persistent Disk/Hyperdisk Managed Disks\nShared files            EFS                     Filestore               Azure Files\nPrivate network         VPC                     VPC                     Virtual Network (VNet)\nLoad balancer           Elastic Load Balancing  Cloud Load Balancing    Load Balancer/App Gateway\nDNS                     Route 53                Cloud DNS               Azure DNS\nCDN                     CloudFront              Cloud CDN               Front Door\nIdentity & access       IAM / IAM Identity Ctr  Cloud IAM               Microsoft Entra ID + RBAC\nRelational DB           RDS, Aurora             Cloud SQL, AlloyDB      Azure SQL, DB for PostgreSQL\nNoSQL                   DynamoDB                Firestore, Bigtable     Cosmos DB\nCache (Redis)           ElastiCache             Memorystore             Azure Cache for Redis*\nFunctions (FaaS)        Lambda                  Cloud Run functions     Azure Functions\nServerless containers   ECS/EKS on Fargate      Cloud Run               Container Apps\nManaged Kubernetes      EKS                     GKE                     AKS\nContainer registry      ECR                     Artifact Registry       Container Registry\nMessaging / events      SQS, SNS, Kinesis, MSK  Pub/Sub, Managed Kafka  Service Bus, Event Hubs\nData warehouse          Redshift                BigQuery                Synapse / Fabric\nMonitoring & logs       CloudWatch              Cloud Monitoring/Logging Azure Monitor\nAudit logs              CloudTrail              Cloud Audit Logs        Activity Log\nSecrets                 Secrets Manager         Secret Manager          Key Vault\nEncryption keys         KMS                     Cloud KMS               Key Vault\nNative IaC              CloudFormation          Infrastructure Manager  ARM / Bicep\nCLI                     aws                     gcloud                  az\n```\n*Microsoft Redis customers ని Azure Managed Redis కి move చేస్తోంది.\n\n### Tips\n- **Terraform మూడిటితోనూ పని చేస్తుంది**, అందుకే job posts లో అది అంత popular.\n- జనాలని confuse చేసే names: Google \"Cloud Functions\" ని ఇప్పుడు **Cloud Run functions** అంటారు; Azure Active Directory ఇప్పుడు **Microsoft Entra ID**.\n- Interviews లో మీకు ఒక cloud మాత్రమే తెలిస్తే, అదే చెప్పి concept map చేయండి: \"నేను S3 వాడాను; GCP లో అది Cloud Storage అవుతుంది.\"\n- Free-tier practice: లోతుగా నేర్చుకోవడానికి **ఒక** provider ఎంచుకోండి, మిగతా వాటి names ఈ table నుంచి నేర్చుకోండి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-a1",
+      "level": "advanced",
+      "minutes": 9,
+      "title": {
+        "en": "Disaster recovery: RTO, RPO and the four DR strategies",
+        "te": "Disaster recovery: RTO, RPO, నాలుగు DR strategies"
+      },
+      "body": {
+        "en": "Disasters include a region outage, ransomware, an engineer deleting the production database, or a bad script that corrupts data. **Disaster recovery (DR)** is the plan to get back.\n\n### Two numbers drive every DR design\n- **RPO (Recovery Point Objective)**: how much data can we afford to lose, measured in time. RPO 1 hour means backups or replication must be at most 1 hour old.\n- **RTO (Recovery Time Objective)**: how long can the service be down before it is restored. RTO 4 hours means we must be running again within 4 hours.\n\nLower RPO and RTO cost more. The business decides them per system (payments may need minutes; an internal wiki can accept a day).\n\n### The four classic strategies (cheapest to most expensive)\n1. **Backup and restore**: take regular backups and copy them to another region or account; rebuild everything there after a disaster. RPO hours, RTO hours to a day. Cheapest.\n2. **Pilot light**: the core data is continuously replicated to the second region (e.g. a database replica), but app servers are off or at zero. On disaster, start servers from images/IaC and scale up. RPO minutes, RTO tens of minutes to hours.\n3. **Warm standby**: a small but fully working copy runs in the second region all the time; on disaster, scale it up and switch DNS. RPO seconds to minutes, RTO minutes.\n4. **Multi-site active/active**: full capacity runs in two or more regions, serving users at the same time. RPO near zero, RTO near zero, highest cost and complexity (data consistency across regions is hard).\n\n### Things that make DR actually work\n- **Infrastructure as Code** (Terraform) so the environment can be rebuilt quickly and identically.\n- **Backups that are copied off-site and immutable** (locked against deletion, e.g. object lock / vault lock) to survive ransomware or a compromised admin account.\n- **Automated, tested restores**: an untested backup is only a hope. Run DR drills (game days) on a schedule and measure the real RTO/RPO.\n- **Runbooks** with clear steps and owners; DNS with low TTLs or global load balancing for failover.\n- **Don't forget dependencies**: secrets, certificates, container images, DNS and third-party services in the DR region.\n\n> Interview tip: always ask for the RTO/RPO and the budget before proposing a DR design, then justify your choice with them.",
+        "te": "Disasters లో region outage, ransomware, ఒక engineer production database ని delete చేయడం, లేదా data ని corrupt చేసే bad script లాంటివి ఉంటాయి. తిరిగి నిలబడే plan నే **Disaster recovery (DR)** అంటారు.\n\n### ప్రతి DR design ని రెండు numbers నడిపిస్తాయి\n- **RPO (Recovery Point Objective)**: ఎంత data పోయినా భరించగలం, time లో కొలుస్తారు. RPO 1 hour అంటే backups లేదా replication కనీసం 1 గంట కంటే పాతవి కాకూడదు.\n- **RTO (Recovery Time Objective)**: restore అయ్యే ముందు service ఎంతసేపు down గా ఉండొచ్చు. RTO 4 hours అంటే 4 గంటల్లో మళ్ళీ run అవ్వాలి.\n\nRPO, RTO ఎంత తక్కువైతే cost అంత ఎక్కువ. Business ప్రతి system కి వీటిని decide చేస్తుంది (payments కి నిమిషాలు కావాలి; internal wiki ఒక రోజు accept చేయొచ్చు).\n\n### నాలుగు classic strategies (చవక నుంచి ఖరీదైనది వరకు)\n1. **Backup and restore**: regular గా backups తీసి వేరే region లేదా account కి copy చేయడం; disaster తర్వాత అక్కడ అంతా rebuild చేయడం. RPO గంటలు, RTO గంటల నుంచి ఒక రోజు. అతి చవక.\n2. **Pilot light**: core data ని రెండో region కి continuous గా replicate చేయడం (ఉదా: database replica), కానీ app servers off లేదా zero లో ఉంటాయి. Disaster వస్తే images/IaC నుంచి servers start చేసి scale up చేయడం. RPO నిమిషాలు, RTO పదుల నిమిషాల నుంచి గంటలు.\n3. **Warm standby**: రెండో region లో చిన్నదైనా పూర్తిగా పని చేసే copy ఎప్పుడూ run అవుతూ ఉంటుంది; disaster వస్తే దాన్ని scale up చేసి DNS switch చేయడం. RPO seconds నుంచి నిమిషాలు, RTO నిమిషాలు.\n4. **Multi-site active/active**: రెండు లేదా ఎక్కువ regions లో full capacity run అవుతూ, ఒకేసారి users ని serve చేస్తుంది. RPO దాదాపు zero, RTO దాదాపు zero, cost, complexity అత్యధికం (regions అంతటా data consistency కష్టం).\n\n### DR నిజంగా పని చేయాలంటే\n- Environment ని త్వరగా, ఒకేలా rebuild చేయడానికి **Infrastructure as Code** (Terraform).\n- Ransomware లేదా compromise అయిన admin account ని తట్టుకోవడానికి **off-site కి copy చేసిన, immutable backups** (deletion నుంచి lock, ఉదా: object lock / vault lock).\n- **Automated, tested restores**: test చేయని backup కేవలం ఒక ఆశ. Schedule ప్రకారం DR drills (game days) run చేసి real RTO/RPO measure చేయండి.\n- Clear steps, owners తో **runbooks**; failover కోసం low TTLs ఉన్న DNS లేదా global load balancing.\n- **Dependencies మర్చిపోకండి**: DR region లో secrets, certificates, container images, DNS, third-party services.\n\n> Interview tip: DR design propose చేసే ముందు ఎప్పుడూ RTO/RPO, budget అడగండి, తర్వాత మీ choice ని వాటితో justify చేయండి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-a2",
+      "level": "advanced",
+      "minutes": 9,
+      "title": {
+        "en": "Serverless and containers in the cloud: choosing where code runs",
+        "te": "Cloud లో serverless, containers: code ఎక్కడ run అవ్వాలో ఎంచుకోవడం"
+      },
+      "body": {
+        "en": "Senior interviews often ask: \"Where would you run this service, and why?\" Here are the main options and their trade-offs.\n\n### Options from most control to least\n1. **VMs** (EC2, Compute Engine, Azure VMs): full control of the OS. Good for legacy apps, special software or licences, long-running stateful workloads. You patch and scale.\n2. **Managed Kubernetes** (EKS, GKE, AKS): run many containerised services with a standard API, rich ecosystem (Helm, Argo CD, service mesh). Powerful but needs real skills to operate; the control plane usually has an hourly fee. GKE Autopilot and EKS Auto Mode reduce node management.\n3. **Serverless containers** (Cloud Run, AWS Fargate with ECS, Azure Container Apps): you give a container image; the platform runs and scales it, often to zero. Great default for stateless HTTP APIs and workers.\n4. **Functions / FaaS** (Lambda, Cloud Run functions, Azure Functions): small event-driven code: \"when a file lands in a bucket, make a thumbnail\", \"every night, clean old records\", \"on a queue message, send an email\".\n\n### Serverless strengths\n- No servers to patch; automatic scaling; pay per request or per compute time, nearly zero when idle.\n- Very fast to build glue and event pipelines.\n\n### Serverless limits to mention\n- **Cold starts**: the first request after idle can be slow (keep minimum instances or provisioned concurrency for latency-sensitive paths).\n- **Time and size limits**: e.g. AWS Lambda runs at most 15 minutes per invocation.\n- **Statelessness**: keep state in databases, caches or object storage.\n- **Cost at constant high load** can exceed containers or VMs.\n- **Observability and local testing** need extra effort; vendor-specific triggers increase lock-in.\n\n### Event-driven architecture\nServerless shines with events: object storage notifications, queues (SQS, Pub/Sub), streams (Kinesis, Kafka), schedulers. Design handlers to be **idempotent** (safe to run twice) because events can be delivered more than once, and use **dead-letter queues** for messages that keep failing.\n\n### A practical decision guide\n- Steady, complex microservices platform with a skilled team → Kubernetes.\n- Stateless web API or worker, small team, spiky traffic → serverless containers.\n- Small event handlers and scheduled jobs → functions.\n- Legacy or OS-dependent software → VMs (maybe later containerise).\n\n> Show judgment, not hype: \"I would start with Cloud Run for this API because it scales to zero and we have no platform team; if we grow to dozens of services we can move to GKE since it is the same container.\"",
+        "te": "Senior interviews లో తరచూ అడుగుతారు: \"ఈ service ని ఎక్కడ run చేస్తారు, ఎందుకు?\" Main options, వాటి trade-offs ఇవి.\n\n### ఎక్కువ control నుంచి తక్కువ control వరకు options\n1. **VMs** (EC2, Compute Engine, Azure VMs): OS మీద full control. Legacy apps, special software లేదా licences, ఎక్కువసేపు run అయ్యే stateful workloads కి బాగుంటాయి. Patch, scale మీరే చేయాలి.\n2. **Managed Kubernetes** (EKS, GKE, AKS): standard API తో చాలా containerised services run చేయడం, rich ecosystem (Helm, Argo CD, service mesh). Powerful, కానీ operate చేయడానికి real skills కావాలి; control plane కి సాధారణంగా hourly fee ఉంటుంది. GKE Autopilot, EKS Auto Mode node management ని తగ్గిస్తాయి.\n3. **Serverless containers** (Cloud Run, ECS తో AWS Fargate, Azure Container Apps): container image ఇస్తే చాలు; platform దాన్ని run చేసి scale చేస్తుంది, తరచూ zero వరకు. Stateless HTTP APIs, workers కి మంచి default.\n4. **Functions / FaaS** (Lambda, Cloud Run functions, Azure Functions): చిన్న event-driven code: \"bucket లోకి file వస్తే thumbnail తయారు చేయి\", \"ప్రతి రాత్రి పాత records clean చేయి\", \"queue message వస్తే email పంపు\".\n\n### Serverless బలాలు\n- Patch చేయాల్సిన servers లేవు; automatic scaling; request లేదా compute time కి pay, idle గా ఉంటే దాదాపు zero.\n- Glue, event pipelines చాలా fast గా build చేయొచ్చు.\n\n### Mention చేయాల్సిన serverless limits\n- **Cold starts**: idle తర్వాత first request slow గా ఉండొచ్చు (latency-sensitive paths కి minimum instances లేదా provisioned concurrency ఉంచండి).\n- **Time, size limits**: ఉదా: AWS Lambda ఒక invocation కి గరిష్టంగా 15 నిమిషాలు run అవుతుంది.\n- **Statelessness**: state ని databases, caches, object storage లో ఉంచండి.\n- **ఎప్పుడూ ఎక్కువ load ఉంటే cost** containers లేదా VMs కంటే ఎక్కువ కావచ్చు.\n- **Observability, local testing** కి extra effort కావాలి; vendor-specific triggers lock-in పెంచుతాయి.\n\n### Event-driven architecture\nEvents తో serverless బాగా పని చేస్తుంది: object storage notifications, queues (SQS, Pub/Sub), streams (Kinesis, Kafka), schedulers. Events ఒకటి కంటే ఎక్కువసార్లు deliver అవ్వొచ్చు, అందుకే handlers ని **idempotent** గా (రెండుసార్లు run అయినా safe) design చేయండి, మళ్ళీ మళ్ళీ fail అయ్యే messages కి **dead-letter queues** వాడండి.\n\n### Practical decision guide\n- Steady, complex microservices platform, skilled team ఉంది → Kubernetes.\n- Stateless web API లేదా worker, చిన్న team, spiky traffic → serverless containers.\n- చిన్న event handlers, scheduled jobs → functions.\n- Legacy లేదా OS-dependent software → VMs (తర్వాత containerise చేయొచ్చు).\n\n> Hype కాదు, judgment చూపించండి: \"ఈ API కి Cloud Run తో start చేస్తాను, అది zero కి scale అవుతుంది, మాకు platform team లేదు; పదుల services కి పెరిగితే GKE కి move అవ్వొచ్చు, ఎందుకంటే container అదే.\""
+      }
+    },
+    {
+      "id": "cloud-fundamentals-a3",
+      "level": "advanced",
+      "minutes": 9,
+      "title": {
+        "en": "Well-architected design and cost optimisation (FinOps)",
+        "te": "Well-architected design, cost optimisation (FinOps) – ఖర్చు తగ్గించడం"
+      },
+      "body": {
+        "en": "### Well-architected frameworks\nEach cloud publishes a checklist of good design: the **AWS Well-Architected Framework**, the **Google Cloud Well-Architected Framework** and the **Azure Well-Architected Framework**. AWS's version has six pillars, and the others cover the same themes:\n\n1. **Operational excellence**: automate changes (IaC, CI/CD), monitor everything, run small reversible changes, learn from incidents.\n2. **Security**: strong identity and least privilege, encryption at rest and in transit, traceability (audit logs), protect every layer, prepare for incidents.\n3. **Reliability**: recover automatically from failure, test recovery, scale horizontally, stop guessing capacity, manage change through automation.\n4. **Performance efficiency**: use the right resource types, go global in minutes, prefer managed and serverless services, experiment and measure.\n5. **Cost optimisation**: pay only for what you need, measure efficiency, stop spending on undifferentiated heavy lifting.\n6. **Sustainability**: reduce the energy and resources your workload uses.\n\nIn a design interview, walking through these pillars for your proposal shows maturity.\n\n### Cost optimisation: practical levers\n- **Visibility first**: tag every resource (team, environment, app), use cost explorer/billing reports, set budgets and anomaly alerts per team.\n- **Right-sizing**: most VMs are over-provisioned. Look at real CPU/memory use and pick smaller sizes.\n- **Turn things off**: stop dev/test environments at night and weekends (scheduling can save a large share of their cost).\n- **Pricing models**: commit to steady usage with Savings Plans/Reserved Instances (AWS), committed use discounts (Google Cloud) or reservations (Azure); use **Spot/preemptible** VMs for fault-tolerant batch or CI work at a big discount.\n- **Storage lifecycle**: move old data to cheaper classes or delete it automatically; clean unattached disks and old snapshots.\n- **Network costs**: data transfer out and cross-zone/cross-region traffic add up; keep chatty services close; use a CDN; use private endpoints instead of NAT for cloud APIs where possible.\n- **Managed and serverless**: sometimes cheaper overall because you stop paying for idle capacity and admin time.\n\n### FinOps\n**FinOps** is the practice of making engineering, finance and business share responsibility for cloud spend: engineers see the cost of what they build, finance gets forecasts, and decisions balance speed, cost and quality. Typical cycle: **inform** (visibility), **optimise**, **operate** (continuous governance).\n\n> Interview scenario: \"Our bill doubled this month.\" Answer: check the billing breakdown by service, region and tag, compare to last month, find the new or grown resources (often a forgotten environment, a NAT gateway, logs volume or data transfer), fix, then add budgets, anomaly alerts and tagging policies so it does not repeat.",
+        "te": "### Well-architected frameworks\nప్రతి cloud మంచి design కి ఒక checklist publish చేస్తుంది: **AWS Well-Architected Framework**, **Google Cloud Well-Architected Framework**, **Azure Well-Architected Framework**. AWS version లో ఆరు pillars ఉన్నాయి, మిగతావి కూడా ఇవే themes cover చేస్తాయి:\n\n1. **Operational excellence**: changes ని automate చేయడం (IaC, CI/CD), అన్నీ monitor చేయడం, చిన్న reversible changes, incidents నుంచి నేర్చుకోవడం.\n2. **Security**: strong identity, least privilege, at rest, in transit encryption, traceability (audit logs), ప్రతి layer ని protect చేయడం, incidents కి ready గా ఉండటం.\n3. **Reliability**: failure నుంచి automatic గా recover అవ్వడం, recovery ని test చేయడం, horizontal గా scale చేయడం, capacity guess చేయడం ఆపడం, automation తో change manage చేయడం.\n4. **Performance efficiency**: సరైన resource types వాడటం, నిమిషాల్లో global అవ్వడం, managed, serverless services ని prefer చేయడం, experiment చేసి measure చేయడం.\n5. **Cost optimisation**: అవసరమైనంతకే pay చేయడం, efficiency measure చేయడం, అందరూ చేసే heavy lifting మీద ఖర్చు ఆపడం.\n6. **Sustainability**: మీ workload వాడే energy, resources తగ్గించడం.\n\nDesign interview లో మీ proposal కి ఈ pillars ఒక్కొక్కటిగా explain చేస్తే maturity కనిపిస్తుంది.\n\n### Cost optimisation: practical levers\n- **ముందు visibility**: ప్రతి resource కి tag (team, environment, app), cost explorer/billing reports వాడటం, ప్రతి team కి budgets, anomaly alerts.\n- **Right-sizing**: చాలా VMs అవసరానికి మించి పెద్దవి. Real CPU/memory వాడకం చూసి చిన్న sizes ఎంచుకోండి.\n- **Off చేయడం**: dev/test environments ని రాత్రి, weekends stop చేయండి (scheduling తో వాటి cost లో పెద్ద భాగం save అవుతుంది).\n- **Pricing models**: steady usage కి Savings Plans/Reserved Instances (AWS), committed use discounts (Google Cloud), reservations (Azure) తో commit అవ్వండి; fault-tolerant batch లేదా CI పని కి పెద్ద discount తో **Spot/preemptible** VMs వాడండి.\n- **Storage lifecycle**: పాత data ని automatic గా చవక classes కి move చేయండి లేదా delete చేయండి; attach అవ్వని disks, పాత snapshots clean చేయండి.\n- **Network costs**: data transfer out, cross-zone/cross-region traffic కలిపి పెరుగుతాయి; ఎక్కువ మాట్లాడుకునే services ని దగ్గరగా ఉంచండి; CDN వాడండి; వీలైన చోట cloud APIs కి NAT బదులు private endpoints వాడండి.\n- **Managed, serverless**: idle capacity కి, admin time కి pay చేయడం ఆగుతుంది కాబట్టి కొన్నిసార్లు మొత్తంగా చవక.\n\n### FinOps\n**FinOps** అంటే cloud spend కి engineering, finance, business కలిసి బాధ్యత తీసుకునే practice: engineers తాము build చేసే దాని cost చూస్తారు, finance కి forecasts వస్తాయి, decisions speed, cost, quality ని balance చేస్తాయి. Typical cycle: **inform** (visibility), **optimise**, **operate** (continuous governance).\n\n> Interview scenario: \"ఈ నెల మా bill double అయింది.\" Answer: service, region, tag బట్టి billing breakdown check చేసి, last month తో compare చేసి, కొత్తగా వచ్చిన లేదా పెరిగిన resources కనిపెట్టడం (తరచూ మర్చిపోయిన environment, NAT gateway, logs volume, data transfer), fix చేసి, మళ్ళీ జరగకుండా budgets, anomaly alerts, tagging policies add చేయడం."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-a4",
+      "level": "advanced",
+      "minutes": 8,
+      "title": {
+        "en": "Which cloud and which certification first? Multi-cloud in real life",
+        "te": "ఏ cloud, ఏ certification ముందు? Real life లో multi-cloud"
+      },
+      "body": {
+        "en": "### Which cloud should you learn first?\nAll three are big employers, so the \"best\" one is the one that gets **you** hired.\n- **Check local job posts**: search your target cities (Hyderabad, Bengaluru, Chennai, Pune...) on job sites for \"DevOps AWS\", \"DevOps Azure\", \"DevOps GCP\" and compare counts. AWS usually appears in the most posts; Azure is very common in companies that already use Microsoft products and in many large service companies; GCP is strong in data, analytics and some product companies.\n- **Go deep in one, aware of the others**: real projects in one cloud plus the name map from the previous lesson is better than shallow knowledge of three.\n- The skills transfer: IAM, networking, compute, storage, IaC and monitoring are the same ideas everywhere.\n\n### Certification paths (current as of December 2026; always check the official site)\n- **AWS**: start with **AWS Certified Cloud Practitioner** (foundational, optional if you are technical), then **Solutions Architect – Associate**, then **CloudOps Engineer – Associate** (the new name of the old SysOps Administrator exam) or **Developer – Associate**; later **DevOps Engineer – Professional**.\n- **Google Cloud**: **Cloud Digital Leader** (foundational), then **Associate Cloud Engineer** (very hands-on, good for DevOps), later **Professional Cloud DevOps Engineer** or **Professional Cloud Architect**.\n- **Azure**: **AZ-900 Azure Fundamentals**, then **AZ-104 Azure Administrator**, later the DevOps Engineer Expert level. Note: the AZ-400 exam retires on 1 February 2027 and Microsoft has announced a replacement called **Agentic DevOps Engineer Expert**, so check the current requirements before you plan it.\n\nExams cost money; providers often run free training and sometimes discount vouchers. A certification gets your resume past filters, but **projects get you the job**: pair every exam with a GitHub project.\n\n### Kubernetes and Terraform certifications\nVendor-neutral options like CKA (Certified Kubernetes Administrator) and HashiCorp Terraform Associate are also respected in DevOps hiring.\n\n### Multi-cloud and hybrid in reality\n- Many companies are \"multi-cloud by accident\" (a merger, one team chose GCP for BigQuery) rather than by design.\n- Real benefits: using the best service from each, negotiating power, meeting customer or regulatory demands.\n- Real costs: more skills to maintain, duplicated tooling, harder networking and identity, data transfer fees between clouds.\n- Tools that help: Terraform, Kubernetes, OpenTelemetry for monitoring, central identity (SSO), and a common CI/CD.\n\n> Good interview answer: \"I'm strongest in AWS with an Associate certification and three projects; I know the GCP and Azure equivalents and would ramp up quickly because the concepts are the same.\"",
+        "te": "### ముందు ఏ cloud నేర్చుకోవాలి?\nమూడూ పెద్ద employers, కాబట్టి \"best\" అంటే **మీకు** job తెప్పించేదే.\n- **Local job posts check చేయండి**: మీ target cities (Hyderabad, Bengaluru, Chennai, Pune...) లో job sites మీద \"DevOps AWS\", \"DevOps Azure\", \"DevOps GCP\" search చేసి counts compare చేయండి. సాధారణంగా AWS ఎక్కువ posts లో కనిపిస్తుంది; ఇప్పటికే Microsoft products వాడే companies లో, చాలా పెద్ద service companies లో Azure చాలా common; data, analytics లో, కొన్ని product companies లో GCP strong.\n- **ఒకదాంట్లో లోతుగా, మిగతావాటి గురించి awareness**: మూడిటిలో పైపై knowledge కంటే, ఒక cloud లో real projects + ముందు lesson లోని name map better.\n- Skills transfer అవుతాయి: IAM, networking, compute, storage, IaC, monitoring అన్ని చోట్లా ఒకే ideas.\n\n### Certification paths (December 2026 నాటికి current; official site ఎప్పుడూ check చేయండి)\n- **AWS**: **AWS Certified Cloud Practitioner** తో start చేయండి (foundational, technical అయితే optional), తర్వాత **Solutions Architect – Associate**, తర్వాత **CloudOps Engineer – Associate** (పాత SysOps Administrator exam కి కొత్త పేరు) లేదా **Developer – Associate**; తర్వాత **DevOps Engineer – Professional**.\n- **Google Cloud**: **Cloud Digital Leader** (foundational), తర్వాత **Associate Cloud Engineer** (చాలా hands-on, DevOps కి బాగుంటుంది), తర్వాత **Professional Cloud DevOps Engineer** లేదా **Professional Cloud Architect**.\n- **Azure**: **AZ-900 Azure Fundamentals**, తర్వాత **AZ-104 Azure Administrator**, తర్వాత DevOps Engineer Expert level. Note: AZ-400 exam 1 February 2027 న retire అవుతుంది, Microsoft దాని స్థానంలో **Agentic DevOps Engineer Expert** అనే కొత్త certification announce చేసింది, plan చేసే ముందు current requirements check చేయండి.\n\nExams కి డబ్బులు కట్టాలి; providers తరచూ free training, అప్పుడప్పుడు discount vouchers ఇస్తాయి. Certification మీ resume ని filters దాటిస్తుంది, కానీ **job తెప్పించేది projects**: ప్రతి exam తో పాటు ఒక GitHub project చేయండి.\n\n### Kubernetes, Terraform certifications\nCKA (Certified Kubernetes Administrator), HashiCorp Terraform Associate లాంటి vendor-neutral options కి కూడా DevOps hiring లో మంచి గౌరవం ఉంది.\n\n### Real గా multi-cloud, hybrid\n- చాలా companies design తో కాదు, \"అనుకోకుండా multi-cloud\" అవుతాయి (ఒక merger, BigQuery కోసం ఒక team GCP ఎంచుకోవడం).\n- Real benefits: ప్రతి cloud నుంచి best service వాడటం, negotiating power, customer లేదా regulatory demands తీర్చడం.\n- Real costs: maintain చేయాల్సిన skills ఎక్కువ, duplicated tooling, networking, identity కష్టం, clouds మధ్య data transfer fees.\n- Help చేసే tools: Terraform, Kubernetes, monitoring కి OpenTelemetry, central identity (SSO), common CI/CD.\n\n> మంచి interview answer: \"Associate certification, మూడు projects తో AWS లో నేను strongest; GCP, Azure equivalents తెలుసు, concepts ఒకటే కాబట్టి త్వరగా ramp up అవుతాను.\""
+      }
+    }
+  ],
+  "labs": [
+    {
+      "id": "cloud-fundamentals-lab1",
+      "level": "beginner",
+      "minutes": 30,
+      "title": {
+        "en": "Make your cloud account safe: MFA and a budget alert",
+        "te": "మీ cloud account ని safe చేయండి: MFA, budget alert"
+      },
+      "goal": {
+        "en": "Before building anything, protect your new AWS account with MFA and create a \"Zero spend\" budget that emails you if anything starts costing money.",
+        "te": "ఏదైనా build చేసే ముందు, మీ కొత్త AWS account ని MFA తో protect చేసి, ఏదైనా డబ్బులు ఖర్చు అవ్వడం మొదలైతే email పంపే \"Zero spend\" budget create చేయండి."
+      },
+      "where": {
+        "en": "A new AWS account on the Free plan (sign up at aws.amazon.com/free) and an authenticator app on your phone. Google Cloud and Azure have the same features under Billing → Budgets & alerts.",
+        "te": "Free plan లో కొత్త AWS account (aws.amazon.com/free లో sign up), మీ phone లో authenticator app. Google Cloud, Azure లో కూడా Billing → Budgets & alerts కింద ఇవే features ఉన్నాయి."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Sign in as the root user (the email you signed up with). Open the account menu (top right) → **Security credentials**.",
+            "te": "Root user గా sign in అవ్వండి (sign up చేసిన email). Account menu (పై కుడి వైపు) → **Security credentials** open చేయండి."
+          }
+        },
+        {
+          "text": {
+            "en": "Under **Multi-factor authentication (MFA)** choose **Assign MFA device** → Authenticator app. Scan the QR code with Google Authenticator, Microsoft Authenticator or similar, and enter two codes in a row.",
+            "te": "**Multi-factor authentication (MFA)** కింద **Assign MFA device** → Authenticator app ఎంచుకోండి. Google Authenticator, Microsoft Authenticator లాంటి app తో QR code scan చేసి, వరుసగా రెండు codes enter చేయండి."
+          }
+        },
+        {
+          "text": {
+            "en": "Search for **Budgets** in the console (Billing and Cost Management) → **Create budget** → **Use a template (simplified)** → **Zero spend budget**. Enter your email and create it.",
+            "te": "Console లో **Budgets** search చేయండి (Billing and Cost Management) → **Create budget** → **Use a template (simplified)** → **Zero spend budget**. మీ email enter చేసి create చేయండి."
+          }
+        },
+        {
+          "text": {
+            "en": "Create a second budget from the **Monthly cost budget** template with a small amount (for example US$5) so you also get warned when you are forecast to cross it.",
+            "te": "**Monthly cost budget** template నుంచి చిన్న amount తో (ఉదా: US$5) రెండో budget create చేయండి, దాన్ని దాటబోతున్నారని forecast అయినప్పుడు కూడా warning వస్తుంది."
+          }
+        },
+        {
+          "text": {
+            "en": "Look at your credits and plan: open **Billing and Cost Management → Credits** (or the Free Tier page) and note the expiry date.",
+            "te": "మీ credits, plan చూడండి: **Billing and Cost Management → Credits** (లేదా Free Tier page) open చేసి expiry date note చేసుకోండి."
+          }
+        },
+        {
+          "text": {
+            "en": "Optional, from any terminal with the AWS CLI configured: confirm which identity you are using.",
+            "te": "Optional, AWS CLI configure చేసిన ఏ terminal నుంచైనా: మీరు ఏ identity వాడుతున్నారో confirm చేయండి."
+          },
+          "cmd": "aws sts get-caller-identity"
+        }
+      ],
+      "check": {
+        "en": "Security credentials shows an assigned MFA device, and Budgets lists two budgets with your email as the alert recipient.",
+        "te": "Security credentials లో assign అయిన MFA device కనిపిస్తుంది, Budgets లో మీ email alert recipient గా రెండు budgets కనిపిస్తాయి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-lab2",
+      "level": "beginner",
+      "minutes": 20,
+      "title": {
+        "en": "CIDR practice on your laptop (no cloud needed)",
+        "te": "మీ laptop మీద CIDR practice (cloud అక్కర్లేదు)"
+      },
+      "goal": {
+        "en": "Use Python's built-in ipaddress module to count addresses, split a VPC into subnets, and check overlaps, exactly what you do when planning a cloud network.",
+        "te": "Python లో built-in గా ఉన్న ipaddress module తో addresses count చేయడం, VPC ని subnets గా split చేయడం, overlaps check చేయడం. Cloud network plan చేసేటప్పుడు సరిగ్గా ఇదే చేస్తారు."
+      },
+      "where": {
+        "en": "Any Linux, WSL2 or Mac terminal with python3, or the Killercoda Ubuntu playground. Completely free.",
+        "te": "python3 ఉన్న ఏ Linux, WSL2 లేదా Mac terminal అయినా, లేదా Killercoda Ubuntu playground. పూర్తిగా free."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Count the addresses in common prefix sizes.",
+            "te": "Common prefix sizes లో addresses count చేయండి."
+          },
+          "cmd": "python3 -c 'import ipaddress as ip\nfor p in (16, 20, 24, 26, 28, 32): print(p, ip.ip_network(f\"10.0.0.0/{p}\").num_addresses)'"
+        },
+        {
+          "text": {
+            "en": "Split a /16 VPC into /24 subnets and show the first four with their first and last address.",
+            "te": "ఒక /16 VPC ని /24 subnets గా split చేసి, మొదటి నాలుగింటిని వాటి first, last address తో చూపించండి."
+          },
+          "cmd": "python3 - <<'EOF'\nimport ipaddress as ip\nvpc = ip.ip_network(\"10.0.0.0/16\")\nsubs = list(vpc.subnets(new_prefix=24))\nprint(\"VPC size:\", vpc.num_addresses, \"| number of /24 subnets:\", len(subs))\nfor s in subs[:4]:\n    print(s, \"first\", s[0], \"last\", s[-1])\nEOF"
+        },
+        {
+          "text": {
+            "en": "Is an IP inside a range? Check two addresses against 10.0.0.0/22.",
+            "te": "ఒక IP range లోపల ఉందా? రెండు addresses ని 10.0.0.0/22 తో check చేయండి."
+          },
+          "cmd": "python3 -c 'import ipaddress as ip; n = ip.ip_network(\"10.0.0.0/22\"); print(n[0], \"-\", n[-1]); print(ip.ip_address(\"10.0.3.200\") in n, ip.ip_address(\"10.0.5.20\") in n)'"
+        },
+        {
+          "text": {
+            "en": "Check if two networks overlap (overlapping VPCs cannot be peered).",
+            "te": "రెండు networks overlap అవుతున్నాయా check చేయండి (overlap అయ్యే VPCs ని peer చేయలేరు)."
+          },
+          "cmd": "python3 -c 'import ipaddress as ip; a = ip.ip_network(\"10.0.0.0/16\"); print(a.overlaps(ip.ip_network(\"10.0.128.0/20\")), a.overlaps(ip.ip_network(\"10.1.0.0/16\")))'"
+        },
+        {
+          "text": {
+            "en": "Your turn: plan subnets for 2 zones × 3 tiers (public, app, db) inside 10.20.0.0/16 using /24s, and write them in a text file. Then check none overlap.",
+            "te": "ఇప్పుడు మీ వంతు: 10.20.0.0/16 లోపల /24s వాడి 2 zones × 3 tiers (public, app, db) కి subnets plan చేసి text file లో రాయండి. తర్వాత ఏవీ overlap అవ్వలేదని check చేయండి."
+          },
+          "cmd": "printf \"10.20.1.0/24\\n10.20.2.0/24\\n10.20.11.0/24\\n10.20.12.0/24\\n10.20.21.0/24\\n10.20.22.0/24\\n\" > plan.txt\npython3 - <<'EOF'\nimport ipaddress as ip, itertools\nnets = [ip.ip_network(l.strip()) for l in open(\"plan.txt\") if l.strip()]\nbad = [(a, b) for a, b in itertools.combinations(nets, 2) if a.overlaps(b)]\nprint(\"inside VPC:\", all(n.subnet_of(ip.ip_network(\"10.20.0.0/16\")) for n in nets), \"| overlaps:\", bad or \"none\")\nEOF"
+        }
+      ],
+      "check": {
+        "en": "You see 65536 for /16, 256 for /24 and 16 for /28; 10.0.3.200 is True and 10.0.5.20 is False for the /22; the overlap check prints True then False; and your plan prints \"inside VPC: True | overlaps: none\".",
+        "te": "/16 కి 65536, /24 కి 256, /28 కి 16 కనిపిస్తాయి; /22 కి 10.0.3.200 True, 10.0.5.20 False; overlap check True తర్వాత False print చేస్తుంది; మీ plan \"inside VPC: True | overlaps: none\" print చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-lab3",
+      "level": "intermediate",
+      "minutes": 40,
+      "title": {
+        "en": "Launch a free-tier VM, serve a web page, then delete everything",
+        "te": "Free-tier VM launch చేసి, web page serve చేసి, తర్వాత అంతా delete చేయండి"
+      },
+      "goal": {
+        "en": "Create a small Linux VM in Google Cloud, open port 80 with a firewall rule, install nginx over SSH, reach it from the internet, and clean up.",
+        "te": "Google Cloud లో చిన్న Linux VM create చేసి, firewall rule తో port 80 open చేసి, SSH ద్వారా nginx install చేసి, internet నుంచి reach అయ్యి, clean up చేయండి."
+      },
+      "where": {
+        "en": "Google Cloud free trial or free tier, using **Cloud Shell** (the terminal button at the top of the console; free, with gcloud already installed). An e2-micro VM in us-central1, us-west1 or us-east1 is covered by the always-free tier; anything else in this lab is tiny and covered by trial credit. AWS users can do the same with an EC2 t-series instance in the free plan.",
+        "te": "Google Cloud free trial లేదా free tier, **Cloud Shell** వాడి (console పైన ఉన్న terminal button; free, gcloud ముందే install అయి ఉంటుంది). us-central1, us-west1 లేదా us-east1 లో e2-micro VM always-free tier లో cover అవుతుంది; ఈ lab లో మిగతావి చాలా చిన్నవి, trial credit లో cover అవుతాయి. AWS users free plan లో EC2 t-series instance తో ఇదే చేయొచ్చు."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "In Cloud Shell, select your project and enable the Compute Engine API (takes a minute the first time).",
+            "te": "Cloud Shell లో మీ project select చేసి Compute Engine API enable చేయండి (మొదటిసారి ఒక నిమిషం పడుతుంది)."
+          },
+          "cmd": "gcloud config set project YOUR_PROJECT_ID\ngcloud services enable compute.googleapis.com"
+        },
+        {
+          "text": {
+            "en": "Create an e2-micro VM with a standard disk and a network tag we will use for the firewall.",
+            "te": "Standard disk తో, firewall కి వాడే network tag తో e2-micro VM create చేయండి."
+          },
+          "cmd": "gcloud compute instances create web-1 \\\n  --zone=us-central1-a --machine-type=e2-micro \\\n  --image-family=debian-12 --image-project=debian-cloud \\\n  --boot-disk-size=10GB --boot-disk-type=pd-standard \\\n  --tags=http-server"
+        },
+        {
+          "text": {
+            "en": "Allow HTTP (port 80) only to VMs that carry the `http-server` tag.",
+            "te": "`http-server` tag ఉన్న VMs కి మాత్రమే HTTP (port 80) allow చేయండి."
+          },
+          "cmd": "gcloud compute firewall-rules create lab-allow-http \\\n  --network=default --allow=tcp:80 \\\n  --source-ranges=0.0.0.0/0 --target-tags=http-server"
+        },
+        {
+          "text": {
+            "en": "SSH into the VM (gcloud creates keys for you), install nginx, test locally, and exit.",
+            "te": "VM లోకి SSH అవ్వండి (gcloud మీ కోసం keys create చేస్తుంది), nginx install చేసి, local గా test చేసి, exit అవ్వండి."
+          },
+          "cmd": "gcloud compute ssh web-1 --zone=us-central1-a\n# now on the VM:\nsudo apt-get update && sudo apt-get install -y nginx\ncurl -s localhost | head -5\nexit"
+        },
+        {
+          "text": {
+            "en": "Find the external IP and open it from Cloud Shell (or your browser).",
+            "te": "External IP కనిపెట్టి Cloud Shell నుంచి (లేదా మీ browser లో) open చేయండి."
+          },
+          "cmd": "gcloud compute instances list\nIP=$(gcloud compute instances describe web-1 --zone=us-central1-a --format=\"value(networkInterfaces[0].accessConfigs[0].natIP)\")\ncurl -sI \"http://$IP\" | head -1"
+        },
+        {
+          "text": {
+            "en": "Clean up: delete the VM (its boot disk is deleted with it) and the firewall rule. Then confirm nothing is left.",
+            "te": "Clean up: VM ని delete చేయండి (దాని boot disk కూడా దానితో పాటు delete అవుతుంది), firewall rule కూడా. తర్వాత ఏమీ మిగలలేదని confirm చేయండి."
+          },
+          "cmd": "gcloud compute instances delete web-1 --zone=us-central1-a --quiet\ngcloud compute firewall-rules delete lab-allow-http --quiet\ngcloud compute instances list\ngcloud compute disks list"
+        }
+      ],
+      "check": {
+        "en": "`curl -sI http://$IP` returned `HTTP/1.1 200 OK` with an nginx server header, and after cleanup both list commands show no items.",
+        "te": "`curl -sI http://$IP` nginx server header తో `HTTP/1.1 200 OK` return చేసింది, cleanup తర్వాత రెండు list commands ఏ items చూపించవు."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-lab4",
+      "level": "intermediate",
+      "minutes": 30,
+      "title": {
+        "en": "Object storage: versioning, restore and lifecycle rules",
+        "te": "Object storage: versioning, పాత file restore, lifecycle rules"
+      },
+      "goal": {
+        "en": "Create a bucket, turn on versioning, overwrite a file and get the old version back, then add a rule that deletes old data automatically.",
+        "te": "ఒక bucket create చేసి, versioning on చేసి, file ని overwrite చేసి పాత version తిరిగి తెచ్చుకుని, తర్వాత పాత data ని automatic గా delete చేసే rule add చేయండి."
+      },
+      "where": {
+        "en": "Google Cloud Shell. A few kilobytes in a US region bucket fit easily inside the Cloud Storage free tier and trial credit. (AWS equivalent: S3 with versioning and lifecycle rules.)",
+        "te": "Google Cloud Shell. US region bucket లో కొన్ని kilobytes, Cloud Storage free tier, trial credit లో సులభంగా fit అవుతాయి. (AWS equivalent: versioning, lifecycle rules తో S3.)"
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create a bucket with a globally unique name (bucket names are shared by all customers) and uniform access control.",
+            "te": "Globally unique name తో (bucket names అందరు customers కి shared) uniform access control తో bucket create చేయండి."
+          },
+          "cmd": "BUCKET=gs://dari-lab-$RANDOM-$RANDOM\necho $BUCKET\ngcloud storage buckets create $BUCKET --location=us-central1 --uniform-bucket-level-access"
+        },
+        {
+          "text": {
+            "en": "Turn on versioning, then upload version 1 and version 2 of the same file.",
+            "te": "Versioning on చేసి, అదే file యొక్క version 1, version 2 upload చేయండి."
+          },
+          "cmd": "gcloud storage buckets update $BUCKET --versioning\necho \"salary report v1\" > report.txt && gcloud storage cp report.txt $BUCKET\necho \"oops, overwritten by mistake\" > report.txt && gcloud storage cp report.txt $BUCKET\ngcloud storage cat $BUCKET/report.txt"
+        },
+        {
+          "text": {
+            "en": "List all versions. Each line ends with `#` and a generation number. Copy the **older** generation back.",
+            "te": "అన్ని versions list చేయండి. ప్రతి line `#`, ఒక generation number తో ముగుస్తుంది. **పాత** generation ని తిరిగి copy చేయండి."
+          },
+          "cmd": "gcloud storage ls --all-versions $BUCKET/report.txt\n# replace GEN with the first (older) number shown\ngcloud storage cp \"$BUCKET/report.txt#GEN\" $BUCKET/report.txt\ngcloud storage cat $BUCKET/report.txt"
+        },
+        {
+          "text": {
+            "en": "Add a lifecycle rule: delete objects older than 30 days, and delete non-current versions after 7 days.",
+            "te": "Lifecycle rule add చేయండి: 30 రోజుల కంటే పాత objects delete, non-current versions 7 రోజుల తర్వాత delete."
+          },
+          "cmd": "cat > lifecycle.json <<'EOF'\n{\"rule\": [\n  {\"action\": {\"type\": \"Delete\"}, \"condition\": {\"age\": 30}},\n  {\"action\": {\"type\": \"Delete\"}, \"condition\": {\"daysSinceNoncurrentTime\": 7}}\n]}\nEOF\ngcloud storage buckets update $BUCKET --lifecycle-file=lifecycle.json\ngcloud storage buckets describe $BUCKET | grep -A12 -i lifecycle"
+        },
+        {
+          "text": {
+            "en": "Check that the bucket is **not** public (no allUsers entry), then clean up everything including old versions.",
+            "te": "Bucket **public కాదని** check చేయండి (allUsers entry ఉండకూడదు), తర్వాత పాత versions తో సహా అంతా clean up చేయండి."
+          },
+          "cmd": "gcloud storage buckets get-iam-policy $BUCKET\ngcloud storage rm --recursive --all-versions $BUCKET"
+        }
+      ],
+      "check": {
+        "en": "After the restore, `gcloud storage cat` prints \"salary report v1\"; the describe output shows two lifecycle rules; and after the last command `gcloud storage ls` no longer lists the bucket.",
+        "te": "Restore తర్వాత `gcloud storage cat` \"salary report v1\" print చేస్తుంది; describe output లో రెండు lifecycle rules కనిపిస్తాయి; last command తర్వాత `gcloud storage ls` లో bucket కనిపించదు."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-lab5",
+      "level": "advanced",
+      "minutes": 40,
+      "title": {
+        "en": "Build a 3-tier VPC with least-privilege firewall rules",
+        "te": "Least-privilege firewall rules తో 3-tier VPC build చేయండి"
+      },
+      "goal": {
+        "en": "Turn a CIDR plan into a real custom VPC with web, app and db subnets, and firewall rules where only the web tier is public, app talks only to web, and SSH comes only through Google's IAP range.",
+        "te": "CIDR plan ని web, app, db subnets తో real custom VPC గా మార్చి, web tier మాత్రమే public, app కేవలం web తో మాట్లాడేలా, SSH కేవలం Google IAP range నుంచి వచ్చేలా firewall rules పెట్టండి."
+      },
+      "where": {
+        "en": "Google Cloud Shell. VPCs, subnets and firewall rules themselves cost nothing. (AWS equivalent: a VPC with subnets per AZ, route tables and security groups.)",
+        "te": "Google Cloud Shell. VPCs, subnets, firewall rules కి ఎలాంటి cost లేదు. (AWS equivalent: ప్రతి AZ కి subnets, route tables, security groups తో VPC.)"
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create a custom-mode VPC (no automatic subnets).",
+            "te": "Custom-mode VPC create చేయండి (automatic subnets లేకుండా)."
+          },
+          "cmd": "gcloud services enable compute.googleapis.com\ngcloud compute networks create dari-vpc --subnet-mode=custom"
+        },
+        {
+          "text": {
+            "en": "Create three regional subnets. Google Cloud subnets span all zones in the region, so one subnet per tier is enough here (in AWS you would make one per AZ).",
+            "te": "మూడు regional subnets create చేయండి. Google Cloud subnets region లోని అన్ని zones కి span అవుతాయి, అందుకే ఇక్కడ ఒక tier కి ఒక subnet చాలు (AWS లో అయితే ప్రతి AZ కి ఒకటి చేస్తారు)."
+          },
+          "cmd": "gcloud compute networks subnets create web --network=dari-vpc --region=us-central1 --range=10.10.1.0/24\ngcloud compute networks subnets create app --network=dari-vpc --region=us-central1 --range=10.10.11.0/24 --enable-private-ip-google-access\ngcloud compute networks subnets create db --network=dari-vpc --region=us-central1 --range=10.10.21.0/24 --enable-private-ip-google-access"
+        },
+        {
+          "text": {
+            "en": "Firewall: HTTP/HTTPS from the internet only to VMs tagged `web`; port 8080 only from `web` to `app`; PostgreSQL 5432 only from `app` to `db`.",
+            "te": "Firewall: internet నుంచి HTTP/HTTPS `web` tag ఉన్న VMs కి మాత్రమే; port 8080 `web` నుంచి `app` కి మాత్రమే; PostgreSQL 5432 `app` నుంచి `db` కి మాత్రమే."
+          },
+          "cmd": "gcloud compute firewall-rules create dari-web-public --network=dari-vpc --allow=tcp:80,tcp:443 --source-ranges=0.0.0.0/0 --target-tags=web\ngcloud compute firewall-rules create dari-web-to-app --network=dari-vpc --allow=tcp:8080 --source-tags=web --target-tags=app\ngcloud compute firewall-rules create dari-app-to-db --network=dari-vpc --allow=tcp:5432 --source-tags=app --target-tags=db"
+        },
+        {
+          "text": {
+            "en": "SSH only through Identity-Aware Proxy (Google's documented range 35.235.240.0/20), never from 0.0.0.0/0.",
+            "te": "SSH కేవలం Identity-Aware Proxy ద్వారా (Google document చేసిన range 35.235.240.0/20), 0.0.0.0/0 నుంచి ఎప్పుడూ కాదు."
+          },
+          "cmd": "gcloud compute firewall-rules create dari-ssh-iap --network=dari-vpc --allow=tcp:22 --source-ranges=35.235.240.0/20"
+        },
+        {
+          "text": {
+            "en": "Review what you built. Read each rule and say aloud who can reach what.",
+            "te": "మీరు build చేసింది review చేయండి. ప్రతి rule చదివి, ఎవరు దేన్ని reach అవ్వగలరో గట్టిగా చెప్పండి."
+          },
+          "cmd": "gcloud compute networks subnets list --network=dari-vpc\ngcloud compute firewall-rules list --filter=\"network:dari-vpc\" --format=\"table(name,sourceRanges.list(),sourceTags.list(),targetTags.list(),allowed[].map().firewall_rule().list())\""
+        },
+        {
+          "text": {
+            "en": "Optional: write the same VPC in Terraform later (see the Terraform topic). Then clean up: delete rules, subnets, then the network.",
+            "te": "Optional: తర్వాత ఇదే VPC ని Terraform లో రాయండి (Terraform topic చూడండి). తర్వాత clean up: rules, subnets, తర్వాత network delete చేయండి."
+          },
+          "cmd": "for r in dari-web-public dari-web-to-app dari-app-to-db dari-ssh-iap; do gcloud compute firewall-rules delete $r --quiet; done\nfor s in web app db; do gcloud compute networks subnets delete $s --region=us-central1 --quiet; done\ngcloud compute networks delete dari-vpc --quiet"
+        }
+      ],
+      "check": {
+        "en": "The subnet list shows three /24 ranges in us-central1, the firewall table shows four rules with no 0.0.0.0/0 on ports 22, 8080 or 5432, and after cleanup `gcloud compute networks list` no longer shows dari-vpc.",
+        "te": "Subnet list లో us-central1 లో మూడు /24 ranges కనిపిస్తాయి, firewall table లో నాలుగు rules, ports 22, 8080, 5432 మీద ఎక్కడా 0.0.0.0/0 ఉండదు, cleanup తర్వాత `gcloud compute networks list` లో dari-vpc కనిపించదు."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-lab6",
+      "level": "advanced",
+      "minutes": 35,
+      "title": {
+        "en": "Serverless containers: deploy to Cloud Run and do a 10% canary",
+        "te": "Serverless containers: Cloud Run కి deploy చేసి 10% canary చేయండి"
+      },
+      "goal": {
+        "en": "Deploy a public sample container to Cloud Run (scales to zero), deploy a second revision with no traffic, send it 10%, then promote or roll back.",
+        "te": "Public sample container ని Cloud Run కి deploy చేసి (zero కి scale అవుతుంది), traffic లేకుండా రెండో revision deploy చేసి, దానికి 10% పంపి, తర్వాత promote లేదా roll back చేయండి."
+      },
+      "where": {
+        "en": "Google Cloud Shell. Cloud Run has a monthly free tier of requests and compute; this lab uses a tiny fraction.",
+        "te": "Google Cloud Shell. Cloud Run కి requests, compute కి monthly free tier ఉంది; ఈ lab దాంట్లో చాలా కొంచెమే వాడుతుంది."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Enable the API and deploy Google's public \"hello\" sample image. Answer \"y\" if asked to allow unauthenticated access.",
+            "te": "API enable చేసి Google public \"hello\" sample image deploy చేయండి. Unauthenticated access allow చేయమని అడిగితే \"y\" answer చేయండి."
+          },
+          "cmd": "gcloud services enable run.googleapis.com\ngcloud run deploy hello --image=us-docker.pkg.dev/cloudrun/container/hello \\\n  --region=us-central1 --allow-unauthenticated --max-instances=2"
+        },
+        {
+          "text": {
+            "en": "Get the URL and call it. The page shows the service and **revision** name.",
+            "te": "URL తీసుకుని call చేయండి. Page service, **revision** name చూపిస్తుంది."
+          },
+          "cmd": "URL=$(gcloud run services describe hello --region=us-central1 --format=\"value(status.url)\")\necho $URL\ncurl -s $URL | grep -o \"hello-0000[0-9]-[a-z0-9]*\" | head -1"
+        },
+        {
+          "text": {
+            "en": "Deploy a new revision that gets **no traffic** yet, with a tag so you can test it on its own URL.",
+            "te": "ఇంకా **traffic రాని** కొత్త revision ని tag తో deploy చేయండి, దాని సొంత URL మీద test చేయొచ్చు."
+          },
+          "cmd": "gcloud run deploy hello --image=us-docker.pkg.dev/cloudrun/container/hello \\\n  --region=us-central1 --set-env-vars=RELEASE=v2 --no-traffic --tag=green\ngcloud run services describe hello --region=us-central1 --format=\"value(status.traffic)\""
+        },
+        {
+          "text": {
+            "en": "Canary: send 10% of traffic to the tagged revision and count which revision answers.",
+            "te": "Canary: traffic లో 10% ని tagged revision కి పంపి, ఏ revision answer ఇస్తుందో count చేయండి."
+          },
+          "cmd": "gcloud run services update-traffic hello --region=us-central1 --to-tags=green=10\nfor i in $(seq 1 30); do curl -s $URL | grep -o \"hello-0000[0-9]-[a-z0-9]*\" | head -1; done | sort | uniq -c"
+        },
+        {
+          "text": {
+            "en": "Healthy? Promote the newest revision to 100%. (To roll back instead, send 100% to the first revision name with --to-revisions=NAME=100.)",
+            "te": "Healthy గా ఉందా? Newest revision ని 100% కి promote చేయండి. (Roll back చేయాలంటే --to-revisions=NAME=100 తో first revision name కి 100% పంపండి.)"
+          },
+          "cmd": "gcloud run services update-traffic hello --region=us-central1 --to-latest\ngcloud run revisions list --service=hello --region=us-central1"
+        },
+        {
+          "text": {
+            "en": "Clean up.",
+            "te": "Clean up చేయండి."
+          },
+          "cmd": "gcloud run services delete hello --region=us-central1 --quiet"
+        }
+      ],
+      "check": {
+        "en": "During the canary the count shows two revision names, roughly 27 to 3; after `--to-latest` every request shows the new revision; and the service is gone after delete.",
+        "te": "Canary సమయంలో count లో రెండు revision names కనిపిస్తాయి, సుమారు 27 కి 3; `--to-latest` తర్వాత ప్రతి request కొత్త revision చూపిస్తుంది; delete తర్వాత service ఉండదు."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "cloud-fundamentals-q1",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which of these is NOT one of the essential cloud characteristics in the NIST definition?",
+        "te": "NIST definition లోని essential cloud characteristics లో లేనిది ఏది?"
+      },
+      "options": [
+        {
+          "en": "On-demand self-service",
+          "te": "On-demand self-service"
+        },
+        {
+          "en": "Rapid elasticity",
+          "te": "Rapid elasticity"
+        },
+        {
+          "en": "Measured service",
+          "te": "Measured service"
+        },
+        {
+          "en": "A mandatory three-year hardware contract",
+          "te": "తప్పనిసరి మూడేళ్ళ hardware contract"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Cloud is pay-as-you-go with no upfront hardware. The five characteristics are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.",
+        "te": "Cloud అంటే upfront hardware లేకుండా pay-as-you-go. ఐదు characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q2",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Gmail and Microsoft 365 are examples of which service model?",
+        "te": "Gmail, Microsoft 365 ఏ service model కి examples?"
+      },
+      "options": [
+        {
+          "en": "IaaS",
+          "te": "IaaS"
+        },
+        {
+          "en": "PaaS",
+          "te": "PaaS"
+        },
+        {
+          "en": "SaaS",
+          "te": "SaaS"
+        },
+        {
+          "en": "On-premises",
+          "te": "On-premises"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "SaaS: you simply use finished software; the provider runs everything else.",
+        "te": "SaaS: తయారైన software ని వాడటమే; మిగతాదంతా provider run చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q3",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "A virtual machine where you install and patch the OS yourself (EC2, Compute Engine) is which model?",
+        "te": "OS ని మీరే install, patch చేసే virtual machine (EC2, Compute Engine) ఏ model?"
+      },
+      "options": [
+        {
+          "en": "IaaS",
+          "te": "IaaS"
+        },
+        {
+          "en": "PaaS",
+          "te": "PaaS"
+        },
+        {
+          "en": "SaaS",
+          "te": "SaaS"
+        },
+        {
+          "en": "FaaS",
+          "te": "FaaS"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Infrastructure as a Service gives you the raw server; everything from the OS up is yours.",
+        "te": "Infrastructure as a Service raw server ఇస్తుంది; OS నుంచి పైన ఉన్నదంతా మీదే."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q4",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "What is an availability zone?",
+        "te": "Availability zone అంటే ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "A country where the provider has an office",
+          "te": "Provider కి office ఉన్న దేశం"
+        },
+        {
+          "en": "One or more separate data centres inside a region, with their own power and network",
+          "te": "ఒక region లోపల సొంత power, network ఉన్న ఒకటి లేదా ఎక్కువ వేరు data centres"
+        },
+        {
+          "en": "A CDN cache near users",
+          "te": "Users దగ్గర ఉన్న CDN cache"
+        },
+        {
+          "en": "A pricing plan",
+          "te": "ఒక pricing plan"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Zones in the same region are isolated from each other's failures but connected by fast links, so spreading servers across zones gives high availability.",
+        "te": "ఒకే region లోని zones ఒకదాని failures నుంచి ఇంకొకటి isolate అయి ఉంటాయి, కానీ fast links తో connect అయి ఉంటాయి, అందుకే servers ని zones అంతటా spread చేస్తే high availability వస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q5",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "You just created a new cloud account. What should you do first?",
+        "te": "మీరు కొత్త cloud account create చేశారు. ముందు ఏం చేయాలి?"
+      },
+      "options": [
+        {
+          "en": "Enable MFA on the root/owner login and create a budget alert",
+          "te": "Root/owner login కి MFA enable చేసి budget alert create చేయడం"
+        },
+        {
+          "en": "Create the biggest VM to test speed",
+          "te": "Speed test చేయడానికి అతి పెద్ద VM create చేయడం"
+        },
+        {
+          "en": "Share the root password with your study group",
+          "te": "Root password ని study group తో share చేయడం"
+        },
+        {
+          "en": "Commit your access keys to GitHub as a backup",
+          "te": "Backup కోసం access keys ని GitHub కి commit చేయడం"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Account security and cost alerts first. Stolen accounts and forgotten resources are the top causes of surprise bills.",
+        "te": "ముందు account security, cost alerts. దొంగిలించిన accounts, మర్చిపోయిన resources అనుకోని bills కి ముఖ్య కారణాలు."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q6",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which storage type is best for backups, images and log files accessed over HTTP?",
+        "te": "HTTP ద్వారా access చేసే backups, images, log files కి ఏ storage type best?"
+      },
+      "options": [
+        {
+          "en": "Block storage",
+          "te": "Block storage"
+        },
+        {
+          "en": "Object storage (S3, Cloud Storage, Blob)",
+          "te": "Object storage (S3, Cloud Storage, Blob)"
+        },
+        {
+          "en": "A VM's memory",
+          "te": "VM memory"
+        },
+        {
+          "en": "Cache",
+          "te": "Cache"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Object storage is cheap, durable, practically unlimited and reached by URL. Block storage is a disk for one VM.",
+        "te": "Object storage చవక, durable, దాదాపు unlimited, URL తో reach అవుతుంది. Block storage ఒక VM కి disk."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q7",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "How many IP addresses are in a /24 network? Type the number.",
+        "te": "/24 network లో ఎన్ని IP addresses ఉంటాయి? Number type చేయండి."
+      },
+      "accept": [
+        "256"
+      ],
+      "explain": {
+        "en": "2^(32−24) = 2^8 = 256. (Clouds reserve a few, so fewer are usable.)",
+        "te": "2^(32−24) = 2^8 = 256. (Clouds కొన్ని reserve చేస్తాయి, అందుకే usable తక్కువ.)"
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q8",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type the AWS CLI command that lists your S3 buckets.",
+        "te": "మీ S3 buckets list చేసే AWS CLI command type చేయండి."
+      },
+      "accept": [
+        "aws s3 ls"
+      ],
+      "explain": {
+        "en": "`aws s3 ls` lists buckets; `aws s3 ls s3://bucket-name` lists the objects inside one.",
+        "te": "`aws s3 ls` buckets list చేస్తుంది; `aws s3 ls s3://bucket-name` ఒక bucket లోని objects list చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q9",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "In the shared responsibility model, who patches the operating system of an EC2 or Compute Engine VM?",
+        "te": "Shared responsibility model లో EC2 లేదా Compute Engine VM operating system ని ఎవరు patch చేస్తారు?"
+      },
+      "options": [
+        {
+          "en": "The cloud provider",
+          "te": "Cloud provider"
+        },
+        {
+          "en": "Nobody, it is automatic",
+          "te": "ఎవరూ కాదు, automatic"
+        },
+        {
+          "en": "The customer",
+          "te": "Customer"
+        },
+        {
+          "en": "The hardware vendor",
+          "te": "Hardware vendor"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "For IaaS, the guest OS and everything above it is the customer's job. For managed services, the provider patches more.",
+        "te": "IaaS లో guest OS, దాని పైన ఉన్నదంతా customer పని. Managed services లో provider ఎక్కువ patch చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q10",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "What does \"least privilege\" mean?",
+        "te": "\"Least privilege\" అంటే ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "Give each identity only the permissions it needs, on only the resources it needs",
+          "te": "ప్రతి identity కి అవసరమైన permissions మాత్రమే, అవసరమైన resources మీద మాత్రమే ఇవ్వడం"
+        },
+        {
+          "en": "Give everyone admin so work is not blocked",
+          "te": "పని ఆగకుండా అందరికీ admin ఇవ్వడం"
+        },
+        {
+          "en": "Use the root account for daily tasks",
+          "te": "రోజువారీ పనులకి root account వాడటం"
+        },
+        {
+          "en": "Remove all permissions from developers",
+          "te": "Developers నుంచి అన్ని permissions తీసేయడం"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Least privilege limits the damage from mistakes and stolen credentials.",
+        "te": "Least privilege mistakes, దొంగిలించిన credentials వల్ల జరిగే నష్టాన్ని తగ్గిస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q11",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "An app on a cloud VM needs to read files from a bucket. What is the best way to give it access?",
+        "te": "Cloud VM మీద ఉన్న app కి bucket నుంచి files చదవాలి. Access ఇవ్వడానికి best way ఏది?"
+      },
+      "options": [
+        {
+          "en": "Hard-code an access key in the app code",
+          "te": "App code లో access key hard-code చేయడం"
+        },
+        {
+          "en": "Make the bucket public",
+          "te": "Bucket ని public చేయడం"
+        },
+        {
+          "en": "Use the root account keys",
+          "te": "Root account keys వాడటం"
+        },
+        {
+          "en": "Attach a role / service account with read-only access to that bucket",
+          "te": "ఆ bucket కి read-only access ఉన్న role / service account attach చేయడం"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Attached roles and service accounts provide short-lived credentials automatically, with no keys to leak.",
+        "te": "Attached roles, service accounts short-lived credentials ని automatic గా ఇస్తాయి, leak అయ్యే keys ఉండవు."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q12",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "Servers in a private subnet must download OS updates but must not be reachable from the internet. What do they use?",
+        "te": "Private subnet లోని servers OS updates download చేయాలి, కానీ internet నుంచి reach అవ్వకూడదు. ఏం వాడతాయి?"
+      },
+      "options": [
+        {
+          "en": "A route straight to the internet gateway with public IPs",
+          "te": "Public IPs తో internet gateway కి direct route"
+        },
+        {
+          "en": "A NAT gateway",
+          "te": "NAT gateway"
+        },
+        {
+          "en": "A CDN",
+          "te": "CDN"
+        },
+        {
+          "en": "A DNS zone",
+          "te": "DNS zone"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "NAT allows outbound connections and their replies, but blocks new inbound connections from the internet.",
+        "te": "NAT outbound connections ని, వాటి replies ని allow చేస్తుంది, కానీ internet నుంచి కొత్త inbound connections ని block చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q13",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "To scale an app horizontally behind a load balancer, the app should be...",
+        "te": "Load balancer వెనక app ని horizontal గా scale చేయాలంటే, app ఎలా ఉండాలి?"
+      },
+      "options": [
+        {
+          "en": "Running on the biggest VM size",
+          "te": "అతి పెద్ద VM size మీద run అవ్వాలి"
+        },
+        {
+          "en": "Storing user sessions on the local disk",
+          "te": "User sessions ని local disk మీద store చేయాలి"
+        },
+        {
+          "en": "Stateless, keeping sessions and files in shared services",
+          "te": "Stateless, sessions, files ని shared services లో ఉంచాలి"
+        },
+        {
+          "en": "Restarted every hour",
+          "te": "ప్రతి గంటకి restart అవ్వాలి"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Any copy must be able to serve any request, so state lives in a database, cache or object storage.",
+        "te": "ఏ copy అయినా ఏ request నైనా serve చేయగలగాలి, అందుకే state database, cache లేదా object storage లో ఉంటుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q14",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "AWS security groups are \"stateful\". What does that mean?",
+        "te": "AWS security groups \"stateful\". అంటే ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "They store your data",
+          "te": "అవి మీ data store చేస్తాయి"
+        },
+        {
+          "en": "They only work in one AZ",
+          "te": "అవి ఒక AZ లో మాత్రమే పని చేస్తాయి"
+        },
+        {
+          "en": "Each packet is checked against both inbound and outbound rules separately",
+          "te": "ప్రతి packet ని inbound, outbound rules రెండిటితో వేరుగా check చేస్తాయి"
+        },
+        {
+          "en": "If inbound traffic is allowed, the reply traffic is automatically allowed out",
+          "te": "Inbound traffic allow అయితే, reply traffic automatic గా బయటికి allow అవుతుంది"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Stateful firewalls track connections. Network ACLs are stateless, so you must allow return traffic explicitly.",
+        "te": "Stateful firewalls connections ని track చేస్తాయి. Network ACLs stateless, return traffic ని explicit గా allow చేయాలి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q15",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the gcloud command that lists your Compute Engine VM instances.",
+        "te": "మీ Compute Engine VM instances list చేసే gcloud command type చేయండి."
+      },
+      "accept": [
+        "gcloud compute instances list"
+      ],
+      "explain": {
+        "en": "Pattern: `gcloud <product> <resource> <verb>`. The AWS equivalent is `aws ec2 describe-instances`.",
+        "te": "Pattern: `gcloud <product> <resource> <verb>`. AWS లో దీనికి సమానమైనది `aws ec2 describe-instances`."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q16",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the AWS CLI command that shows which account and identity your credentials belong to.",
+        "te": "మీ credentials ఏ account, identity కి చెందినవో చూపించే AWS CLI command type చేయండి."
+      },
+      "accept": [
+        "aws sts get-caller-identity"
+      ],
+      "explain": {
+        "en": "Always run it before making changes so you know you are in the right account.",
+        "te": "Changes చేసే ముందు ఎప్పుడూ దీన్ని run చేయండి, సరైన account లో ఉన్నారని తెలుస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q17",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "How many IP addresses are in a /28 subnet? Type the number.",
+        "te": "/28 subnet లో ఎన్ని IP addresses ఉంటాయి? Number type చేయండి."
+      },
+      "accept": [
+        "16"
+      ],
+      "explain": {
+        "en": "2^(32−28) = 2^4 = 16. In AWS, 5 are reserved, leaving 11 usable.",
+        "te": "2^(32−28) = 2^4 = 16. AWS లో 5 reserve అవుతాయి, 11 usable."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q18",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "What does RPO (Recovery Point Objective) measure?",
+        "te": "RPO (Recovery Point Objective) దేన్ని కొలుస్తుంది?"
+      },
+      "options": [
+        {
+          "en": "The maximum acceptable data loss, measured in time",
+          "te": "Accept చేయగలిగే గరిష్ట data loss, time లో"
+        },
+        {
+          "en": "The maximum time to restore service",
+          "te": "Service restore చేయడానికి గరిష్ట సమయం"
+        },
+        {
+          "en": "The number of regions used",
+          "te": "వాడే regions సంఖ్య"
+        },
+        {
+          "en": "The cost of the DR site",
+          "te": "DR site cost"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "RPO = how far back in time you may lose data. RTO = how long you may be down.",
+        "te": "RPO = ఎంత వెనకటి వరకు data పోవచ్చు. RTO = ఎంతసేపు down గా ఉండొచ్చు."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q19",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Which DR strategy keeps a small but fully working copy of the system running in a second region all the time?",
+        "te": "ఏ DR strategy రెండో region లో system యొక్క చిన్నదైనా పూర్తిగా పని చేసే copy ని ఎప్పుడూ run చేస్తూ ఉంచుతుంది?"
+      },
+      "options": [
+        {
+          "en": "Backup and restore",
+          "te": "Backup and restore"
+        },
+        {
+          "en": "Pilot light",
+          "te": "Pilot light"
+        },
+        {
+          "en": "Warm standby",
+          "te": "Warm standby"
+        },
+        {
+          "en": "Multi-site active/active",
+          "te": "Multi-site active/active"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Warm standby runs a scaled-down live copy; pilot light keeps only core data replicated with servers off; active/active runs full capacity in both.",
+        "te": "Warm standby scaled-down live copy run చేస్తుంది; pilot light core data మాత్రమే replicate చేసి servers off లో ఉంచుతుంది; active/active రెండిటిలో full capacity run చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q20",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Which pricing option gives the biggest discount for fault-tolerant batch jobs or CI runners that can be interrupted?",
+        "te": "Interrupt అయినా పర్వాలేని fault-tolerant batch jobs లేదా CI runners కి అతి పెద్ద discount ఇచ్చే pricing option ఏది?"
+      },
+      "options": [
+        {
+          "en": "On-demand",
+          "te": "On-demand"
+        },
+        {
+          "en": "Dedicated hosts",
+          "te": "Dedicated hosts"
+        },
+        {
+          "en": "A bigger instance size",
+          "te": "పెద్ద instance size"
+        },
+        {
+          "en": "Spot / preemptible VMs",
+          "te": "Spot / preemptible VMs"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Spot capacity is heavily discounted but can be reclaimed with short notice, which is fine for work that can retry.",
+        "te": "Spot capacity కి చాలా discount ఉంటుంది కానీ short notice తో వెనక్కి తీసుకోవచ్చు, retry చేయగలిగే పని కి అది సరిపోతుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q21",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "What is the maximum run time of a single AWS Lambda invocation?",
+        "te": "ఒక AWS Lambda invocation గరిష్ట run time ఎంత?"
+      },
+      "options": [
+        {
+          "en": "5 minutes",
+          "te": "5 నిమిషాలు"
+        },
+        {
+          "en": "15 minutes",
+          "te": "15 నిమిషాలు"
+        },
+        {
+          "en": "60 minutes",
+          "te": "60 నిమిషాలు"
+        },
+        {
+          "en": "Unlimited",
+          "te": "Unlimited"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Lambda stops at 15 minutes. Longer jobs belong in containers (e.g. Fargate, Cloud Run jobs) or batch services.",
+        "te": "Lambda 15 నిమిషాలకి ఆగిపోతుంది. ఎక్కువసేపు పట్టే jobs containers (ఉదా: Fargate, Cloud Run jobs) లేదా batch services లో run చేయాలి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q22",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "The cloud bill doubled this month. What is the best first step?",
+        "te": "ఈ నెల cloud bill double అయింది. Best first step ఏది?"
+      },
+      "options": [
+        {
+          "en": "Break down the bill by service, region and tag and compare with last month",
+          "te": "Bill ని service, region, tag బట్టి విడగొట్టి last month తో compare చేయడం"
+        },
+        {
+          "en": "Delete random resources",
+          "te": "Random resources delete చేయడం"
+        },
+        {
+          "en": "Move everything to another cloud",
+          "te": "అన్నిటినీ వేరే cloud కి move చేయడం"
+        },
+        {
+          "en": "Wait for next month's bill",
+          "te": "Next month bill కోసం wait చేయడం"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Find what grew first (often a forgotten environment, NAT, logs or data transfer), then fix it and add budgets, anomaly alerts and tagging rules.",
+        "te": "ముందు ఏది పెరిగిందో కనిపెట్టండి (తరచూ మర్చిపోయిన environment, NAT, logs, data transfer), తర్వాత fix చేసి budgets, anomaly alerts, tagging rules add చేయండి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q23",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Is the address 10.0.5.20 inside the network 10.0.0.0/22?",
+        "te": "10.0.5.20 address, 10.0.0.0/22 network లోపల ఉందా?"
+      },
+      "options": [
+        {
+          "en": "Yes",
+          "te": "అవును"
+        },
+        {
+          "en": "No – a /22 here covers 10.0.0.0 to 10.0.3.255",
+          "te": "లేదు – ఇక్కడ /22 అంటే 10.0.0.0 నుంచి 10.0.3.255 వరకు"
+        },
+        {
+          "en": "Only in AWS",
+          "te": "AWS లో మాత్రమే"
+        },
+        {
+          "en": "It depends on DNS",
+          "te": "DNS మీద ఆధారపడి ఉంటుంది"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "A /22 has 1,024 addresses = four /24 blocks: 10.0.0.x to 10.0.3.x. 10.0.5.20 is outside.",
+        "te": "/22 లో 1,024 addresses = నాలుగు /24 blocks: 10.0.0.x నుంచి 10.0.3.x. 10.0.5.20 బయట ఉంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q24",
+      "level": "advanced",
+      "type": "cmd",
+      "q": {
+        "en": "How many usable IP addresses does a /24 subnet have in AWS (which reserves 5 per subnet)? Type the number.",
+        "te": "AWS లో (ప్రతి subnet లో 5 reserve చేస్తుంది) /24 subnet కి ఎన్ని usable IP addresses ఉంటాయి? Number type చేయండి."
+      },
+      "accept": [
+        "251"
+      ],
+      "explain": {
+        "en": "256 − 5 = 251. AWS reserves the network address, the next three (router, DNS, future use) and the last (broadcast).",
+        "te": "256 − 5 = 251. AWS network address, తర్వాతి మూడు (router, DNS, future use), చివరిది (broadcast) reserve చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-q25",
+      "level": "advanced",
+      "type": "cmd",
+      "q": {
+        "en": "You need a subnet with exactly 4,096 addresses. Which prefix length do you need? Type it (for example /24).",
+        "te": "సరిగ్గా 4,096 addresses ఉన్న subnet కావాలి. ఏ prefix length కావాలి? Type చేయండి (ఉదా: /24)."
+      },
+      "accept": [
+        "/20",
+        "20"
+      ],
+      "explain": {
+        "en": "4,096 = 2^12, so 32 − 12 = 20 → /20.",
+        "te": "4,096 = 2^12, అందుకే 32 − 12 = 20 → /20."
+      }
+    }
+  ],
+  "interview": [
+    {
+      "id": "cloud-fundamentals-iv1",
+      "level": "beginner",
+      "q": {
+        "en": "What is cloud computing, and what are its main benefits?",
+        "te": "Cloud computing అంటే ఏమిటి, దాని main benefits ఏమిటి?"
+      },
+      "a": {
+        "en": "Cloud computing is getting IT resources such as servers, storage, databases and networking on demand over the internet, paying only for what you use, instead of buying and running your own hardware. NIST describes five characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service. Benefits: **no large upfront cost** (capex becomes opex), **speed** (a server in minutes), **elasticity** (scale up for a sale, down at night), **global reach** (deploy close to users in many regions), **reliability** (multiple zones and regions), and **managed services** so the team spends less time on undifferentiated work. The trade-offs are cost control, a new security model (shared responsibility), and some vendor lock-in.",
+        "te": "Cloud computing అంటే సొంత hardware కొని run చేసే బదులు, servers, storage, databases, networking లాంటి IT resources ని internet ద్వారా on demand తీసుకుని, వాడినంతకే pay చేయడం. NIST ఐదు characteristics చెబుతుంది: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service. Benefits: **పెద్ద upfront cost లేదు** (capex opex అవుతుంది), **speed** (నిమిషాల్లో server), **elasticity** (sale కి scale up, రాత్రి down), **global reach** (చాలా regions లో users కి దగ్గరగా deploy), **reliability** (multiple zones, regions), **managed services** వల్ల team అందరూ చేసే పని మీద తక్కువ time పెడుతుంది. Trade-offs: cost control, కొత్త security model (shared responsibility), కొంత vendor lock-in."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv2",
+      "level": "beginner",
+      "q": {
+        "en": "Explain IaaS, PaaS and SaaS with examples.",
+        "te": "IaaS, PaaS, SaaS ని examples తో explain చేయండి."
+      },
+      "a": {
+        "en": "They differ in how much the provider manages. **IaaS** gives raw infrastructure: virtual machines, disks and networks. I manage the OS, patches, runtime and app. Examples: AWS EC2, Google Compute Engine, Azure VMs. **PaaS** gives a platform where I deploy code and the provider manages servers, OS and runtime, often with built-in scaling. Examples: Google App Engine, AWS Elastic Beanstalk, Azure App Service, and managed databases like RDS or Cloud SQL. **SaaS** is complete software used over the browser: Gmail, Microsoft 365, Jira Cloud, Salesforce; I manage only users and data. Serverless (Lambda, Cloud Run) sits near PaaS: no servers to manage and pay per use. The more managed, the less operational work, but the less control.",
+        "te": "Provider ఎంత manage చేస్తుంది అనేదాంట్లో ఇవి వేరు. **IaaS** raw infrastructure ఇస్తుంది: virtual machines, disks, networks. OS, patches, runtime, app నేను manage చేస్తాను. Examples: AWS EC2, Google Compute Engine, Azure VMs. **PaaS** నేను code deploy చేసే platform ఇస్తుంది, servers, OS, runtime ని provider manage చేస్తుంది, తరచూ built-in scaling తో. Examples: Google App Engine, AWS Elastic Beanstalk, Azure App Service, RDS లేదా Cloud SQL లాంటి managed databases. **SaaS** browser ద్వారా వాడే complete software: Gmail, Microsoft 365, Jira Cloud, Salesforce; నేను users, data మాత్రమే manage చేస్తాను. Serverless (Lambda, Cloud Run) PaaS కి దగ్గరగా ఉంటుంది: manage చేయాల్సిన servers లేవు, వాడినంతకే pay. ఎంత managed అయితే operational పని అంత తక్కువ, కానీ control కూడా తక్కువ."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv3",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between a region and an availability zone?",
+        "te": "Region, availability zone మధ్య తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "A **region** is a separate geographic area, such as Mumbai or Hyderabad, with its own set of services and prices; regions are independent of each other. An **availability zone** is one or more isolated data centres inside a region, with independent power, cooling and networking, connected to the other zones by low-latency links. Spreading an application across two or three zones protects it against a single data centre failure with very little added latency; that is the standard way to get high availability. Protecting against a whole region failing needs a multi-region or disaster recovery design, which costs more. When choosing a region I consider user latency, data residency laws, service availability and price.",
+        "te": "**Region** అంటే Mumbai లేదా Hyderabad లాంటి వేరు geographic area, దాని సొంత services, prices తో; regions ఒకదానితో ఒకటి independent. **Availability zone** అంటే region లోపల independent power, cooling, networking ఉన్న ఒకటి లేదా ఎక్కువ isolated data centres, low-latency links తో మిగతా zones కి connect అయి ఉంటాయి. App ని రెండు మూడు zones అంతటా spread చేస్తే, చాలా తక్కువ added latency తో, ఒక data centre failure నుంచి protect అవుతుంది; high availability కి ఇదే standard way. మొత్తం region fail అవ్వడం నుంచి protect అవ్వాలంటే multi-region లేదా disaster recovery design కావాలి, దానికి cost ఎక్కువ. Region ఎంచుకునేటప్పుడు user latency, data residency laws, service availability, price consider చేస్తాను."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv4",
+      "level": "beginner",
+      "q": {
+        "en": "What are object, block and file storage? When would you use each?",
+        "te": "Object, block, file storage అంటే ఏమిటి? ఏది ఎప్పుడు వాడతారు?"
+      },
+      "a": {
+        "en": "**Block storage** is a virtual disk attached to a VM (EBS, Persistent Disk, Azure Managed Disks). It is low-latency and used for the operating system, databases running on VMs and anything that needs a file system on one machine. **File storage** is a shared network file system (EFS, Filestore, Azure Files) that many servers can mount at the same time, useful for shared content or legacy apps that expect a shared folder. **Object storage** (S3, Cloud Storage, Azure Blob) stores files as objects with metadata in buckets, accessed over HTTP APIs. It is extremely durable, scales without limit and is cheap, so it is ideal for backups, logs, images, videos, data lakes and static websites, with storage classes and lifecycle rules to lower cost. It is not a disk you mount for a database.",
+        "te": "**Block storage** అంటే VM కి attach అయ్యే virtual disk (EBS, Persistent Disk, Azure Managed Disks). Low-latency, operating system కి, VMs మీద run అయ్యే databases కి, ఒక machine మీద file system కావాల్సిన దేనికైనా వాడతారు. **File storage** అంటే చాలా servers ఒకేసారి mount చేయగలిగే shared network file system (EFS, Filestore, Azure Files), shared content కి లేదా shared folder expect చేసే legacy apps కి ఉపయోగం. **Object storage** (S3, Cloud Storage, Azure Blob) files ని metadata తో objects గా buckets లో store చేస్తుంది, HTTP APIs ద్వారా access చేస్తారు. చాలా durable, limit లేకుండా scale అవుతుంది, చవక, అందుకే backups, logs, images, videos, data lakes, static websites కి ideal, cost తగ్గించడానికి storage classes, lifecycle rules ఉంటాయి. Database కోసం mount చేసే disk కాదు."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv5",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between public, private, hybrid and multi-cloud?",
+        "te": "Public, private, hybrid, multi-cloud మధ్య తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "**Public cloud** is infrastructure owned by a provider like AWS, Google Cloud or Azure and shared by many customers, rented on demand. **Private cloud** gives cloud-style self-service and automation, but on infrastructure dedicated to one organisation, usually in its own data centre (for example with OpenStack or VMware). **Hybrid cloud** connects on-premises or private systems with a public cloud so they work together; banks often keep core systems on-premises and run new digital apps in the cloud, linked by VPN or a dedicated connection. **Multi-cloud** means using two or more public cloud providers, for best-of-breed services, customer requirements or resilience; it adds complexity in skills, networking, identity and cost management. Many companies are both hybrid and multi-cloud.",
+        "te": "**Public cloud** అంటే AWS, Google Cloud, Azure లాంటి provider సొంతమైన, చాలా మంది customers share చేసుకునే, on demand అద్దెకి తీసుకునే infrastructure. **Private cloud** cloud-style self-service, automation ఇస్తుంది, కానీ ఒకే organisation కి dedicated infrastructure మీద, సాధారణంగా దాని సొంత data centre లో (ఉదా: OpenStack లేదా VMware తో). **Hybrid cloud** on-premises లేదా private systems ని public cloud తో connect చేసి కలిసి పని చేసేలా చేస్తుంది; banks తరచూ core systems ని on-premises లో ఉంచి, కొత్త digital apps ని cloud లో run చేస్తాయి, VPN లేదా dedicated connection తో link చేసి. **Multi-cloud** అంటే best-of-breed services కోసం, customer requirements కోసం, లేదా resilience కోసం రెండు లేదా ఎక్కువ public cloud providers వాడటం; skills, networking, identity, cost management లో complexity పెరుగుతుంది. చాలా companies hybrid గానూ, multi-cloud గానూ ఉంటాయి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv6",
+      "level": "beginner",
+      "q": {
+        "en": "How do you avoid unexpected cloud bills when practising?",
+        "te": "Practice చేసేటప్పుడు అనుకోని cloud bills రాకుండా ఎలా చూసుకుంటారు?"
+      },
+      "a": {
+        "en": "First I secure the account: MFA on the root/owner login and a separate admin user, and I never put access keys in code or GitHub. Then I set **budgets with email alerts**, for example the AWS \"Zero spend\" template plus a small monthly budget, or Google Cloud budget alerts at 50, 90 and 100%. I stay inside free-tier sizes and one region, tag everything I create, and **delete resources at the end of each lab**, including the things people forget: disks, snapshots, public IPs, load balancers, NAT gateways and managed databases. Where possible I build labs with Terraform so `terraform destroy` removes everything. I also check the billing page weekly and read the free-tier terms, since offers change; for example AWS's newer free plan uses credits that expire.",
+        "te": "ముందు account ని secure చేస్తాను: root/owner login కి MFA, వేరే admin user, access keys ని code లో లేదా GitHub లో ఎప్పుడూ పెట్టను. తర్వాత **email alerts తో budgets** set చేస్తాను, ఉదా: AWS \"Zero spend\" template తో పాటు చిన్న monthly budget, లేదా 50, 90, 100% దగ్గర Google Cloud budget alerts. Free-tier sizes, ఒకే region లోనే ఉంటాను, నేను create చేసే ప్రతిదానికి tag పెడతాను, **ప్రతి lab చివర resources delete చేస్తాను**, జనాలు మర్చిపోయేవి కూడా: disks, snapshots, public IPs, load balancers, NAT gateways, managed databases. వీలైన చోట labs ని Terraform తో build చేస్తాను, `terraform destroy` అన్నీ తీసేస్తుంది. Billing page ని ప్రతి వారం check చేస్తాను, free-tier terms చదువుతాను, offers మారుతుంటాయి; ఉదా: AWS కొత్త free plan expire అయ్యే credits వాడుతుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv7",
+      "level": "beginner",
+      "q": {
+        "en": "What is virtualisation, and how does a cloud VM relate to it?",
+        "te": "Virtualisation అంటే ఏమిటి, cloud VM దానితో ఎలా సంబంధం ఉంది?"
+      },
+      "a": {
+        "en": "Virtualisation lets one physical server run many isolated virtual machines. A software layer called a **hypervisor** (KVM, Xen, VMware ESXi, Hyper-V; AWS uses its Nitro system based on KVM) divides the CPU, memory, disk and network of the host among the VMs, and each VM runs its own operating system as if it had its own hardware. This is what makes cloud possible: providers pool huge numbers of physical servers and sell slices of them on demand as instances of different sizes. Compared with **containers**, a VM virtualises hardware and includes a full OS, so it is heavier but more isolated; containers share the host kernel and start in seconds. In the cloud, containers usually run on top of VMs.",
+        "te": "Virtualisation ఒక physical server మీద చాలా isolated virtual machines run చేయడానికి allow చేస్తుంది. **Hypervisor** అనే software layer (KVM, Xen, VMware ESXi, Hyper-V; AWS KVM ఆధారిత Nitro system వాడుతుంది) host యొక్క CPU, memory, disk, network ని VMs మధ్య పంచుతుంది, ప్రతి VM సొంత hardware ఉన్నట్టే తన సొంత operating system run చేస్తుంది. Cloud సాధ్యమయ్యేది దీని వల్లే: providers చాలా physical servers ని pool చేసి, వాటి ముక్కల్ని వేరు వేరు sizes instances గా on demand అమ్ముతాయి. **Containers** తో compare చేస్తే, VM hardware ని virtualise చేసి full OS తో వస్తుంది, అందుకే heavy కానీ ఎక్కువ isolated; containers host kernel ని share చేసుకుని seconds లో start అవుతాయి. Cloud లో containers సాధారణంగా VMs పైనే run అవుతాయి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv8",
+      "level": "intermediate",
+      "q": {
+        "en": "Explain the shared responsibility model.",
+        "te": "Shared responsibility model explain చేయండి."
+      },
+      "a": {
+        "en": "Security in the cloud is split between provider and customer. The provider is responsible for **security of the cloud**: physical data centres, hardware, the global network and the virtualisation layer. The customer is responsible for **security in the cloud**: data, identity and access management, configuration of services, network rules, encryption choices, and, for IaaS, the guest operating system and applications. The split moves with the service type: on a VM I patch the OS; on a managed database the provider patches the engine but I still control who can connect, users, encryption and backup settings; on SaaS I manage users and data. Most real breaches come from the customer side, such as public buckets, leaked keys, open ports or over-permissive IAM, so the model is a reminder that \"in the cloud\" does not mean \"secured for me\".",
+        "te": "Cloud లో security provider కి, customer కి మధ్య split అవుతుంది. Provider బాధ్యత **security of the cloud**: physical data centres, hardware, global network, virtualisation layer. Customer బాధ్యత **security in the cloud**: data, identity and access management, services configuration, network rules, encryption choices, IaaS లో అయితే guest operating system, applications. Service type బట్టి split మారుతుంది: VM మీద OS నేను patch చేస్తాను; managed database లో engine ని provider patch చేస్తుంది, కానీ ఎవరు connect అవ్వొచ్చు, users, encryption, backup settings నా control లోనే; SaaS లో users, data నేను manage చేస్తాను. చాలా real breaches customer వైపు నుంచే వస్తాయి, public buckets, leaked keys, open ports, over-permissive IAM లాంటివి, అందుకే \"cloud లో ఉంది\" అంటే \"నా కోసం secure అయింది\" కాదని ఈ model గుర్తు చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv9",
+      "level": "intermediate",
+      "q": {
+        "en": "What are IAM best practices? What is the difference between a user and a role?",
+        "te": "IAM best practices ఏమిటి? User, role మధ్య తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "A **user** is a long-term identity for a person (or, badly, an application) with permanent credentials such as a password or access keys. A **role** (a service account in GCP, a managed identity in Azure) has permissions but no permanent credentials; it is **assumed** by a person, a service or a workload and gives short-lived credentials. Best practices: lock away the root account with MFA; use SSO / IAM Identity Center or federation for humans, with MFA; grant permissions to **groups or roles**, not individuals; apply **least privilege** and refine using access analysis tools; use roles for workloads on VMs, containers and functions instead of keys; use OIDC federation for CI/CD; rotate or remove unused credentials; separate environments into different accounts or projects; and monitor with audit logs such as CloudTrail.",
+        "te": "**User** అంటే ఒక వ్యక్తి కోసం (లేదా, తప్పుగా, ఒక application కోసం) password లేదా access keys లాంటి permanent credentials ఉన్న long-term identity. **Role** (GCP లో service account, Azure లో managed identity) కి permissions ఉంటాయి కానీ permanent credentials ఉండవు; ఒక వ్యక్తి, service లేదా workload దాన్ని **assume** చేస్తుంది, short-lived credentials వస్తాయి. Best practices: root account ని MFA తో lock చేసి దాచడం; humans కి MFA తో SSO / IAM Identity Center లేదా federation; permissions ని వ్యక్తులకి కాదు **groups లేదా roles** కి ఇవ్వడం; **least privilege** apply చేసి access analysis tools తో refine చేయడం; VMs, containers, functions మీద workloads కి keys బదులు roles; CI/CD కి OIDC federation; వాడని credentials rotate లేదా remove చేయడం; environments ని వేరు accounts లేదా projects గా విడదీయడం; CloudTrail లాంటి audit logs తో monitor చేయడం."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv10",
+      "level": "intermediate",
+      "q": {
+        "en": "How would you design a VPC for a typical three-tier web application?",
+        "te": "Typical three-tier web application కి VPC ఎలా design చేస్తారు?"
+      },
+      "a": {
+        "en": "I would pick a non-overlapping range such as `10.0.0.0/16` so it can later connect to other VPCs or the office. In each of at least two availability zones I create three subnets: a **public** subnet for the load balancer (and NAT gateway), a **private app** subnet for the application servers or Kubernetes nodes, and a **private data** subnet for the database. The public route table points to an internet gateway; private subnets route outbound traffic through a NAT gateway (one per AZ for resilience in production). Security groups chain the tiers: internet → load balancer on 443 only, load balancer → app on the app port, app → database on 5432. No SSH from the internet; I use Session Manager, IAP or a VPN. I add VPC endpoints for services like S3 to keep traffic private, and enable flow logs.",
+        "te": "`10.0.0.0/16` లాంటి overlap అవ్వని range ఎంచుకుంటాను, తర్వాత వేరే VPCs కి లేదా office కి connect చేయొచ్చు. కనీసం రెండు availability zones లో ప్రతి దాంట్లో మూడు subnets create చేస్తాను: load balancer (, NAT gateway) కి **public** subnet, application servers లేదా Kubernetes nodes కి **private app** subnet, database కి **private data** subnet. Public route table internet gateway కి point చేస్తుంది; private subnets outbound traffic ని NAT gateway ద్వారా route చేస్తాయి (production లో resilience కోసం ప్రతి AZ కి ఒకటి). Security groups tiers ని chain చేస్తాయి: internet → load balancer కి 443 మాత్రమే, load balancer → app కి app port, app → database కి 5432. Internet నుంచి SSH వద్దు; Session Manager, IAP లేదా VPN వాడతాను. Traffic private గా ఉంచడానికి S3 లాంటి services కి VPC endpoints add చేస్తాను, flow logs enable చేస్తాను."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv11",
+      "level": "intermediate",
+      "q": {
+        "en": "What is the difference between a security group and a network ACL in AWS?",
+        "te": "AWS లో security group, network ACL మధ్య తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "A **security group** is a virtual firewall attached to a resource's network interface (an instance, load balancer, database). It is **stateful**: if inbound traffic is allowed, the response is allowed automatically. It supports **allow rules only**, and rules can reference other security groups, which is very convenient for chaining tiers (\"allow 5432 from the app security group\"). A **network ACL** is applied at the **subnet** level, is **stateless** (you must allow return traffic, including ephemeral ports, explicitly), supports both **allow and deny** rules, and evaluates rules in number order, stopping at the first match. In practice most teams rely on security groups for fine-grained control and keep NACLs at defaults, using them only for coarse subnet-wide blocks, such as denying a malicious IP range.",
+        "te": "**Security group** అంటే ఒక resource network interface కి (instance, load balancer, database) attach అయ్యే virtual firewall. ఇది **stateful**: inbound traffic allow అయితే response automatic గా allow అవుతుంది. **Allow rules మాత్రమే** support చేస్తుంది, rules వేరే security groups ని reference చేయొచ్చు, tiers ని chain చేయడానికి ఇది చాలా convenient (\"app security group నుంచి 5432 allow చేయి\"). **Network ACL** **subnet** level లో apply అవుతుంది, **stateless** (ephemeral ports తో సహా return traffic ని explicit గా allow చేయాలి), **allow, deny** రెండు rules support చేస్తుంది, rules ని number order లో evaluate చేసి first match దగ్గర ఆగుతుంది. Practice లో చాలా teams fine-grained control కి security groups మీదే ఆధారపడి NACLs ని defaults లో ఉంచుతాయి, malicious IP range ని deny చేయడం లాంటి subnet-wide blocks కి మాత్రమే వాడతాయి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv12",
+      "level": "intermediate",
+      "q": {
+        "en": "Vertical vs horizontal scaling: which do you prefer and how does auto scaling work?",
+        "te": "Vertical vs horizontal scaling: మీకు ఏది ఇష్టం, auto scaling ఎలా పని చేస్తుంది?"
+      },
+      "a": {
+        "en": "**Vertical scaling** means a bigger machine: simple, no code changes, but limited by the largest size, usually needs a restart, and remains a single point of failure. **Horizontal scaling** adds more instances behind a load balancer: nearly unlimited and improves availability, but the app must be stateless, with sessions in Redis or a database and files in object storage. I prefer horizontal for web and API tiers; databases often scale vertically first, then with read replicas or sharding. **Auto scaling** groups (or Kubernetes HPA) watch a metric such as average CPU, request count per target or queue length and add or remove instances to keep it near a target, within a minimum and maximum. New instances come from a launch template or image, pass health checks before getting traffic, and scale-in has a cooldown so we do not flap.",
+        "te": "**Vertical scaling** అంటే పెద్ద machine: simple, code changes అక్కర్లేదు, కానీ అతి పెద్ద size దగ్గర limit, సాధారణంగా restart కావాలి, single point of failure గానే ఉంటుంది. **Horizontal scaling** load balancer వెనక ఇంకా instances add చేస్తుంది: దాదాపు unlimited, availability పెరుగుతుంది, కానీ app stateless గా ఉండాలి, sessions Redis లో లేదా database లో, files object storage లో. Web, API tiers కి నాకు horizontal ఇష్టం; databases తరచూ ముందు vertical గా, తర్వాత read replicas లేదా sharding తో scale అవుతాయి. **Auto scaling** groups (లేదా Kubernetes HPA) average CPU, ఒక target కి request count, queue length లాంటి metric ని గమనించి, దాన్ని target దగ్గర ఉంచడానికి minimum, maximum మధ్య instances add లేదా remove చేస్తాయి. కొత్త instances launch template లేదా image నుంచి వస్తాయి, traffic రావడానికి ముందు health checks pass అవ్వాలి, flapping అవ్వకుండా scale-in కి cooldown ఉంటుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv13",
+      "level": "intermediate",
+      "q": {
+        "en": "How would you make a web application highly available in the cloud?",
+        "te": "Cloud లో web application ని highly available గా ఎలా చేస్తారు?"
+      },
+      "a": {
+        "en": "Remove single points of failure at every layer. **DNS** with a managed service and health-checked records. A **load balancer**, which is itself managed and multi-AZ. An **app tier** in an auto scaling group across at least two, preferably three, availability zones with a minimum of two instances and health checks, so failed instances are replaced automatically. The app is **stateless**: sessions in a managed cache, uploads in object storage. The **database** runs as a managed multi-AZ deployment with automatic failover, plus read replicas if needed, and point-in-time backups. Static content goes through a **CDN**. Deployments are rolling or blue/green so releases cause no downtime. Monitoring and alerts on SLOs detect problems, and I regularly test failover. For protection against a full region outage, I would add a DR strategy in a second region based on the RTO and RPO.",
+        "te": "ప్రతి layer లో single points of failure తీసేయడం. Managed service, health-checked records తో **DNS**. **Load balancer**, అది తనే managed, multi-AZ. **App tier** కనీసం రెండు, వీలైతే మూడు availability zones అంతటా auto scaling group లో, minimum రెండు instances, health checks తో, fail అయిన instances automatic గా replace అవుతాయి. App **stateless**: sessions managed cache లో, uploads object storage లో. **Database** automatic failover తో managed multi-AZ deployment గా run అవుతుంది, అవసరమైతే read replicas, point-in-time backups తో. Static content **CDN** ద్వారా వెళ్తుంది. Deployments rolling లేదా blue/green, releases వల్ల downtime ఉండదు. SLOs మీద monitoring, alerts problems ని పట్టుకుంటాయి, failover ని regular గా test చేస్తాను. మొత్తం region outage నుంచి protect అవ్వడానికి, RTO, RPO ఆధారంగా రెండో region లో DR strategy add చేస్తాను."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv14",
+      "level": "intermediate",
+      "q": {
+        "en": "How can a CI/CD pipeline deploy to the cloud without storing long-lived access keys?",
+        "te": "Long-lived access keys store చేయకుండా CI/CD pipeline cloud కి ఎలా deploy చేయగలదు?"
+      },
+      "a": {
+        "en": "Use **OIDC (OpenID Connect) federation**. CI platforms like GitHub Actions and GitLab can issue a short-lived, signed identity token for each job that says which repository, branch or environment is running. In the cloud I create a trust: in AWS an IAM OIDC identity provider plus a role whose trust policy only accepts tokens from, say, `repo:my-org/my-app:ref:refs/heads/main`; in Google Cloud, Workload Identity Federation mapped to a service account; in Azure, a federated credential on a managed identity or app registration. The job exchanges its token for temporary cloud credentials that expire in about an hour. Benefits: no secrets to leak or rotate, permissions limited per repo and branch, and every action is traceable in audit logs. The role itself still follows least privilege.",
+        "te": "**OIDC (OpenID Connect) federation** వాడాలి. GitHub Actions, GitLab లాంటి CI platforms ప్రతి job కి ఏ repository, branch లేదా environment run అవుతోందో చెప్పే short-lived, signed identity token issue చేయగలవు. Cloud లో ఒక trust create చేస్తాను: AWS లో IAM OIDC identity provider, ఉదా: `repo:my-org/my-app:ref:refs/heads/main` నుంచి వచ్చే tokens ని మాత్రమే accept చేసే trust policy ఉన్న role; Google Cloud లో service account కి map చేసిన Workload Identity Federation; Azure లో managed identity లేదా app registration మీద federated credential. Job తన token ని సుమారు ఒక గంటలో expire అయ్యే temporary cloud credentials కి exchange చేసుకుంటుంది. Benefits: leak లేదా rotate చేయాల్సిన secrets లేవు, permissions repo, branch బట్టి limited, ప్రతి action audit logs లో trace చేయొచ్చు. Role కూడా least privilege నే follow చేస్తుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv15",
+      "level": "intermediate",
+      "q": {
+        "en": "Scenario: you cannot SSH into a new cloud VM. How do you troubleshoot?",
+        "te": "Scenario: కొత్త cloud VM లోకి SSH అవ్వలేకపోతున్నారు. ఎలా troubleshoot చేస్తారు?"
+      },
+      "a": {
+        "en": "I check from the outside in. **Error type**: timeout usually means network or firewall; \"connection refused\" means sshd is not listening; \"permission denied (publickey)\" means the key or username is wrong. **Network path**: does the VM have a public IP or am I on a VPN/bastion? Is the subnet route table pointing to an internet gateway? **Firewall**: security group or firewall rule allows TCP 22 from my current IP (my home IP may have changed); NACLs allow return traffic. **Instance state**: running, status checks passing, look at the serial console or system log for boot errors or a full disk. **Credentials**: correct username for the image (`ubuntu`, `ec2-user`, `admin`), correct key, key file permissions `chmod 400`. If still stuck, I use the provider's console connection (EC2 Instance Connect, Session Manager, IAP, serial console) to get in and check sshd and logs.",
+        "te": "బయట నుంచి లోపలికి check చేస్తాను. **Error type**: timeout అంటే సాధారణంగా network లేదా firewall; \"connection refused\" అంటే sshd listen చేయట్లేదు; \"permission denied (publickey)\" అంటే key లేదా username తప్పు. **Network path**: VM కి public IP ఉందా, లేదా నేను VPN/bastion మీద ఉన్నానా? Subnet route table internet gateway కి point చేస్తోందా? **Firewall**: security group లేదా firewall rule నా current IP నుంచి TCP 22 allow చేస్తోందా (నా home IP మారి ఉండొచ్చు); NACLs return traffic allow చేస్తున్నాయా. **Instance state**: running గా ఉందా, status checks pass అవుతున్నాయా, boot errors లేదా full disk కోసం serial console లేదా system log చూడటం. **Credentials**: image కి సరైన username (`ubuntu`, `ec2-user`, `admin`), సరైన key, key file permissions `chmod 400`. ఇంకా stuck అయితే provider console connection (EC2 Instance Connect, Session Manager, IAP, serial console) తో లోపలికి వెళ్ళి sshd, logs check చేస్తాను."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv16",
+      "level": "advanced",
+      "q": {
+        "en": "Explain RTO and RPO, and choose a DR strategy for a system with RTO 30 minutes and RPO 5 minutes.",
+        "te": "RTO, RPO explain చేసి, RTO 30 నిమిషాలు, RPO 5 నిమిషాలు ఉన్న system కి DR strategy ఎంచుకోండి."
+      },
+      "a": {
+        "en": "**RPO** is the maximum acceptable data loss measured in time; **RTO** is the maximum acceptable time to restore service. With RPO 5 minutes, nightly backups are not enough: I need continuous or near-continuous replication to the recovery region, for example cross-region database replicas or point-in-time logs shipped every few minutes, and object storage replication. With RTO 30 minutes, rebuilding from scratch is risky, so I would choose **warm standby**, or **pilot light** if the team has fully automated, tested startup. In warm standby, a scaled-down copy of the app runs in the second region, the database replica is ready to be promoted, infrastructure is defined in Terraform, container images are replicated, and DNS or global load balancing has health checks and low TTLs. Runbooks cover promotion and failback, and we run DR drills to prove we actually meet 30 minutes.",
+        "te": "**RPO** అంటే time లో కొలిచే accept చేయగలిగే గరిష్ట data loss; **RTO** అంటే service restore చేయడానికి accept చేయగలిగే గరిష్ట సమయం. RPO 5 నిమిషాలు అంటే nightly backups సరిపోవు: recovery region కి continuous లేదా దాదాపు continuous replication కావాలి, ఉదా: cross-region database replicas, లేదా ప్రతి కొన్ని నిమిషాలకి ship చేసే point-in-time logs, object storage replication. RTO 30 నిమిషాలు అంటే మొదటి నుంచి rebuild చేయడం risky, అందుకే **warm standby** ఎంచుకుంటాను, లేదా team కి పూర్తిగా automate అయిన, test చేసిన startup ఉంటే **pilot light**. Warm standby లో app యొక్క scaled-down copy రెండో region లో run అవుతుంది, database replica promote అవ్వడానికి ready గా ఉంటుంది, infrastructure Terraform లో define అయి ఉంటుంది, container images replicate అవుతాయి, DNS లేదా global load balancing కి health checks, low TTLs ఉంటాయి. Runbooks promotion, failback cover చేస్తాయి, నిజంగా 30 నిమిషాల్లో చేయగలమని prove చేయడానికి DR drills run చేస్తాం."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv17",
+      "level": "advanced",
+      "q": {
+        "en": "When would you choose serverless functions, serverless containers, Kubernetes or VMs?",
+        "te": "Serverless functions, serverless containers, Kubernetes, VMs లో ఏది ఎప్పుడు ఎంచుకుంటారు?"
+      },
+      "a": {
+        "en": "I decide on workload shape, team skills and cost. **Functions** (Lambda, Cloud Run functions) for small, event-driven tasks: file processing on upload, queue consumers, scheduled clean-ups, webhooks. They scale to zero but have duration limits (Lambda 15 minutes) and cold starts. **Serverless containers** (Cloud Run, Fargate, Azure Container Apps) for stateless HTTP services and workers when the team wants containers without running clusters; a great default for small teams. **Kubernetes** (EKS, GKE, AKS) when there are many services needing a common platform, advanced networking, custom controllers, GitOps and portability, and the team can operate it. **VMs** for legacy or OS-specific software, licensed products, special hardware or very steady heavy workloads. I also compare cost at expected load, because pay-per-request becomes expensive when traffic is constantly high.",
+        "te": "Workload shape, team skills, cost బట్టి decide చేస్తాను. **Functions** (Lambda, Cloud Run functions) చిన్న, event-driven tasks కి: upload అయిన file processing, queue consumers, scheduled clean-ups, webhooks. Zero కి scale అవుతాయి, కానీ duration limits (Lambda 15 నిమిషాలు), cold starts ఉంటాయి. **Serverless containers** (Cloud Run, Fargate, Azure Container Apps) clusters run చేయకుండా containers కావాలనుకునే team కి, stateless HTTP services, workers కి; చిన్న teams కి మంచి default. **Kubernetes** (EKS, GKE, AKS) common platform కావాల్సిన చాలా services ఉన్నప్పుడు, advanced networking, custom controllers, GitOps, portability కావాలనుకున్నప్పుడు, team దాన్ని operate చేయగలిగినప్పుడు. **VMs** legacy లేదా OS-specific software, licensed products, special hardware, లేదా చాలా steady heavy workloads కి. Expected load దగ్గర cost కూడా compare చేస్తాను, traffic ఎప్పుడూ ఎక్కువగా ఉంటే pay-per-request ఖరీదు అవుతుంది."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv18",
+      "level": "advanced",
+      "q": {
+        "en": "Scenario: our cloud bill doubled this month. What do you do?",
+        "te": "Scenario: ఈ నెల మా cloud bill double అయింది. మీరు ఏం చేస్తారు?"
+      },
+      "a": {
+        "en": "First, **find where**: use Cost Explorer or the billing reports to break the increase down by service, account or project, region, tag and usage type, and compare day by day to find when it started. Typical culprits: a forgotten test environment or GPU instances, a new NAT gateway or load balancers, a sudden spike in log ingestion, data transfer out or cross-region traffic, snapshots piling up, an auto scaler stuck at max, or a compromised account mining crypto (check CloudTrail for unknown activity). Second, **fix**: stop or right-size the resource, add lifecycle rules, reduce log verbosity, move traffic onto private endpoints, and rotate credentials if compromised. Third, **prevent**: mandatory tags, budgets and anomaly detection alerts per team, scheduled shutdown of non-production, and a weekly cost review. I would share a short summary with the team so it becomes a learning, not blame.",
+        "te": "ముందు **ఎక్కడ పెరిగిందో కనిపెట్టడం**: Cost Explorer లేదా billing reports వాడి పెరుగుదలను service, account లేదా project, region, tag, usage type బట్టి విడగొట్టి, ఎప్పుడు start అయిందో కనిపెట్టడానికి రోజు వారీగా compare చేయడం. Typical కారణాలు: మర్చిపోయిన test environment లేదా GPU instances, కొత్త NAT gateway లేదా load balancers, log ingestion లో సడన్ spike, data transfer out లేదా cross-region traffic, పేరుకుపోయిన snapshots, max దగ్గర ఇరుక్కున్న auto scaler, లేదా crypto mine చేస్తున్న compromised account (తెలియని activity కోసం CloudTrail check చేయడం). రెండోది, **fix**: resource ని stop లేదా right-size చేయడం, lifecycle rules add చేయడం, log verbosity తగ్గించడం, traffic ని private endpoints మీదకి మార్చడం, compromise అయితే credentials rotate చేయడం. మూడోది, **prevent**: mandatory tags, ప్రతి team కి budgets, anomaly detection alerts, non-production ని scheduled shutdown, weekly cost review. ఇది blame కాకుండా learning అయ్యేలా team తో చిన్న summary share చేస్తాను."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv19",
+      "level": "advanced",
+      "q": {
+        "en": "Scenario: an instance in a private subnet cannot reach the internet to install packages. What do you check?",
+        "te": "Scenario: private subnet లోని instance packages install చేయడానికి internet reach అవ్వలేకపోతోంది. ఏం check చేస్తారు?"
+      },
+      "a": {
+        "en": "A private instance needs an outbound path, so I follow the packet. 1) **Route table** of the private subnet: is there a `0.0.0.0/0` route to a NAT gateway (not to an internet gateway, which would not work without a public IP)? 2) **NAT gateway**: does it exist, is it in a **public** subnet, does it have an Elastic IP, and does that public subnet's route table point to the internet gateway? 3) **Security group** of the instance: outbound rules allow 80/443 (default allows all outbound). 4) **Network ACLs** on both subnets: outbound 80/443 and inbound **ephemeral ports** 1024-65535 for replies, since NACLs are stateless. 5) **DNS**: VPC DNS resolution enabled; can it resolve the repo name? 6) An **egress proxy or firewall** policy in the company may block it. Tools: VPC Reachability Analyzer and flow logs. If only cloud services are needed, VPC endpoints are cheaper than NAT.",
+        "te": "Private instance కి outbound path కావాలి, అందుకే packet ని follow చేస్తాను. 1) Private subnet **route table**: NAT gateway కి `0.0.0.0/0` route ఉందా (internet gateway కి కాదు, public IP లేకుండా అది పని చేయదు)? 2) **NAT gateway**: ఉందా, **public** subnet లో ఉందా, దానికి Elastic IP ఉందా, ఆ public subnet route table internet gateway కి point చేస్తోందా? 3) Instance **security group**: outbound rules 80/443 allow చేస్తున్నాయా (default అన్ని outbound allow చేస్తుంది). 4) రెండు subnets మీద **Network ACLs**: outbound 80/443, replies కోసం inbound **ephemeral ports** 1024-65535, ఎందుకంటే NACLs stateless. 5) **DNS**: VPC DNS resolution enable అయిందా; repo name resolve అవుతోందా? 6) Company లోని **egress proxy లేదా firewall** policy block చేయొచ్చు. Tools: VPC Reachability Analyzer, flow logs. Cloud services మాత్రమే కావాలంటే NAT కంటే VPC endpoints చవక."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv20",
+      "level": "advanced",
+      "q": {
+        "en": "Design a highly available, secure and cost-aware architecture for an e-commerce site expecting festival sale spikes.",
+        "te": "Festival sale spikes expect చేస్తున్న e-commerce site కి highly available, secure, cost-aware architecture design చేయండి."
+      },
+      "a": {
+        "en": "Front door: **CDN** for images and static assets plus a **WAF** for bot and attack protection, then an L7 **load balancer**. Compute: stateless containers on Kubernetes or a serverless container service across **three AZs**, with autoscaling on request rate and **scheduled pre-scaling** before the sale, since reactive scaling can lag a sudden spike. Data: managed relational database in multi-AZ mode for orders and payments, read replicas for catalogue reads, Redis for sessions and hot product data, object storage for media. Spikes and decoupling: put order processing, emails and inventory updates behind a **queue** so the checkout stays fast and back-end work catches up. Security: private subnets, least-privilege roles, secrets manager, encryption, audit logs. Reliability: load tests before the sale, SLO dashboards and alerts, rollback-ready deployments, a code freeze during the event. Cost: reserved/committed capacity for the baseline, autoscaling and spot for burst and batch, and scaling back down after the sale.",
+        "te": "Front door: images, static assets కి **CDN**, bot, attack protection కి **WAF**, తర్వాత L7 **load balancer**. Compute: **మూడు AZs** అంతటా Kubernetes లేదా serverless container service మీద stateless containers, request rate మీద autoscaling, sale ముందు **scheduled pre-scaling**, ఎందుకంటే సడన్ spike కి reactive scaling late అవ్వొచ్చు. Data: orders, payments కి multi-AZ mode లో managed relational database, catalogue reads కి read replicas, sessions, hot product data కి Redis, media కి object storage. Spikes, decoupling: checkout fast గా ఉండి back-end పని తర్వాత catch up అయ్యేలా order processing, emails, inventory updates ని **queue** వెనక పెట్టడం. Security: private subnets, least-privilege roles, secrets manager, encryption, audit logs. Reliability: sale ముందు load tests, SLO dashboards, alerts, rollback-ready deployments, event సమయంలో code freeze. Cost: baseline కి reserved/committed capacity, burst, batch కి autoscaling, spot, sale తర్వాత మళ్ళీ scale down."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv21",
+      "level": "advanced",
+      "q": {
+        "en": "What are the pros and cons of a multi-cloud strategy?",
+        "te": "Multi-cloud strategy యొక్క pros, cons ఏమిటి?"
+      },
+      "a": {
+        "en": "**Pros**: use the best service from each provider (for example BigQuery for analytics while apps run elsewhere); meet customer or regulatory demands that require a specific cloud; reduce dependence on one vendor and gain negotiating power; and, in theory, survive a provider-wide outage. **Cons**: every cloud needs its own deep skills, security model, IAM and networking; you often end up using only the lowest common denominator of features; tooling, monitoring and governance are duplicated; data transfer between clouds is slow and expensive; and true active/active failover across providers is very hard and costly. My view: most teams should be excellent in one primary cloud, use portable layers where they add real value (Terraform, Kubernetes, OpenTelemetry, SSO, a common CI/CD), and adopt a second cloud for a clear business reason rather than as a default.",
+        "te": "**Pros**: ప్రతి provider నుంచి best service వాడటం (ఉదా: apps వేరే చోట run అవుతున్నా analytics కి BigQuery); ఒక specific cloud కావాలనే customer లేదా regulatory demands తీర్చడం; ఒకే vendor మీద ఆధారపడటం తగ్గించి negotiating power పొందడం; theory లో, provider-wide outage ని తట్టుకోవడం. **Cons**: ప్రతి cloud కి సొంత deep skills, security model, IAM, networking కావాలి; తరచూ features లో lowest common denominator మాత్రమే వాడటం జరుగుతుంది; tooling, monitoring, governance duplicate అవుతాయి; clouds మధ్య data transfer slow, ఖరీదు; providers అంతటా నిజమైన active/active failover చాలా కష్టం, ఖరీదు. నా view: చాలా teams ఒక primary cloud లో excellent గా ఉండాలి, నిజమైన value ఇచ్చే చోట portable layers వాడాలి (Terraform, Kubernetes, OpenTelemetry, SSO, common CI/CD), default గా కాకుండా clear business reason ఉన్నప్పుడు రెండో cloud adopt చేయాలి."
+      }
+    },
+    {
+      "id": "cloud-fundamentals-iv22",
+      "level": "advanced",
+      "q": {
+        "en": "How do you secure and govern many cloud accounts or projects across a company?",
+        "te": "Company అంతటా చాలా cloud accounts లేదా projects ని ఎలా secure, govern చేస్తారు?"
+      },
+      "a": {
+        "en": "I use a **landing zone**: a standard, automated multi-account (AWS Organizations / Control Tower), project (Google Cloud resource hierarchy with folders) or subscription (Azure management groups) structure. Separate accounts per environment and team limit the blast radius. Central identity through SSO with MFA, and permission sets or groups instead of local users. **Guardrails** at the organisation level: AWS service control policies, Google organization policies or Azure Policy to block risky actions, such as disabling audit logs, creating public buckets or using unapproved regions. Centralised **audit logs** in a locked log archive account, security tooling (Security Hub, Security Command Center, Defender for Cloud) enabled everywhere, tagging policies for cost ownership, and budgets per account. Everything is created by IaC and pipelines, so new accounts are compliant from day one, and drift is detected automatically.",
+        "te": "ఒక **landing zone** వాడతాను: standard, automated multi-account (AWS Organizations / Control Tower), project (folders తో Google Cloud resource hierarchy) లేదా subscription (Azure management groups) structure. ప్రతి environment, team కి వేరు accounts blast radius ని తగ్గిస్తాయి. MFA తో SSO ద్వారా central identity, local users బదులు permission sets లేదా groups. Organisation level లో **guardrails**: audit logs disable చేయడం, public buckets create చేయడం, approve అవ్వని regions వాడటం లాంటి risky actions ని block చేయడానికి AWS service control policies, Google organization policies లేదా Azure Policy. Lock చేసిన log archive account లో centralised **audit logs**, అన్ని చోట్లా security tooling (Security Hub, Security Command Center, Defender for Cloud) enable, cost ownership కి tagging policies, ప్రతి account కి budgets. అంతా IaC, pipelines తో create అవుతుంది, అందుకే కొత్త accounts మొదటి రోజు నుంచే compliant గా ఉంటాయి, drift automatic గా detect అవుతుంది."
+      }
+    }
+  ],
+  "cheatsheet": [
+    {
+      "cmd": "Virtual machines: EC2 | Compute Engine | Azure Virtual Machines",
+      "desc": {
+        "en": "Service name map (AWS | Google Cloud | Azure): rented servers (IaaS).",
+        "te": "Service name map (AWS | Google Cloud | Azure): అద్దె servers (IaaS)."
+      }
+    },
+    {
+      "cmd": "Object storage: S3 | Cloud Storage | Blob Storage",
+      "desc": {
+        "en": "Buckets of files over HTTP: backups, images, logs, static sites.",
+        "te": "HTTP ద్వారా files buckets: backups, images, logs, static sites."
+      }
+    },
+    {
+      "cmd": "Private network: VPC | VPC | Virtual Network (VNet)",
+      "desc": {
+        "en": "Your isolated network, split into subnets.",
+        "te": "మీ isolated network, subnets గా విభజిస్తారు."
+      }
+    },
+    {
+      "cmd": "Managed Kubernetes: EKS | GKE | AKS",
+      "desc": {
+        "en": "Kubernetes where the provider runs the control plane.",
+        "te": "Control plane ని provider run చేసే Kubernetes."
+      }
+    },
+    {
+      "cmd": "Functions: Lambda | Cloud Run functions | Azure Functions",
+      "desc": {
+        "en": "Event-driven serverless code, pay per run.",
+        "te": "Event-driven serverless code, run అయినప్పుడే pay."
+      }
+    },
+    {
+      "cmd": "Relational DB: RDS/Aurora | Cloud SQL | Azure SQL",
+      "desc": {
+        "en": "Managed SQL databases with backups and failover.",
+        "te": "Backups, failover తో managed SQL databases."
+      }
+    },
+    {
+      "cmd": "Identity: IAM | Cloud IAM | Microsoft Entra ID + RBAC",
+      "desc": {
+        "en": "Who can do what on which resource.",
+        "te": "ఎవరు ఏ resource మీద ఏం చేయొచ్చు."
+      }
+    },
+    {
+      "cmd": "Monitoring: CloudWatch | Cloud Monitoring | Azure Monitor",
+      "desc": {
+        "en": "Metrics, logs, dashboards and alerts.",
+        "te": "Metrics, logs, dashboards, alerts అన్నీ ఒకే చోట."
+      }
+    },
+    {
+      "cmd": "/32 = 1 · /28 = 16 · /24 = 256 · /20 = 4,096 · /16 = 65,536",
+      "desc": {
+        "en": "CIDR sizes: addresses = 2^(32 − prefix). Smaller prefix = bigger network.",
+        "te": "CIDR sizes: addresses = 2^(32 − prefix). Prefix చిన్నదైతే network పెద్దది."
+      }
+    },
+    {
+      "cmd": "10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16",
+      "desc": {
+        "en": "The private IPv4 ranges (RFC 1918) to use inside VPCs.",
+        "te": "VPCs లోపల వాడాల్సిన private IPv4 ranges (RFC 1918)."
+      }
+    },
+    {
+      "cmd": "0.0.0.0/0",
+      "desc": {
+        "en": "Means \"any IPv4 address\"; in a firewall rule it opens to the whole internet. Never for SSH or databases.",
+        "te": "\"ఏ IPv4 address అయినా\" అని అర్థం; firewall rule లో మొత్తం internet కి open చేస్తుంది. SSH కి, databases కి ఎప్పుడూ వద్దు."
+      }
+    },
+    {
+      "cmd": "aws sts get-caller-identity",
+      "desc": {
+        "en": "AWS CLI: which account and identity am I using right now?",
+        "te": "AWS CLI: ఇప్పుడు నేను ఏ account, identity వాడుతున్నాను?"
+      }
+    },
+    {
+      "cmd": "aws s3 ls  /  aws ec2 describe-instances",
+      "desc": {
+        "en": "AWS CLI: list buckets / list EC2 instances.",
+        "te": "AWS CLI: buckets list చేయడం / EC2 instances list చేయడం."
+      }
+    },
+    {
+      "cmd": "gcloud config list  /  gcloud compute instances list",
+      "desc": {
+        "en": "Google Cloud CLI: current account and project / list VMs.",
+        "te": "Google Cloud CLI: ప్రస్తుత account, project / VMs list చేయడం."
+      }
+    },
+    {
+      "cmd": "az account show  /  az vm list -o table",
+      "desc": {
+        "en": "Azure CLI: current subscription / list VMs.",
+        "te": "Azure CLI: ప్రస్తుత subscription / VMs list చేయడం."
+      }
+    }
+  ],
+  "resources": [
+    {
+      "title": "NIST SP 800-145 – The NIST Definition of Cloud Computing",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "The short, official definition behind every \"what is cloud?\" interview answer (only a few pages).",
+        "te": "ప్రతి \"cloud అంటే ఏమిటి?\" interview answer వెనక ఉన్న చిన్న, official definition (కొన్ని pages మాత్రమే)."
+      }
+    },
+    {
+      "title": "AWS Tutorial for beginners in Telugu (Telugu DevOps Guru)",
+      "url": "https://www.youtube.com/playlist?list=PLuJTeEt6HH9frH1AC8kqfEvWvAeIsnTD0",
+      "kind": "video",
+      "level": "beginner",
+      "lang": "te",
+      "free": true,
+      "note": {
+        "en": "A long free Telugu YouTube course on AWS; watch it alongside these concept lessons.",
+        "te": "AWS మీద పెద్ద free Telugu YouTube course; ఈ concept lessons తో పాటు చూడండి."
+      }
+    },
+    {
+      "title": "Microsoft Learn – Describe cloud concepts (Azure Fundamentals path)",
+      "url": "https://learn.microsoft.com/learn/paths/azure-fundamentals",
+      "kind": "course",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Free, vendor-light modules on cloud models, benefits and service types; first part of the AZ-900 series.",
+        "te": "Cloud models, benefits, service types మీద free modules; AZ-900 series లో మొదటి భాగం."
+      }
+    },
+    {
+      "title": "AWS Cloud Practitioner Essentials",
+      "url": "https://aws.amazon.com/training/course-descriptions/cloud-practitioner-essentials/",
+      "kind": "course",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "AWS's own foundational course, free on AWS Skill Builder (sign-in needed); good preparation for the Cloud Practitioner exam.",
+        "te": "AWS సొంత foundational course, AWS Skill Builder లో free (sign-in కావాలి); Cloud Practitioner exam కి మంచి preparation."
+      }
+    },
+    {
+      "title": "AWS Free Tier FAQs",
+      "url": "https://aws.amazon.com/free/faqs/",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Read this before signing up: credits, the 6-month free plan and what happens when it ends.",
+        "te": "Sign up ముందు ఇది చదవండి: credits, 6 నెలల free plan, అది ముగిసాక ఏం జరుగుతుంది."
+      }
+    },
+    {
+      "title": "Google Cloud – Free features and trial offer",
+      "url": "https://docs.cloud.google.com/free",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Official details of the $300 / 90-day trial and the always-free tier limits (e2-micro, storage).",
+        "te": "$300 / 90 రోజుల trial, always-free tier limits (e2-micro, storage) గురించి official details."
+      }
+    },
+    {
+      "title": "Azure free account",
+      "url": "https://azure.microsoft.com/en-us/free/",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Azure's current free credit, 12-month free services and always-free list.",
+        "te": "Azure ప్రస్తుత free credit, 12 నెలల free services, always-free list."
+      }
+    },
+    {
+      "title": "AWS Budgets – Using a budget template",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Step-by-step for the Zero spend and Monthly cost budget templates used in Lab 1.",
+        "te": "Lab 1 లో వాడిన Zero spend, Monthly cost budget templates కి step-by-step."
+      }
+    },
+    {
+      "title": "Google Cloud – Compare AWS and Azure services to Google Cloud",
+      "url": "https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison",
+      "kind": "docs",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Official service-by-service name map across the three big clouds.",
+        "te": "మూడు పెద్ద clouds అంతటా service-by-service official name map."
+      }
+    },
+    {
+      "title": "AWS Well-Architected Framework",
+      "url": "https://aws.amazon.com/architecture/well-architected/",
+      "kind": "docs",
+      "level": "advanced",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "The six pillars with design principles and review questions; great for system-design interviews.",
+        "te": "Design principles, review questions తో ఆరు pillars; system-design interviews కి చాలా బాగుంటుంది."
+      }
+    }
+  ],
+  "credits": []
+}

@@ -1,0 +1,264 @@
+[
+  {
+    "id": "starter",
+    "icon": "🌱",
+    "title": { "en": "Complete beginner: my first IT job", "te": "పూర్తిగా కొత్తవాళ్ళు: నా మొదటి IT job" },
+    "summary": { "en": "For people coming from a non-IT background. Learn how software teams work, the basic tools, and get ready for a junior support, cloud support or trainee DevOps role.", "te": "Non-IT background నుండి వచ్చేవాళ్ళ కోసం. Software teams ఎలా పని చేస్తాయి, basic tools ఏమిటి నేర్చుకుని, junior support, cloud support లేదా trainee DevOps role కి ready అవ్వండి." },
+    "jobs": ["Cloud Support Associate", "Junior Linux Admin", "Trainee DevOps Engineer", "NOC / Production Support"],
+    "stages": [
+      { "title": { "en": "Understand the world", "te": "ముందు పెద్ద picture అర్థం చేసుకోండి" }, "steps": [
+        { "topic": "devops-basics", "level": "beginner" },
+        { "topic": "linux", "level": "beginner" },
+        { "topic": "cloud-fundamentals", "level": "beginner" }
+      ]},
+      { "title": { "en": "Your first tools", "te": "మీ మొదటి tools" }, "steps": [
+        { "topic": "git-github", "level": "beginner" },
+        { "topic": "python", "level": "beginner" },
+        { "topic": "jira", "level": "beginner", "role": "user" }
+      ]},
+      { "title": { "en": "First cloud and containers", "te": "మొదటి cloud, containers" }, "steps": [
+        { "topic": "aws", "level": "beginner" },
+        { "topic": "docker", "level": "beginner" },
+        { "topic": "linux", "level": "intermediate" }
+      ]}
+    ]
+  },
+  {
+    "id": "devops",
+    "icon": "🚀",
+    "title": { "en": "DevOps Engineer", "te": "DevOps Engineer" },
+    "summary": { "en": "The full path most DevOps job posts ask for: Linux, Git, CI/CD with Jenkins, Docker, Kubernetes, a cloud, Terraform, Ansible, monitoring and artifact repositories.", "te": "చాలా DevOps job posts అడిగే full దారి: Linux, Git, Jenkins తో CI/CD, Docker, Kubernetes, ఒక cloud, Terraform, Ansible, monitoring, artifact repositories." },
+    "jobs": ["DevOps Engineer", "Associate DevOps Engineer", "CI/CD Engineer", "Cloud DevOps Engineer"],
+    "stages": [
+      { "title": { "en": "Foundations", "te": "పునాది" }, "steps": [
+        { "topic": "devops-basics", "level": "beginner" },
+        { "topic": "linux", "level": "beginner" },
+        { "topic": "git-github", "level": "beginner" },
+        { "topic": "cloud-fundamentals", "level": "beginner" },
+        { "topic": "python", "level": "beginner" }
+      ]},
+      { "title": { "en": "Core DevOps tools", "te": "ముఖ్యమైన DevOps tools" }, "steps": [
+        { "topic": "linux", "level": "intermediate" },
+        { "topic": "docker", "level": "beginner" },
+        { "topic": "jenkins", "level": "beginner" },
+        { "topic": "aws", "level": "beginner" },
+        { "topic": "terraform", "level": "beginner" },
+        { "topic": "ansible", "level": "beginner" },
+        { "topic": "jira", "level": "beginner", "role": "user" }
+      ]},
+      { "title": { "en": "Job ready", "te": "Job కి ready" }, "steps": [
+        { "topic": "docker", "level": "intermediate" },
+        { "topic": "kubernetes", "level": "beginner" },
+        { "topic": "jenkins", "level": "intermediate" },
+        { "topic": "nexus", "level": "beginner" },
+        { "topic": "jfrog", "level": "beginner" },
+        { "topic": "prometheus", "level": "beginner" },
+        { "topic": "grafana", "level": "beginner" },
+        { "topic": "aws", "level": "intermediate" },
+        { "topic": "terraform", "level": "intermediate" }
+      ]},
+      { "title": { "en": "Senior level", "te": "Senior level" }, "steps": [
+        { "topic": "kubernetes", "level": "intermediate" },
+        { "topic": "kubernetes", "level": "advanced" },
+        { "topic": "devops-basics", "level": "advanced" },
+        { "topic": "terraform", "level": "advanced" },
+        { "topic": "jenkins", "level": "advanced" },
+        { "topic": "prometheus", "level": "intermediate" }
+      ]}
+    ]
+  },
+  {
+    "id": "cloud",
+    "icon": "☁️",
+    "title": { "en": "Cloud Engineer (AWS or GCP)", "te": "Cloud Engineer (AWS లేదా GCP)" },
+    "summary": { "en": "Build and run systems on AWS or Google Cloud: networking, compute, storage, security, Infrastructure as Code and cost control.", "te": "AWS లేదా Google Cloud మీద systems build చేసి run చేయడం: networking, compute, storage, security, Infrastructure as Code, cost control." },
+    "jobs": ["Cloud Engineer", "AWS Cloud Engineer", "GCP Cloud Engineer", "Cloud Operations Engineer"],
+    "stages": [
+      { "title": { "en": "Foundations", "te": "పునాది" }, "steps": [
+        { "topic": "cloud-fundamentals", "level": "beginner" },
+        { "topic": "linux", "level": "beginner" },
+        { "topic": "devops-basics", "level": "beginner" }
+      ]},
+      { "title": { "en": "One cloud, well", "te": "ఒక cloud ని బాగా" }, "steps": [
+        { "topic": "aws", "level": "beginner" },
+        { "topic": "aws", "level": "intermediate" },
+        { "topic": "gcp", "level": "beginner" },
+        { "topic": "cloud-fundamentals", "level": "intermediate" }
+      ]},
+      { "title": { "en": "Automate it", "te": "Automate చేయండి" }, "steps": [
+        { "topic": "terraform", "level": "beginner" },
+        { "topic": "terraform", "level": "intermediate" },
+        { "topic": "python", "level": "intermediate" },
+        { "topic": "docker", "level": "beginner" },
+        { "topic": "kubernetes", "level": "beginner" }
+      ]},
+      { "title": { "en": "Senior level", "te": "Senior level" }, "steps": [
+        { "topic": "aws", "level": "advanced" },
+        { "topic": "gcp", "level": "intermediate" },
+        { "topic": "cloud-fundamentals", "level": "advanced" },
+        { "topic": "terraform", "level": "advanced" }
+      ]}
+    ]
+  },
+  {
+    "id": "sre",
+    "icon": "📈",
+    "title": { "en": "SRE / Monitoring Engineer", "te": "SRE / Monitoring Engineer" },
+    "summary": { "en": "Keep systems up: Linux troubleshooting, Kubernetes, Prometheus metrics and alerts, Grafana dashboards, incidents and SLOs.", "te": "Systems ఎప్పుడూ up గా ఉంచడం: Linux troubleshooting, Kubernetes, Prometheus metrics, alerts, Grafana dashboards, incidents, SLOs." },
+    "jobs": ["Site Reliability Engineer", "Monitoring Engineer", "Production Support Engineer", "Observability Engineer"],
+    "stages": [
+      { "title": { "en": "Foundations", "te": "పునాది" }, "steps": [
+        { "topic": "linux", "level": "beginner" },
+        { "topic": "linux", "level": "intermediate" },
+        { "topic": "devops-basics", "level": "intermediate" },
+        { "topic": "python", "level": "beginner" }
+      ]},
+      { "title": { "en": "Observe everything", "te": "అన్నీ observe చేయండి" }, "steps": [
+        { "topic": "prometheus", "level": "beginner" },
+        { "topic": "grafana", "level": "beginner" },
+        { "topic": "prometheus", "level": "intermediate" },
+        { "topic": "grafana", "level": "intermediate" },
+        { "topic": "docker", "level": "beginner" }
+      ]},
+      { "title": { "en": "Run it at scale", "te": "పెద్ద scale లో run చేయండి" }, "steps": [
+        { "topic": "kubernetes", "level": "beginner" },
+        { "topic": "kubernetes", "level": "intermediate" },
+        { "topic": "linux", "level": "advanced" },
+        { "topic": "prometheus", "level": "advanced" },
+        { "topic": "devops-basics", "level": "advanced" },
+        { "topic": "kafka", "level": "beginner" }
+      ]}
+    ]
+  },
+  {
+    "id": "release",
+    "icon": "📦",
+    "title": { "en": "Build & Release Engineer", "te": "Build & Release Engineer" },
+    "summary": { "en": "Own the path from code to release: Git branching, Jenkins pipelines, artifact repositories (Nexus, JFrog), Docker images and Jira release tracking.", "te": "Code నుండి release వరకు దారి మీదే: Git branching, Jenkins pipelines, artifact repositories (Nexus, JFrog), Docker images, Jira లో release tracking." },
+    "jobs": ["Build and Release Engineer", "CI/CD Engineer", "Release Manager", "Configuration Management Engineer"],
+    "stages": [
+      { "title": { "en": "Foundations", "te": "పునాది" }, "steps": [
+        { "topic": "linux", "level": "beginner" },
+        { "topic": "git-github", "level": "beginner" },
+        { "topic": "git-github", "level": "intermediate" },
+        { "topic": "devops-basics", "level": "beginner" }
+      ]},
+      { "title": { "en": "Pipelines and artifacts", "te": "Pipelines, artifacts" }, "steps": [
+        { "topic": "jenkins", "level": "beginner" },
+        { "topic": "jenkins", "level": "intermediate" },
+        { "topic": "nexus", "level": "beginner" },
+        { "topic": "jfrog", "level": "beginner" },
+        { "topic": "docker", "level": "beginner" },
+        { "topic": "jira", "level": "intermediate", "role": "user" }
+      ]},
+      { "title": { "en": "Senior level", "te": "Senior level" }, "steps": [
+        { "topic": "jenkins", "level": "advanced" },
+        { "topic": "nexus", "level": "intermediate" },
+        { "topic": "jfrog", "level": "intermediate" },
+        { "topic": "git-github", "level": "advanced" },
+        { "topic": "ansible", "level": "beginner" }
+      ]}
+    ]
+  },
+  {
+    "id": "platform",
+    "icon": "☸️",
+    "title": { "en": "Kubernetes / Platform Engineer", "te": "Kubernetes / Platform Engineer" },
+    "summary": { "en": "Run containers in production: Docker in depth, Kubernetes from first pod to CKA level, Helm, GitOps, monitoring and Terraform for clusters.", "te": "Production లో containers run చేయడం: Docker లోతుగా, Kubernetes మొదటి pod నుండి CKA level వరకు, Helm, GitOps, monitoring, clusters కోసం Terraform." },
+    "jobs": ["Kubernetes Engineer", "Platform Engineer", "Container Engineer", "DevOps Engineer (Kubernetes)"],
+    "stages": [
+      { "title": { "en": "Foundations", "te": "పునాది" }, "steps": [
+        { "topic": "linux", "level": "intermediate" },
+        { "topic": "docker", "level": "beginner" },
+        { "topic": "docker", "level": "intermediate" }
+      ]},
+      { "title": { "en": "Kubernetes", "te": "Kubernetes" }, "steps": [
+        { "topic": "kubernetes", "level": "beginner" },
+        { "topic": "kubernetes", "level": "intermediate" },
+        { "topic": "prometheus", "level": "beginner" },
+        { "topic": "grafana", "level": "beginner" }
+      ]},
+      { "title": { "en": "Senior level", "te": "Senior level" }, "steps": [
+        { "topic": "kubernetes", "level": "advanced" },
+        { "topic": "docker", "level": "advanced" },
+        { "topic": "terraform", "level": "intermediate" },
+        { "topic": "aws", "level": "intermediate" },
+        { "topic": "gcp", "level": "intermediate" },
+        { "topic": "devops-basics", "level": "advanced" }
+      ]}
+    ]
+  },
+  {
+    "id": "kafka",
+    "icon": "🧵",
+    "title": { "en": "Kafka / Streaming Admin", "te": "Kafka / Streaming Admin" },
+    "summary": { "en": "Run Apache Kafka clusters: Linux, Docker, Kafka from topics to KRaft operations, monitoring with Prometheus and Grafana, and Kafka on Kubernetes.", "te": "Apache Kafka clusters run చేయడం: Linux, Docker, topics నుండి KRaft operations వరకు Kafka, Prometheus, Grafana తో monitoring, Kubernetes మీద Kafka." },
+    "jobs": ["Kafka Administrator", "Streaming Platform Engineer", "Middleware Engineer"],
+    "stages": [
+      { "title": { "en": "Foundations", "te": "పునాది" }, "steps": [
+        { "topic": "linux", "level": "beginner" },
+        { "topic": "linux", "level": "intermediate" },
+        { "topic": "docker", "level": "beginner" }
+      ]},
+      { "title": { "en": "Kafka", "te": "Kafka" }, "steps": [
+        { "topic": "kafka", "level": "beginner" },
+        { "topic": "kafka", "level": "intermediate" },
+        { "topic": "prometheus", "level": "beginner" },
+        { "topic": "grafana", "level": "beginner" }
+      ]},
+      { "title": { "en": "Senior level", "te": "Senior level" }, "steps": [
+        { "topic": "kafka", "level": "advanced" },
+        { "topic": "kubernetes", "level": "beginner" },
+        { "topic": "ansible", "level": "beginner" }
+      ]}
+    ]
+  },
+  {
+    "id": "jira-admin",
+    "icon": "🛠️",
+    "title": { "en": "Jira Administrator", "te": "Jira Administrator" },
+    "summary": { "en": "Set up and run Jira for a company: users, schemes, workflows, custom fields, Automation rules, integrations with GitHub and Jenkins, and the REST API.", "te": "ఒక company కోసం Jira setup చేసి నడపడం: users, schemes, workflows, custom fields, Automation rules, GitHub, Jenkins integrations, REST API." },
+    "jobs": ["Jira Administrator", "Atlassian Administrator", "Jira Automation Specialist", "Tools Administrator"],
+    "stages": [
+      { "title": { "en": "Use Jira well", "te": "ముందు Jira బాగా వాడండి" }, "steps": [
+        { "topic": "jira", "level": "beginner", "role": "user" },
+        { "topic": "jira", "level": "beginner", "role": "admin" },
+        { "topic": "devops-basics", "level": "beginner" }
+      ]},
+      { "title": { "en": "Administer", "te": "Administer చేయండి" }, "steps": [
+        { "topic": "jira", "level": "intermediate", "role": "admin" },
+        { "topic": "jira", "level": "intermediate", "role": "manager" },
+        { "topic": "python", "level": "beginner" }
+      ]},
+      { "title": { "en": "Automate and integrate", "te": "Automate, integrate చేయండి" }, "steps": [
+        { "topic": "jira", "level": "advanced", "role": "admin" },
+        { "topic": "git-github", "level": "beginner" },
+        { "topic": "jenkins", "level": "beginner" },
+        { "topic": "python", "level": "intermediate" }
+      ]}
+    ]
+  },
+  {
+    "id": "pm",
+    "icon": "🧑‍💼",
+    "title": { "en": "Project Manager / Scrum Master", "te": "Project Manager / Scrum Master" },
+    "summary": { "en": "Run software teams with Jira: Scrum and Kanban, sprints, estimates, reports and dashboards, plus enough DevOps to talk with engineers.", "te": "Jira తో software teams నడపడం: Scrum, Kanban, sprints, estimates, reports, dashboards — engineers తో మాట్లాడగలిగేంత DevOps కూడా." },
+    "jobs": ["Scrum Master", "Technical Project Manager", "Delivery Manager", "Agile Coach (junior)"],
+    "stages": [
+      { "title": { "en": "Foundations", "te": "పునాది" }, "steps": [
+        { "topic": "devops-basics", "level": "beginner" },
+        { "topic": "jira", "level": "beginner", "role": "user" },
+        { "topic": "jira", "level": "beginner", "role": "manager" }
+      ]},
+      { "title": { "en": "Run the team", "te": "Team ని నడపండి" }, "steps": [
+        { "topic": "jira", "level": "intermediate", "role": "manager" },
+        { "topic": "devops-basics", "level": "intermediate" },
+        { "topic": "cloud-fundamentals", "level": "beginner" }
+      ]},
+      { "title": { "en": "Senior level", "te": "Senior level" }, "steps": [
+        { "topic": "jira", "level": "advanced", "role": "manager" },
+        { "topic": "devops-basics", "level": "advanced" }
+      ]}
+    ]
+  }
+]

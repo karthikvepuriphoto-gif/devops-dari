@@ -1,0 +1,1862 @@
+{
+  "id": "devops-basics",
+  "name": "DevOps Basics",
+  "icon": "🧭",
+  "group": "foundations",
+  "summary": {
+    "en": "Start here. DevOps is a way of working where the people who build software and the people who run it work as one team, and use automation to ship changes quickly and safely.",
+    "te": "ఇక్కడ నుంచి start చేయండి. DevOps అంటే software తయారు చేసే వాళ్ళు, దాన్ని run చేసే వాళ్ళు ఒకే team లాగా పని చేసి, automation వాడి changes ని fast గా, safe గా users కి చేర్చే పని విధానం."
+  },
+  "whyJobs": {
+    "en": "Almost every company that builds software now wants to release faster without breaking things, so DevOps, cloud and SRE roles are among the most advertised IT jobs. Job posts ask for Linux, Git, a CI/CD tool like Jenkins or GitHub Actions, Docker, Kubernetes, a cloud (AWS/GCP/Azure), Terraform or Ansible, and monitoring with Prometheus and Grafana. This topic shows how all of those fit together, plus the networking basics and job-hunt skills every interview checks.",
+    "te": "ఈ రోజుల్లో software తయారు చేసే దాదాపు ప్రతి company కూడా, ఏదీ break కాకుండా fast గా release చేయాలనుకుంటుంది. అందుకే DevOps, Cloud, SRE jobs కి చాలా demand ఉంది. Job posts లో Linux, Git, Jenkins లేదా GitHub Actions లాంటి CI/CD tool, Docker, Kubernetes, ఒక cloud (AWS/GCP/Azure), Terraform లేదా Ansible, Prometheus-Grafana monitoring అడుగుతారు. ఈ topic లో ఆ tools అన్నీ ఎలా కలిసి పని చేస్తాయో, ప్రతి interview లో అడిగే networking basics, job వెతకడానికి కావాల్సిన skills కూడా నేర్చుకుంటారు."
+  },
+  "prereqs": [],
+  "lessons": [
+    {
+      "id": "devops-basics-b1",
+      "level": "beginner",
+      "minutes": 6,
+      "title": {
+        "en": "What is DevOps, and why do companies want it?",
+        "te": "DevOps అంటే ఏమిటి? Companies కి ఎందుకు కావాలి?"
+      },
+      "body": {
+        "en": "Think of a busy hotel kitchen. The cooks make the food (they are like **developers**, who write code). The waiters carry it to the tables and handle complaints (they are like **operations**, who run the servers). If cooks and waiters never talk, food gets cold, orders get mixed up, and each side blames the other.\n\nFor many years software teams worked like that. Developers finished code and \"threw it over the wall\" to the operations team. Releases happened once in a few months, they often broke, and fixing them took days.\n\n**DevOps** = **Dev**elopment + **Op**eration**s** working as one team. It is not one tool. It is a way of working built on three ideas:\n\n- **Culture**: one shared goal (\"the customer gets a working product\"), no blame game, everyone owns quality.\n- **Automation**: computers do the boring, repeated work: building, testing, creating servers, deploying.\n- **Measurement and feedback**: watch the app in production, learn quickly, improve the next change.\n\n### Why companies pay for it\n- They can release small changes many times a day instead of one big risky release.\n- Bugs are found early, when they are cheap to fix.\n- Servers are created from code, so the same setup can be rebuilt in minutes.\n- When something breaks, monitoring tells the team fast.\n\n> A DevOps engineer is the person who builds and looks after this \"automatic road\" from a developer's laptop to the live website.\n\nIn this course you will learn each tool on that road, one by one.",
+        "te": "ఒక busy hotel kitchen ని ఊహించుకోండి. Cooks food తయారు చేస్తారు (వీళ్ళు **developers** లాంటి వాళ్ళు, code రాస్తారు). Waiters ఆ food ని tables కి తీసుకెళ్తారు, complaints చూసుకుంటారు (వీళ్ళు **operations** లాంటి వాళ్ళు, servers run చేస్తారు). Cooks, waiters అసలు మాట్లాడుకోకపోతే food చల్లారిపోతుంది, orders mix అవుతాయి, ఒకరి మీద ఒకరు blame వేసుకుంటారు.\n\nచాలా సంవత్సరాలు software teams ఇలాగే పని చేశాయి. Developers code పూర్తి చేసి operations team కి \"గోడ మీద నుంచి విసిరేసేవాళ్ళు\". కొన్ని నెలలకి ఒకసారి release, అది తరచూ break అయ్యేది, fix చేయడానికి రోజులు పట్టేది.\n\n**DevOps** = **Dev**elopment + **Op**eration**s** ఒకే team లా పని చేయడం. ఇది ఒక్క tool కాదు. మూడు ideas మీద నిలబడిన పని విధానం:\n\n- **Culture**: అందరికీ ఒకటే goal (\"customer కి పని చేసే product అందాలి\"), blame game లేదు, quality అందరి బాధ్యత.\n- **Automation**: మళ్ళీ మళ్ళీ చేసే boring పనులు computers చేస్తాయి: build, test, servers create చేయడం, deploy చేయడం.\n- **Measurement, feedback**: production లో app ని గమనించడం, త్వరగా నేర్చుకోవడం, next change ని better చేయడం.\n\n### Companies ఎందుకు డబ్బులు పెడతాయి\n- ఒక పెద్ద risky release బదులు, రోజుకి చాలాసార్లు చిన్న changes release చేయొచ్చు.\n- Bugs early గా దొరుకుతాయి, అప్పుడు fix చేయడం చవక.\n- Servers ని code తో create చేస్తారు, అందుకే అదే setup ని నిమిషాల్లో మళ్ళీ build చేయొచ్చు.\n- ఏదైనా break అయితే monitoring వెంటనే team కి చెబుతుంది.\n\n> DevOps engineer అంటే developer laptop నుంచి live website వరకు ఉన్న ఈ \"automatic road\" ని build చేసి, maintain చేసే వ్యక్తి.\n\nఈ course లో ఆ road మీద ఉన్న ప్రతి tool ని ఒక్కొక్కటిగా నేర్చుకుంటారు."
+      }
+    },
+    {
+      "id": "devops-basics-b2",
+      "level": "beginner",
+      "minutes": 8,
+      "title": {
+        "en": "The software life cycle and how the DevOps tools fit together",
+        "te": "Software life cycle, DevOps tools అన్నీ ఎలా కలుస్తాయి"
+      },
+      "body": {
+        "en": "Every software change goes through the same stages. People draw them as an infinity loop (∞) because the loop never stops:\n\n**Plan → Code → Build → Test → Release → Deploy → Operate → Monitor → (back to Plan)**\n\nLet us follow one small change, \"add a Telugu button to the login page\", through a typical company. Each tool you will study in this app has one job on this road.\n\n1. **Plan – Jira**: the task is written as a Jira ticket and picked up in the sprint.\n2. **Code – Git and GitHub**: the developer changes the code on a branch and opens a pull request. A teammate reviews it.\n3. **Build and test – Jenkins or GitHub Actions (CI)**: when code is merged, the CI server automatically compiles it and runs the tests. Python scripts often glue steps together.\n4. **Store – Nexus or JFrog Artifactory**: the built package (the \"artifact\") is saved with a version number, like boxes in a warehouse.\n5. **Package – Docker**: the app and everything it needs are packed into a Docker image, like a tiffin box that tastes the same anywhere.\n6. **Deploy – Kubernetes on AWS or GCP**: Kubernetes runs many copies of the container on cloud servers and replaces old copies with new ones.\n7. **Build the servers – Terraform and Ansible**: Terraform creates the cloud resources (network, servers, clusters) from code; Ansible configures the servers (install packages, set files).\n8. **Monitor – Prometheus and Grafana**: Prometheus collects numbers (CPU, errors, response time); Grafana shows them as dashboards and sends alerts.\n9. **Move events – Kafka**: when the app produces lots of events (logins, orders, clicks), Kafka carries them reliably to other systems.\n\nUnderneath everything is **Linux**: almost all servers, containers and CI agents run on it.\n\n> Learn in this order: Linux → Git → one CI tool → Docker → Kubernetes → one cloud → Terraform/Ansible → monitoring. Each step makes the next one easier.",
+        "te": "ప్రతి software change కూడా ఒకే stages గుండా వెళ్తుంది. ఈ loop ఎప్పుడూ ఆగదు కాబట్టి దీన్ని infinity loop (∞) లా గీస్తారు:\n\n**Plan → Code → Build → Test → Release → Deploy → Operate → Monitor → (మళ్ళీ Plan)**\n\n\"Login page లో Telugu button add చేయాలి\" అనే ఒక చిన్న change ని ఒక company లో follow చేద్దాం. ఈ app లో మీరు నేర్చుకునే ప్రతి tool కి ఈ road మీద ఒక పని ఉంటుంది.\n\n1. **Plan – Jira**: ఈ పనిని Jira ticket గా రాస్తారు, sprint లో తీసుకుంటారు.\n2. **Code – Git, GitHub**: Developer ఒక branch మీద code మార్చి pull request open చేస్తారు. Teammate review చేస్తారు.\n3. **Build, test – Jenkins లేదా GitHub Actions (CI)**: Code merge అవ్వగానే CI server automatic గా compile చేసి tests run చేస్తుంది. Steps ని కలపడానికి తరచూ Python scripts వాడతారు.\n4. **Store – Nexus లేదా JFrog Artifactory**: Build అయిన package (దీన్ని \"artifact\" అంటారు) ఒక version number తో save అవుతుంది, warehouse లో boxes లాగా.\n5. **Package – Docker**: App, దానికి కావాల్సినవన్నీ ఒక Docker image లో pack చేస్తారు. ఎక్కడ తెరిచినా ఒకే taste ఇచ్చే tiffin box లాంటిది.\n6. **Deploy – AWS లేదా GCP మీద Kubernetes**: Kubernetes cloud servers మీద container కి చాలా copies run చేసి, పాత copies ని కొత్త వాటితో replace చేస్తుంది.\n7. **Servers build చేయడం – Terraform, Ansible**: Terraform code తో cloud resources (network, servers, clusters) create చేస్తుంది; Ansible ఆ servers ని configure చేస్తుంది (packages install, files set చేయడం).\n8. **Monitor – Prometheus, Grafana**: Prometheus numbers collect చేస్తుంది (CPU, errors, response time); Grafana వాటిని dashboards గా చూపించి alerts పంపుతుంది.\n9. **Events తరలించడం – Kafka**: App చాలా events (logins, orders, clicks) create చేస్తే, Kafka వాటిని నమ్మకంగా వేరే systems కి చేరుస్తుంది.\n\nవీటన్నిటి కింద **Linux** ఉంటుంది: దాదాపు అన్ని servers, containers, CI agents Linux మీదే run అవుతాయి.\n\n> ఈ order లో నేర్చుకోండి: Linux → Git → ఒక CI tool → Docker → Kubernetes → ఒక cloud → Terraform/Ansible → monitoring. ఒక్కో step తర్వాతి దాన్ని easy చేస్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-b3",
+      "level": "beginner",
+      "minutes": 7,
+      "title": {
+        "en": "Job roles: DevOps, cloud, SRE, platform, build & release",
+        "te": "Job roles: DevOps, Cloud, SRE, Platform, Build & Release – ఎవరు ఏం చేస్తారు"
+      },
+      "body": {
+        "en": "Job titles overlap a lot, and each company uses them differently. Read the job description, not only the title. Here is what each role usually does on a normal day.\n\n### DevOps engineer\nBuilds and fixes CI/CD pipelines (Jenkins, GitHub Actions), writes Dockerfiles and Kubernetes files, automates tasks with shell or Python scripts, helps developers when a build or deployment fails.\n\n### Cloud engineer\nCreates and manages resources in AWS, GCP or Azure: servers, networks, databases, storage, permissions. Often writes Terraform. Watches the cloud bill.\n\n### Site Reliability Engineer (SRE)\nKeeps production fast and available. Defines targets like \"99.9% of requests succeed\", sets up monitoring and alerts, joins the on-call rotation, leads incident fixes and writes postmortems. Needs strong Linux and troubleshooting skills, and usually some coding.\n\n### Platform engineer\nBuilds an internal \"self-service platform\" so developers can create an environment or deploy an app by themselves, safely, without raising a ticket. Usually a senior role.\n\n### Build and release engineer\nOwns how code becomes a versioned package and how releases are scheduled: build scripts (Maven, Gradle, npm), artifact repositories (Nexus, JFrog), versioning, release notes. Common in service companies and product companies with big code bases.\n\n### A fresher's first job\nTypical first titles: Junior DevOps Engineer, Cloud Support Associate, Build & Release Engineer, Linux Administrator. Day-one tasks are often: check why a Jenkins job failed, restart a service, give a user access, update a pipeline, read logs.\n\n> Do not chase every title. Build the common base (Linux, Git, networking, one cloud, Docker, CI/CD) and you can apply for all of them.",
+        "te": "Job titles చాలా overlap అవుతాయి, ఒక్కో company ఒక్కోలా వాడుతుంది. Title మాత్రమే కాదు, job description చదవండి. ఒక normal రోజు ఒక్కో role సాధారణంగా ఏం చేస్తుందో చూద్దాం.\n\n### DevOps engineer\nCI/CD pipelines (Jenkins, GitHub Actions) build చేసి fix చేస్తారు, Dockerfiles, Kubernetes files రాస్తారు, shell లేదా Python scripts తో పనులు automate చేస్తారు, build లేదా deployment fail అయినప్పుడు developers కి help చేస్తారు.\n\n### Cloud engineer\nAWS, GCP లేదా Azure లో resources create చేసి manage చేస్తారు: servers, networks, databases, storage, permissions. తరచూ Terraform రాస్తారు. Cloud bill మీద కన్ను వేసి ఉంచుతారు.\n\n### Site Reliability Engineer (SRE)\nProduction ని fast గా, available గా ఉంచుతారు. \"99.9% requests success అవ్వాలి\" లాంటి targets పెడతారు, monitoring, alerts set చేస్తారు, on-call rotation లో ఉంటారు, incident fix ని lead చేసి postmortem రాస్తారు. Strong Linux, troubleshooting skills, కొంచెం coding కావాలి.\n\n### Platform engineer\nDevelopers ticket raise చేయకుండానే, తమంతట తామే safe గా environment create చేయడానికి లేదా app deploy చేయడానికి ఒక internal \"self-service platform\" build చేస్తారు. సాధారణంగా senior role.\n\n### Build and release engineer\nCode ఎలా versioned package అవుతుంది, releases ఎప్పుడు వెళ్ళాలి అనేది చూసుకుంటారు: build scripts (Maven, Gradle, npm), artifact repositories (Nexus, JFrog), versioning, release notes. Service companies లో, పెద్ద code base ఉన్న product companies లో common.\n\n### Fresher కి first job\nసాధారణ first titles: Junior DevOps Engineer, Cloud Support Associate, Build & Release Engineer, Linux Administrator. మొదటి రోజుల్లో పనులు: Jenkins job ఎందుకు fail అయిందో చూడటం, service restart చేయడం, user కి access ఇవ్వడం, pipeline update చేయడం, logs చదవడం.\n\n> ప్రతి title వెనక పరుగెత్తకండి. Common base (Linux, Git, networking, ఒక cloud, Docker, CI/CD) build చేసుకుంటే, అన్నిటికీ apply చేయొచ్చు."
+      }
+    },
+    {
+      "id": "devops-basics-b4",
+      "level": "beginner",
+      "minutes": 8,
+      "title": {
+        "en": "Networking basics 1: IP addresses, ports and DNS",
+        "te": "Networking basics 1: IP address, ports, DNS అంటే ఏమిటి"
+      },
+      "body": {
+        "en": "Every DevOps interview asks networking basics, and every outage needs them. Let us use an apartment building to understand them.\n\n### IP address = the building's address\nEach machine on a network has an **IP address**, for example `192.168.1.10`. IPv4 addresses have four numbers from 0 to 255. Some ranges are **private** (used inside homes and company networks and not reachable from the internet): `10.x.x.x`, `172.16.x.x` to `172.31.x.x`, and `192.168.x.x`. Others are **public** and reachable from the internet. `127.0.0.1` (localhost) always means \"this same machine\". Newer **IPv6** addresses are longer, like `2001:db8::1`.\n\n### Port = the flat number\nOne server runs many programs. The **port** number tells which program should get the message, like a flat number inside a building. Ports you must remember:\n\n- 22 – SSH (remote login)\n- 80 – HTTP\n- 443 – HTTPS\n- 53 – DNS\n- 3306 – MySQL, 5432 – PostgreSQL\n- 8080 – common for Jenkins and test web apps\n- 6443 – Kubernetes API server\n\nSo `10.0.1.5:443` means \"building 10.0.1.5, flat 443\".\n\n### DNS = the phone contacts list\nPeople remember names, computers need numbers. **DNS** (Domain Name System) turns a name like `www.google.com` into an IP address, just like your phone shows \"Amma\" but dials a number. Common record types: **A** (name → IPv4), **AAAA** (name → IPv6), **CNAME** (name → another name), **MX** (mail server), **TXT** (text, often used for verification).\n\n> When something \"cannot connect\", check in this order: is the name resolving (DNS)? Is the IP reachable? Is the port open? Is the program listening?",
+        "te": "ప్రతి DevOps interview లో networking basics అడుగుతారు, ప్రతి outage లో అవి కావాలి. ఒక apartment building example తో అర్థం చేసుకుందాం.\n\n### IP address = building address\nNetwork లో ప్రతి machine కి ఒక **IP address** ఉంటుంది, ఉదాహరణకి `192.168.1.10`. IPv4 address లో 0 నుంచి 255 వరకు నాలుగు numbers ఉంటాయి. కొన్ని ranges **private** (ఇళ్ళలో, company networks లోపల వాడతారు, internet నుంచి reach అవ్వవు): `10.x.x.x`, `172.16.x.x` నుంచి `172.31.x.x`, `192.168.x.x`. మిగతావి **public**, internet నుంచి reach అవుతాయి. `127.0.0.1` (localhost) అంటే ఎప్పుడూ \"ఇదే machine\". కొత్త **IPv6** addresses పొడుగ్గా ఉంటాయి, `2001:db8::1` లాగా.\n\n### Port = flat number\nఒక server లో చాలా programs run అవుతాయి. Message ఏ program కి వెళ్ళాలో **port** number చెబుతుంది, building లో flat number లాగా. గుర్తుంచుకోవాల్సిన ports:\n\n- 22 – SSH (remote login)\n- 80 – HTTP\n- 443 – HTTPS\n- 53 – DNS\n- 3306 – MySQL, 5432 – PostgreSQL\n- 8080 – Jenkins కి, test web apps కి common\n- 6443 – Kubernetes API server\n\nఅంటే `10.0.1.5:443` అంటే \"building 10.0.1.5, flat 443\".\n\n### DNS = phone contacts list\nమనుషులకి names గుర్తుంటాయి, computers కి numbers కావాలి. **DNS** (Domain Name System) `www.google.com` లాంటి name ని IP address గా మారుస్తుంది. మీ phone \"Amma\" అని చూపించి number కి call చేసినట్టు. Common record types: **A** (name → IPv4), **AAAA** (name → IPv6), **CNAME** (name → ఇంకో name), **MX** (mail server), **TXT** (text, తరచూ verification కోసం).\n\n> ఏదైనా \"connect అవ్వట్లేదు\" అంటే ఈ order లో check చేయండి: name resolve అవుతుందా (DNS)? IP reach అవుతుందా? Port open గా ఉందా? Program listen చేస్తుందా?"
+      }
+    },
+    {
+      "id": "devops-basics-b5",
+      "level": "beginner",
+      "minutes": 8,
+      "title": {
+        "en": "Networking basics 2: TCP vs UDP, HTTP/HTTPS and SSH",
+        "te": "Networking basics 2: TCP vs UDP, HTTP/HTTPS, SSH – తేడాలు, ఉపయోగాలు"
+      },
+      "body": {
+        "en": "### TCP vs UDP\nData travels in small pieces called packets. Two main ways to send them:\n\n- **TCP** is like a registered post with acknowledgement. It first sets up a connection (the \"three-way handshake\": SYN, SYN-ACK, ACK), numbers every packet, resends lost ones and delivers them in order. Reliable but a little slower. Used by HTTP/HTTPS, SSH, databases.\n- **UDP** is like shouting an announcement at a bus stand. No connection, no guarantee, but very fast. Used by DNS lookups, video calls, live streaming, games.\n\n### HTTP and HTTPS\n**HTTP** is the language browsers and APIs use. A client sends a **request** with a **method**: `GET` (read), `POST` (create), `PUT`/`PATCH` (update), `DELETE` (remove). The server replies with a **status code**:\n\n- 2xx success – `200 OK`, `201 Created`\n- 3xx redirect – `301`, `302`\n- 4xx client mistake – `400 Bad Request`, `401 Unauthorized` (not logged in), `403 Forbidden` (no permission), `404 Not Found`\n- 5xx server problem – `500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout`\n\n**HTTPS** is HTTP inside an encrypted **TLS** tunnel. The server shows a **certificate** that proves its identity. Expired certificates are a very common real-world outage.\n\n### SSH\n**SSH** (port 22) lets you log in to a remote Linux server securely and run commands: `ssh ubuntu@10.0.1.5`. Instead of passwords, teams use **SSH keys**: a private key that stays on your laptop and a public key that is copied to the server.\n\n> Interview tip: 502 usually means the load balancer or proxy could not get a good answer from the app behind it; 504 means the app was too slow to answer.",
+        "te": "### TCP vs UDP\nData చిన్న చిన్న pieces గా వెళ్తుంది, వాటిని packets అంటారు. పంపడానికి రెండు main మార్గాలు:\n\n- **TCP** acknowledgement ఉన్న registered post లాంటిది. ముందు connection set చేస్తుంది (\"three-way handshake\": SYN, SYN-ACK, ACK), ప్రతి packet కి number వేస్తుంది, పోయినవి మళ్ళీ పంపుతుంది, order లో deliver చేస్తుంది. Reliable, కానీ కొంచెం slow. HTTP/HTTPS, SSH, databases దీన్ని వాడతాయి.\n- **UDP** bus stand లో announcement అరిచినట్టు. Connection లేదు, guarantee లేదు, కానీ చాలా fast. DNS lookups, video calls, live streaming, games వాడతాయి.\n\n### HTTP, HTTPS\n**HTTP** అనేది browsers, APIs మాట్లాడే భాష. Client ఒక **method** తో **request** పంపుతుంది: `GET` (చదవడం), `POST` (create), `PUT`/`PATCH` (update), `DELETE` (తీసేయడం). Server ఒక **status code** తో reply ఇస్తుంది:\n\n- 2xx success – `200 OK`, `201 Created`\n- 3xx redirect – `301`, `302`\n- 4xx client తప్పు – `400 Bad Request`, `401 Unauthorized` (login అవ్వలేదు), `403 Forbidden` (permission లేదు), `404 Not Found`\n- 5xx server problem – `500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout`\n\n**HTTPS** అంటే encrypted **TLS** tunnel లోపల HTTP. Server తన identity prove చేయడానికి ఒక **certificate** చూపిస్తుంది. Certificate expire అవ్వడం real world లో చాలా common outage.\n\n### SSH\n**SSH** (port 22) తో remote Linux server లోకి secure గా login అయ్యి commands run చేయొచ్చు: `ssh ubuntu@10.0.1.5`. Passwords బదులు teams **SSH keys** వాడతాయి: private key మీ laptop లోనే ఉంటుంది, public key ని server కి copy చేస్తారు.\n\n> Interview tip: 502 అంటే సాధారణంగా load balancer లేదా proxy కి వెనక ఉన్న app నుంచి సరైన answer రాలేదు; 504 అంటే app answer ఇవ్వడానికి చాలా late చేసింది."
+      }
+    },
+    {
+      "id": "devops-basics-i1",
+      "level": "intermediate",
+      "minutes": 8,
+      "title": {
+        "en": "Agile and Scrum: how DevOps teams plan work",
+        "te": "Agile, Scrum: DevOps teams పని ఎలా plan చేస్తాయి"
+      },
+      "body": {
+        "en": "**Agile** is a way of building software in small pieces, getting feedback often and changing the plan when needed, instead of one big plan for a whole year. **Scrum** is the most used Agile framework, and Jira is the tool most teams use for it.\n\n### Scrum in one page (based on the 2020 Scrum Guide)\n- **Sprint**: a fixed time box, usually 2 weeks. The team commits to a sprint goal.\n- **Three accountabilities**: the **Product Owner** decides what is most valuable and orders the backlog; the **Scrum Master** helps the team follow Scrum and removes blockers; the **Developers** (everyone who builds, including DevOps engineers) do the work.\n- **Events**: Sprint Planning (what will we do and how), **Daily Scrum** (a 15-minute stand-up: what I did, what I will do, what is blocking me), Sprint Review (show the work), Sprint Retrospective (how can we work better).\n- **Artifacts**: Product Backlog (all wanted work), Sprint Backlog (work picked for this sprint), Increment (the usable result).\n\n### Words you will hear in Jira\n- **Epic** – a big piece of work split into stories.\n- **Story** – a user-facing need: \"As a user, I want..., so that...\".\n- **Task / Sub-task / Bug** – smaller work items.\n- **Story points** – a relative size estimate, not hours.\n- **Velocity** – points finished per sprint on average.\n- **Kanban** – another Agile style with no sprints: a board of To Do / In Progress / Done with limits on work in progress. Ops and support teams often prefer it.\n\n### Where DevOps fits\nDevOps engineers usually join stand-ups, take pipeline and infrastructure tickets, and link commits and builds to Jira issues (for example, putting `DEVOPS-123` in a commit message) so everyone can trace a change.\n\n> In interviews, say how you worked: \"We had 2-week sprints; I picked infra stories in planning and updated tickets daily.\"",
+        "te": "**Agile** అంటే ఏడాది మొత్తానికి ఒకే పెద్ద plan కాకుండా, software ని చిన్న చిన్న pieces గా build చేసి, తరచూ feedback తీసుకుని, అవసరమైతే plan మార్చుకునే విధానం. **Scrum** అనేది ఎక్కువ మంది వాడే Agile framework, దానికి చాలా teams Jira వాడతాయి.\n\n### ఒక్క page లో Scrum (2020 Scrum Guide ఆధారంగా)\n- **Sprint**: fixed time box, సాధారణంగా 2 వారాలు. Team ఒక sprint goal కి commit అవుతుంది.\n- **మూడు accountabilities**: **Product Owner** ఏది ఎక్కువ value ఇస్తుందో decide చేసి backlog ని order చేస్తారు; **Scrum Master** team Scrum follow అయ్యేలా help చేసి blockers తీసేస్తారు; **Developers** (build చేసే అందరూ, DevOps engineers తో సహా) పని చేస్తారు.\n- **Events**: Sprint Planning (ఏం చేయాలి, ఎలా చేయాలి), **Daily Scrum** (15 నిమిషాల stand-up: నిన్న ఏం చేశాను, ఈరోజు ఏం చేస్తాను, నాకు ఏం block చేస్తోంది), Sprint Review (చేసిన పని చూపించడం), Sprint Retrospective (ఇంకా బాగా ఎలా పని చేయొచ్చు).\n- **Artifacts**: Product Backlog (కావాల్సిన పని అంతా), Sprint Backlog (ఈ sprint కి తీసుకున్న పని), Increment (వాడగలిగే result).\n\n### Jira లో వినిపించే పదాలు\n- **Epic** – పెద్ద పని, దాన్ని stories గా విడగొడతారు.\n- **Story** – user కి కావాల్సింది: \"As a user, I want..., so that...\".\n- **Task / Sub-task / Bug** – చిన్న work items.\n- **Story points** – hours కాదు, relative size estimate.\n- **Velocity** – ఒక sprint లో average గా పూర్తి చేసే points.\n- **Kanban** – sprints లేని ఇంకో Agile style: To Do / In Progress / Done board, work in progress మీద limits. Ops, support teams కి ఇది ఎక్కువ నచ్చుతుంది.\n\n### DevOps ఎక్కడ fit అవుతుంది\nDevOps engineers stand-ups లో ఉంటారు, pipeline, infrastructure tickets తీసుకుంటారు, commits, builds ని Jira issues కి link చేస్తారు (ఉదా: commit message లో `DEVOPS-123` పెట్టడం), అప్పుడు ఏ change ఎక్కడ నుంచి వచ్చిందో అందరూ trace చేయొచ్చు.\n\n> Interviews లో మీరు ఎలా పని చేశారో చెప్పండి: \"మాకు 2-week sprints ఉండేవి; planning లో infra stories తీసుకుని, రోజూ tickets update చేసేవాడిని.\""
+      }
+    },
+    {
+      "id": "devops-basics-i2",
+      "level": "intermediate",
+      "minutes": 9,
+      "title": {
+        "en": "YAML and JSON: the languages of DevOps configuration",
+        "te": "YAML, JSON: DevOps configuration భాషలు"
+      },
+      "body": {
+        "en": "Almost every DevOps tool is configured with **YAML** or **JSON**: Kubernetes manifests, GitHub Actions workflows, Ansible playbooks, Docker Compose files (YAML); API responses, AWS IAM policies, Terraform state (JSON). You must read and write both without fear.\n\n### JSON\nStrict and simple. Objects in `{}`, lists in `[]`, keys always in double quotes, no comments, no trailing commas.\n\n```\n{\n  \"name\": \"web\",\n  \"replicas\": 3,\n  \"ports\": [80, 443],\n  \"public\": true\n}\n```\n\n### YAML\nThe same data, easier for humans. Indentation (spaces, never tabs) shows nesting. A `-` starts a list item. `#` starts a comment.\n\n```\nname: web          # a string\nreplicas: 3        # a number\nports:\n  - 80\n  - 443\npublic: true       # a boolean\n```\n\n### Rules that cause most errors\n- Use **spaces only**, usually 2 per level. One wrong space changes the meaning.\n- After a colon, put a space: `key: value`.\n- Quote values that look like other types: `version: \"1.10\"` (without quotes it becomes the number 1.1), `answer: \"yes\"` and `country: \"NO\"` (YAML 1.1 tools may read these as booleans).\n- Multi-line text: `|` keeps line breaks, `>` folds them into one line.\n- One file can hold many documents separated by `---` (common in Kubernetes).\n\nA list of objects (very common in Kubernetes and Ansible):\n\n```\ncontainers:\n  - name: app\n    image: nginx:1.27\n  - name: sidecar\n    image: busybox\n```\n\n> Always validate before you commit: `python3 -m json.tool file.json`, `yamllint file.yaml`, or `kubectl apply --dry-run=client -f file.yaml`.",
+        "te": "దాదాపు ప్రతి DevOps tool ని **YAML** లేదా **JSON** తో configure చేస్తారు: Kubernetes manifests, GitHub Actions workflows, Ansible playbooks, Docker Compose files (YAML); API responses, AWS IAM policies, Terraform state (JSON). రెండిటినీ భయం లేకుండా చదవడం, రాయడం రావాలి.\n\n### JSON\nStrict గా, simple గా ఉంటుంది. Objects `{}` లో, lists `[]` లో, keys ఎప్పుడూ double quotes లో, comments ఉండవు, చివర extra comma ఉండకూడదు.\n\n```\n{\n  \"name\": \"web\",\n  \"replicas\": 3,\n  \"ports\": [80, 443],\n  \"public\": true\n}\n```\n\n### YAML\nఅదే data, మనుషులకి చదవడం easy. Indentation (spaces మాత్రమే, tabs ఎప్పుడూ కాదు) nesting ని చూపిస్తుంది. `-` తో list item start అవుతుంది. `#` తో comment.\n\n```\nname: web          # a string\nreplicas: 3        # a number\nports:\n  - 80\n  - 443\npublic: true       # a boolean\n```\n\n### ఎక్కువ errors వచ్చే rules\n- **Spaces మాత్రమే** వాడండి, సాధారణంగా ఒక level కి 2. ఒక్క space తప్పైనా meaning మారిపోతుంది.\n- Colon తర్వాత ఒక space పెట్టండి: `key: value`.\n- వేరే type లా కనిపించే values ని quote చేయండి: `version: \"1.10\"` (quotes లేకపోతే అది number 1.1 అవుతుంది), `answer: \"yes\"`, `country: \"NO\"` (YAML 1.1 tools వీటిని booleans గా చదవొచ్చు).\n- Multi-line text: `|` line breaks ని ఉంచుతుంది, `>` వాటిని ఒకే line గా కలుపుతుంది.\n- ఒక file లో `---` తో వేరు చేసి చాలా documents పెట్టొచ్చు (Kubernetes లో common).\n\nObjects తో ఉన్న list (Kubernetes, Ansible లో చాలా common):\n\n```\ncontainers:\n  - name: app\n    image: nginx:1.27\n  - name: sidecar\n    image: busybox\n```\n\n> Commit చేసే ముందు ఎప్పుడూ validate చేయండి: `python3 -m json.tool file.json`, `yamllint file.yaml`, లేదా `kubectl apply --dry-run=client -f file.yaml`."
+      }
+    },
+    {
+      "id": "devops-basics-i3",
+      "level": "intermediate",
+      "minutes": 9,
+      "title": {
+        "en": "What happens when you type a URL? (and what a load balancer does)",
+        "te": "Browser లో URL type చేస్తే ఏం జరుగుతుంది? (Load balancer ఏం చేస్తుంది)"
+      },
+      "body": {
+        "en": "This is one of the most asked interview questions. A good answer walks step by step. Example: you type `https://shop.example.com/cart`.\n\n1. **URL parsing** – the browser sees the scheme (`https`), host (`shop.example.com`) and path (`/cart`). HTTPS means port 443.\n2. **DNS lookup** – the browser checks its cache, then the operating system cache and `/etc/hosts`, then asks a DNS resolver (often your ISP or 8.8.8.8). The resolver asks the root servers, then the `.com` servers, then the domain's authoritative servers, and returns an IP address. The answer is cached for its **TTL**.\n3. **TCP connection** – the browser opens a connection to that IP on port 443 with the three-way handshake.\n4. **TLS handshake** – the server sends its certificate; the browser checks it is valid, not expired and for this name; they agree on encryption keys.\n5. **HTTP request** – `GET /cart` with headers like Host, cookies and User-Agent.\n6. **Load balancer** – in real companies the IP usually belongs to a **load balancer**, not one server. It picks a healthy backend server (round robin, least connections, etc.) and forwards the request. It runs **health checks** and stops sending traffic to broken servers. Often a CDN or firewall (WAF) sits in front of it.\n7. **Application** – the app server (maybe a Kubernetes pod) runs code, talks to a database or cache, and builds a response.\n8. **Response** – status code, headers and body come back; the browser renders HTML, then fetches CSS, JavaScript and images (more requests).\n\n### Layer 4 vs Layer 7 load balancers\n- **L4** looks only at IP and port (TCP/UDP). Very fast.\n- **L7** understands HTTP, so it can route by path or host (`/api` to one service, `/images` to another), add headers and end TLS.\n\n> Troubleshooting map: name not resolving → DNS; connection refused → nothing listening on the port; timeout → firewall/security group or network; certificate error → TLS; 5xx → load balancer or app.",
+        "te": "Interviews లో ఎక్కువగా అడిగే ప్రశ్నల్లో ఇది ఒకటి. మంచి answer step by step వెళ్తుంది. Example: మీరు `https://shop.example.com/cart` type చేశారు.\n\n1. **URL parsing** – browser scheme (`https`), host (`shop.example.com`), path (`/cart`) ని గుర్తిస్తుంది. HTTPS అంటే port 443.\n2. **DNS lookup** – browser తన cache చూస్తుంది, తర్వాత operating system cache, `/etc/hosts`, తర్వాత ఒక DNS resolver ని అడుగుతుంది (తరచూ ISP లేదా 8.8.8.8). Resolver root servers ని, తర్వాత `.com` servers ని, తర్వాత domain యొక్క authoritative servers ని అడిగి IP address తెస్తుంది. ఆ answer దాని **TTL** వరకు cache అవుతుంది.\n3. **TCP connection** – browser ఆ IP కి port 443 మీద three-way handshake తో connection open చేస్తుంది.\n4. **TLS handshake** – server తన certificate పంపుతుంది; అది valid గా ఉందా, expire అవ్వలేదా, ఈ name కోసమేనా అని browser check చేస్తుంది; encryption keys మీద ఇద్దరూ agree అవుతారు.\n5. **HTTP request** – Host, cookies, User-Agent లాంటి headers తో `GET /cart`.\n6. **Load balancer** – real companies లో ఆ IP సాధారణంగా ఒక server ది కాదు, **load balancer** ది. అది ఒక healthy backend server ని ఎంచుకుని (round robin, least connections మొదలైనవి) request ని forward చేస్తుంది. **Health checks** run చేసి, break అయిన servers కి traffic పంపడం ఆపేస్తుంది. తరచూ దాని ముందు CDN లేదా firewall (WAF) ఉంటుంది.\n7. **Application** – app server (Kubernetes pod కావచ్చు) code run చేసి, database లేదా cache తో మాట్లాడి response తయారు చేస్తుంది.\n8. **Response** – status code, headers, body తిరిగి వస్తాయి; browser HTML render చేసి, తర్వాత CSS, JavaScript, images తెచ్చుకుంటుంది (ఇంకా requests).\n\n### Layer 4 vs Layer 7 load balancers\n- **L4** IP, port (TCP/UDP) మాత్రమే చూస్తుంది. చాలా fast.\n- **L7** HTTP ని అర్థం చేసుకుంటుంది, అందుకే path లేదా host బట్టి route చేయగలదు (`/api` ఒక service కి, `/images` ఇంకో దానికి), headers add చేయగలదు, TLS ని అక్కడే end చేయగలదు.\n\n> Troubleshooting map: name resolve అవ్వట్లేదు → DNS; connection refused → ఆ port మీద ఏదీ listen చేయట్లేదు; timeout → firewall/security group లేదా network; certificate error → TLS; 5xx → load balancer లేదా app."
+      }
+    },
+    {
+      "id": "devops-basics-i4",
+      "level": "intermediate",
+      "minutes": 8,
+      "title": {
+        "en": "CI, Continuous Delivery and Continuous Deployment",
+        "te": "CI, Continuous Delivery, Continuous Deployment మధ్య తేడా"
+      },
+      "body": {
+        "en": "People say \"CI/CD\" as one word, but it is three different ideas. Interviewers love to check if you know the difference.\n\n### Continuous Integration (CI)\nDevelopers merge small changes into the main branch often (at least daily). Every push or pull request triggers an automatic **pipeline**: get the code, build it, run unit tests, run code-quality and security scans. If anything fails, the pipeline goes red and the team fixes it quickly. Goal: the main branch is always in a working state.\n\n### Continuous Delivery\nEvery change that passes CI is automatically packaged (for example a Docker image pushed to a registry) and deployed to test or staging environments. It is **always ready** to go to production, but a human clicks \"approve\" for the production release. Common in banks and regulated companies.\n\n### Continuous Deployment\nOne step further: if all automatic checks pass, the change goes to production **with no human approval**. This needs very good tests, monitoring and an easy rollback.\n\n### A typical pipeline\n```\npush → checkout → build → unit tests → code scan\n     → build Docker image → push to registry (Nexus/JFrog/ECR)\n     → deploy to dev → integration tests → deploy to staging\n     → manual approval (delivery) → deploy to prod → smoke test\n```\n\n### Good pipeline habits\n- **Build once, deploy many**: build the artifact one time and promote the same version through dev, staging and prod. Do not rebuild for each environment.\n- Keep pipelines fast (under about 10 minutes for CI) so people do not skip them.\n- Store pipeline code in Git (Jenkinsfile, `.github/workflows/*.yml`).\n- Never put passwords in pipeline code; use the tool's secret store.\n- Fail fast: run quick checks first.\n\n> One-line answer: CI = merge and test often; Continuous Delivery = always releasable, human presses the button; Continuous Deployment = no button, every green change goes live.",
+        "te": "అందరూ \"CI/CD\" అని ఒకే పదంలా అంటారు, కానీ ఇవి మూడు వేర్వేరు ideas. Difference తెలుసా లేదా అని interviewers check చేయడానికి ఇష్టపడతారు.\n\n### Continuous Integration (CI)\nDevelopers చిన్న changes ని main branch లోకి తరచూ (కనీసం రోజుకి ఒకసారి) merge చేస్తారు. ప్రతి push లేదా pull request ఒక automatic **pipeline** ని trigger చేస్తుంది: code తెచ్చుకోవడం, build, unit tests, code-quality, security scans. ఏదైనా fail అయితే pipeline red అవుతుంది, team త్వరగా fix చేస్తుంది. Goal: main branch ఎప్పుడూ working state లో ఉండాలి.\n\n### Continuous Delivery\nCI pass అయిన ప్రతి change automatic గా package అవుతుంది (ఉదా: Docker image registry కి push), test లేదా staging environments కి deploy అవుతుంది. Production కి వెళ్ళడానికి **ఎప్పుడూ ready** గా ఉంటుంది, కానీ production release కి ఒక మనిషి \"approve\" click చేస్తారు. Banks లో, regulated companies లో common.\n\n### Continuous Deployment\nఇంకో step ముందుకి: అన్ని automatic checks pass అయితే, change **ఏ మనిషి approval లేకుండా** production కి వెళ్ళిపోతుంది. దీనికి చాలా మంచి tests, monitoring, easy rollback కావాలి.\n\n### ఒక typical pipeline\n```\npush → checkout → build → unit tests → code scan\n     → build Docker image → push to registry (Nexus/JFrog/ECR)\n     → deploy to dev → integration tests → deploy to staging\n     → manual approval (delivery) → deploy to prod → smoke test\n```\n\n### మంచి pipeline అలవాట్లు\n- **Build once, deploy many**: artifact ని ఒక్కసారే build చేసి, అదే version ని dev, staging, prod కి promote చేయండి. ప్రతి environment కి మళ్ళీ build చేయకండి.\n- Pipelines fast గా ఉంచండి (CI కి సుమారు 10 నిమిషాల లోపు), లేకపోతే జనాలు skip చేస్తారు.\n- Pipeline code ని Git లో పెట్టండి (Jenkinsfile, `.github/workflows/*.yml`).\n- Pipeline code లో passwords ఎప్పుడూ పెట్టకండి; tool యొక్క secret store వాడండి.\n- Fail fast: quick checks ముందు run చేయండి.\n\n> ఒక్క line answer: CI = తరచూ merge చేసి test చేయడం; Continuous Delivery = ఎప్పుడూ release కి ready, button మనిషి నొక్కుతారు; Continuous Deployment = button లేదు, green అయిన ప్రతి change live కి వెళ్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-i5",
+      "level": "intermediate",
+      "minutes": 10,
+      "title": {
+        "en": "Getting the job: GitHub portfolio, resume and the STAR method",
+        "te": "Job తెచ్చుకోవడం: GitHub portfolio, resume, STAR method"
+      },
+      "body": {
+        "en": "Certificates help, but recruiters for DevOps roles mostly want **proof you can do the work**. Your GitHub profile is that proof.\n\n### Build a GitHub portfolio (3 to 5 solid projects beat 30 tutorials)\n- **Project 1 – Linux and scripting**: a bash or Python script that checks disk, memory and services on a server and writes a report.\n- **Project 2 – CI pipeline**: a small web app with a GitHub Actions (or Jenkins) pipeline that builds, tests and creates a Docker image.\n- **Project 3 – Infrastructure as Code**: Terraform that creates a small network and one server in a free tier, plus Ansible that installs nginx.\n- **Project 4 – Kubernetes**: deploy the app to a local cluster (kind or minikube) with a Deployment, Service and health checks.\n- **Project 5 – Monitoring**: Prometheus and Grafana dashboard for that app.\n\nFor each repo write a clear **README**: what problem it solves, an architecture diagram, how to run it, what you learned. Commit regularly with good messages. Pin your best repos on your profile.\n\n### Resume tips\n- One or two pages. Put a **Skills** section that matches the job post's words (Linux, Git, Jenkins, Docker, Kubernetes, AWS, Terraform...).\n- Write bullets as **action + tool + result**: \"Built a GitHub Actions pipeline that cut build time from 15 to 6 minutes.\"\n- Only list tools you can answer questions about. Interviewers pick from your resume.\n- Add your GitHub link and LinkedIn. Career-changers: show the transferable part of old jobs (support, troubleshooting, documentation).\n\n### STAR: how to talk about a project\n- **S**ituation – the background (\"Our deployments were manual and took 2 hours\").\n- **T**ask – your responsibility (\"I had to automate them\").\n- **A**ction – what *you* did, step by step, with tools (\"I wrote a Jenkins pipeline, Dockerised the app...\").\n- **R**esult – a measurable outcome (\"Deploy time fell to 10 minutes, no failed releases that quarter\").\n\n> Say \"I\", not only \"we\". Be honest about project size; practice answers aloud, in English, 2 minutes each.",
+        "te": "Certificates help చేస్తాయి, కానీ DevOps roles కి recruiters కి ముఖ్యంగా **మీరు పని చేయగలరని proof** కావాలి. మీ GitHub profile ఆ proof.\n\n### GitHub portfolio build చేయండి (30 tutorials కంటే 3-5 గట్టి projects better)\n- **Project 1 – Linux, scripting**: server లో disk, memory, services check చేసి report రాసే bash లేదా Python script.\n- **Project 2 – CI pipeline**: ఒక చిన్న web app, దానికి build, test చేసి Docker image create చేసే GitHub Actions (లేదా Jenkins) pipeline.\n- **Project 3 – Infrastructure as Code**: free tier లో చిన్న network, ఒక server create చేసే Terraform, nginx install చేసే Ansible.\n- **Project 4 – Kubernetes**: Deployment, Service, health checks తో app ని local cluster (kind లేదా minikube) లో deploy చేయడం.\n- **Project 5 – Monitoring**: ఆ app కి Prometheus, Grafana dashboard.\n\nప్రతి repo కి clear **README** రాయండి: ఏ problem solve చేస్తుంది, architecture diagram, ఎలా run చేయాలి, మీరు ఏం నేర్చుకున్నారు. మంచి messages తో regular గా commit చేయండి. మీ best repos ని profile మీద pin చేయండి.\n\n### Resume tips\n- ఒకటి లేదా రెండు pages. Job post లో ఉన్న పదాలతో match అయ్యే **Skills** section పెట్టండి (Linux, Git, Jenkins, Docker, Kubernetes, AWS, Terraform...).\n- Bullets ని **action + tool + result** లా రాయండి: \"Build time ని 15 నుంచి 6 నిమిషాలకి తగ్గించే GitHub Actions pipeline build చేశాను.\"\n- మీరు questions కి answer చెప్పగలిగే tools మాత్రమే పెట్టండి. Interviewers మీ resume నుంచే అడుగుతారు.\n- GitHub link, LinkedIn add చేయండి. Career మారుతున్నవాళ్ళు: పాత jobs లో ఉపయోగపడే భాగం చూపించండి (support, troubleshooting, documentation).\n\n### STAR: project గురించి ఎలా మాట్లాడాలి\n- **S**ituation – background (\"మా deployments manual గా ఉండేవి, 2 గంటలు పట్టేది\").\n- **T**ask – మీ బాధ్యత (\"వాటిని automate చేయడం నా పని\").\n- **A**ction – *మీరు* ఏం చేశారు, step by step, tools తో (\"Jenkins pipeline రాశాను, app ని Dockerise చేశాను...\").\n- **R**esult – కొలవగలిగే result (\"Deploy time 10 నిమిషాలకి తగ్గింది, ఆ quarter లో ఒక్క release కూడా fail అవ్వలేదు\").\n\n> \"We\" మాత్రమే కాదు, \"I\" అని చెప్పండి. Project size గురించి నిజాయితీగా ఉండండి; ప్రతి answer ని English లో, 2 నిమిషాలు, బయటికి గట్టిగా practice చేయండి."
+      }
+    },
+    {
+      "id": "devops-basics-a1",
+      "level": "advanced",
+      "minutes": 9,
+      "title": {
+        "en": "Deployment strategies: rolling, blue/green, canary and feature flags",
+        "te": "Deployment strategies: rolling, blue/green, canary, feature flags – ఏది ఎప్పుడు"
+      },
+      "body": {
+        "en": "How you replace version 1 with version 2 decides how much users suffer if version 2 is bad. Senior interviews expect you to compare these and pick one for a situation.\n\n### Recreate\nStop all old copies, then start new ones. Simple, but there is downtime. Fine for internal tools or when two versions cannot run together (for example an incompatible database change).\n\n### Rolling update\nReplace copies a few at a time (Kubernetes Deployments do this by default with `maxSurge` and `maxUnavailable`). No downtime and no extra full environment. Downsides: for a while both versions serve traffic, and rollback is another rolling update, so it is not instant.\n\n### Blue/green\nRun two full environments. **Blue** is live; deploy v2 to **green**, test it, then switch the load balancer or DNS to green. Rollback = switch back, nearly instant. Cost: double infrastructure during the release; databases must work with both versions.\n\n### Canary\nSend a small share of real traffic (say 5%) to v2 while watching error rate and latency. If metrics stay healthy, increase step by step (5% → 25% → 50% → 100%); if not, send all traffic back. Lowest risk for big user bases, but needs good monitoring and traffic splitting (a service mesh, ingress controller or tools like Argo Rollouts / Flagger can automate it).\n\n### Feature flags\nDeploy the code switched **off**, then turn the feature on for some users from a config or flag service. This separates *deploy* (moving code) from *release* (users see it). Clean up old flags, or they become technical debt.\n\n### Choosing\n- Need zero downtime, simple app, normal risk → rolling.\n- Need instant rollback, can afford double cost → blue/green.\n- Huge traffic, want to test with real users safely → canary.\n- Business wants to control launch timing → feature flags.\n\n> Whatever you choose, the hard part is usually the **database**: use backward-compatible migrations (expand first, contract later) so old and new code both work.",
+        "te": "Version 1 ని version 2 తో ఎలా replace చేస్తారు అనేది, version 2 bad అయితే users ఎంత బాధపడతారో decide చేస్తుంది. Senior interviews లో వీటిని compare చేసి, ఒక situation కి ఏది సరైనదో చెప్పాలని expect చేస్తారు.\n\n### Recreate\nపాత copies అన్నీ ఆపేసి, తర్వాత కొత్తవి start చేయడం. Simple, కానీ downtime ఉంటుంది. Internal tools కి, లేదా రెండు versions కలిసి run అవ్వలేనప్పుడు (ఉదా: incompatible database change) సరిపోతుంది.\n\n### Rolling update\nఒకేసారి కొన్ని copies చొప్పున replace చేయడం (Kubernetes Deployments default గా `maxSurge`, `maxUnavailable` తో ఇదే చేస్తాయి). Downtime లేదు, extra full environment అక్కర్లేదు. Downsides: కొంతసేపు రెండు versions traffic serve చేస్తాయి, rollback కూడా ఇంకో rolling update, అందుకే instant కాదు.\n\n### Blue/green\nరెండు full environments run చేయడం. **Blue** live లో ఉంటుంది; v2 ని **green** కి deploy చేసి, test చేసి, తర్వాత load balancer లేదా DNS ని green కి switch చేయడం. Rollback = మళ్ళీ వెనక్కి switch, దాదాపు instant. Cost: release సమయంలో double infrastructure; databases రెండు versions తోనూ పని చేయాలి.\n\n### Canary\nReal traffic లో చిన్న భాగం (ఉదా: 5%) v2 కి పంపి, error rate, latency గమనించడం. Metrics healthy గా ఉంటే step by step పెంచడం (5% → 25% → 50% → 100%); లేకపోతే traffic అంతా వెనక్కి. పెద్ద user base కి అతి తక్కువ risk, కానీ మంచి monitoring, traffic splitting కావాలి (service mesh, ingress controller, లేదా Argo Rollouts / Flagger లాంటి tools దీన్ని automate చేస్తాయి).\n\n### Feature flags\nCode ని **off** లో deploy చేసి, తర్వాత config లేదా flag service నుంచి కొంత మంది users కి feature on చేయడం. ఇది *deploy* (code కదలడం) ని *release* (users చూడడం) నుంచి వేరు చేస్తుంది. పాత flags clean చేయండి, లేకపోతే technical debt అవుతాయి.\n\n### ఏది ఎంచుకోవాలి\n- Zero downtime కావాలి, simple app, normal risk → rolling.\n- Instant rollback కావాలి, double cost భరించగలం → blue/green.\n- చాలా traffic, real users తో safe గా test చేయాలి → canary.\n- Launch timing ని business control చేయాలి → feature flags.\n\n> ఏది ఎంచుకున్నా, కష్టమైన భాగం సాధారణంగా **database**: backward-compatible migrations వాడండి (ముందు expand, తర్వాత contract), అప్పుడు old, new code రెండూ పని చేస్తాయి."
+      }
+    },
+    {
+      "id": "devops-basics-a2",
+      "level": "advanced",
+      "minutes": 9,
+      "title": {
+        "en": "GitOps and DevSecOps",
+        "te": "GitOps, DevSecOps అంటే ఏమిటి"
+      },
+      "body": {
+        "en": "### GitOps\n**GitOps** means Git is the single source of truth for what should run in an environment, and an automated agent keeps the real system matching Git.\n\n- You describe the desired state declaratively (Kubernetes YAML, Helm values, Kustomize) in a Git repo.\n- An agent inside the cluster (**Argo CD** or **Flux**) **pulls** from Git and applies changes. CI no longer needs cluster admin credentials (pull model, safer than CI pushing with `kubectl`).\n- The agent constantly compares Git with the cluster. If someone changes the cluster by hand, it shows **drift** and can revert it automatically (self-heal).\n- Every change goes through a pull request: review, approval and history come free. Rollback = `git revert`.\n\nA common layout uses two repos: an **app repo** (code + CI that builds images) and a **config/env repo** (manifests). CI updates the image tag in the config repo; Argo CD deploys it.\n\n### DevSecOps\nSecurity built into every stage instead of a check at the end. \"**Shift left**\": find problems earlier, when they are cheaper to fix.\n\n- **Code**: secret scanning (stop API keys in Git), SAST (static code analysis, e.g. Semgrep, SonarQube rules).\n- **Dependencies**: SCA (software composition analysis) for vulnerable libraries; generate an **SBOM** (list of all components).\n- **Containers**: scan images for CVEs (e.g. Trivy, Grype); use small base images; do not run as root.\n- **Infrastructure as Code**: scan Terraform/Kubernetes files for misconfigurations (e.g. Checkov, tfsec rules now in Trivy).\n- **Pipeline and supply chain**: least-privilege CI credentials, short-lived tokens (OIDC instead of stored cloud keys), signed artifacts (e.g. Sigstore cosign), protected branches.\n- **Runtime**: DAST against the running app, policies (OPA Gatekeeper, Kyverno), audit logs, patching.\n\n> Balance matters: if every scan blocks the build for low-risk findings, developers will hate it. Block on critical issues, report the rest, and give clear fix advice.",
+        "te": "### GitOps\n**GitOps** అంటే ఒక environment లో ఏం run అవ్వాలో దానికి Git ఒక్కటే source of truth, real system ని Git తో match గా ఒక automated agent ఉంచుతుంది.\n\n- Desired state ని declarative గా (Kubernetes YAML, Helm values, Kustomize) ఒక Git repo లో రాస్తారు.\n- Cluster లోపల ఉండే agent (**Argo CD** లేదా **Flux**) Git నుంచి **pull** చేసి changes apply చేస్తుంది. CI కి cluster admin credentials అక్కర్లేదు (pull model, CI `kubectl` తో push చేయడం కంటే safe).\n- Agent ఎప్పుడూ Git ని cluster తో compare చేస్తుంది. ఎవరైనా cluster ని చేత్తో మారిస్తే, అది **drift** చూపించి automatic గా revert చేయగలదు (self-heal).\n- ప్రతి change pull request ద్వారా వెళ్తుంది: review, approval, history free గా వస్తాయి. Rollback = `git revert`.\n\nCommon layout లో రెండు repos ఉంటాయి: **app repo** (code + images build చేసే CI), **config/env repo** (manifests). CI config repo లో image tag update చేస్తుంది; Argo CD దాన్ని deploy చేస్తుంది.\n\n### DevSecOps\nచివర్లో ఒక check కాకుండా, ప్రతి stage లోనూ security కలిపి ఉండడం. \"**Shift left**\": problems ని ముందుగానే, fix చేయడం చవకగా ఉన్నప్పుడే పట్టుకోవడం.\n\n- **Code**: secret scanning (API keys Git లోకి రాకుండా ఆపడం), SAST (static code analysis, ఉదా: Semgrep, SonarQube rules).\n- **Dependencies**: vulnerable libraries కోసం SCA (software composition analysis); **SBOM** (అన్ని components list) generate చేయడం.\n- **Containers**: images ని CVEs కోసం scan చేయడం (ఉదా: Trivy, Grype); చిన్న base images; root గా run చేయకపోవడం.\n- **Infrastructure as Code**: Terraform/Kubernetes files లో misconfigurations scan చేయడం (ఉదా: Checkov, ఇప్పుడు Trivy లో ఉన్న tfsec rules).\n- **Pipeline, supply chain**: least-privilege CI credentials, short-lived tokens (stored cloud keys బదులు OIDC), signed artifacts (ఉదా: Sigstore cosign), protected branches.\n- **Runtime**: running app మీద DAST, policies (OPA Gatekeeper, Kyverno), audit logs, patching.\n\n> Balance ముఖ్యం: low-risk findings కి కూడా ప్రతి scan build ని block చేస్తే developers కి చిరాకు వస్తుంది. Critical issues కి block చేయండి, మిగతావి report చేయండి, clear fix advice ఇవ్వండి."
+      }
+    },
+    {
+      "id": "devops-basics-a3",
+      "level": "advanced",
+      "minutes": 10,
+      "title": {
+        "en": "Measuring DevOps: DORA metrics, SLIs, SLOs and error budgets",
+        "te": "DevOps ని కొలవడం: DORA metrics, SLI, SLO, error budget"
+      },
+      "body": {
+        "en": "\"We are doing DevOps\" means nothing without numbers. Two sets of measures come up in senior interviews.\n\n### DORA software delivery metrics\nDORA (DevOps Research and Assessment, now part of Google Cloud) studies thousands of teams. Their current guide lists **five** metrics in two groups:\n\n**Throughput**\n- **Change lead time** – time from a code commit to that change running in production.\n- **Deployment frequency** – how often you deploy to production.\n- **Failed deployment recovery time** – how long it takes to recover when a deployment causes a failure (older material calls a similar idea \"time to restore service\" or MTTR).\n\n**Instability**\n- **Change fail rate** – share of deployments that need an immediate fix or rollback.\n- **Deployment rework rate** – share of deployments that were unplanned, done to fix a user-facing problem.\n\nMany articles still talk about \"the four key metrics\"; mention that the fifth (rework rate) was added recently. DORA's research shows speed and stability go together: top teams are both faster and more stable. Use these metrics to improve a team, never to rank or punish individuals.\n\n### SLI, SLO, SLA and error budgets (from Google SRE)\n- **SLI** (indicator): a measured number, e.g. \"percentage of HTTP requests that return non-5xx within 300 ms\".\n- **SLO** (objective): the target for an SLI over a window, e.g. \"99.9% over 30 days\".\n- **SLA** (agreement): a contract with customers, with penalties. Set it looser than your SLO.\n- **Error budget** = 100% − SLO. For 99.9% over 30 days that is about **43 minutes** of failure. If budget is left, ship features faster; if it is used up, slow releases and spend time on reliability.\n\nQuick availability math (30 days): 99% ≈ 7.2 hours, 99.9% ≈ 43 minutes, 99.99% ≈ 4.3 minutes of allowed downtime.\n\n### Good alerts\nAlert on **symptoms users feel** (error rate, latency, SLO burn rate), not on every CPU spike. Every page should be urgent, actionable and need a human.\n\n> The \"four golden signals\" for monitoring a service: latency, traffic, errors, saturation.",
+        "te": "Numbers లేకుండా \"మేము DevOps చేస్తున్నాం\" అంటే అర్థం లేదు. Senior interviews లో రెండు రకాల measures వస్తాయి.\n\n### DORA software delivery metrics\nDORA (DevOps Research and Assessment, ఇప్పుడు Google Cloud లో భాగం) వేల teams ని study చేస్తుంది. వాళ్ళ current guide రెండు groups లో **ఐదు** metrics చెబుతుంది:\n\n**Throughput**\n- **Change lead time** – code commit నుంచి ఆ change production లో run అయ్యే వరకు పట్టే సమయం.\n- **Deployment frequency** – production కి ఎంత తరచుగా deploy చేస్తారు.\n- **Failed deployment recovery time** – ఒక deployment failure కలిగిస్తే recover అవ్వడానికి పట్టే సమయం (పాత material లో ఇలాంటి idea ని \"time to restore service\" లేదా MTTR అంటారు).\n\n**Instability**\n- **Change fail rate** – వెంటనే fix లేదా rollback కావాల్సి వచ్చిన deployments శాతం.\n- **Deployment rework rate** – user కి కనిపించే problem fix చేయడానికి, plan లేకుండా చేసిన deployments శాతం.\n\nచాలా articles ఇంకా \"four key metrics\" అనే చెబుతాయి; ఐదవది (rework rate) ఈమధ్యే add అయిందని mention చేయండి. Speed, stability కలిసే వస్తాయని DORA research చూపిస్తుంది: top teams fast గానూ ఉంటాయి, stable గానూ ఉంటాయి. ఈ metrics ని team ని improve చేయడానికి వాడండి, వ్యక్తులను rank చేయడానికి లేదా punish చేయడానికి ఎప్పుడూ కాదు.\n\n### SLI, SLO, SLA, error budgets (Google SRE నుంచి)\n- **SLI** (indicator): కొలిచిన number, ఉదా: \"300 ms లోపు non-5xx return చేసిన HTTP requests శాతం\".\n- **SLO** (objective): ఒక window లో SLI కి target, ఉదా: \"30 రోజుల్లో 99.9%\".\n- **SLA** (agreement): penalties తో customers తో contract. దాన్ని మీ SLO కంటే loose గా పెట్టండి.\n- **Error budget** = 100% − SLO. 30 రోజుల్లో 99.9% కి అది సుమారు **43 నిమిషాల** failure. Budget మిగిలి ఉంటే features fast గా ship చేయండి; అయిపోతే releases తగ్గించి reliability మీద టైమ్ పెట్టండి.\n\nQuick availability లెక్క (30 రోజులు): 99% ≈ 7.2 గంటలు, 99.9% ≈ 43 నిమిషాలు, 99.99% ≈ 4.3 నిమిషాలు allowed downtime.\n\n### మంచి alerts\nప్రతి CPU spike కి కాదు, **users కి అనిపించే symptoms** మీద alert పెట్టండి (error rate, latency, SLO burn rate). ప్రతి page urgent గా, actionable గా, మనిషి అవసరం ఉన్నదిగా ఉండాలి.\n\n> ఒక service ని monitor చేయడానికి \"four golden signals\": latency, traffic, errors, saturation."
+      }
+    },
+    {
+      "id": "devops-basics-a4",
+      "level": "advanced",
+      "minutes": 9,
+      "title": {
+        "en": "Incident management, on-call and blameless postmortems",
+        "te": "Incident management, on-call, blameless postmortems ఎలా చేయాలి"
+      },
+      "body": {
+        "en": "Production will break. What separates strong teams is how calmly and quickly they respond and how much they learn.\n\n### During an incident\n1. **Detect** – an alert fires or a user reports a problem.\n2. **Declare and assign roles** – an **Incident Commander** coordinates (does not do all the fixing), an **ops/tech lead** works on the system, a **communications lead** updates stakeholders and the status page. Open one channel (e.g. a Slack room) and one Jira/incident ticket.\n3. **Assess severity** – SEV1 (major outage, many users) to SEV4 (minor). Severity decides who is woken up and how often you update.\n4. **Mitigate first, find root cause later** – roll back the last deploy, fail over, scale up, disable a feature flag. Stopping user pain is priority one.\n5. **Communicate regularly** – e.g. every 30 minutes for SEV1, even if the update is \"still investigating\".\n6. **Resolve and monitor** – confirm metrics are normal, then close.\n\n### Useful first questions\n- What changed recently? (deploys, config, certificates, traffic, cloud provider status)\n- Is it all users or some (one region, one version, one customer)?\n- What do the dashboards, logs and traces show around the start time?\n\n### Blameless postmortem\nWritten within a few days for significant incidents. Blameless means we assume people acted reasonably with the information they had; we fix systems and processes, not people. A good postmortem has:\n\n- Summary and impact (who was affected, how long, how badly).\n- **Timeline** with timestamps (detected, escalated, mitigated, resolved).\n- Root cause and contributing factors (\"5 whys\" can help, but most incidents have several causes).\n- What went well, what went badly, where we got lucky.\n- **Action items** with owners and due dates, tracked in Jira (e.g. add an alert, add a test, automate the rollback).\n\n### On-call health\nRotations should be fair, alerts actionable, and runbooks ready (\"if alert X fires, check Y, then do Z\"). Too many noisy pages cause alert fatigue and burnout.\n\n> Useful times to track: MTTD (mean time to detect) and MTTR (mean time to recover/resolve).",
+        "te": "Production break అవుతుంది, అది తప్పదు. Strong teams ని వేరు చేసేది ఎంత ప్రశాంతంగా, ఎంత త్వరగా respond అవుతారు, ఎంత నేర్చుకుంటారు అనేదే.\n\n### Incident జరుగుతున్నప్పుడు\n1. **Detect** – ఒక alert fire అవుతుంది లేదా user problem report చేస్తారు.\n2. **Declare చేసి roles ఇవ్వడం** – **Incident Commander** coordinate చేస్తారు (fixing అంతా వాళ్ళే చేయరు), **ops/tech lead** system మీద పని చేస్తారు, **communications lead** stakeholders కి, status page కి updates ఇస్తారు. ఒకే channel (ఉదా: Slack room), ఒకే Jira/incident ticket open చేయండి.\n3. **Severity assess చేయడం** – SEV1 (పెద్ద outage, చాలా మంది users) నుంచి SEV4 (చిన్నది) వరకు. ఎవరిని నిద్ర లేపాలి, ఎంత తరచుగా update ఇవ్వాలి అనేది severity decide చేస్తుంది.\n4. **ముందు mitigate, root cause తర్వాత** – last deploy rollback చేయండి, fail over చేయండి, scale up చేయండి, feature flag off చేయండి. Users బాధ ఆపడమే priority one.\n5. **Regular గా communicate** – ఉదా: SEV1 కి ప్రతి 30 నిమిషాలకి, update \"ఇంకా investigate చేస్తున్నాం\" అయినా సరే.\n6. **Resolve చేసి monitor** – metrics normal గా ఉన్నాయని confirm చేసి, తర్వాత close చేయండి.\n\n### ఉపయోగపడే first questions\n- ఈమధ్య ఏం మారింది? (deploys, config, certificates, traffic, cloud provider status)\n- అందరు users కా, కొంత మందికా (ఒక region, ఒక version, ఒక customer)?\n- Start time చుట్టూ dashboards, logs, traces ఏం చూపిస్తున్నాయి?\n\n### Blameless postmortem\nముఖ్యమైన incidents కి కొన్ని రోజుల్లో రాస్తారు. Blameless అంటే, ఆ సమయంలో ఉన్న information తో జనాలు సరిగ్గానే పని చేశారని అనుకుంటాం; మనుషుల్ని కాదు, systems, processes ని fix చేస్తాం. మంచి postmortem లో ఉండాల్సినవి:\n\n- Summary, impact (ఎవరు affect అయ్యారు, ఎంతసేపు, ఎంత దారుణంగా).\n- Timestamps తో **timeline** (detect, escalate, mitigate, resolve).\n- Root cause, contributing factors (\"5 whys\" help చేస్తుంది, కానీ చాలా incidents కి చాలా causes ఉంటాయి).\n- ఏది బాగా జరిగింది, ఏది బాగా జరగలేదు, ఎక్కడ luck కలిసి వచ్చింది.\n- Owners, due dates తో **action items**, Jira లో track చేయాలి (ఉదా: alert add చేయడం, test add చేయడం, rollback automate చేయడం).\n\n### On-call health\nRotations fair గా ఉండాలి, alerts actionable గా ఉండాలి, runbooks ready గా ఉండాలి (\"alert X fire అయితే Y check చేయి, తర్వాత Z చేయి\"). Noisy pages ఎక్కువైతే alert fatigue, burnout వస్తాయి.\n\n> Track చేయాల్సిన useful times: MTTD (mean time to detect), MTTR (mean time to recover/resolve)."
+      }
+    },
+    {
+      "id": "devops-basics-a5",
+      "level": "advanced",
+      "minutes": 8,
+      "title": {
+        "en": "Platform engineering and internal developer platforms",
+        "te": "Platform engineering, internal developer platforms గురించి"
+      },
+      "body": {
+        "en": "As companies grow to dozens of teams and hundreds of services, \"every team does its own DevOps\" becomes messy: 40 different pipelines, each team re-learning Kubernetes, security rules applied unevenly. **Platform engineering** is the answer many companies chose.\n\n### The idea\nA platform team builds an **Internal Developer Platform (IDP)**: a product whose customers are the company's own developers. It offers **golden paths** (paved roads): approved, ready-made ways to do common things.\n\n- \"Create a new service\" → a template gives a repo, a pipeline, a Dockerfile, Kubernetes manifests, monitoring and alerts, all following company standards.\n- \"Give me a database for testing\" → a self-service form or a short config file; Terraform or a Kubernetes operator creates it with the right security settings.\n- A **developer portal** (Backstage, the CNCF project created at Spotify, is the best-known open-source one) shows a catalog of services, owners, docs, API specs and scorecards.\n\n### Principles\n- **Treat the platform as a product**: talk to developers, measure adoption and satisfaction, publish docs and a roadmap. Do not force it; make the golden path the easiest path.\n- **Reduce cognitive load**: developers should not need to be Kubernetes experts to deploy safely.\n- **Guardrails, not gates**: build policy and security into templates (policy as code) instead of manual approvals.\n- **Self-service with APIs**: everything a developer needs should be possible without raising a ticket and waiting.\n\n### How it relates to DevOps and SRE\nDevOps is the culture and practices; SRE is a way to run reliable production using engineering; platform engineering packages those practices into a reusable internal product. They work together.\n\n### Measuring a platform\nTime to create a new service, onboarding time for a new developer, DORA metrics across teams, number of teams on the golden path, developer satisfaction surveys.\n\n> Interview angle: \"How would you reduce 30 inconsistent Jenkins pipelines?\" Answer with shared pipeline libraries or reusable workflows, templates, a migration plan team by team, and metrics to show the benefit.",
+        "te": "Companies పెరిగి పదుల teams, వందల services అయినప్పుడు \"ప్రతి team తన DevOps తానే చేసుకోవడం\" గందరగోళం అవుతుంది: 40 రకాల pipelines, ప్రతి team Kubernetes ని మళ్ళీ మొదటి నుంచి నేర్చుకోవడం, security rules ఒక్కో చోట ఒక్కోలా. చాలా companies ఎంచుకున్న answer **Platform engineering**.\n\n### Idea ఏమిటి\nPlatform team ఒక **Internal Developer Platform (IDP)** build చేస్తుంది: దాని customers company లోని developers. ఇది **golden paths** (paved roads) ఇస్తుంది: common పనులు చేయడానికి approve అయిన, ready-made మార్గాలు.\n\n- \"కొత్త service create చేయాలి\" → ఒక template repo, pipeline, Dockerfile, Kubernetes manifests, monitoring, alerts అన్నీ company standards తో ఇస్తుంది.\n- \"Testing కి ఒక database కావాలి\" → self-service form లేదా చిన్న config file; Terraform లేదా Kubernetes operator సరైన security settings తో create చేస్తుంది.\n- **Developer portal** (Spotify లో పుట్టిన CNCF project Backstage బాగా పేరున్న open-source portal) services catalog, owners, docs, API specs, scorecards చూపిస్తుంది.\n\n### Principles\n- **Platform ని ఒక product లా చూడండి**: developers తో మాట్లాడండి, adoption, satisfaction measure చేయండి, docs, roadmap publish చేయండి. బలవంతం చేయకండి; golden path నే అతి easy path గా చేయండి.\n- **Cognitive load తగ్గించండి**: safe గా deploy చేయడానికి developers Kubernetes experts అవ్వాల్సిన అవసరం ఉండకూడదు.\n- **Gates కాదు, guardrails**: manual approvals బదులు policy, security ని templates లోనే కలపండి (policy as code).\n- **APIs తో self-service**: developer కి కావాల్సిందంతా ticket raise చేసి wait చేయకుండా చేయగలగాలి.\n\n### DevOps, SRE తో సంబంధం\nDevOps అనేది culture, practices; SRE అనేది engineering తో reliable production run చేసే విధానం; platform engineering ఆ practices ని reusable internal product గా pack చేస్తుంది. ఇవి కలిసి పని చేస్తాయి.\n\n### Platform ని కొలవడం\nకొత్త service create చేయడానికి పట్టే సమయం, కొత్త developer onboarding time, teams అంతటా DORA metrics, golden path మీద ఉన్న teams సంఖ్య, developer satisfaction surveys.\n\n> Interview angle: \"30 inconsistent Jenkins pipelines ని ఎలా తగ్గిస్తారు?\" Shared pipeline libraries లేదా reusable workflows, templates, team by team migration plan, benefit చూపించే metrics తో answer చెప్పండి."
+      }
+    }
+  ],
+  "labs": [
+    {
+      "id": "devops-basics-lab1",
+      "level": "beginner",
+      "minutes": 30,
+      "title": {
+        "en": "Set up your free Linux practice machine",
+        "te": "మీ free Linux practice machine set up చేయండి"
+      },
+      "goal": {
+        "en": "Get a working Ubuntu terminal on your own computer (or in the browser) and run your first commands.",
+        "te": "మీ computer లో (లేదా browser లో) పని చేసే Ubuntu terminal తెచ్చుకుని, మీ first commands run చేయండి."
+      },
+      "where": {
+        "en": "Windows 10 (version 2004+) or 11: WSL2, free from Microsoft. Mac or any computer: the free Killercoda Ubuntu playground in your browser (sessions are temporary). Old or office laptop where you cannot install: use Killercoda.",
+        "te": "Windows 10 (version 2004+) లేదా 11: WSL2, Microsoft నుంచి free. Mac లేదా ఏ computer అయినా: browser లో free Killercoda Ubuntu playground (sessions temporary). Install చేయలేని పాత లేదా office laptop: Killercoda వాడండి."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "On Windows, open **PowerShell as Administrator** (right-click → Run as administrator) and install WSL with Ubuntu. Restart the computer when it finishes.",
+            "te": "Windows లో **PowerShell ని Administrator గా** open చేయండి (right-click → Run as administrator), WSL ని Ubuntu తో install చేయండి. అయిపోయాక computer restart చేయండి."
+          },
+          "cmd": "wsl --install"
+        },
+        {
+          "text": {
+            "en": "After restart, open **Ubuntu** from the Start menu. It asks you to create a Linux username and password (this is separate from your Windows password; typing a password shows nothing on screen, that is normal). If you use Killercoda instead, open the Ubuntu playground and skip this step.",
+            "te": "Restart తర్వాత Start menu నుంచి **Ubuntu** open చేయండి. Linux username, password create చేయమని అడుగుతుంది (ఇది మీ Windows password కాదు; password type చేస్తుంటే screen మీద ఏమీ కనిపించదు, అది normal). Killercoda వాడుతుంటే Ubuntu playground open చేసి ఈ step skip చేయండి."
+          }
+        },
+        {
+          "text": {
+            "en": "Find out who you are, which machine you are on and which Linux you are running.",
+            "te": "మీరు ఎవరు, ఏ machine మీద ఉన్నారు, ఏ Linux run అవుతోంది అని తెలుసుకోండి."
+          },
+          "cmd": "whoami\nhostname\ncat /etc/os-release\nuname -r"
+        },
+        {
+          "text": {
+            "en": "Update the package list and install a few tools we will use in later labs. `sudo` runs a command as administrator; it asks for your Linux password.",
+            "te": "Package list update చేసి, తర్వాతి labs లో వాడే కొన్ని tools install చేయండి. `sudo` అంటే administrator గా command run చేయడం; మీ Linux password అడుగుతుంది."
+          },
+          "cmd": "sudo apt update\nsudo apt install -y curl git dnsutils traceroute jq"
+        },
+        {
+          "text": {
+            "en": "Move around the file system: see where you are, make a folder for your practice and go into it.",
+            "te": "File system లో తిరగండి: మీరు ఎక్కడ ఉన్నారో చూసి, practice కోసం ఒక folder చేసి, దాంట్లోకి వెళ్ళండి."
+          },
+          "cmd": "pwd\nmkdir -p ~/devops-practice\ncd ~/devops-practice\npwd"
+        },
+        {
+          "text": {
+            "en": "Write a one-line file and read it back.",
+            "te": "ఒక line file రాసి, మళ్ళీ చదవండి."
+          },
+          "cmd": "echo \"My DevOps journey started on $(date +%F)\" > start.txt\ncat start.txt"
+        }
+      ],
+      "check": {
+        "en": "`cat /etc/os-release` shows Ubuntu, `git --version` prints a version, and `cat ~/devops-practice/start.txt` shows today's date.",
+        "te": "`cat /etc/os-release` Ubuntu అని చూపిస్తుంది, `git --version` ఒక version print చేస్తుంది, `cat ~/devops-practice/start.txt` ఈరోజు date చూపిస్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-lab2",
+      "level": "beginner",
+      "minutes": 25,
+      "title": {
+        "en": "Network detective: IP, DNS, ports and HTTP from the terminal",
+        "te": "Network detective: terminal నుంచి IP, DNS, ports, HTTP"
+      },
+      "goal": {
+        "en": "Use real commands to see your IP address, resolve names, test reachability and read HTTP status codes, the same checks you will do in a real outage.",
+        "te": "Real commands తో మీ IP address చూడటం, names resolve చేయడం, reachability test చేయడం, HTTP status codes చదవడం. Real outage లో మీరు చేసే checks ఇవే."
+      },
+      "where": {
+        "en": "The Ubuntu terminal from Lab 1 (WSL2 or the Killercoda Ubuntu playground). Needs internet.",
+        "te": "Lab 1 లోని Ubuntu terminal (WSL2 లేదా Killercoda Ubuntu playground). Internet కావాలి."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Show your machine's IP addresses and its default route (the \"gateway\" it sends internet traffic to).",
+            "te": "మీ machine IP addresses, default route (internet traffic పంపే \"gateway\") చూడండి."
+          },
+          "cmd": "ip addr\nip route"
+        },
+        {
+          "text": {
+            "en": "Check basic reachability with 4 ping packets. Note the time in ms. (Some networks block ping; that does not always mean the site is down.)",
+            "te": "4 ping packets తో basic reachability check చేయండి. ms లో time గమనించండి. (కొన్ని networks ping ని block చేస్తాయి; అంటే site down అని ఎప్పుడూ కాదు.)"
+          },
+          "cmd": "ping -c 4 google.com"
+        },
+        {
+          "text": {
+            "en": "Resolve a name with DNS in three ways, then ask for mail (MX) records.",
+            "te": "DNS తో ఒక name ని మూడు రకాలుగా resolve చేయండి, తర్వాత mail (MX) records అడగండి."
+          },
+          "cmd": "nslookup example.com\ndig example.com +short\ndig gmail.com MX +short"
+        },
+        {
+          "text": {
+            "en": "Look only at HTTP response headers. Find the status code in the first line.",
+            "te": "HTTP response headers మాత్రమే చూడండి. First line లో status code కనిపెట్టండి."
+          },
+          "cmd": "curl -I https://example.com"
+        },
+        {
+          "text": {
+            "en": "Print only the status code for a page that exists and one that does not.",
+            "te": "ఉన్న page కి, లేని page కి status code మాత్రమే print చేయండి."
+          },
+          "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://github.com/this-page-does-not-exist-123"
+        },
+        {
+          "text": {
+            "en": "See which ports your machine is listening on, and test if a remote port is open.",
+            "te": "మీ machine ఏ ports మీద listen చేస్తోందో చూడండి, remote port open గా ఉందో test చేయండి."
+          },
+          "cmd": "ss -tuln\ncurl -sv telnet://github.com:22 --max-time 5 2>&1 | grep -i connected"
+        },
+        {
+          "text": {
+            "en": "Trace the route packets take to a site (each line is one router \"hop\"). Stars (*) mean that hop did not reply, which is common.",
+            "te": "Packets ఒక site కి వెళ్ళే route trace చేయండి (ప్రతి line ఒక router \"hop\"). Stars (*) అంటే ఆ hop reply ఇవ్వలేదు, అది common."
+          },
+          "cmd": "traceroute -n example.com"
+        }
+      ],
+      "check": {
+        "en": "You can answer: your private IP, the IP of example.com, that the second curl printed 404, and that github.com:22 showed \"Connected\".",
+        "te": "మీరు answer చెప్పగలగాలి: మీ private IP, example.com IP, రెండో curl 404 print చేసింది, github.com:22 \"Connected\" చూపించింది."
+      }
+    },
+    {
+      "id": "devops-basics-lab3",
+      "level": "intermediate",
+      "minutes": 40,
+      "title": {
+        "en": "Create your DevOps portfolio repo on GitHub with SSH keys",
+        "te": "SSH keys తో GitHub లో మీ DevOps portfolio repo create చేయండి"
+      },
+      "goal": {
+        "en": "Create a public GitHub repo, connect to it with an SSH key, and push a README that will become the front page of your portfolio.",
+        "te": "ఒక public GitHub repo create చేసి, SSH key తో connect అయ్యి, మీ portfolio కి front page అయ్యే README push చేయండి."
+      },
+      "where": {
+        "en": "A free GitHub account plus the Ubuntu terminal from Lab 1.",
+        "te": "Free GitHub account, Lab 1 లోని Ubuntu terminal."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "On github.com, sign up (free) and create a new **public** repository named `devops-portfolio`. Tick \"Add a README file\".",
+            "te": "github.com లో free గా sign up అయ్యి, `devops-portfolio` అనే కొత్త **public** repository create చేయండి. \"Add a README file\" tick చేయండి."
+          }
+        },
+        {
+          "text": {
+            "en": "Tell Git who you are (use the email of your GitHub account).",
+            "te": "మీరు ఎవరో Git కి చెప్పండి (మీ GitHub account email వాడండి)."
+          },
+          "cmd": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit config --global init.defaultBranch main"
+        },
+        {
+          "text": {
+            "en": "Create an SSH key pair. Press Enter to accept the default file; a passphrase is recommended. Then print the **public** key (the `.pub` file). Never share the private key.",
+            "te": "SSH key pair create చేయండి. Default file కోసం Enter నొక్కండి; passphrase పెట్టడం మంచిది. తర్వాత **public** key (`.pub` file) print చేయండి. Private key ఎప్పుడూ ఎవరికీ ఇవ్వకండి."
+          },
+          "cmd": "ssh-keygen -t ed25519 -C \"you@example.com\"\ncat ~/.ssh/id_ed25519.pub"
+        },
+        {
+          "text": {
+            "en": "On GitHub go to Settings → SSH and GPG keys → New SSH key, paste the public key and save. Then test the connection (type \"yes\" the first time).",
+            "te": "GitHub లో Settings → SSH and GPG keys → New SSH key కి వెళ్ళి, public key paste చేసి save చేయండి. తర్వాత connection test చేయండి (మొదటిసారి \"yes\" type చేయండి)."
+          },
+          "cmd": "ssh -T git@github.com"
+        },
+        {
+          "text": {
+            "en": "Clone the repo (replace YOUR-USER with your GitHub username) and write a README for your portfolio.",
+            "te": "Repo clone చేయండి (YOUR-USER బదులు మీ GitHub username పెట్టండి), మీ portfolio కి README రాయండి."
+          },
+          "cmd": "cd ~/devops-practice\ngit clone git@github.com:YOUR-USER/devops-portfolio.git\ncd devops-portfolio\ncat > README.md <<'EOF'\n# My DevOps Portfolio\n\nHands-on projects while learning DevOps.\n\n| Project | Tools | Status |\n|---|---|---|\n| Server health script | Bash, Linux | planned |\n| CI pipeline | GitHub Actions, Docker | planned |\n| Infra as code | Terraform, Ansible | planned |\nEOF"
+        },
+        {
+          "text": {
+            "en": "Check what changed, commit with a clear message and push.",
+            "te": "ఏం మారిందో check చేసి, clear message తో commit చేసి push చేయండి."
+          },
+          "cmd": "git status\ngit add README.md\ngit commit -m \"Add portfolio README with project plan\"\ngit push"
+        }
+      ],
+      "check": {
+        "en": "`ssh -T git@github.com` greets you by username, and your new README table shows on https://github.com/YOUR-USER/devops-portfolio.",
+        "te": "`ssh -T git@github.com` మీ username తో greet చేస్తుంది, మీ కొత్త README table https://github.com/YOUR-USER/devops-portfolio లో కనిపిస్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-lab4",
+      "level": "intermediate",
+      "minutes": 25,
+      "title": {
+        "en": "Read, write and validate YAML and JSON",
+        "te": "YAML, JSON చదవడం, రాయడం, validate చేయడం"
+      },
+      "goal": {
+        "en": "Write the same config in JSON and YAML, query it with jq, convert YAML to JSON, and see what a broken indentation error looks like.",
+        "te": "ఒకే config ని JSON లో, YAML లో రాసి, jq తో query చేసి, YAML ని JSON గా మార్చి, indentation తప్పితే error ఎలా ఉంటుందో చూడండి."
+      },
+      "where": {
+        "en": "Your Ubuntu terminal (WSL2 or Killercoda).",
+        "te": "మీ Ubuntu terminal (WSL2 లేదా Killercoda)."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Install the tools.",
+            "te": "Tools install చేయండి."
+          },
+          "cmd": "sudo apt install -y jq yamllint python3-yaml\nmkdir -p ~/devops-practice/config && cd ~/devops-practice/config"
+        },
+        {
+          "text": {
+            "en": "Create a JSON file and pretty-print it. If JSON is broken, jq shows the line with the error.",
+            "te": "ఒక JSON file create చేసి pretty-print చేయండి. JSON తప్పుగా ఉంటే jq error ఉన్న line చూపిస్తుంది."
+          },
+          "cmd": "cat > app.json <<'EOF'\n{\"name\": \"web\", \"replicas\": 3, \"ports\": [80, 443], \"env\": {\"STAGE\": \"dev\"}}\nEOF\njq . app.json"
+        },
+        {
+          "text": {
+            "en": "Ask jq for single values.",
+            "te": "jq ని single values అడగండి."
+          },
+          "cmd": "jq .replicas app.json\njq '.ports[1]' app.json\njq -r .env.STAGE app.json"
+        },
+        {
+          "text": {
+            "en": "Write the same data as YAML and lint it.",
+            "te": "అదే data ని YAML గా రాసి lint చేయండి."
+          },
+          "cmd": "cat > app.yaml <<'EOF'\n---\nname: web\nreplicas: 3\nports:\n  - 80\n  - 443\nenv:\n  STAGE: dev\nEOF\nyamllint app.yaml && echo \"YAML OK\""
+        },
+        {
+          "text": {
+            "en": "Convert YAML to JSON with Python and compare with jq.",
+            "te": "Python తో YAML ని JSON గా మార్చి jq తో compare చేయండి."
+          },
+          "cmd": "python3 -c 'import sys, yaml, json; print(json.dumps(yaml.safe_load(sys.stdin)))' < app.yaml | jq ."
+        },
+        {
+          "text": {
+            "en": "Now break it on purpose: move one port one space to the left and lint again. Read the error message (it points to the line and column), then fix the file with an editor such as `nano app.yaml`. Careful: if you indent it one space *more* instead, YAML may silently read `80 - 443` as one text value, with no error at all.",
+            "te": "ఇప్పుడు కావాలనే break చేయండి: ఒక port ని ఒక space ఎడమ వైపుకి జరిపి మళ్ళీ lint చేయండి. Error message చదవండి (అది line, column చూపిస్తుంది), తర్వాత `nano app.yaml` లాంటి editor తో file fix చేయండి. జాగ్రత్త: ఒక space *ఎక్కువ* indent చేస్తే, YAML ఏ error లేకుండా `80 - 443` ని ఒకే text value గా చదివేయొచ్చు."
+          },
+          "cmd": "sed -i 's/^  - 443/ - 443/' app.yaml\nyamllint app.yaml"
+        },
+        {
+          "text": {
+            "en": "See the \"1.10\" trap: an unquoted version becomes a number.",
+            "te": "\"1.10\" trap చూడండి: quotes లేని version number అయిపోతుంది."
+          },
+          "cmd": "python3 -c 'import yaml; print(yaml.safe_load(\"v: 1.10\"), yaml.safe_load(\"v: \\\"1.10\\\"\"))'"
+        }
+      ],
+      "check": {
+        "en": "`jq .replicas app.json` prints 3, the YAML-to-JSON output matches app.json, the broken file gives a yamllint error, and the last command prints `{'v': 1.1} {'v': '1.10'}`.",
+        "te": "`jq .replicas app.json` 3 print చేస్తుంది, YAML-to-JSON output app.json తో match అవుతుంది, break చేసిన file కి yamllint error వస్తుంది, last command `{'v': 1.1} {'v': '1.10'}` print చేస్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-lab5",
+      "level": "advanced",
+      "minutes": 45,
+      "title": {
+        "en": "Your first CI pipeline with GitHub Actions",
+        "te": "GitHub Actions తో మీ first CI pipeline"
+      },
+      "goal": {
+        "en": "Add a workflow to your portfolio repo that lints and tests a shell script on every push, watch it fail, then fix it to green.",
+        "te": "మీ portfolio repo కి ఒక workflow add చేయండి, ప్రతి push కి shell script ని lint చేసి test చేస్తుంది. అది fail అవ్వడం చూసి, తర్వాత fix చేసి green చేయండి."
+      },
+      "where": {
+        "en": "Your public `devops-portfolio` repo from Lab 3. GitHub Actions standard runners are free for public repositories.",
+        "te": "Lab 3 లోని మీ public `devops-portfolio` repo. Public repositories కి GitHub Actions standard runners free."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create a tiny script and a test for it.",
+            "te": "ఒక చిన్న script, దానికి test create చేయండి."
+          },
+          "cmd": "cd ~/devops-practice/devops-portfolio\ncat > greet.sh <<'EOF'\n#!/usr/bin/env bash\n# Prints a greeting for the name given as first argument\nname=\"${1:-world}\"\necho \"Hello, ${name}!\"\nEOF\ncat > test.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\nout=\"$(bash greet.sh DevOps)\"\nif [ \"$out\" = \"Hello, DevOps!\" ]; then echo \"PASS\"; else echo \"FAIL: got $out\"; exit 1; fi\nEOF\nbash test.sh"
+        },
+        {
+          "text": {
+            "en": "Add the workflow file. It runs on every push and pull request on a fresh Ubuntu runner.",
+            "te": "Workflow file add చేయండి. ప్రతి push, pull request కి fresh Ubuntu runner మీద run అవుతుంది."
+          },
+          "cmd": "mkdir -p .github/workflows\ncat > .github/workflows/ci.yml <<'EOF'\nname: ci\non:\n  push:\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - name: Lint shell scripts\n        run: shellcheck *.sh\n      - name: Run tests\n        run: bash test.sh\nEOF"
+        },
+        {
+          "text": {
+            "en": "Commit and push, then open the **Actions** tab of your repo on GitHub and watch the run.",
+            "te": "Commit చేసి push చేయండి, తర్వాత GitHub లో మీ repo **Actions** tab open చేసి run గమనించండి."
+          },
+          "cmd": "git add .\ngit commit -m \"Add CI: shellcheck and tests\"\ngit push"
+        },
+        {
+          "text": {
+            "en": "Break the code on purpose (change the greeting), push, and see the pipeline turn red. Open the failed step and read the log.",
+            "te": "కావాలనే code break చేయండి (greeting మార్చండి), push చేసి pipeline red అవ్వడం చూడండి. Fail అయిన step open చేసి log చదవండి."
+          },
+          "cmd": "sed -i 's/Hello/Hi/' greet.sh\ngit commit -am \"Change greeting (breaks test)\"\ngit push"
+        },
+        {
+          "text": {
+            "en": "Fix it the safe way with a new commit that reverses the bad one, then push. The pipeline should be green again.",
+            "te": "చెడ్డ commit ని reverse చేసే కొత్త commit తో safe గా fix చేసి push చేయండి. Pipeline మళ్ళీ green అవ్వాలి."
+          },
+          "cmd": "git revert --no-edit HEAD\ngit push"
+        },
+        {
+          "text": {
+            "en": "Optional: add a status badge to README.md so visitors see your pipeline health.",
+            "te": "Optional: README.md కి status badge add చేయండి, visitors కి మీ pipeline health కనిపిస్తుంది."
+          },
+          "cmd": "echo \"![ci](https://github.com/YOUR-USER/devops-portfolio/actions/workflows/ci.yml/badge.svg)\" >> README.md\ngit commit -am \"Add CI badge\" && git push"
+        }
+      ],
+      "check": {
+        "en": "The Actions tab shows three runs: green, red (with the FAIL message in the log), and green again after the revert.",
+        "te": "Actions tab లో మూడు runs కనిపిస్తాయి: green, red (log లో FAIL message తో), revert తర్వాత మళ్ళీ green."
+      }
+    },
+    {
+      "id": "devops-basics-lab6",
+      "level": "advanced",
+      "minutes": 40,
+      "title": {
+        "en": "Blue/green and canary switching with nginx",
+        "te": "nginx తో Blue/green, canary switching"
+      },
+      "goal": {
+        "en": "Run two versions of a site side by side, send all traffic to blue, switch to green with zero downtime, roll back, then try a 90/10 canary split.",
+        "te": "ఒక site యొక్క రెండు versions ని పక్కపక్కనే run చేసి, traffic అంతా blue కి పంపి, zero downtime తో green కి switch చేసి, rollback చేసి, తర్వాత 90/10 canary split try చేయండి."
+      },
+      "where": {
+        "en": "Your Ubuntu terminal on WSL2 (or Killercoda). Everything runs on localhost.",
+        "te": "WSL2 (లేదా Killercoda) లో మీ Ubuntu terminal. అంతా localhost మీదే run అవుతుంది."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Install nginx and start it (on WSL without systemd, the second command works).",
+            "te": "nginx install చేసి start చేయండి (systemd లేని WSL లో రెండో command పని చేస్తుంది)."
+          },
+          "cmd": "sudo apt install -y nginx\nsudo systemctl start nginx || sudo service nginx start"
+        },
+        {
+          "text": {
+            "en": "Create two \"versions\" of the site and serve each one on its own port in the background.",
+            "te": "Site యొక్క రెండు \"versions\" create చేసి, ఒక్కోదాన్ని దాని port మీద background లో serve చేయండి."
+          },
+          "cmd": "mkdir -p ~/bg/blue ~/bg/green\necho \"BLUE v1\" > ~/bg/blue/index.html\necho \"GREEN v2\" > ~/bg/green/index.html\nnohup python3 -m http.server 8001 --directory ~/bg/blue >/dev/null 2>&1 &\nnohup python3 -m http.server 8002 --directory ~/bg/green >/dev/null 2>&1 &"
+        },
+        {
+          "text": {
+            "en": "Put nginx in front as the \"load balancer\" on port 8080, pointing at blue. `nginx -t` tests the config before reload.",
+            "te": "nginx ని port 8080 మీద \"load balancer\" గా ముందు పెట్టి, blue వైపు point చేయండి. Reload ముందు `nginx -t` config test చేస్తుంది."
+          },
+          "cmd": "sudo tee /etc/nginx/conf.d/bg.conf >/dev/null <<'EOF'\nupstream live {\n    server 127.0.0.1:8001;\n}\nserver {\n    listen 8080;\n    location / { proxy_pass http://live; }\n}\nEOF\nsudo nginx -t && sudo nginx -s reload\nfor i in 1 2 3; do curl -s localhost:8080; done"
+        },
+        {
+          "text": {
+            "en": "Test green directly (users cannot see it yet), then switch live traffic to green.",
+            "te": "Green ని direct గా test చేయండి (users కి ఇంకా కనిపించదు), తర్వాత live traffic ని green కి switch చేయండి."
+          },
+          "cmd": "curl -s localhost:8002\nsudo sed -i 's/127.0.0.1:8001/127.0.0.1:8002/' /etc/nginx/conf.d/bg.conf\nsudo nginx -t && sudo nginx -s reload\nfor i in 1 2 3; do curl -s localhost:8080; done"
+        },
+        {
+          "text": {
+            "en": "Pretend green has a bug: roll back by switching the upstream back to blue.",
+            "te": "Green లో bug ఉందనుకోండి: upstream ని మళ్ళీ blue కి switch చేసి rollback చేయండి."
+          },
+          "cmd": "sudo sed -i 's/127.0.0.1:8002/127.0.0.1:8001/' /etc/nginx/conf.d/bg.conf\nsudo nginx -s reload\ncurl -s localhost:8080"
+        },
+        {
+          "text": {
+            "en": "Canary: send about 10% of requests to green using weights, and count the answers.",
+            "te": "Canary: weights వాడి సుమారు 10% requests ని green కి పంపి, answers count చేయండి."
+          },
+          "cmd": "sudo sed -i 's/server 127.0.0.1:8001;/server 127.0.0.1:8001 weight=9;\\n    server 127.0.0.1:8002 weight=1;/' /etc/nginx/conf.d/bg.conf\nsudo nginx -t && sudo nginx -s reload\nfor i in $(seq 1 50); do curl -s localhost:8080; done | sort | uniq -c"
+        },
+        {
+          "text": {
+            "en": "Clean up.",
+            "te": "Clean up చేయండి."
+          },
+          "cmd": "pkill -f \"http.server 800\"\nsudo rm /etc/nginx/conf.d/bg.conf && sudo nginx -s reload"
+        }
+      ],
+      "check": {
+        "en": "After the switch every request returns \"GREEN v2\", after rollback \"BLUE v1\", and the canary count shows roughly 45 BLUE and 5 GREEN.",
+        "te": "Switch తర్వాత ప్రతి request \"GREEN v2\" return చేస్తుంది, rollback తర్వాత \"BLUE v1\", canary count లో సుమారు 45 BLUE, 5 GREEN కనిపిస్తాయి."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "devops-basics-q1",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which sentence best describes DevOps?",
+        "te": "DevOps ని ఏ వాక్యం బాగా describe చేస్తుంది?"
+      },
+      "options": [
+        {
+          "en": "A single tool you install on a server",
+          "te": "Server మీద install చేసే ఒక tool"
+        },
+        {
+          "en": "A job that only testers do",
+          "te": "Testers మాత్రమే చేసే job"
+        },
+        {
+          "en": "A culture and set of practices where dev and ops work together and automate delivery",
+          "te": "Dev, ops కలిసి పని చేసి delivery ని automate చేసే culture, practices"
+        },
+        {
+          "en": "A new programming language",
+          "te": "ఒక కొత్త programming language"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "DevOps is a way of working (culture + automation + measurement), supported by many tools; it is not one tool.",
+        "te": "DevOps ఒక పని విధానం (culture + automation + measurement), చాలా tools దానికి support చేస్తాయి; అది ఒక్క tool కాదు."
+      }
+    },
+    {
+      "id": "devops-basics-q2",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which tools are used to store versioned build artifacts (like JAR files or packages)?",
+        "te": "Versioned build artifacts (JAR files, packages లాంటివి) store చేయడానికి ఏ tools వాడతారు?"
+      },
+      "options": [
+        {
+          "en": "Grafana",
+          "te": "Grafana"
+        },
+        {
+          "en": "Nexus / JFrog Artifactory",
+          "te": "Nexus / JFrog Artifactory"
+        },
+        {
+          "en": "Kafka",
+          "te": "Kafka"
+        },
+        {
+          "en": "Jira",
+          "te": "Jira"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Nexus and JFrog Artifactory are artifact repositories, like a warehouse for built packages and images.",
+        "te": "Nexus, JFrog Artifactory artifact repositories; build అయిన packages, images కి warehouse లాంటివి."
+      }
+    },
+    {
+      "id": "devops-basics-q3",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which port does SSH use by default?",
+        "te": "SSH default గా ఏ port వాడుతుంది?"
+      },
+      "options": [
+        {
+          "en": "22",
+          "te": "22"
+        },
+        {
+          "en": "80",
+          "te": "80"
+        },
+        {
+          "en": "443",
+          "te": "443"
+        },
+        {
+          "en": "3306",
+          "te": "3306"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "SSH listens on port 22. 80 is HTTP, 443 is HTTPS, 3306 is MySQL.",
+        "te": "SSH port 22 మీద listen చేస్తుంది. 80 HTTP, 443 HTTPS, 3306 MySQL."
+      }
+    },
+    {
+      "id": "devops-basics-q4",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "What does DNS do?",
+        "te": "DNS ఏం చేస్తుంది?"
+      },
+      "options": [
+        {
+          "en": "Encrypts web traffic",
+          "te": "Web traffic ని encrypt చేస్తుంది"
+        },
+        {
+          "en": "Translates names like example.com into IP addresses",
+          "te": "example.com లాంటి names ని IP addresses గా మారుస్తుంది"
+        },
+        {
+          "en": "Shares traffic between servers",
+          "te": "Servers మధ్య traffic పంచుతుంది"
+        },
+        {
+          "en": "Stores application logs",
+          "te": "Application logs store చేస్తుంది"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "DNS is like the contacts list on your phone: you look up a name and get the number (IP address).",
+        "te": "DNS మీ phone లోని contacts list లాంటిది: name వెతికితే number (IP address) వస్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-q5",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which of these is a private IP address (not reachable directly from the internet)?",
+        "te": "వీటిలో private IP address (internet నుంచి direct గా reach అవ్వనిది) ఏది?"
+      },
+      "options": [
+        {
+          "en": "8.8.8.8",
+          "te": "8.8.8.8"
+        },
+        {
+          "en": "1.1.1.1",
+          "te": "1.1.1.1"
+        },
+        {
+          "en": "142.250.1.1",
+          "te": "142.250.1.1"
+        },
+        {
+          "en": "192.168.1.20",
+          "te": "192.168.1.20"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "192.168.x.x, 10.x.x.x and 172.16–31.x.x are private ranges. The others are public addresses.",
+        "te": "192.168.x.x, 10.x.x.x, 172.16–31.x.x private ranges. మిగతావి public addresses."
+      }
+    },
+    {
+      "id": "devops-basics-q6",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "A user opens a page and gets HTTP 404. What does it mean?",
+        "te": "User ఒక page open చేస్తే HTTP 404 వచ్చింది. అర్థం ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "The server crashed",
+          "te": "Server crash అయింది"
+        },
+        {
+          "en": "The user is not logged in",
+          "te": "User login అవ్వలేదు"
+        },
+        {
+          "en": "The request was successful",
+          "te": "Request success అయింది"
+        },
+        {
+          "en": "The requested page or resource was not found",
+          "te": "అడిగిన page లేదా resource దొరకలేదు"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "4xx codes are client-side problems; 404 means \"not found\". A crashed server usually gives 5xx; not logged in is 401.",
+        "te": "4xx codes client వైపు problems; 404 అంటే \"not found\". Server crash అయితే సాధారణంగా 5xx; login కాకపోతే 401."
+      }
+    },
+    {
+      "id": "devops-basics-q7",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which protocol sets up a connection, resends lost packets and keeps them in order?",
+        "te": "ఏ protocol connection set చేసి, పోయిన packets మళ్ళీ పంపి, order లో ఉంచుతుంది?"
+      },
+      "options": [
+        {
+          "en": "TCP",
+          "te": "TCP"
+        },
+        {
+          "en": "UDP",
+          "te": "UDP"
+        },
+        {
+          "en": "ICMP",
+          "te": "ICMP"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "TCP is reliable and ordered (used by HTTP, SSH). UDP is fast with no guarantee (DNS, video calls). ICMP is used by ping.",
+        "te": "TCP reliable, ordered (HTTP, SSH వాడతాయి). UDP fast, guarantee లేదు (DNS, video calls). ICMP ని ping వాడుతుంది."
+      }
+    },
+    {
+      "id": "devops-basics-q8",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type the port number that HTTPS uses by default.",
+        "te": "HTTPS default గా వాడే port number type చేయండి."
+      },
+      "accept": [
+        "443"
+      ],
+      "explain": {
+        "en": "HTTPS = 443, HTTP = 80.",
+        "te": "HTTPS కి 443, HTTP కి 80."
+      }
+    },
+    {
+      "id": "devops-basics-q9",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that sends exactly 4 ping packets to google.com.",
+        "te": "google.com కి సరిగ్గా 4 ping packets పంపే command type చేయండి."
+      },
+      "accept": [
+        "ping -c 4 google.com",
+        "ping -c4 google.com"
+      ],
+      "explain": {
+        "en": "`-c` sets the count. Without it, ping on Linux runs until you press Ctrl+C.",
+        "te": "`-c` count set చేస్తుంది. అది లేకపోతే Linux లో ping, Ctrl+C నొక్కే వరకు run అవుతూనే ఉంటుంది."
+      }
+    },
+    {
+      "id": "devops-basics-q10",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "In Scrum, who is accountable for ordering the Product Backlog?",
+        "te": "Scrum లో Product Backlog ని order చేసే బాధ్యత ఎవరిది?"
+      },
+      "options": [
+        {
+          "en": "Developers",
+          "te": "Developers"
+        },
+        {
+          "en": "Scrum Master",
+          "te": "Scrum Master"
+        },
+        {
+          "en": "The team manager",
+          "te": "Team manager"
+        },
+        {
+          "en": "Product Owner",
+          "te": "Product Owner"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The Product Owner decides priority. The Scrum Master helps the team use Scrum; Developers do the work.",
+        "te": "Priority ని Product Owner decide చేస్తారు. Scrum Master team కి Scrum follow అవ్వడంలో help చేస్తారు; Developers పని చేస్తారు."
+      }
+    },
+    {
+      "id": "devops-basics-q11",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "In YAML, what does `version: 1.10` (without quotes) become?",
+        "te": "YAML లో `version: 1.10` (quotes లేకుండా) ఏమవుతుంది?"
+      },
+      "options": [
+        {
+          "en": "The text \"1.10\"",
+          "te": "Text \"1.10\""
+        },
+        {
+          "en": "The number 1.1",
+          "te": "Number 1.1"
+        },
+        {
+          "en": "A syntax error",
+          "te": "Syntax error"
+        },
+        {
+          "en": "A list",
+          "te": "ఒక list"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Unquoted it is a float, so the trailing zero is lost. Write `version: \"1.10\"` to keep it as text.",
+        "te": "Quotes లేకపోతే అది float, చివరి zero పోతుంది. Text గా ఉంచాలంటే `version: \"1.10\"` అని రాయండి."
+      }
+    },
+    {
+      "id": "devops-basics-q12",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "In which practice is every change always ready for production, but a person approves the production release?",
+        "te": "ఏ practice లో ప్రతి change ఎప్పుడూ production కి ready గా ఉంటుంది, కానీ production release ని ఒక మనిషి approve చేస్తారు?"
+      },
+      "options": [
+        {
+          "en": "Continuous Integration",
+          "te": "Continuous Integration"
+        },
+        {
+          "en": "Continuous Deployment",
+          "te": "Continuous Deployment"
+        },
+        {
+          "en": "Continuous Delivery",
+          "te": "Continuous Delivery"
+        },
+        {
+          "en": "None of these",
+          "te": "వీటిలో ఏదీ కాదు"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Continuous Delivery keeps changes releasable with a manual approval; Continuous Deployment removes that approval.",
+        "te": "Continuous Delivery changes ని releasable గా ఉంచుతుంది, manual approval తో; Continuous Deployment ఆ approval ని తీసేస్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-q13",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "Users get \"502 Bad Gateway\" from the load balancer. What is the most likely meaning?",
+        "te": "Load balancer నుంచి users కి \"502 Bad Gateway\" వస్తోంది. ఎక్కువగా అర్థం ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "The load balancer got no valid response from the app servers behind it",
+          "te": "వెనక ఉన్న app servers నుంచి load balancer కి valid response రాలేదు"
+        },
+        {
+          "en": "The user typed a wrong URL",
+          "te": "User తప్పు URL type చేశారు"
+        },
+        {
+          "en": "The DNS name does not exist",
+          "te": "DNS name లేదు"
+        },
+        {
+          "en": "The user has no permission",
+          "te": "User కి permission లేదు"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "502 means the proxy or load balancer reached a backend but got a bad or no answer (app down, crashed, wrong port). Check targets/health checks and app logs.",
+        "te": "502 అంటే proxy లేదా load balancer backend ని reach అయింది కానీ bad answer లేదా answer రాలేదు (app down, crash, తప్పు port). Targets/health checks, app logs check చేయండి."
+      }
+    },
+    {
+      "id": "devops-basics-q14",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "What can a Layer 7 load balancer do that a Layer 4 one cannot?",
+        "te": "Layer 4 load balancer చేయలేనిది Layer 7 load balancer ఏం చేయగలదు?"
+      },
+      "options": [
+        {
+          "en": "Forward TCP traffic",
+          "te": "TCP traffic forward చేయడం"
+        },
+        {
+          "en": "Use IP addresses",
+          "te": "IP addresses వాడడం"
+        },
+        {
+          "en": "Route requests by URL path or host name",
+          "te": "URL path లేదా host name బట్టి requests route చేయడం"
+        },
+        {
+          "en": "Run health checks",
+          "te": "Health checks run చేయడం"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "L7 understands HTTP, so it can send /api to one service and /images to another. Both types can forward TCP and run health checks.",
+        "te": "L7 కి HTTP అర్థమవుతుంది, అందుకే /api ని ఒక service కి, /images ని ఇంకో దానికి పంపగలదు. రెండు types కూడా TCP forward చేస్తాయి, health checks run చేస్తాయి."
+      }
+    },
+    {
+      "id": "devops-basics-q15",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the curl command that shows only the response headers of https://example.com.",
+        "te": "https://example.com యొక్క response headers మాత్రమే చూపించే curl command type చేయండి."
+      },
+      "accept": [
+        "curl -I https://example.com",
+        "curl --head https://example.com",
+        "curl -sI https://example.com",
+        "curl -Is https://example.com",
+        "curl -I https://example.com/"
+      ],
+      "explain": {
+        "en": "`-I` (or `--head`) sends a HEAD request and prints only headers, including the status line.",
+        "te": "`-I` (లేదా `--head`) HEAD request పంపి headers మాత్రమే print చేస్తుంది, status line తో సహా."
+      }
+    },
+    {
+      "id": "devops-basics-q16",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command to log in with SSH as user `ubuntu` to the server 10.0.0.5.",
+        "te": "User `ubuntu` గా server 10.0.0.5 కి SSH తో login అయ్యే command type చేయండి."
+      },
+      "accept": [
+        "ssh ubuntu@10.0.0.5",
+        "ssh -l ubuntu 10.0.0.5"
+      ],
+      "explain": {
+        "en": "Format: `ssh user@host`. Add `-i key.pem` to use a specific private key file.",
+        "te": "Format: `ssh user@host`. ఒక specific private key file వాడాలంటే `-i key.pem` add చేయండి."
+      }
+    },
+    {
+      "id": "devops-basics-q17",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "In the STAR interview method, what do the letters stand for?",
+        "te": "STAR interview method లో letters అంటే ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "Skills, Tools, Achievements, Resume",
+          "te": "Skills, Tools, Achievements, Resume"
+        },
+        {
+          "en": "Start, Test, Approve, Release",
+          "te": "Start, Test, Approve, Release"
+        },
+        {
+          "en": "Story, Team, Analysis, Review",
+          "te": "Story, Team, Analysis, Review"
+        },
+        {
+          "en": "Situation, Task, Action, Result",
+          "te": "Situation, Task, Action, Result"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Situation, Task, Action, Result: a clear structure to describe what you did and what changed.",
+        "te": "Situation, Task, Action, Result: మీరు ఏం చేశారు, ఏం మారింది అని చెప్పడానికి clear structure."
+      }
+    },
+    {
+      "id": "devops-basics-q18",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Which strategy gives near-instant rollback by switching traffic between two full environments?",
+        "te": "రెండు full environments మధ్య traffic switch చేసి దాదాపు instant rollback ఇచ్చే strategy ఏది?"
+      },
+      "options": [
+        {
+          "en": "Rolling update",
+          "te": "Rolling update"
+        },
+        {
+          "en": "Canary",
+          "te": "Canary"
+        },
+        {
+          "en": "Recreate",
+          "te": "Recreate"
+        },
+        {
+          "en": "Blue/green",
+          "te": "Blue/green"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Blue/green keeps the old environment running, so rollback is just switching the load balancer back. The cost is double infrastructure during the release.",
+        "te": "Blue/green పాత environment ని run అవుతూనే ఉంచుతుంది, అందుకే rollback అంటే load balancer ని వెనక్కి switch చేయడమే. Cost: release సమయంలో double infrastructure."
+      }
+    },
+    {
+      "id": "devops-basics-q19",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "In a GitOps setup with Argo CD, how do changes reach the cluster?",
+        "te": "Argo CD తో GitOps setup లో changes cluster కి ఎలా చేరతాయి?"
+      },
+      "options": [
+        {
+          "en": "Developers run kubectl apply from their laptops",
+          "te": "Developers తమ laptops నుంచి kubectl apply run చేస్తారు"
+        },
+        {
+          "en": "The CI server pushes with cluster-admin credentials",
+          "te": "CI server cluster-admin credentials తో push చేస్తుంది"
+        },
+        {
+          "en": "An agent in the cluster pulls the desired state from Git and applies it",
+          "te": "Cluster లోని agent Git నుంచి desired state pull చేసి apply చేస్తుంది"
+        },
+        {
+          "en": "An admin edits resources in the cloud console",
+          "te": "Admin cloud console లో resources edit చేస్తారు"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "GitOps uses a pull model: Argo CD or Flux watches Git and reconciles the cluster to match, so Git is the single source of truth.",
+        "te": "GitOps pull model వాడుతుంది: Argo CD లేదా Flux Git ని గమనించి cluster ని దానికి match చేస్తుంది, అందుకే Git ఒక్కటే source of truth."
+      }
+    },
+    {
+      "id": "devops-basics-q20",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Which of these is NOT a DORA software delivery metric?",
+        "te": "వీటిలో DORA software delivery metric కానిది ఏది?"
+      },
+      "options": [
+        {
+          "en": "Lines of code written per developer",
+          "te": "ఒక్కో developer రాసిన lines of code"
+        },
+        {
+          "en": "Deployment frequency",
+          "te": "Deployment frequency"
+        },
+        {
+          "en": "Change fail rate",
+          "te": "Change fail rate"
+        },
+        {
+          "en": "Change lead time",
+          "te": "Change lead time"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "DORA measures throughput (lead time, deployment frequency, failed deployment recovery time) and instability (change fail rate, rework rate). Lines of code is not a useful delivery metric.",
+        "te": "DORA throughput (lead time, deployment frequency, failed deployment recovery time), instability (change fail rate, rework rate) ని కొలుస్తుంది. Lines of code ఉపయోగపడే delivery metric కాదు."
+      }
+    },
+    {
+      "id": "devops-basics-q21",
+      "level": "advanced",
+      "type": "cmd",
+      "q": {
+        "en": "Your SLO is 99.9% availability over 30 days. About how many minutes of downtime does the error budget allow? Type the whole number.",
+        "te": "మీ SLO 30 రోజుల్లో 99.9% availability. Error budget సుమారు ఎన్ని నిమిషాల downtime allow చేస్తుంది? Whole number type చేయండి."
+      },
+      "accept": [
+        "43",
+        "43.2"
+      ],
+      "explain": {
+        "en": "30 days = 43,200 minutes. 0.1% of that = 43.2 minutes.",
+        "te": "30 రోజులు = 43,200 నిమిషాలు. దాంట్లో 0.1% = 43.2 నిమిషాలు."
+      }
+    },
+    {
+      "id": "devops-basics-q22",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Halfway through the month the team has used its whole error budget. What is the usual SRE response?",
+        "te": "నెల సగంలోనే team తన error budget మొత్తం వాడేసింది. సాధారణ SRE response ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "Change the SLO to 99.99%",
+          "te": "SLO ని 99.99% కి మార్చడం"
+        },
+        {
+          "en": "Slow down risky feature releases and spend effort on reliability",
+          "te": "Risky feature releases తగ్గించి reliability మీద effort పెట్టడం"
+        },
+        {
+          "en": "Ignore it until next month",
+          "te": "Next month వరకు ignore చేయడం"
+        },
+        {
+          "en": "Turn off the alerts",
+          "te": "Alerts off చేయడం"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "An exhausted error budget is the signal to prioritise reliability work over new features until stability recovers.",
+        "te": "Error budget అయిపోవడం అంటే, stability తిరిగి వచ్చే వరకు కొత్త features కంటే reliability work కి priority ఇవ్వమని signal."
+      }
+    },
+    {
+      "id": "devops-basics-q23",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "What does \"shift left\" mean in DevSecOps?",
+        "te": "DevSecOps లో \"shift left\" అంటే ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "Run security and quality checks earlier in the pipeline",
+          "te": "Security, quality checks ని pipeline లో ముందుగా run చేయడం"
+        },
+        {
+          "en": "Move servers to another region",
+          "te": "Servers ని వేరే region కి మార్చడం"
+        },
+        {
+          "en": "Do security only after release",
+          "te": "Release తర్వాత మాత్రమే security"
+        },
+        {
+          "en": "Give developers admin access everywhere",
+          "te": "Developers కి అన్ని చోట్లా admin access ఇవ్వడం"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Finding problems at commit or build time is cheaper than finding them in production.",
+        "te": "Commit లేదా build time లోనే problems పట్టుకోవడం production లో పట్టుకోవడం కంటే చవక."
+      }
+    },
+    {
+      "id": "devops-basics-q24",
+      "level": "advanced",
+      "type": "cmd",
+      "q": {
+        "en": "A bad change was merged as commit `abc123`. Type the git command that safely undoes it by creating a new commit (the usual GitOps rollback).",
+        "te": "ఒక bad change commit `abc123` గా merge అయింది. కొత్త commit create చేసి దాన్ని safe గా undo చేసే git command type చేయండి (సాధారణ GitOps rollback)."
+      },
+      "accept": [
+        "git revert abc123",
+        "git revert --no-edit abc123"
+      ],
+      "explain": {
+        "en": "`git revert` adds a new commit that reverses the old one, keeping history intact. Avoid rewriting shared history with reset and force-push.",
+        "te": "`git revert` పాత దాన్ని reverse చేసే కొత్త commit add చేస్తుంది, history అలాగే ఉంటుంది. Shared history ని reset, force-push తో తిరగరాయకండి."
+      }
+    },
+    {
+      "id": "devops-basics-q25",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Right after a deployment, error rates jump for all users. What should the team do first?",
+        "te": "Deployment అయిన వెంటనే అందరు users కి error rate పెరిగింది. Team ముందు ఏం చేయాలి?"
+      },
+      "options": [
+        {
+          "en": "Start writing the postmortem",
+          "te": "Postmortem రాయడం start చేయడం"
+        },
+        {
+          "en": "Roll back the deployment to stop user impact",
+          "te": "User impact ఆపడానికి deployment rollback చేయడం"
+        },
+        {
+          "en": "Find out who deployed it",
+          "te": "ఎవరు deploy చేశారో కనిపెట్టడం"
+        },
+        {
+          "en": "Wait to see if it fixes itself",
+          "te": "దానంతట అదే fix అవుతుందేమో wait చేయడం"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Mitigate first (rollback, feature flag off), find the root cause later, and keep the review blameless.",
+        "te": "ముందు mitigate చేయండి (rollback, feature flag off), root cause తర్వాత, review ని blameless గా ఉంచండి."
+      }
+    }
+  ],
+  "interview": [
+    {
+      "id": "devops-basics-iv1",
+      "level": "beginner",
+      "q": {
+        "en": "What is DevOps, in your own words?",
+        "te": "మీ మాటల్లో DevOps అంటే ఏమిటి?"
+      },
+      "a": {
+        "en": "DevOps is a way of working where development and operations share one goal: delivering working software to users quickly and safely. It has three parts. **Culture**: shared ownership, no blame, small frequent changes. **Automation**: builds, tests, infrastructure and deployments are done by pipelines and code instead of manual steps. **Measurement**: we monitor the system and the delivery process and use that feedback to improve. Tools like Git, Jenkins, Docker, Kubernetes and Terraform support it, but buying tools alone is not DevOps. A simple example: instead of a monthly manual release that takes a night, a team merges small changes daily and a pipeline tests and deploys them in minutes, with monitoring to catch problems.",
+        "te": "DevOps అంటే development, operations ఒకే goal తో పని చేసే విధానం: working software ని users కి fast గా, safe గా అందించడం. దీంట్లో మూడు భాగాలు. **Culture**: shared ownership, blame లేదు, చిన్న చిన్న తరచూ changes. **Automation**: builds, tests, infrastructure, deployments manual steps బదులు pipelines, code తో జరుగుతాయి. **Measurement**: system ని, delivery process ని monitor చేసి, ఆ feedback తో improve అవ్వడం. Git, Jenkins, Docker, Kubernetes, Terraform లాంటి tools support చేస్తాయి, కానీ tools కొనడం ఒక్కటే DevOps కాదు. Simple example: ఒక రాత్రంతా పట్టే monthly manual release బదులు, team రోజూ చిన్న changes merge చేస్తుంది, pipeline వాటిని నిమిషాల్లో test చేసి deploy చేస్తుంది, problems పట్టుకోవడానికి monitoring ఉంటుంది."
+      }
+    },
+    {
+      "id": "devops-basics-iv2",
+      "level": "beginner",
+      "q": {
+        "en": "Explain the DevOps lifecycle and which tools are used at each stage.",
+        "te": "DevOps lifecycle, ఒక్కో stage లో వాడే tools explain చేయండి."
+      },
+      "a": {
+        "en": "The lifecycle is a loop: plan, code, build, test, release, deploy, operate, monitor, then back to plan. **Plan** in Jira. **Code** in Git with GitHub or GitLab, using branches and pull requests. **Build and test** in a CI tool such as Jenkins or GitHub Actions; build tools like Maven or npm; code scanning. **Store artifacts** in Nexus or JFrog Artifactory, and images in a container registry. **Package** with Docker. **Deploy** to Kubernetes or VMs on AWS, GCP or Azure. **Infrastructure** is created with Terraform and configured with Ansible. **Monitor** with Prometheus and Grafana, plus logs and alerts. Streaming platforms like Kafka move event data between services. The feedback from monitoring goes back into planning.",
+        "te": "Lifecycle ఒక loop: plan, code, build, test, release, deploy, operate, monitor, మళ్ళీ plan. **Plan** Jira లో. **Code** GitHub లేదా GitLab తో Git లో, branches, pull requests వాడి. **Build, test** Jenkins లేదా GitHub Actions లాంటి CI tool లో; Maven లేదా npm లాంటి build tools; code scanning. **Artifacts store** Nexus లేదా JFrog Artifactory లో, images container registry లో. **Package** Docker తో. **Deploy** AWS, GCP లేదా Azure మీద Kubernetes లేదా VMs కి. **Infrastructure** ని Terraform తో create చేసి Ansible తో configure చేస్తాం. **Monitor** Prometheus, Grafana తో, logs, alerts తో పాటు. Kafka లాంటి streaming platforms services మధ్య event data ని తరలిస్తాయి. Monitoring నుంచి వచ్చే feedback మళ్ళీ planning లోకి వెళ్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-iv3",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between TCP and UDP? Give examples.",
+        "te": "TCP, UDP మధ్య తేడా ఏమిటి? Examples ఇవ్వండి."
+      },
+      "a": {
+        "en": "TCP is **connection-oriented**: it does a three-way handshake (SYN, SYN-ACK, ACK), numbers the data, acknowledges it, retransmits lost packets and delivers them in order. It is reliable but has more overhead. HTTP/HTTPS (traditionally), SSH, SMTP and database connections use TCP. UDP is **connectionless**: it just sends datagrams with no handshake, no retransmission and no ordering, so it is faster and lighter. DNS queries, video and voice calls, online games, streaming and NTP use UDP, because a late packet is useless anyway. Worth mentioning: HTTP/3 runs over QUIC, which is built on UDP and adds its own reliability. For troubleshooting, `ss -tuln` shows TCP and UDP listening ports.",
+        "te": "TCP **connection-oriented**: three-way handshake (SYN, SYN-ACK, ACK) చేస్తుంది, data కి numbers వేస్తుంది, acknowledge చేస్తుంది, పోయిన packets మళ్ళీ పంపుతుంది, order లో deliver చేస్తుంది. Reliable, కానీ overhead ఎక్కువ. HTTP/HTTPS (సాంప్రదాయంగా), SSH, SMTP, database connections TCP వాడతాయి. UDP **connectionless**: handshake లేదు, retransmission లేదు, ordering లేదు, datagrams పంపేస్తుంది, అందుకే fast, light. DNS queries, video, voice calls, online games, streaming, NTP UDP వాడతాయి, ఎందుకంటే late గా వచ్చిన packet ఎలాగూ పనికిరాదు. Mention చేయదగ్గది: HTTP/3 QUIC మీద run అవుతుంది, అది UDP మీద build అయి తన reliability తానే add చేస్తుంది. Troubleshooting కి `ss -tuln` TCP, UDP listening ports చూపిస్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-iv4",
+      "level": "beginner",
+      "q": {
+        "en": "How does DNS work? Name some record types.",
+        "te": "DNS ఎలా పని చేస్తుంది? కొన్ని record types చెప్పండి."
+      },
+      "a": {
+        "en": "DNS turns names into IP addresses. When I look up `www.example.com`, my machine checks its local cache and `/etc/hosts`, then asks a **recursive resolver** (from the ISP, the company, or public ones like 8.8.8.8). If the resolver has no cached answer, it asks a **root** server, which points to the **.com TLD** servers, which point to the domain's **authoritative** name servers, which give the final answer. The answer is cached for its **TTL**, which is why DNS changes can take time to spread. Common records: **A** (IPv4), **AAAA** (IPv6), **CNAME** (alias to another name), **MX** (mail servers), **TXT** (verification, SPF), **NS** (name servers), **PTR** (reverse lookup). I check them with `dig` or `nslookup`.",
+        "te": "DNS names ని IP addresses గా మారుస్తుంది. నేను `www.example.com` lookup చేసినప్పుడు, నా machine local cache, `/etc/hosts` check చేసి, తర్వాత ఒక **recursive resolver** ని అడుగుతుంది (ISP, company, లేదా 8.8.8.8 లాంటి public ones). Resolver దగ్గర cached answer లేకపోతే అది **root** server ని అడుగుతుంది, root **.com TLD** servers ని చూపిస్తుంది, అవి domain యొక్క **authoritative** name servers ని చూపిస్తాయి, అవి final answer ఇస్తాయి. ఆ answer దాని **TTL** వరకు cache అవుతుంది, అందుకే DNS changes అందరికీ చేరడానికి టైమ్ పడుతుంది. Common records: **A** (IPv4), **AAAA** (IPv6), **CNAME** (ఇంకో name కి alias), **MX** (mail servers), **TXT** (verification, SPF), **NS** (name servers), **PTR** (reverse lookup). వీటిని `dig` లేదా `nslookup` తో check చేస్తాను."
+      }
+    },
+    {
+      "id": "devops-basics-iv5",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between HTTP and HTTPS? Which status codes do you know?",
+        "te": "HTTP, HTTPS మధ్య తేడా ఏమిటి? మీకు ఏ status codes తెలుసు?"
+      },
+      "a": {
+        "en": "HTTP sends data as plain text on port 80, so anyone on the path can read or change it. HTTPS is HTTP inside a **TLS** encrypted connection, normally on port 443. During the TLS handshake the server presents a **certificate** issued by a trusted certificate authority; the client checks the name and expiry date, then both sides agree on session keys. HTTPS gives encryption, integrity and server identity. Status codes come in groups: 2xx success (200 OK, 201 Created), 3xx redirects (301, 302, 304), 4xx client errors (400, 401 unauthenticated, 403 forbidden, 404, 429 too many requests), 5xx server errors (500, 502 bad gateway, 503 unavailable, 504 gateway timeout). In operations, a sudden rise in 5xx is usually the first alert I would look at.",
+        "te": "HTTP port 80 మీద data ని plain text గా పంపుతుంది, మధ్యలో ఉన్న ఎవరైనా చదవొచ్చు, మార్చొచ్చు. HTTPS అంటే **TLS** encrypted connection లోపల HTTP, సాధారణంగా port 443. TLS handshake లో server, trusted certificate authority ఇచ్చిన **certificate** చూపిస్తుంది; client name, expiry date check చేస్తుంది, తర్వాత ఇద్దరూ session keys మీద agree అవుతారు. HTTPS encryption, integrity, server identity ఇస్తుంది. Status codes groups గా ఉంటాయి: 2xx success (200 OK, 201 Created), 3xx redirects (301, 302, 304), 4xx client errors (400, 401 unauthenticated, 403 forbidden, 404, 429 too many requests), 5xx server errors (500, 502 bad gateway, 503 unavailable, 504 gateway timeout). Operations లో, 5xx సడన్ గా పెరగడం సాధారణంగా నేను ముందు చూసే alert."
+      }
+    },
+    {
+      "id": "devops-basics-iv6",
+      "level": "beginner",
+      "q": {
+        "en": "HR question: Why do you want to move into DevOps?",
+        "te": "HR question: మీరు DevOps లోకి ఎందుకు రావాలనుకుంటున్నారు?"
+      },
+      "a": {
+        "en": "A good answer is honest, positive and linked to what you have already done. Example: \"In my support job I spent a lot of time doing the same manual steps: restarting services, checking logs, copying files to servers. I started writing small bash scripts to automate them and really enjoyed seeing hours of work become a one-minute job. That led me to learn Linux, Git, Docker and a cloud free tier, and I built a small CI/CD project that is on my GitHub. DevOps fits me because I like solving problems, I like automation, and I want to work between developers and operations. I know the field changes fast, and I am comfortable learning continuously.\" Avoid answers that are only about salary or \"it is trending\".",
+        "te": "మంచి answer నిజాయితీగా, positive గా, మీరు ఇప్పటికే చేసిన దానితో link అయి ఉంటుంది. Example: \"నా support job లో ఒకే manual steps చాలా సార్లు చేసేవాడిని: services restart చేయడం, logs check చేయడం, servers కి files copy చేయడం. వాటిని automate చేయడానికి చిన్న bash scripts రాయడం మొదలుపెట్టాను, గంటల పని ఒక్క నిమిషం పని అవ్వడం చూసి చాలా నచ్చింది. అదే నన్ను Linux, Git, Docker, ఒక cloud free tier నేర్చుకునేలా చేసింది, నా GitHub లో ఉన్న ఒక చిన్న CI/CD project build చేశాను. Problems solve చేయడం, automation నాకు ఇష్టం, developers కి operations కి మధ్య పని చేయాలనుకుంటున్నాను, అందుకే DevOps నాకు సరిపోతుంది. ఈ field fast గా మారుతుందని తెలుసు, continuous గా నేర్చుకోవడం నాకు comfortable.\" Salary గురించి మాత్రమే లేదా \"ఇది trending\" అనే answers వద్దు."
+      }
+    },
+    {
+      "id": "devops-basics-iv7",
+      "level": "beginner",
+      "q": {
+        "en": "HR question: Tell me about yourself (for a fresher or career-changer applying to DevOps).",
+        "te": "HR question: మీ గురించి చెప్పండి (DevOps కి apply చేసే fresher లేదా career-changer కోసం)."
+      },
+      "a": {
+        "en": "Keep it to about 90 seconds and use a simple structure: **present, past, future**. Present: \"I am an aspiring DevOps engineer. For the last six months I have been building hands-on projects with Linux, Git, GitHub Actions, Docker and AWS free tier.\" Past: one or two lines on education or previous work and what skill it gave you (\"I worked three years in technical support, where I learned troubleshooting and handling customers under pressure\"). Highlight one project with a result (\"I automated the deployment of a small web app with a pipeline that builds a Docker image and deploys it; the README on my GitHub explains it\"). Future: \"I am looking for a junior DevOps or cloud role where I can grow into Kubernetes and Terraform.\" Do not repeat your whole resume line by line.",
+        "te": "సుమారు 90 seconds లో, simple structure తో చెప్పండి: **present, past, future**. Present: \"నేను aspiring DevOps engineer ని. గత ఆరు నెలలుగా Linux, Git, GitHub Actions, Docker, AWS free tier తో hands-on projects build చేస్తున్నాను.\" Past: education లేదా previous work గురించి ఒకటి రెండు lines, దాని వల్ల వచ్చిన skill (\"మూడు సంవత్సరాలు technical support లో పని చేశాను, అక్కడ troubleshooting, pressure లో customers ని handle చేయడం నేర్చుకున్నాను\"). ఒక project ని result తో highlight చేయండి (\"ఒక చిన్న web app deployment ని automate చేశాను, pipeline Docker image build చేసి deploy చేస్తుంది; నా GitHub README లో explain చేశాను\"). Future: \"Kubernetes, Terraform లోకి grow అవ్వగలిగే junior DevOps లేదా cloud role కోసం చూస్తున్నాను.\" మొత్తం resume ని line by line repeat చేయకండి."
+      }
+    },
+    {
+      "id": "devops-basics-iv8",
+      "level": "intermediate",
+      "q": {
+        "en": "What happens when you type a URL into a browser and press Enter?",
+        "te": "Browser లో URL type చేసి Enter నొక్కితే ఏం జరుగుతుంది?"
+      },
+      "a": {
+        "en": "1) The browser parses the URL: scheme, host, port and path. 2) **DNS**: it checks browser and OS caches and `/etc/hosts`, then a recursive resolver walks root → TLD → authoritative servers and returns an IP, cached for the TTL. 3) **TCP** three-way handshake to that IP on port 443. 4) **TLS** handshake: certificate is validated, keys are agreed. 5) The browser sends an **HTTP request** (method, path, headers, cookies). 6) In production the IP is usually a CDN or **load balancer**, which picks a healthy backend and may route by path. 7) The app server handles it, possibly calling databases, caches or other services. 8) The **response** comes back with a status code and body; the browser renders it and makes more requests for CSS, JS and images. I usually add how I would debug each step: `dig`, `curl -v`, `openssl s_client`, load balancer health checks, app logs.",
+        "te": "1) Browser URL ని parse చేస్తుంది: scheme, host, port, path. 2) **DNS**: browser, OS caches, `/etc/hosts` check చేస్తుంది, తర్వాత recursive resolver root → TLD → authoritative servers కి వెళ్ళి IP తెస్తుంది, TTL వరకు cache అవుతుంది. 3) ఆ IP కి port 443 మీద **TCP** three-way handshake. 4) **TLS** handshake: certificate validate అవుతుంది, keys agree అవుతాయి. 5) Browser **HTTP request** పంపుతుంది (method, path, headers, cookies). 6) Production లో ఆ IP సాధారణంగా CDN లేదా **load balancer** ది, అది healthy backend ని ఎంచుకుంటుంది, path బట్టి route చేయొచ్చు. 7) App server దాన్ని handle చేస్తుంది, databases, caches, వేరే services ని call చేయొచ్చు. 8) Status code, body తో **response** వస్తుంది; browser render చేసి CSS, JS, images కోసం ఇంకా requests చేస్తుంది. ప్రతి step ని ఎలా debug చేస్తానో కూడా చెబుతాను: `dig`, `curl -v`, `openssl s_client`, load balancer health checks, app logs."
+      }
+    },
+    {
+      "id": "devops-basics-iv9",
+      "level": "intermediate",
+      "q": {
+        "en": "Explain the difference between Continuous Integration, Continuous Delivery and Continuous Deployment.",
+        "te": "Continuous Integration, Continuous Delivery, Continuous Deployment మధ్య తేడా explain చేయండి."
+      },
+      "a": {
+        "en": "**Continuous Integration** is about developers merging small changes into the main branch frequently, with every push triggering an automated build and test so integration problems are caught within minutes. **Continuous Delivery** extends that: every change that passes CI is packaged and deployed automatically through test and staging, so the software is always in a releasable state, but the production release needs a manual approval or a business decision. **Continuous Deployment** removes that last manual gate: any change that passes all automated checks goes straight to production. Continuous Deployment needs strong automated tests, good monitoring, and fast rollback or progressive delivery (canary, feature flags). Many regulated companies stop at Continuous Delivery because they need an approval record.",
+        "te": "**Continuous Integration** అంటే developers చిన్న changes ని main branch లోకి తరచూ merge చేయడం, ప్రతి push ఒక automated build, test ని trigger చేస్తుంది, అందుకే integration problems నిమిషాల్లోనే దొరుకుతాయి. **Continuous Delivery** దాన్ని ముందుకి తీసుకెళ్తుంది: CI pass అయిన ప్రతి change package అయి test, staging ద్వారా automatic గా deploy అవుతుంది, software ఎప్పుడూ releasable state లో ఉంటుంది, కానీ production release కి manual approval లేదా business decision కావాలి. **Continuous Deployment** ఆ చివరి manual gate ని తీసేస్తుంది: అన్ని automated checks pass అయిన ఏ change అయినా నేరుగా production కి వెళ్తుంది. దీనికి strong automated tests, మంచి monitoring, fast rollback లేదా progressive delivery (canary, feature flags) కావాలి. Approval record కావాలి కాబట్టి చాలా regulated companies Continuous Delivery దగ్గరే ఆగుతాయి."
+      }
+    },
+    {
+      "id": "devops-basics-iv10",
+      "level": "intermediate",
+      "q": {
+        "en": "Describe a pipeline or automation project you built. (Answer with STAR.)",
+        "te": "మీరు build చేసిన pipeline లేదా automation project describe చేయండి. (STAR తో answer చేయండి.)"
+      },
+      "a": {
+        "en": "Example answer. **Situation**: \"In my portfolio project, a Python web app was deployed by hand: SSH to a server, git pull, restart. It was slow and sometimes the wrong version went live.\" **Task**: \"I wanted every merge to main to be tested and deployed automatically, the same way every time.\" **Action**: \"I wrote a GitHub Actions workflow with stages for linting, unit tests, building a Docker image tagged with the commit SHA, scanning it with Trivy, and pushing to a registry. A deploy job updated the Kubernetes Deployment in a kind cluster and ran a smoke test with curl. Secrets were stored as GitHub secrets.\" **Result**: \"Deploys went from about 20 manual minutes to 6 automated minutes, and a failing test now blocks a bad release. I documented it in the README.\" Be ready for follow-ups on every tool you mention.",
+        "te": "Example answer. **Situation**: \"నా portfolio project లో ఒక Python web app ని చేత్తో deploy చేసేవాడిని: server కి SSH, git pull, restart. Slow గా ఉండేది, కొన్నిసార్లు తప్పు version live కి వెళ్ళేది.\" **Task**: \"Main కి జరిగే ప్రతి merge, ప్రతిసారీ ఒకేలా automatic గా test అయ్యి deploy అవ్వాలనుకున్నాను.\" **Action**: \"Linting, unit tests, commit SHA tag తో Docker image build, Trivy తో scan, registry కి push stages తో GitHub Actions workflow రాశాను. ఒక deploy job kind cluster లో Kubernetes Deployment ని update చేసి curl తో smoke test run చేసేది. Secrets ని GitHub secrets గా store చేశాను.\" **Result**: \"Deploys సుమారు 20 నిమిషాల manual పని నుంచి 6 నిమిషాల automated పని అయ్యాయి, fail అయిన test ఇప్పుడు bad release ని block చేస్తుంది. README లో document చేశాను.\" మీరు mention చేసిన ప్రతి tool మీద follow-up questions కి ready గా ఉండండి."
+      }
+    },
+    {
+      "id": "devops-basics-iv11",
+      "level": "intermediate",
+      "q": {
+        "en": "How does a DevOps engineer work inside an Agile/Scrum team?",
+        "te": "Agile/Scrum team లో DevOps engineer ఎలా పని చేస్తారు?"
+      },
+      "a": {
+        "en": "I attend the same ceremonies as the developers. In **sprint planning** I bring infrastructure and pipeline work as stories or tasks in Jira, estimate them and flag dependencies, for example \"the new service needs a database and a pipeline before the developers can deploy\". In the **daily stand-up** I share progress and blockers, such as waiting for firewall approval. I keep tickets updated and link commits and pull requests to the Jira key so changes are traceable. In **review** I can demo things like a faster pipeline or a new dashboard. In the **retrospective** I suggest improvements, such as automating a manual release step. Unplanned operational work (incidents, access requests) is common, so many teams reserve some capacity for it or run a Kanban board alongside the sprint.",
+        "te": "Developers attend అయ్యే అదే ceremonies కి నేనూ attend అవుతాను. **Sprint planning** లో infrastructure, pipeline పనిని Jira లో stories లేదా tasks గా తీసుకొస్తాను, estimate చేసి dependencies flag చేస్తాను, ఉదా: \"Developers deploy చేయడానికి ముందు కొత్త service కి database, pipeline కావాలి\". **Daily stand-up** లో progress, blockers చెబుతాను, ఉదా: firewall approval కోసం wait చేయడం. Tickets update చేస్తూ ఉంటాను, commits, pull requests ని Jira key కి link చేస్తాను, changes trace చేయొచ్చు. **Review** లో faster pipeline లేదా కొత్త dashboard లాంటివి demo చేయొచ్చు. **Retrospective** లో improvements suggest చేస్తాను, ఉదా: manual release step ని automate చేయడం. Plan లేని operational పని (incidents, access requests) common, అందుకే చాలా teams దానికి కొంత capacity ఉంచుతాయి, లేదా sprint తో పాటు Kanban board run చేస్తాయి."
+      }
+    },
+    {
+      "id": "devops-basics-iv12",
+      "level": "intermediate",
+      "q": {
+        "en": "What are the most common YAML mistakes, and how do you avoid them?",
+        "te": "ఎక్కువగా జరిగే YAML mistakes ఏమిటి, వాటిని ఎలా avoid చేస్తారు?"
+      },
+      "a": {
+        "en": "The big ones: **tabs** instead of spaces (YAML does not allow tabs for indentation); **wrong indentation**, which either breaks parsing or silently changes the structure, for example a key ending up under the wrong parent; forgetting the **space after a colon**; **type surprises**, like `1.10` becoming 1.1, or `yes`, `no`, `on`, `off` being read as booleans by YAML 1.1 parsers, so I quote such values; mixing list items (`-`) and keys at the same level; and special characters like `:` or `#` inside unquoted strings. To avoid them I use an editor with YAML support and schema validation (VS Code with the YAML extension), run `yamllint` in pre-commit and CI, and for Kubernetes I run `kubectl apply --dry-run=server` or a schema validator before merging.",
+        "te": "పెద్దవి ఇవి: spaces బదులు **tabs** (indentation కి YAML tabs allow చేయదు); **తప్పు indentation**, ఇది parsing ని break చేస్తుంది లేదా structure ని నిశ్శబ్దంగా మార్చేస్తుంది, ఉదా: ఒక key తప్పు parent కింద పడిపోవడం; **colon తర్వాత space** మర్చిపోవడం; **type surprises**, `1.10` 1.1 అవ్వడం, లేదా YAML 1.1 parsers `yes`, `no`, `on`, `off` ని booleans గా చదవడం, అందుకే అలాంటి values ని quote చేస్తాను; ఒకే level లో list items (`-`), keys కలపడం; quotes లేని strings లో `:` లేదా `#` లాంటి special characters. Avoid చేయడానికి YAML support, schema validation ఉన్న editor వాడతాను (YAML extension తో VS Code), pre-commit లో, CI లో `yamllint` run చేస్తాను, Kubernetes కి merge ముందు `kubectl apply --dry-run=server` లేదా schema validator run చేస్తాను."
+      }
+    },
+    {
+      "id": "devops-basics-iv13",
+      "level": "intermediate",
+      "q": {
+        "en": "Scenario: \"The website is not loading.\" How do you troubleshoot?",
+        "te": "Scenario: \"Website load అవ్వట్లేదు.\" ఎలా troubleshoot చేస్తారు?"
+      },
+      "a": {
+        "en": "First I clarify scope: everyone or some users, since when, any recent change or deploy? Then I go layer by layer. **DNS**: `dig site.com` – does it resolve to the expected IP? **Reachability**: `curl -v https://site.com` – connection refused, timeout or TLS error? A timeout points to firewall or security group rules or network; refused means nothing is listening; a certificate error means TLS (often expiry). **Load balancer**: are targets healthy? What do its 5xx metrics show? **Servers or pods**: is the service running (`systemctl status`, `kubectl get pods`), is the port listening (`ss -tlnp`), what do the app logs say, are disk, memory or CPU exhausted? **Dependencies**: database, cache or third-party API down? While investigating I communicate status, and if a recent deploy is the likely cause I roll back first and investigate after.",
+        "te": "ముందు scope clear చేసుకుంటాను: అందరికా, కొంత మందికా, ఎప్పటి నుంచి, ఈమధ్య ఏదైనా change లేదా deploy జరిగిందా? తర్వాత layer by layer వెళ్తాను. **DNS**: `dig site.com` – expected IP కి resolve అవుతుందా? **Reachability**: `curl -v https://site.com` – connection refused, timeout, లేదా TLS error? Timeout అంటే firewall లేదా security group rules లేదా network; refused అంటే ఏదీ listen చేయట్లేదు; certificate error అంటే TLS (తరచూ expiry). **Load balancer**: targets healthy గా ఉన్నాయా? దాని 5xx metrics ఏం చూపిస్తున్నాయి? **Servers లేదా pods**: service run అవుతోందా (`systemctl status`, `kubectl get pods`), port listen చేస్తోందా (`ss -tlnp`), app logs ఏం చెబుతున్నాయి, disk, memory, CPU అయిపోయాయా? **Dependencies**: database, cache, third-party API down అయ్యాయా? Investigate చేస్తూనే status communicate చేస్తాను, recent deploy కారణం అనిపిస్తే ముందు rollback చేసి తర్వాత investigate చేస్తాను."
+      }
+    },
+    {
+      "id": "devops-basics-iv14",
+      "level": "intermediate",
+      "q": {
+        "en": "What is a load balancer? Explain health checks and Layer 4 vs Layer 7.",
+        "te": "Load balancer అంటే ఏమిటి? Health checks, Layer 4 vs Layer 7 explain చేయండి."
+      },
+      "a": {
+        "en": "A load balancer sits in front of a group of servers and spreads incoming requests across them, so no single server is overloaded and one failure does not take the site down. It uses an algorithm such as round robin, least connections or IP hash. **Health checks** regularly call each backend (for example `GET /health` expecting 200); unhealthy backends are removed from rotation until they recover, which is key for high availability and rolling deployments. A **Layer 4** load balancer works with TCP/UDP and IP/port only, so it is very fast and protocol-agnostic (AWS Network Load Balancer). A **Layer 7** load balancer understands HTTP: it can route by host or path, terminate TLS, add headers, and do sticky sessions using cookies (AWS Application Load Balancer, nginx, Kubernetes Ingress controllers).",
+        "te": "Load balancer ఒక servers group ముందు కూర్చుని వచ్చే requests ని వాటి మధ్య పంచుతుంది, అందుకే ఒక్క server మీద overload పడదు, ఒక server fail అయినా site down అవ్వదు. Round robin, least connections, IP hash లాంటి algorithm వాడుతుంది. **Health checks** ప్రతి backend ని regular గా call చేస్తాయి (ఉదా: 200 expect చేస్తూ `GET /health`); unhealthy backends recover అయ్యే వరకు rotation నుంచి తీసేస్తారు, high availability కి, rolling deployments కి ఇది key. **Layer 4** load balancer TCP/UDP, IP/port తో మాత్రమే పని చేస్తుంది, అందుకే చాలా fast, protocol-agnostic (AWS Network Load Balancer). **Layer 7** load balancer కి HTTP అర్థమవుతుంది: host లేదా path బట్టి route చేయగలదు, TLS terminate చేయగలదు, headers add చేయగలదు, cookies తో sticky sessions చేయగలదు (AWS Application Load Balancer, nginx, Kubernetes Ingress controllers)."
+      }
+    },
+    {
+      "id": "devops-basics-iv15",
+      "level": "advanced",
+      "q": {
+        "en": "Compare rolling, blue/green and canary deployments. Which would you choose for a payments service?",
+        "te": "Rolling, blue/green, canary deployments compare చేయండి. Payments service కి ఏది ఎంచుకుంటారు?"
+      },
+      "a": {
+        "en": "**Rolling** replaces instances in batches; no extra environment, no downtime, but two versions run together for a while and rollback is another rollout. **Blue/green** runs a full parallel environment and switches traffic at once; rollback is instant, but it doubles cost during release and both versions must work with the same database. **Canary** sends a small percentage of real traffic to the new version and increases it only if metrics stay healthy; it limits the blast radius but needs good observability and traffic splitting. For payments I would combine them: a **canary** with automated analysis on error rate, latency and payment success rate (e.g. Argo Rollouts), starting at 1-5%, with automatic rollback, plus feature flags for risky logic. Database changes would be backward compatible (expand/contract). If tooling is limited, blue/green is the safer second choice because of instant rollback.",
+        "te": "**Rolling** instances ని batches గా replace చేస్తుంది; extra environment లేదు, downtime లేదు, కానీ కొంతసేపు రెండు versions కలిసి run అవుతాయి, rollback అంటే ఇంకో rollout. **Blue/green** full parallel environment run చేసి traffic ని ఒక్కసారిగా switch చేస్తుంది; rollback instant, కానీ release సమయంలో cost double, రెండు versions ఒకే database తో పని చేయాలి. **Canary** real traffic లో చిన్న శాతాన్ని కొత్త version కి పంపి, metrics healthy గా ఉంటేనే పెంచుతుంది; blast radius తగ్గుతుంది, కానీ మంచి observability, traffic splitting కావాలి. Payments కి నేను combine చేస్తాను: error rate, latency, payment success rate మీద automated analysis తో **canary** (ఉదా: Argo Rollouts), 1-5% తో start, automatic rollback తో, risky logic కి feature flags. Database changes backward compatible గా ఉంటాయి (expand/contract). Tooling తక్కువ ఉంటే, instant rollback వల్ల blue/green safer second choice."
+      }
+    },
+    {
+      "id": "devops-basics-iv16",
+      "level": "advanced",
+      "q": {
+        "en": "What is GitOps? How do you handle secrets with it?",
+        "te": "GitOps అంటే ఏమిటి? దాంట్లో secrets ఎలా handle చేస్తారు?"
+      },
+      "a": {
+        "en": "GitOps uses Git as the single source of truth for the desired state of infrastructure and applications, described declaratively. An agent such as **Argo CD** or **Flux** runs in the cluster, pulls from Git, applies changes and continuously reconciles, reporting or reverting drift. Benefits: every change is a reviewed pull request with full audit history; rollback is a `git revert`; CI does not need cluster credentials; environments are reproducible. The catch is secrets, because plain secrets must never be committed. Options: **Sealed Secrets** (encrypt with a cluster key, commit the encrypted form), **SOPS** with a cloud KMS key, or better, keep secrets in a manager such as AWS Secrets Manager, GCP Secret Manager or HashiCorp Vault and sync them with the **External Secrets Operator**, committing only a reference. I also enable secret scanning on the repos.",
+        "te": "GitOps infrastructure, applications యొక్క desired state కి Git ని single source of truth గా వాడుతుంది, declarative గా రాస్తారు. **Argo CD** లేదా **Flux** లాంటి agent cluster లో run అయి, Git నుంచి pull చేసి, changes apply చేసి, continuous గా reconcile చేస్తుంది, drift ని report లేదా revert చేస్తుంది. Benefits: ప్రతి change review అయిన pull request, full audit history తో; rollback అంటే `git revert`; CI కి cluster credentials అక్కర్లేదు; environments reproducible. Catch ఏమిటంటే secrets, plain secrets ని ఎప్పుడూ commit చేయకూడదు. Options: **Sealed Secrets** (cluster key తో encrypt చేసి, encrypted form commit చేయడం), cloud KMS key తో **SOPS**, లేదా ఇంకా better గా, secrets ని AWS Secrets Manager, GCP Secret Manager, HashiCorp Vault లాంటి manager లో ఉంచి **External Secrets Operator** తో sync చేయడం, reference మాత్రమే commit చేయడం. Repos మీద secret scanning కూడా enable చేస్తాను."
+      }
+    },
+    {
+      "id": "devops-basics-iv17",
+      "level": "advanced",
+      "q": {
+        "en": "What are the DORA metrics, and how would you use them to improve a team?",
+        "te": "DORA metrics ఏమిటి, team ని improve చేయడానికి వాటిని ఎలా వాడతారు?"
+      },
+      "a": {
+        "en": "DORA's current guidance has five software delivery metrics. Throughput: **change lead time**, **deployment frequency** and **failed deployment recovery time**. Instability: **change fail rate** and **deployment rework rate**. Many people still know the original \"four keys\", so I mention that rework rate was added. To use them, I first collect them automatically from Git, the CI/CD tool and the incident system, not from manual reports. Then I look for the bottleneck: long lead time often comes from slow reviews, big batches, flaky tests or manual approvals; a high fail rate points to weak testing or risky deploys; slow recovery points to poor monitoring or no easy rollback. I pick one improvement at a time, for example smaller pull requests and parallel test stages, and compare the trend. I never use these numbers to rank individuals, because that leads to gaming.",
+        "te": "DORA current guidance లో ఐదు software delivery metrics ఉన్నాయి. Throughput: **change lead time**, **deployment frequency**, **failed deployment recovery time**. Instability: **change fail rate**, **deployment rework rate**. చాలా మందికి ఇంకా original \"four keys\" తెలుసు, అందుకే rework rate add అయిందని mention చేస్తాను. వాడటానికి, ముందు వీటిని manual reports నుంచి కాకుండా Git, CI/CD tool, incident system నుంచి automatic గా collect చేస్తాను. తర్వాత bottleneck వెతుకుతాను: lead time ఎక్కువైతే తరచూ slow reviews, పెద్ద batches, flaky tests, manual approvals కారణం; fail rate ఎక్కువైతే weak testing లేదా risky deploys; recovery slow అయితే poor monitoring లేదా easy rollback లేకపోవడం. ఒకేసారి ఒక improvement ఎంచుకుంటాను, ఉదా: చిన్న pull requests, parallel test stages, trend compare చేస్తాను. వ్యక్తులను rank చేయడానికి ఈ numbers ఎప్పుడూ వాడను, అలా చేస్తే జనాలు numbers ని game చేస్తారు."
+      }
+    },
+    {
+      "id": "devops-basics-iv18",
+      "level": "advanced",
+      "q": {
+        "en": "Walk me through how you would handle a SEV1 production incident.",
+        "te": "SEV1 production incident ని మీరు ఎలా handle చేస్తారో step by step చెప్పండి."
+      },
+      "a": {
+        "en": "1) **Acknowledge** the alert and confirm impact using dashboards: what is broken, for whom, since when. 2) **Declare** the incident, open an incident channel and ticket, and assign roles: incident commander, technical lead, communications lead. 3) **Check recent changes** first: deploys, config, feature flags, certificates, upstream provider status. 4) **Mitigate fast**: roll back, fail over to another zone or region, scale out, disable a feature, or rate-limit. Root cause can wait; user pain cannot. 5) **Communicate** on a fixed schedule to stakeholders and the status page. 6) **Verify recovery** with metrics, then keep watching for a while before closing. 7) **Postmortem** within a few days: blameless, with a timeline, impact, root and contributing causes, what went well, and action items with owners in Jira. I would also check whether alerts fired early enough and whether the runbook helped.",
+        "te": "1) Alert ని **acknowledge** చేసి dashboards తో impact confirm చేస్తాను: ఏం break అయింది, ఎవరికి, ఎప్పటి నుంచి. 2) Incident ని **declare** చేసి, incident channel, ticket open చేసి roles ఇస్తాను: incident commander, technical lead, communications lead. 3) ముందు **recent changes** check చేస్తాను: deploys, config, feature flags, certificates, upstream provider status. 4) **Fast గా mitigate**: rollback, వేరే zone లేదా region కి fail over, scale out, feature disable, లేదా rate-limit. Root cause wait చేయొచ్చు; users బాధ wait చేయదు. 5) Stakeholders కి, status page కి fixed schedule లో **communicate** చేస్తాను. 6) Metrics తో **recovery verify** చేసి, close చేసే ముందు కొంతసేపు గమనిస్తాను. 7) కొన్ని రోజుల్లో **postmortem**: blameless, timeline, impact, root, contributing causes, ఏది బాగా జరిగింది, Jira లో owners తో action items. Alerts తగినంత early గా fire అయ్యాయా, runbook help చేసిందా అని కూడా check చేస్తాను."
+      }
+    },
+    {
+      "id": "devops-basics-iv19",
+      "level": "advanced",
+      "q": {
+        "en": "Explain SLI, SLO, SLA and error budgets with an example.",
+        "te": "SLI, SLO, SLA, error budgets ని example తో explain చేయండి."
+      },
+      "a": {
+        "en": "An **SLI** is a measurement of user experience, for example \"the proportion of checkout requests that succeed and complete within 500 ms\". An **SLO** is the internal target for it, say 99.9% over a rolling 28 or 30 days. An **SLA** is an external promise with consequences, such as service credits if monthly availability drops below 99.5%; it should be looser than the SLO so we get warned before we breach it. The **error budget** is what the SLO allows to fail: 0.1% of requests, or about 43 minutes of full downtime in 30 days. The budget turns reliability into a shared decision: while budget remains, the team can release faster and take risks; when it is spent, feature launches slow down and reliability work takes priority. I alert on the **burn rate** of the budget rather than on raw CPU.",
+        "te": "**SLI** అంటే user experience ని కొలిచే measurement, ఉదా: \"Success అయి 500 ms లోపు complete అయిన checkout requests శాతం\". **SLO** దానికి internal target, ఉదా: rolling 28 లేదా 30 రోజుల్లో 99.9%. **SLA** consequences ఉన్న external promise, ఉదా: monthly availability 99.5% కంటే తగ్గితే service credits; అది SLO కంటే loose గా ఉండాలి, breach అయ్యే ముందే మనకి warning వస్తుంది. **Error budget** అంటే SLO fail అవ్వడానికి allow చేసేది: 0.1% requests, లేదా 30 రోజుల్లో సుమారు 43 నిమిషాల full downtime. Budget reliability ని shared decision గా మారుస్తుంది: budget మిగిలి ఉన్నంత వరకు team fast గా release చేయొచ్చు, risks తీసుకోవచ్చు; అయిపోతే feature launches తగ్గుతాయి, reliability work కి priority. Raw CPU మీద కాకుండా budget **burn rate** మీద alert పెడతాను."
+      }
+    },
+    {
+      "id": "devops-basics-iv20",
+      "level": "advanced",
+      "q": {
+        "en": "How do you build security into a CI/CD pipeline (DevSecOps)?",
+        "te": "CI/CD pipeline లో security ని ఎలా build చేస్తారు (DevSecOps)?"
+      },
+      "a": {
+        "en": "I add checks at each stage and keep them fast. **Before commit**: pre-commit hooks and secret scanning (e.g. gitleaks), so keys never reach Git. **CI**: SAST on the code, dependency scanning (SCA) for vulnerable libraries, generating an SBOM, and IaC scanning of Terraform and Kubernetes manifests (Checkov, Trivy). **Build**: minimal base images, non-root users, image scanning for CVEs, and signing images (cosign) so only signed images can be deployed. **Pipeline security**: least-privilege service accounts, OIDC federation to the cloud instead of long-lived keys, protected branches and required reviews, pinned action or plugin versions. **Deploy and runtime**: admission policies (Kyverno or OPA Gatekeeper) to block privileged pods or unsigned images, DAST on staging, and monitoring and audit logs. I fail the build on critical findings and report the rest with owners, so security helps rather than blocks.",
+        "te": "ప్రతి stage లో checks add చేసి, వాటిని fast గా ఉంచుతాను. **Commit ముందు**: pre-commit hooks, secret scanning (ఉదా: gitleaks), keys ఎప్పుడూ Git కి చేరవు. **CI**: code మీద SAST, vulnerable libraries కోసం dependency scanning (SCA), SBOM generate చేయడం, Terraform, Kubernetes manifests మీద IaC scanning (Checkov, Trivy). **Build**: minimal base images, non-root users, CVEs కోసం image scanning, images sign చేయడం (cosign), signed images మాత్రమే deploy అవుతాయి. **Pipeline security**: least-privilege service accounts, long-lived keys బదులు cloud కి OIDC federation, protected branches, required reviews, action లేదా plugin versions pin చేయడం. **Deploy, runtime**: privileged pods లేదా unsigned images ని block చేసే admission policies (Kyverno లేదా OPA Gatekeeper), staging మీద DAST, monitoring, audit logs. Critical findings కి build fail చేస్తాను, మిగతావి owners తో report చేస్తాను, అప్పుడు security block చేయదు, help చేస్తుంది."
+      }
+    },
+    {
+      "id": "devops-basics-iv21",
+      "level": "advanced",
+      "q": {
+        "en": "Managerial question: A developer wants to skip the pipeline checks to meet a release deadline today. What do you do?",
+        "te": "Managerial question: ఈరోజు release deadline అందుకోవడానికి ఒక developer pipeline checks skip చేయాలనుకుంటున్నారు. మీరు ఏం చేస్తారు?"
+      },
+      "a": {
+        "en": "I would stay calm and treat it as a shared problem, not a fight. First I find out exactly which check is failing and why: a real bug, a flaky test, or a slow scan. If it is a genuine failure, skipping it means shipping a known risk, so I explain the impact in business terms and offer help to fix it quickly, or suggest releasing the rest and putting the risky change behind a feature flag. If the check itself is broken or flaky, there may be a documented **exception process**: the release owner or manager approves the bypass in writing, we record it in the Jira ticket, add extra monitoring and a rollback plan, and create a follow-up task to fix the check. I would not quietly disable controls myself. Afterwards I would raise it in the retrospective so the pipeline becomes faster and more reliable, which removes the pressure next time.",
+        "te": "Calm గా ఉండి దీన్ని fight లా కాకుండా shared problem లా చూస్తాను. ముందు ఏ check exact గా fail అవుతోంది, ఎందుకు అని కనుక్కుంటాను: real bug ఆ, flaky test ఆ, slow scan ఆ. Genuine failure అయితే, skip చేయడం అంటే తెలిసిన risk ని ship చేయడం, అందుకే impact ని business terms లో explain చేసి త్వరగా fix చేయడానికి help offer చేస్తాను, లేదా మిగతాది release చేసి risky change ని feature flag వెనక పెట్టమని suggest చేస్తాను. Check ఏ broken లేదా flaky అయితే, documented **exception process** ఉండొచ్చు: release owner లేదా manager written గా bypass approve చేస్తారు, Jira ticket లో record చేస్తాం, extra monitoring, rollback plan add చేస్తాం, check fix చేయడానికి follow-up task create చేస్తాం. Controls ని నేనే నిశ్శబ్దంగా disable చేయను. తర్వాత retrospective లో raise చేస్తాను, pipeline faster గా, reliable గా అయితే next time ఈ pressure ఉండదు."
+      }
+    },
+    {
+      "id": "devops-basics-iv22",
+      "level": "advanced",
+      "q": {
+        "en": "Your company has 30 teams, each with its own different Jenkins pipeline. How would you standardise them?",
+        "te": "మీ company లో 30 teams ఉన్నాయి, ఒక్కో team కి వేరే వేరే Jenkins pipeline ఉంది. వాటిని ఎలా standardise చేస్తారు?"
+      },
+      "a": {
+        "en": "I would treat it as a platform product, not a big-bang rewrite. 1) **Discover**: inventory the pipelines, group them by language and deploy target, and find common steps and pain points by talking to teams. 2) **Design a golden path**: a shared pipeline library (Jenkins shared libraries, or reusable GitHub Actions workflows or GitLab templates) with standard stages for build, test, scan, image push and deploy, configurable through a small file per repo. Security and compliance checks live inside the template. 3) **Pilot** with two or three willing teams, fix the rough edges, write docs and examples. 4) **Migrate gradually**, team by team, offering pairing sessions; keep escape hatches for genuinely special cases. 5) **Measure**: pipeline duration, failure rate, DORA metrics, time to onboard a new service, and developer feedback. Version the library so updates do not break teams. Success means teams choose the template because it is the easiest path.",
+        "te": "దీన్ని big-bang rewrite లా కాకుండా platform product లా చూస్తాను. 1) **Discover**: pipelines inventory చేసి, language, deploy target బట్టి group చేసి, teams తో మాట్లాడి common steps, pain points కనిపెడతాను. 2) **Golden path design**: build, test, scan, image push, deploy కి standard stages తో shared pipeline library (Jenkins shared libraries, లేదా reusable GitHub Actions workflows లేదా GitLab templates), ప్రతి repo లో ఒక చిన్న file తో configure చేయొచ్చు. Security, compliance checks template లోపలే ఉంటాయి. 3) ఇష్టపడే రెండు మూడు teams తో **pilot** చేసి, rough edges fix చేసి, docs, examples రాస్తాను. 4) Pairing sessions offer చేస్తూ team by team **gradually migrate** చేస్తాను; నిజంగా special cases కి escape hatches ఉంచుతాను. 5) **Measure**: pipeline duration, failure rate, DORA metrics, కొత్త service onboard చేయడానికి పట్టే సమయం, developer feedback. Updates teams ని break చేయకుండా library ని version చేస్తాను. అదే easiest path కాబట్టి teams template ని తామే ఎంచుకోవడమే success."
+      }
+    }
+  ],
+  "cheatsheet": [
+    {
+      "cmd": "ping -c 4 example.com",
+      "desc": {
+        "en": "Send 4 test packets and show round-trip time (is the host reachable?).",
+        "te": "4 test packets పంపి round-trip time చూపిస్తుంది (host reach అవుతుందా?)."
+      }
+    },
+    {
+      "cmd": "traceroute -n example.com",
+      "desc": {
+        "en": "Show each router hop on the way to a host (use tracepath if traceroute is missing).",
+        "te": "Host కి వెళ్ళే దారిలో ప్రతి router hop చూపిస్తుంది (traceroute లేకపోతే tracepath వాడండి)."
+      }
+    },
+    {
+      "cmd": "nslookup example.com",
+      "desc": {
+        "en": "Look up the IP address for a name (works on Linux, Mac and Windows).",
+        "te": "ఒక name కి IP address వెతుకుతుంది (Linux, Mac, Windows లో పని చేస్తుంది)."
+      }
+    },
+    {
+      "cmd": "dig example.com +short",
+      "desc": {
+        "en": "Short DNS answer: just the IP(s).",
+        "te": "చిన్న DNS answer: IP(s) మాత్రమే."
+      }
+    },
+    {
+      "cmd": "dig example.com MX",
+      "desc": {
+        "en": "Show a specific record type (MX, TXT, CNAME, NS...).",
+        "te": "ఒక specific record type చూపిస్తుంది (MX, TXT, CNAME, NS...)."
+      }
+    },
+    {
+      "cmd": "curl -I https://example.com",
+      "desc": {
+        "en": "Show only HTTP response headers and status code.",
+        "te": "HTTP response headers, status code మాత్రమే చూపిస్తుంది."
+      }
+    },
+    {
+      "cmd": "curl -v https://example.com",
+      "desc": {
+        "en": "Verbose: see DNS, TCP connect, TLS handshake and headers step by step.",
+        "te": "Verbose: DNS, TCP connect, TLS handshake, headers step by step చూపిస్తుంది."
+      }
+    },
+    {
+      "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" URL",
+      "desc": {
+        "en": "Print only the status code (handy in scripts and health checks).",
+        "te": "Status code మాత్రమే print చేస్తుంది (scripts, health checks లో ఉపయోగం)."
+      }
+    },
+    {
+      "cmd": "ssh -i key.pem ubuntu@10.0.0.5",
+      "desc": {
+        "en": "Log in to a remote server with a specific private key.",
+        "te": "ఒక specific private key తో remote server లోకి login అవుతుంది."
+      }
+    },
+    {
+      "cmd": "ssh-keygen -t ed25519",
+      "desc": {
+        "en": "Create a new SSH key pair (private + .pub public key).",
+        "te": "కొత్త SSH key pair create చేస్తుంది (private + .pub public key)."
+      }
+    },
+    {
+      "cmd": "ss -tulpn",
+      "desc": {
+        "en": "List listening TCP/UDP ports and which process owns them (use sudo to see all).",
+        "te": "Listen చేస్తున్న TCP/UDP ports, వాటి process చూపిస్తుంది (అన్నీ చూడాలంటే sudo వాడండి)."
+      }
+    },
+    {
+      "cmd": "ip a  /  ip route",
+      "desc": {
+        "en": "Show IP addresses of this machine / the routing table and default gateway.",
+        "te": "ఈ machine IP addresses / routing table, default gateway చూపిస్తుంది."
+      }
+    },
+    {
+      "cmd": "openssl s_client -connect example.com:443 -servername example.com",
+      "desc": {
+        "en": "Inspect a server's TLS certificate (check expiry and name).",
+        "te": "Server యొక్క TLS certificate చూడటానికి (expiry, name check చేయడానికి)."
+      }
+    },
+    {
+      "cmd": "key: value",
+      "desc": {
+        "en": "YAML: a key and its value; always a space after the colon.",
+        "te": "YAML: ఒక key, దాని value; colon తర్వాత ఎప్పుడూ space."
+      }
+    },
+    {
+      "cmd": "- item",
+      "desc": {
+        "en": "YAML: one item in a list (indent with spaces, never tabs).",
+        "te": "YAML: list లో ఒక item (spaces తో indent, tabs ఎప్పుడూ కాదు)."
+      }
+    },
+    {
+      "cmd": "text: |",
+      "desc": {
+        "en": "YAML: multi-line text that keeps line breaks (> folds them into one line).",
+        "te": "YAML: line breaks ఉంచే multi-line text (> వాటిని ఒకే line గా కలుపుతుంది)."
+      }
+    },
+    {
+      "cmd": "---",
+      "desc": {
+        "en": "YAML: separates documents inside one file.",
+        "te": "YAML: ఒకే file లో documents ని వేరు చేస్తుంది."
+      }
+    },
+    {
+      "cmd": "jq . file.json",
+      "desc": {
+        "en": "Pretty-print and validate a JSON file; jq .key reads one field.",
+        "te": "JSON file ని pretty-print చేసి validate చేస్తుంది; jq .key ఒక field చదువుతుంది."
+      }
+    }
+  ],
+  "resources": [
+    {
+      "title": "roadmap.sh – DevOps Roadmap",
+      "url": "https://roadmap.sh/devops",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "A free visual map of what to learn and in which order; use it to track your progress.",
+        "te": "ఏం నేర్చుకోవాలి, ఏ order లో అని చూపించే free visual map; మీ progress track చేయడానికి వాడండి."
+      }
+    },
+    {
+      "title": "DevOps Zero to Hero Full Course in Telugu (Technical Adda)",
+      "url": "https://www.youtube.com/playlist?list=PLGv2x6mk3qVGtaShCx19ZFk0DX3rohDAU",
+      "kind": "video",
+      "level": "beginner",
+      "lang": "te",
+      "free": true,
+      "note": {
+        "en": "A long free Telugu YouTube playlist covering DevOps from the basics; good to watch alongside these lessons.",
+        "te": "Basics నుంచి DevOps cover చేసే పెద్ద free Telugu YouTube playlist; ఈ lessons తో పాటు చూడటానికి బాగుంటుంది."
+      }
+    },
+    {
+      "title": "Learn DevOps projects from Scratch in Telugu (Telugu DevOps Guru)",
+      "url": "https://www.youtube.com/playlist?list=PLuJTeEt6HH9fr4QYafe8TK2ixdMJ-d1-Y",
+      "kind": "video",
+      "level": "intermediate",
+      "lang": "te",
+      "free": true,
+      "note": {
+        "en": "Free Telugu playlist that builds a real-time DevOps project step by step; ideas for your portfolio.",
+        "te": "Real-time DevOps project ని step by step build చేసే free Telugu playlist; మీ portfolio కి ideas."
+      }
+    },
+    {
+      "title": "Atlassian – What is DevOps?",
+      "url": "https://www.atlassian.com/devops",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Clear introduction to DevOps culture, practices and the toolchain from the makers of Jira.",
+        "te": "Jira తయారు చేసిన Atlassian నుంచి DevOps culture, practices, toolchain గురించి clear introduction."
+      }
+    },
+    {
+      "title": "MDN – An overview of HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "The best free reference for HTTP requests, responses, methods and status codes.",
+        "te": "HTTP requests, responses, methods, status codes కి best free reference."
+      }
+    },
+    {
+      "title": "The Scrum Guide (2020)",
+      "url": "https://scrumguides.org/scrum-guide.html",
+      "kind": "docs",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "The official, short definition of Scrum (under 20 pages). Read it once before interviews.",
+        "te": "Scrum యొక్క official, చిన్న definition (20 pages లోపే). Interviews ముందు ఒకసారి చదవండి."
+      }
+    },
+    {
+      "title": "GitHub Actions Quickstart",
+      "url": "https://docs.github.com/en/actions/get-started/quickstart",
+      "kind": "docs",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Official guide to your first workflow; standard runners are free for public repos.",
+        "te": "మీ first workflow కి official guide; public repos కి standard runners free."
+      }
+    },
+    {
+      "title": "DORA – Software delivery performance metrics",
+      "url": "https://dora.dev/guides/dora-metrics/",
+      "kind": "docs",
+      "level": "advanced",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "The official definitions of the five DORA metrics and how to measure them.",
+        "te": "ఐదు DORA metrics యొక్క official definitions, వాటిని ఎలా measure చేయాలి."
+      }
+    },
+    {
+      "title": "Google – Site Reliability Engineering book (free online)",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "kind": "book",
+      "level": "advanced",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "The classic SRE book, free to read. Start with the chapters on SLOs, monitoring and postmortem culture.",
+        "te": "Classic SRE book, free గా చదవొచ్చు. SLOs, monitoring, postmortem culture chapters తో start చేయండి."
+      }
+    },
+    {
+      "title": "90DaysOfDevOps (Michael Cade)",
+      "url": "https://github.com/MichaelCade/90DaysOfDevOps",
+      "kind": "repo",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "A free, community learning journey through DevOps topics, one day at a time.",
+        "te": "DevOps topics ద్వారా రోజుకి ఒకటి చొప్పున వెళ్ళే free community learning journey."
+      }
+    },
+    {
+      "title": "bregman-arie/devops-exercises",
+      "url": "https://github.com/bregman-arie/devops-exercises",
+      "kind": "repo",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Huge collection of DevOps interview questions and exercises to test yourself (read on GitHub).",
+        "te": "మిమ్మల్ని మీరు test చేసుకోవడానికి DevOps interview questions, exercises పెద్ద collection (GitHub లో చదవండి)."
+      }
+    }
+  ],
+  "credits": []
+}

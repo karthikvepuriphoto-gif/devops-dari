@@ -1,0 +1,1662 @@
+{
+ "id": "grafana",
+ "name": "Grafana",
+ "icon": "📊",
+ "group": "monitoring",
+ "summary": {
+  "en": "Grafana is a free, open-source tool for building dashboards and alerts on top of data sources like Prometheus, Loki and cloud monitoring. It shows data; it does not store it.",
+  "te": "Grafana ఒక free, open-source tool. Prometheus, Loki, cloud monitoring లాంటి data sources పైన dashboards, alerts build చేయడానికి వాడతారు. ఇది data ని చూపిస్తుంది; store చేయదు."
+ },
+ "whyJobs": {
+  "en": "Grafana is the most common dashboard tool in DevOps and SRE teams, and job posts usually ask for 'Prometheus and Grafana' together. On day one you may be asked to read a dashboard during an incident, add a panel, fix a 'No data' panel or set up an alert. Senior roles expect dashboards and alerts managed as code with provisioning or Terraform.",
+  "te": "DevOps, SRE teams లో Grafana అత్యధికంగా వాడే dashboard tool, job posts సాధారణంగా 'Prometheus and Grafana' కలిపి అడుగుతాయి. మొదటి రోజే incident సమయంలో dashboard చదవమని, ఒక panel add చేయమని, 'No data' panel fix చేయమని, లేదా alert set up చేయమని అడగొచ్చు. Senior roles లో dashboards, alerts ని provisioning లేదా Terraform తో code గా manage చేయాలని expect చేస్తారు."
+ },
+ "prereqs": [
+  "prometheus"
+ ],
+ "lessons": [
+  {
+   "id": "grafana-b1",
+   "level": "beginner",
+   "minutes": 6,
+   "title": {
+    "en": "What is Grafana?",
+    "te": "Grafana అంటే ఏమిటి?"
+   },
+   "body": {
+    "en": "**Grafana** is a free, open-source tool that turns data into **dashboards**: graphs, gauges, tables and alerts you can understand in seconds.\n\n### An everyday picture\nThink of a car dashboard. The engine, fuel tank and wheels do the real work, and sensors measure them. The dashboard does not store fuel or turn wheels; it only **shows** speed, fuel and warnings so the driver can act. Grafana is that dashboard for your servers and apps.\n\n### Grafana shows data, it does not store it\nThis is the most important idea. Grafana connects to **data sources** and asks them for data every time you open a dashboard:\n- **Prometheus** or **Mimir** for metrics\n- **Loki** or Elasticsearch for logs\n- **Tempo** or Jaeger for traces\n- **CloudWatch**, Azure Monitor, Google Cloud Monitoring for cloud services\n- **MySQL**, PostgreSQL and many more through plugins\n\nSo if Prometheus is down, Grafana shows \"No data\". Grafana itself only stores its own settings: users, dashboards and alert rules.\n\n### Where Grafana runs\n- **Grafana OSS**: free, you install it yourself (Docker, Linux package, Kubernetes).\n- **Grafana Enterprise**: extra features; the Enterprise build is free to run without a licence and behaves like OSS until you add one.\n- **Grafana Cloud**: hosted by Grafana Labs, with a free tier to learn and for small projects.\n\n### Try it right now, without installing\n**play.grafana.org** (Grafana Play) is a public demo site with many example dashboards. Open it in your browser and click around.\n\n> Job tip: \"Prometheus and Grafana\" appear together in most DevOps and SRE job posts. Being able to build a clear dashboard and explain it is a skill managers notice.",
+    "te": "**Grafana** ఒక free, open-source tool. ఇది data ని **dashboards** గా మారుస్తుంది: కొన్ని seconds లో అర్థమయ్యే graphs, gauges, tables, alerts.\n\n### రోజువారీ ఉదాహరణ\nCar dashboard ని ఊహించుకోండి. అసలు పని engine, fuel tank, wheels చేస్తాయి, sensors వాటిని measure చేస్తాయి. Dashboard fuel store చేయదు, wheels తిప్పదు; driver action తీసుకోవడానికి speed, fuel, warnings ని **చూపిస్తుంది** అంతే. మీ servers, apps కి Grafana అదే dashboard.\n\n### Grafana data ని చూపిస్తుంది, store చేయదు\nఇదే అతి ముఖ్యమైన idea. Grafana **data sources** కి connect అయి, మీరు dashboard open చేసిన ప్రతిసారీ వాటిని data అడుగుతుంది:\n- Metrics కోసం **Prometheus** లేదా **Mimir**\n- Logs కోసం **Loki** లేదా Elasticsearch\n- Traces కోసం **Tempo** లేదా Jaeger\n- Cloud services కోసం **CloudWatch**, Azure Monitor, Google Cloud Monitoring\n- Plugins ద్వారా **MySQL**, PostgreSQL ఇంకా చాలా\n\nఅందుకే Prometheus down అయితే Grafana \"No data\" చూపిస్తుంది. Grafana తన సొంత settings మాత్రమే store చేస్తుంది: users, dashboards, alert rules.\n\n### Grafana ఎక్కడ run అవుతుంది\n- **Grafana OSS**: free, మీరే install చేసుకుంటారు (Docker, Linux package, Kubernetes).\n- **Grafana Enterprise**: extra features; Enterprise build ని licence లేకుండా free గా run చేయొచ్చు, licence add చేసే వరకు OSS లాగే పని చేస్తుంది.\n- **Grafana Cloud**: Grafana Labs host చేస్తుంది, నేర్చుకోవడానికి, చిన్న projects కి free tier ఉంది.\n\n### Install చేయకుండా ఇప్పుడే try చేయండి\n**play.grafana.org** (Grafana Play) చాలా example dashboards ఉన్న public demo site. Browser లో open చేసి అటూ ఇటూ click చేసి చూడండి.\n\n> Job tip: చాలా DevOps, SRE job posts లో \"Prometheus and Grafana\" కలిసి కనిపిస్తాయి. స్పష్టమైన dashboard build చేసి దాన్ని explain చేయగలగడం managers గమనించే skill."
+   }
+  },
+  {
+   "id": "grafana-b2",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Install Grafana with Docker and find your way around",
+    "te": "Docker తో Grafana install చేసి, UI లో దారి తెలుసుకోండి"
+   },
+   "body": {
+    "en": "### Run it\n```\ndocker run -d --name grafana -p 3000:3000 grafana/grafana\n```\nOpen `http://localhost:3000`. The first login is user `admin`, password `admin`, and Grafana asks you to set a new password. Check that it is healthy:\n```\ncurl -s http://localhost:3000/api/health\n```\n\nNotes on images: `grafana/grafana` is the open-source image. Grafana's docs also offer `grafana/grafana-enterprise`, which is free to run. The old `grafana/grafana-oss` repository is no longer updated, so do not use it in new setups.\n\nTo keep dashboards after the container is removed, add a volume:\n```\ndocker volume create grafana-data\ndocker run -d --name grafana -p 3000:3000 -v grafana-data:/var/lib/grafana grafana/grafana\n```\n\n### Tour of the main menu\n- **Home**: starting page; you can star dashboards to see them here.\n- **Dashboards**: browse folders, create new dashboards, import community ones.\n- **Explore**: run quick queries without building a dashboard. Your best friend when debugging.\n- **Drilldown** apps (newer versions): click-through views of metrics, logs and traces without writing queries.\n- **Alerting**: alert rules, contact points (where to send), notification policies (routing).\n- **Connections**: add data sources and integrations.\n- **Administration**: users, teams, service accounts, plugins, settings.\n\n### Settings you may change\nGrafana reads `grafana.ini`. In Docker you usually set **environment variables** instead, using the pattern `GF_<SECTION>_<KEY>`, for example `GF_SERVER_ROOT_URL`, `GF_SMTP_ENABLED` or `GF_AUTH_ANONYMOUS_ENABLED`.\n\n> Grafana's internal database is SQLite by default. For production with several Grafana servers, use MySQL or PostgreSQL so they share settings.",
+    "te": "### Run చేయండి\n```\ndocker run -d --name grafana -p 3000:3000 grafana/grafana\n```\n`http://localhost:3000` open చేయండి. మొదటి login user `admin`, password `admin`, తర్వాత Grafana కొత్త password set చేయమని అడుగుతుంది. Healthy గా ఉందో check చేయండి:\n```\ncurl -s http://localhost:3000/api/health\n```\n\nImages గురించి notes: `grafana/grafana` open-source image. Grafana docs `grafana/grafana-enterprise` కూడా ఇస్తాయి, దాన్ని free గా run చేయొచ్చు. పాత `grafana/grafana-oss` repository ఇక update అవ్వదు, అందుకే కొత్త setups లో దాన్ని వాడకండి.\n\nContainer తీసేసిన తర్వాత కూడా dashboards ఉండాలంటే volume add చేయండి:\n```\ndocker volume create grafana-data\ndocker run -d --name grafana -p 3000:3000 -v grafana-data:/var/lib/grafana grafana/grafana\n```\n\n### Main menu tour\n- **Home**: starting page; dashboards కి star పెడితే ఇక్కడ కనిపిస్తాయి.\n- **Dashboards**: folders browse చేయడం, కొత్త dashboards create చేయడం, community వాటిని import చేయడం.\n- **Explore**: dashboard build చేయకుండా quick queries run చేయడం. Debugging లో మీ best friend.\n- **Drilldown** apps (కొత్త versions లో): queries రాయకుండా metrics, logs, traces ని click చేస్తూ చూసే views.\n- **Alerting**: alert rules, contact points (ఎక్కడికి పంపాలి), notification policies (routing).\n- **Connections**: data sources, integrations add చేయడం.\n- **Administration**: users, teams, service accounts, plugins, settings.\n\n### మీరు మార్చే settings\nGrafana `grafana.ini` చదువుతుంది. Docker లో సాధారణంగా దాని బదులు **environment variables** set చేస్తారు, `GF_<SECTION>_<KEY>` pattern తో, ఉదా: `GF_SERVER_ROOT_URL`, `GF_SMTP_ENABLED`, `GF_AUTH_ANONYMOUS_ENABLED`.\n\n> Grafana internal database default గా SQLite. చాలా Grafana servers ఉండే production లో, అవి settings share చేసుకోవడానికి MySQL లేదా PostgreSQL వాడండి."
+   }
+  },
+  {
+   "id": "grafana-b3",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "Data sources and Explore",
+    "te": "Data sources మరియు Explore"
+   },
+   "body": {
+    "en": "A **data source** is a saved connection: type (Prometheus, Loki, MySQL...), URL, and login details. Dashboards and alerts use it by name or UID.\n\n### Add Prometheus as a data source\n1. Go to **Connections → Data sources → Add data source → Prometheus**.\n2. In **Prometheus server URL**, type the address **as seen from the Grafana server**, for example `http://prometheus:9090` when both run in the same Docker Compose network.\n3. Click **Save & test**. You should see a success message.\n\n### The classic beginner mistake: localhost\nIf Grafana runs in a container and you type `http://localhost:9090`, Grafana looks for Prometheus **inside its own container** and fails. Use the Compose service name, the server's IP or DNS name, or `host.docker.internal` (Docker Desktop) instead.\n\n### Explore: ask questions quickly\nOpen **Explore**, pick the data source, and type a query.\n- For Prometheus there is a **Builder** mode (pick metric, labels and functions from menus) and a **Code** mode (type PromQL). Beginners can start with Builder and look at the generated PromQL to learn.\n- Choose the **time range** at the top right (Last 15 minutes, Last 24 hours...).\n- Use **Split** to compare two queries side by side, for example metrics on the left and logs on the right.\n- **Add to dashboard** turns a good query into a panel.\n\n### Other common data sources\n- **Loki**: logs with LogQL.\n- **CloudWatch**: AWS metrics and logs; authenticate with an IAM role or keys.\n- **MySQL/PostgreSQL**: business data like orders per hour, with SQL. Always use a **read-only** database user.\n- **TestData**: built-in fake data, perfect for practising panels.\n\n> Data source permissions matter: anyone who can edit a dashboard can query that data source. Do not connect a production database with a powerful user.",
+    "te": "**Data source** అంటే save చేసిన connection: type (Prometheus, Loki, MySQL...), URL, login details. Dashboards, alerts దాన్ని name లేదా UID ద్వారా వాడతాయి.\n\n### Prometheus ని data source గా add చేయండి\n1. **Connections → Data sources → Add data source → Prometheus** కి వెళ్ళండి.\n2. **Prometheus server URL** లో address ని **Grafana server నుంచి కనిపించే విధంగా** type చేయండి, ఉదా: రెండూ ఒకే Docker Compose network లో run అవుతుంటే `http://prometheus:9090`.\n3. **Save & test** click చేయండి. Success message కనిపించాలి.\n\n### Beginners చేసే classic mistake: localhost\nGrafana container లో run అవుతుంటే, మీరు `http://localhost:9090` type చేస్తే, Grafana Prometheus కోసం **తన container లోపలే** వెతికి fail అవుతుంది. దాని బదులు Compose service name, server IP లేదా DNS name, లేదా `host.docker.internal` (Docker Desktop) వాడండి.\n\n### Explore: త్వరగా ప్రశ్నలు అడగండి\n**Explore** open చేసి, data source ఎంచుకుని, query type చేయండి.\n- Prometheus కి **Builder** mode (menus నుంచి metric, labels, functions ఎంచుకోవడం), **Code** mode (PromQL type చేయడం) ఉన్నాయి. Beginners Builder తో మొదలుపెట్టి, generate అయిన PromQL చూసి నేర్చుకోవచ్చు.\n- పైన కుడివైపు **time range** ఎంచుకోండి (Last 15 minutes, Last 24 hours...).\n- రెండు queries పక్కపక్కన compare చేయడానికి **Split** వాడండి, ఉదా: ఎడమవైపు metrics, కుడివైపు logs.\n- మంచి query ని **Add to dashboard** panel గా మారుస్తుంది.\n\n### ఇతర common data sources\n- **Loki**: LogQL తో logs.\n- **CloudWatch**: AWS metrics, logs; IAM role లేదా keys తో authenticate చేయండి.\n- **MySQL/PostgreSQL**: గంటకి orders లాంటి business data, SQL తో. ఎప్పుడూ **read-only** database user వాడండి.\n- **TestData**: built-in fake data, panels practice చేయడానికి perfect.\n\n> Data source permissions ముఖ్యం: dashboard edit చేయగల ఎవరైనా ఆ data source ని query చేయగలరు. Production database ని powerful user తో connect చేయకండి."
+   }
+  },
+  {
+   "id": "grafana-b4",
+   "level": "beginner",
+   "minutes": 9,
+   "title": {
+    "en": "Dashboards, panels and importing community dashboards",
+    "te": "Dashboards, panels, community dashboards import చేయడం"
+   },
+   "body": {
+    "en": "A **dashboard** is a page of **panels**. Each panel runs one or more **queries** and shows the result with a **visualisation**.\n\n### Choose the right visualisation\n- **Time series**: lines over time. Default for most metrics (CPU, requests per second).\n- **Stat**: one big number, optional sparkline. Great for \"error % right now\".\n- **Gauge** / **Bar gauge**: a value against a min and max, like disk used %.\n- **Table**: many rows, for example top 10 slowest endpoints.\n- **Bar chart**, **Pie chart**: comparing categories (use pie charts rarely).\n- **Heatmap**: distributions over time, for example latency histograms.\n- **Logs**: log lines from Loki or another log source.\n- **State timeline** / **Status history**: up/down states over time.\n- **Text**: notes and instructions on the dashboard.\n\n### Panel settings that make dashboards readable\n- **Title** and **Description** (shown as an \"i\" icon): say what the panel means.\n- **Unit**: percent, seconds, bytes, requests/sec. Grafana then shows \"1.2 GiB\" instead of \"1288490188\".\n- **Min/Max** and **Decimals**.\n- **Thresholds**: colours, for example green under 70, orange under 90, red above.\n- **Legend**: use `{{instance}}` style legend formats so lines have short names.\n- **Overrides**: change settings for one series only.\n\n### Import a ready-made dashboard\nGrafana's website hosts thousands of community dashboards, each with an **ID**. The famous one for node_exporter is **Node Exporter Full, ID 1860**.\n1. **Dashboards → New → Import**.\n2. Type `1860` and click **Load**.\n3. Pick your Prometheus data source and click **Import**.\nYou instantly get dozens of panels for CPU, memory, disk and network.\n\n> Import is a great way to learn: open any panel with **Edit** and read the PromQL behind it. But do not use 100 imported dashboards in production; keep a few that your team understands.\n\n### Saving and versions\nEach save creates a **version**. **Settings → Versions** lets you compare and restore. Use folders to organise dashboards by team or service.",
+    "te": "**Dashboard** అంటే **panels** ఉన్న ఒక page. ప్రతి panel ఒకటి లేదా ఎక్కువ **queries** run చేసి, result ని ఒక **visualisation** తో చూపిస్తుంది.\n\n### సరైన visualisation ఎంచుకోండి\n- **Time series**: time తో పాటు lines. చాలా metrics కి default (CPU, second కి requests).\n- **Stat**: ఒక పెద్ద number, కావాలంటే sparkline. \"ఇప్పుడు error %\" కి చాలా బాగుంటుంది.\n- **Gauge** / **Bar gauge**: min, max తో పోలిస్తే ఒక value, disk used % లాంటిది.\n- **Table**: చాలా rows, ఉదా: top 10 slowest endpoints.\n- **Bar chart**, **Pie chart**: categories compare చేయడానికి (pie charts చాలా తక్కువగా వాడండి).\n- **Heatmap**: time తో పాటు distributions, ఉదా: latency histograms.\n- **Logs**: Loki లేదా ఇంకో log source నుంచి log lines.\n- **State timeline** / **Status history**: time తో పాటు up/down states.\n- **Text**: dashboard మీద notes, instructions.\n\n### Dashboards చదవడానికి సులభం చేసే panel settings\n- **Title**, **Description** (\"i\" icon గా కనిపిస్తుంది): panel అర్థం ఏమిటో చెప్పండి.\n- **Unit**: percent, seconds, bytes, requests/sec. అప్పుడు Grafana \"1288490188\" బదులు \"1.2 GiB\" చూపిస్తుంది.\n- **Min/Max**, **Decimals**.\n- **Thresholds**: colours, ఉదా: 70 లోపు green, 90 లోపు orange, దాటితే red.\n- **Legend**: lines కి చిన్న names రావడానికి `{{instance}}` style legend formats వాడండి.\n- **Overrides**: ఒక series కి మాత్రమే settings మార్చడం.\n\n### Ready-made dashboard import చేయండి\nGrafana website లో వేల community dashboards ఉన్నాయి, ప్రతి దానికి ఒక **ID**. node_exporter కి famous dashboard **Node Exporter Full, ID 1860**.\n1. **Dashboards → New → Import**.\n2. `1860` type చేసి **Load** click చేయండి.\n3. మీ Prometheus data source ఎంచుకుని **Import** click చేయండి.\nCPU, memory, disk, network కోసం వెంటనే చాలా panels వస్తాయి.\n\n> Import నేర్చుకోవడానికి గొప్ప మార్గం: ఏ panel నైనా **Edit** తో open చేసి దాని వెనుక ఉన్న PromQL చదవండి. కానీ production లో 100 imported dashboards వాడకండి; మీ team కి అర్థమయ్యే కొన్ని మాత్రమే ఉంచండి.\n\n### Save చేయడం, versions\nప్రతి save ఒక **version** create చేస్తుంది. **Settings → Versions** లో compare చేసి restore చేయొచ్చు. Team లేదా service ప్రకారం dashboards ని folders లో organise చేయండి."
+   }
+  },
+  {
+   "id": "grafana-i1",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Variables and templating: one dashboard for every server",
+    "te": "Variables, templating: ప్రతి server కి ఒకే dashboard"
+   },
+   "body": {
+    "en": "Without variables you would need one dashboard per server or service. **Variables** add drop-down menus at the top of a dashboard, and every panel query uses the selected value.\n\n### Create a query variable\n**Dashboard → Settings (Edit) → Variables → New variable**:\n- Type: **Query**\n- Name: `instance`\n- Data source: Prometheus\n- Query: `label_values(up{job=\"node\"}, instance)`\n- Turn on **Multi-value** and **Include All option** if users should pick several.\n\nUse it in a panel query:\n```\n100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=~\"$instance\"}[$__rate_interval])))\n```\nUse `=~` (regex match) with multi-value variables, because Grafana turns several selections into `a|b|c`.\n\n### Chained variables\nMake the second drop-down depend on the first:\n- `env`: `label_values(up, env)`\n- `instance`: `label_values(up{env=\"$env\"}, instance)`\nChoose `prod` and the instance list shows only prod servers.\n\n### Other variable types\n- **Custom**: a fixed list, like `5m,15m,1h`.\n- **Interval**: time steps for aggregation.\n- **Data source**: switch between several Prometheus servers (for example per region) with one dashboard.\n- **Constant**, **Text box**, and **Ad hoc filters** (add any label filter on the fly).\n\n### Built-in variables you should know\n- `$__rate_interval`: a safe range for `rate()` that respects the scrape interval. Prefer it over a fixed `[1m]` in Prometheus panels.\n- `$__interval`: the time step Grafana chose for the panel width.\n- `$__range`: the whole selected time range, for example for `increase(x[$__range])`.\n\n### Repeating panels and rows\nIn panel options, **Repeat by variable** creates one copy of the panel (or a whole row) per selected value, for example one CPU panel per selected server.\n\n> Variables make dashboards reusable, but too many drop-downs confuse people. Keep two or three that match how your team thinks: environment, service, instance.",
+    "te": "Variables లేకపోతే ప్రతి server లేదా service కి ఒక dashboard కావాలి. **Variables** dashboard పైన drop-down menus add చేస్తాయి, ప్రతి panel query ఎంచుకున్న value ని వాడుతుంది.\n\n### Query variable create చేయండి\n**Dashboard → Settings (Edit) → Variables → New variable**:\n- Type: **Query**\n- Name: `instance`\n- Data source: Prometheus\n- Query: `label_values(up{job=\"node\"}, instance)`\n- Users చాలా ఎంచుకోవాలంటే **Multi-value**, **Include All option** on చేయండి.\n\nPanel query లో ఇలా వాడండి:\n```\n100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=~\"$instance\"}[$__rate_interval])))\n```\nMulti-value variables తో `=~` (regex match) వాడండి, ఎందుకంటే Grafana చాలా selections ని `a|b|c` గా మారుస్తుంది.\n\n### Chained variables\nరెండో drop-down మొదటిదాని మీద ఆధారపడేలా చేయండి:\n- `env`: `label_values(up, env)`\n- `instance`: `label_values(up{env=\"$env\"}, instance)`\n`prod` ఎంచుకుంటే instance list లో prod servers మాత్రమే కనిపిస్తాయి.\n\n### ఇతర variable types\n- **Custom**: fixed list, `5m,15m,1h` లాంటిది.\n- **Interval**: aggregation కోసం time steps.\n- **Data source**: ఒకే dashboard తో చాలా Prometheus servers మధ్య (ఉదా: ప్రతి region కి) మారడం.\n- **Constant**, **Text box**, **Ad hoc filters** (ఏ label filter నైనా అప్పటికప్పుడు add చేయడం).\n\n### తెలుసుకోవాల్సిన built-in variables\n- `$__rate_interval`: scrape interval ని గౌరవించే, `rate()` కి safe range. Prometheus panels లో fixed `[1m]` కంటే దీన్నే వాడండి.\n- `$__interval`: panel width కి Grafana ఎంచుకున్న time step.\n- `$__range`: ఎంచుకున్న మొత్తం time range, ఉదా: `increase(x[$__range])` కోసం.\n\n### Panels, rows repeat చేయడం\nPanel options లో **Repeat by variable** ఎంచుకున్న ప్రతి value కి panel (లేదా మొత్తం row) copy create చేస్తుంది, ఉదా: ఎంచుకున్న ప్రతి server కి ఒక CPU panel.\n\n> Variables dashboards ని reusable చేస్తాయి, కానీ చాలా drop-downs జనాలని confuse చేస్తాయి. మీ team ఆలోచించే విధానానికి సరిపడే రెండు, మూడు ఉంచండి: environment, service, instance."
+   }
+  },
+  {
+   "id": "grafana-i2",
+   "level": "intermediate",
+   "minutes": 11,
+   "title": {
+    "en": "Grafana Alerting: rules, contact points and notification policies",
+    "te": "Grafana Alerting: rules, contact points, notification policies గురించి"
+   },
+   "body": {
+    "en": "Grafana has one alerting system (often called **unified alerting**) that works with Prometheus, Loki, CloudWatch, SQL and other data sources. The old per-panel \"legacy\" alerting has been removed in current versions.\n\n### The building blocks\n- **Alert rule**: a query + a condition + how often to check. Example: \"avg CPU above 90% for 5 minutes\". Rules live in a **folder** and an **evaluation group** (which sets the check interval).\n- **Pending period**: how long the condition must stay true before firing (like `for:` in Prometheus).\n- **Labels** on the rule: `severity=critical`, `team=payments`. Used for routing.\n- **Annotations**: summary, description, **runbook URL**, and a link to the dashboard panel.\n- **Contact point**: where to send: email, Slack, Microsoft Teams, PagerDuty, Opsgenie, Telegram, webhook and more. One contact point can hold several integrations.\n- **Notification policy**: a routing tree that matches labels to contact points, with grouping and timing (group wait, group interval, repeat interval). Similar to Alertmanager routes. Newer versions also let simple rules pick a contact point directly.\n- **Silences** and **mute timings**: stop notifications during maintenance or outside working hours.\n\n### Alert states\n**Normal → Pending → Firing → (Recovering) → Normal**. There are also states for **No Data** and **Error**, and you choose how each is treated (for example, treat No Data as firing for a heartbeat metric).\n\n### A typical rule (described in words)\n- Query A (Prometheus): `sum(rate(http_requests_total{status=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))`\n- Condition: when A **is above** `0.05`\n- Evaluate every 1m, pending period 5m\n- Labels: `severity=critical`, `service=checkout`\n- Summary: `Checkout error rate above 5%`\n\n### Grafana-managed vs data source-managed rules\n- **Grafana-managed** rules are stored and evaluated by Grafana and can query any data source.\n- **Data source-managed** rules live in Prometheus/Mimir or Loki rulers and are only *viewed and edited* through Grafana. Teams already using Prometheus rules plus Alertmanager often keep those, and use Grafana for viewing.\n\n> Test notifications with the contact point's **Test** button before trusting it at 2 AM.",
+    "te": "Grafana లో ఒకే alerting system ఉంది (తరచుగా **unified alerting** అంటారు), ఇది Prometheus, Loki, CloudWatch, SQL, ఇతర data sources తో పని చేస్తుంది. ప్రతి panel కి ఉండే పాత \"legacy\" alerting ప్రస్తుత versions లో తీసేశారు.\n\n### Building blocks\n- **Alert rule**: ఒక query + ఒక condition + ఎంత తరచుగా check చేయాలి. Example: \"5 నిమిషాలు avg CPU 90% పైన\". Rules ఒక **folder** లో, ఒక **evaluation group** లో (check interval ఇది set చేస్తుంది) ఉంటాయి.\n- **Pending period**: fire అయ్యే ముందు condition ఎంతసేపు true గా ఉండాలి (Prometheus లో `for:` లాగా).\n- Rule మీద **Labels**: `severity=critical`, `team=payments`. Routing కోసం వాడతారు.\n- **Annotations**: summary, description, **runbook URL**, dashboard panel కి link.\n- **Contact point**: ఎక్కడికి పంపాలి: email, Slack, Microsoft Teams, PagerDuty, Opsgenie, Telegram, webhook ఇంకా చాలా. ఒక contact point లో చాలా integrations ఉండొచ్చు.\n- **Notification policy**: labels ని contact points కి match చేసే routing tree, grouping, timing (group wait, group interval, repeat interval) తో. Alertmanager routes లాంటిదే. కొత్త versions లో simple rules నేరుగా contact point ఎంచుకోవచ్చు.\n- **Silences**, **mute timings**: maintenance సమయంలో లేదా working hours బయట notifications ఆపడం.\n\n### Alert states\n**Normal → Pending → Firing → (Recovering) → Normal**. **No Data**, **Error** కోసం కూడా states ఉన్నాయి, ప్రతి దాన్ని ఎలా treat చేయాలో మీరే ఎంచుకుంటారు (ఉదా: heartbeat metric కి No Data ని firing గా treat చేయడం).\n\n### ఒక typical rule (మాటల్లో)\n- Query A (Prometheus): `sum(rate(http_requests_total{status=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))`\n- Condition: A `0.05` **పైన ఉన్నప్పుడు**\n- ప్రతి 1m evaluate, pending period 5m\n- Labels: `severity=critical`, `service=checkout`\n- Summary: `Checkout error rate above 5%`\n\n### Grafana-managed vs data source-managed rules\n- **Grafana-managed** rules ని Grafana store చేసి evaluate చేస్తుంది, ఏ data source నైనా query చేయగలవు.\n- **Data source-managed** rules Prometheus/Mimir లేదా Loki rulers లో ఉంటాయి, Grafana ద్వారా *చూడటం, edit చేయడం* మాత్రమే. ఇప్పటికే Prometheus rules + Alertmanager వాడే teams తరచుగా వాటినే ఉంచి, చూడటానికి Grafana వాడతాయి.\n\n> రాత్రి 2 గంటలకు నమ్మే ముందు contact point **Test** button తో notifications test చేయండి."
+   }
+  },
+  {
+   "id": "grafana-i3",
+   "level": "intermediate",
+   "minutes": 11,
+   "title": {
+    "en": "Logs with Loki and LogQL",
+    "te": "Loki, LogQL తో logs"
+   },
+   "body": {
+    "en": "**Loki** is Grafana Labs' log database. It is cheap because it **indexes only labels** (like `app`, `namespace`, `level`), not the full text of every line. The lines themselves are compressed into chunks, often in object storage.\n\n### How logs get into Loki\nA collector reads logs and pushes them to Loki with labels. Today the recommended collector is **Grafana Alloy** (an OpenTelemetry-compatible collector that also handles metrics and traces). The older **Promtail** reached end of life in March 2026, so new setups should use Alloy. In Kubernetes, Alloy runs as a DaemonSet and reads pod logs.\n\n### LogQL basics\nEvery query starts with a **stream selector** in curly braces, using labels:\n```\n{app=\"checkout\", env=\"prod\"}\n```\nThen **line filters**:\n```\n{app=\"checkout\"} |= \"error\"            # line contains \"error\"\n{app=\"checkout\"} != \"healthcheck\"      # line does not contain\n{app=\"checkout\"} |~ \"timeout|refused\"  # regex\n```\nThen **parsers** turn text into fields you can filter:\n```\n{app=\"checkout\"} | json | status >= 500\n{app=\"checkout\"} | logfmt | level=\"error\" | duration > 2s\n```\n`| line_format \"{{.method}} {{.path}}\"` reshapes what you see.\n\n### Metrics from logs\nWrap a log query in a range function to make numbers you can graph or alert on:\n```\nsum by (app) (count_over_time({env=\"prod\"} |= \"error\" [5m]))\nrate({app=\"checkout\"} | json | status >= 500 [1m])\n```\n\n### Good label habits (same idea as Prometheus)\nUse a few labels with few values: `app`, `namespace`, `env`, `level`. **Never** put user IDs, request IDs or IPs as labels; filter them with line filters or parsers instead. Too many labels create millions of small streams and make Loki slow.\n\n### Using it in Grafana\nAdd Loki as a data source, then use **Explore** (or the Logs Drilldown app) to search logs. Put a **Logs** panel next to your metrics panels so on-call can go from \"errors went up\" to \"here are the error lines\" in one click.",
+    "te": "**Loki** Grafana Labs log database. ఇది cheap, ఎందుకంటే ప్రతి line లోని full text ని కాకుండా **labels ని మాత్రమే index** చేస్తుంది (`app`, `namespace`, `level` లాంటివి). Lines ని compress చేసి chunks గా, తరచుగా object storage లో ఉంచుతుంది.\n\n### Logs Loki లోకి ఎలా వస్తాయి\nఒక collector logs చదివి, labels తో Loki కి push చేస్తుంది. ఈరోజు recommend చేసే collector **Grafana Alloy** (metrics, traces ని కూడా handle చేసే OpenTelemetry-compatible collector). పాత **Promtail** March 2026 లో end of life కి చేరింది, అందుకే కొత్త setups Alloy వాడాలి. Kubernetes లో Alloy DaemonSet గా run అయి pod logs చదువుతుంది.\n\n### LogQL basics\nప్రతి query curly braces లో labels వాడే **stream selector** తో మొదలవుతుంది:\n```\n{app=\"checkout\", env=\"prod\"}\n```\nతర్వాత **line filters**:\n```\n{app=\"checkout\"} |= \"error\"            # line contains \"error\"\n{app=\"checkout\"} != \"healthcheck\"      # line does not contain\n{app=\"checkout\"} |~ \"timeout|refused\"  # regex\n```\nతర్వాత **parsers** text ని filter చేయగల fields గా మారుస్తాయి:\n```\n{app=\"checkout\"} | json | status >= 500\n{app=\"checkout\"} | logfmt | level=\"error\" | duration > 2s\n```\n`| line_format \"{{.method}} {{.path}}\"` మీకు కనిపించేదాన్ని reshape చేస్తుంది.\n\n### Logs నుంచి metrics\nGraph లేదా alert చేయగల numbers కోసం log query ని range function లో wrap చేయండి:\n```\nsum by (app) (count_over_time({env=\"prod\"} |= \"error\" [5m]))\nrate({app=\"checkout\"} | json | status >= 500 [1m])\n```\n\n### మంచి label అలవాట్లు (Prometheus లాంటి idea నే)\nతక్కువ values ఉన్న కొన్ని labels వాడండి: `app`, `namespace`, `env`, `level`. User IDs, request IDs, IPs ని labels గా **ఎప్పుడూ** పెట్టకండి; వాటిని line filters లేదా parsers తో filter చేయండి. ఎక్కువ labels లక్షల చిన్న streams create చేసి Loki ని slow చేస్తాయి.\n\n### Grafana లో వాడటం\nLoki ని data source గా add చేసి, logs search చేయడానికి **Explore** (లేదా Logs Drilldown app) వాడండి. Metrics panels పక్కన ఒక **Logs** panel పెట్టండి, అప్పుడు on-call ఒక్క click లో \"errors పెరిగాయి\" నుంచి \"ఇవిగో error lines\" కి వెళ్ళగలరు."
+   }
+  },
+  {
+   "id": "grafana-i4",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Users, teams, folders and permissions",
+    "te": "Users, teams, folders మరియు permissions"
+   },
+   "body": {
+    "en": "In a company, many people use the same Grafana. You must control who can see and change what.\n\n### Organisation roles\nEvery user has a role in the **organisation**:\n- **Viewer**: can view dashboards and use them (change time range, variables). Cannot save changes.\n- **Editor**: can create and edit dashboards, and usually alert rules, in folders they can edit.\n- **Admin**: manages users, teams, data sources and org settings.\nThere is also **Grafana server admin**, a super user for the whole Grafana instance (all orgs, server settings).\n\nMost companies have one organisation and use **teams and folders** to separate access.\n\n### Teams and folders\n- Put users into **teams** (Payments, Platform, Support).\n- Put dashboards and alert rules into **folders** (one per team or service).\n- Give **folder permissions** to teams: View, Edit or Admin. Example: Payments team = Edit on the \"Payments\" folder, Support team = View on it.\nDashboards inherit permissions from their folder, so manage access on folders, not one dashboard at a time.\n\n### Logging in\nDo not create hundreds of local accounts. Connect Grafana to your company login: **OAuth / OpenID Connect** (Google, Microsoft Entra ID, Okta, GitHub, Keycloak), **SAML** (Enterprise/Cloud), or **LDAP**. You can map identity-provider groups to Grafana teams and roles automatically.\n\n### Service accounts for automation\nScripts, CI pipelines and Terraform should **not** use a person's password. Create a **service account** with the smallest role needed and give it a **token**. Tokens can expire and be rotated. (Older Grafana versions used \"API keys\"; service accounts replaced them.)\n\n### Sharing safely\n- **Share link** for logged-in colleagues.\n- **Snapshots** capture data at a moment in time (be careful: data becomes visible to whoever has the link).\n- **Public / shared dashboards** expose a dashboard without login; use only for non-sensitive data.\n\n> Least privilege: most people need Viewer. Give Editor to people who own dashboards, and Admin to very few.",
+    "te": "ఒక company లో చాలా మంది ఒకే Grafana వాడతారు. ఎవరు ఏం చూడొచ్చు, ఏం మార్చొచ్చు అని control చేయాలి.\n\n### Organisation roles\nప్రతి user కి **organisation** లో ఒక role ఉంటుంది:\n- **Viewer**: dashboards చూడొచ్చు, వాడొచ్చు (time range, variables మార్చడం). Changes save చేయలేరు.\n- **Editor**: తాము edit చేయగల folders లో dashboards, సాధారణంగా alert rules create చేసి edit చేయొచ్చు.\n- **Admin**: users, teams, data sources, org settings manage చేస్తారు.\n**Grafana server admin** కూడా ఉంది, మొత్తం Grafana instance కి (అన్ని orgs, server settings) super user.\n\nచాలా companies ఒకే organisation ఉంచి, access వేరు చేయడానికి **teams, folders** వాడతాయి.\n\n### Teams, folders\n- Users ని **teams** లో పెట్టండి (Payments, Platform, Support).\n- Dashboards, alert rules ని **folders** లో పెట్టండి (ప్రతి team లేదా service కి ఒకటి).\n- Teams కి **folder permissions** ఇవ్వండి: View, Edit లేదా Admin. Example: \"Payments\" folder మీద Payments team = Edit, Support team = View.\nDashboards తమ folder నుంచి permissions తీసుకుంటాయి, అందుకే access ని ఒక్కో dashboard మీద కాకుండా folders మీద manage చేయండి.\n\n### Login\nవందల local accounts create చేయకండి. Grafana ని మీ company login కి connect చేయండి: **OAuth / OpenID Connect** (Google, Microsoft Entra ID, Okta, GitHub, Keycloak), **SAML** (Enterprise/Cloud), లేదా **LDAP**. Identity-provider groups ని Grafana teams, roles కి automatic గా map చేయొచ్చు.\n\n### Automation కోసం service accounts\nScripts, CI pipelines, Terraform ఒక మనిషి password **వాడకూడదు**. అవసరమైన అతి చిన్న role తో **service account** create చేసి దానికి ఒక **token** ఇవ్వండి. Tokens expire అయ్యేలా, rotate అయ్యేలా చేయొచ్చు. (పాత Grafana versions \"API keys\" వాడేవి; వాటి స్థానంలో service accounts వచ్చాయి.)\n\n### Safe గా share చేయడం\n- Login అయిన colleagues కి **Share link**.\n- **Snapshots** ఒక సమయంలోని data ని capture చేస్తాయి (జాగ్రత్త: link ఉన్న ఎవరికైనా data కనిపిస్తుంది).\n- **Public / shared dashboards** login లేకుండా dashboard ని expose చేస్తాయి; sensitive కాని data కి మాత్రమే వాడండి.\n\n> Least privilege: చాలా మందికి Viewer సరిపోతుంది. Dashboards own చేసేవాళ్ళకి Editor, చాలా కొద్ది మందికి Admin ఇవ్వండి."
+   }
+  },
+  {
+   "id": "grafana-a1",
+   "level": "advanced",
+   "minutes": 12,
+   "title": {
+    "en": "Grafana as code: provisioning, Terraform and Git",
+    "te": "Code గా Grafana: provisioning, Terraform, Git"
+   },
+   "body": {
+    "en": "Clicking in the UI is fine for learning, but in production dashboards and alerts should be **code**: reviewed, versioned and repeatable across dev, staging and prod.\n\n### 1. File provisioning (built in)\nAt start-up Grafana reads YAML files under `/etc/grafana/provisioning/`:\n\n`provisioning/datasources/prometheus.yml`\n```\napiVersion: 1\ndatasources:\n  - name: Prometheus\n    type: prometheus\n    uid: prom\n    access: proxy\n    url: http://prometheus:9090\n    isDefault: true\n```\n`provisioning/dashboards/provider.yml`\n```\napiVersion: 1\nproviders:\n  - name: team-dashboards\n    folder: Platform\n    type: file\n    options:\n      path: /var/lib/grafana/dashboards\n```\nEvery dashboard JSON file in that path appears in the \"Platform\" folder. Alert rules, contact points and notification policies can be provisioned the same way under `provisioning/alerting/`. Values like passwords can come from environment variables (`$DB_PASSWORD`). Set a fixed `uid` for data sources so dashboards can reference them reliably.\n\n### 2. Terraform provider\nThe official `grafana/grafana` Terraform provider manages folders, dashboards, data sources, teams, service accounts, alert rules, contact points and Grafana Cloud resources:\n```\nprovider \"grafana\" {\n  url  = \"https://grafana.example.com\"\n  auth = var.grafana_sa_token\n}\nresource \"grafana_folder\" \"payments\" {\n  title = \"Payments\"\n}\nresource \"grafana_dashboard\" \"api\" {\n  folder      = grafana_folder.payments.uid\n  config_json = file(\"dashboards/payments-api.json\")\n}\n```\nGood when you already manage cloud infrastructure with Terraform.\n\n### 3. Generating dashboard JSON\nHand-editing big JSON is painful. Teams use **Grafonnet** (Jsonnet library) or the **Grafana Foundation SDK** (Go, TypeScript, Python, Java) to generate dashboards from code with reusable building blocks.\n\n### 4. Git integration in Grafana itself\nRecent Grafana versions (Git Sync became generally available in Grafana 13) can sync dashboards with a Git repository, so UI edits become pull requests. There is also a Grafana CLI and HTTP API for exporting and importing.\n\n### Workflow that interviewers like\nDesign in the UI → export JSON → commit to Git → CI validates and deploys with provisioning or Terraform → mark provisioned dashboards read-only in prod (or allow UI edits only in dev). Never let prod dashboards drift from Git.",
+    "te": "నేర్చుకోవడానికి UI లో click చేయడం పర్వాలేదు, కానీ production లో dashboards, alerts **code** గా ఉండాలి: review అయి, version అయి, dev, staging, prod అంతటా ఒకేలా repeat అయ్యేలా.\n\n### 1. File provisioning (built in)\nStart అయ్యేటప్పుడు Grafana `/etc/grafana/provisioning/` కింద ఉన్న YAML files చదువుతుంది:\n\n`provisioning/datasources/prometheus.yml`\n```\napiVersion: 1\ndatasources:\n  - name: Prometheus\n    type: prometheus\n    uid: prom\n    access: proxy\n    url: http://prometheus:9090\n    isDefault: true\n```\n`provisioning/dashboards/provider.yml`\n```\napiVersion: 1\nproviders:\n  - name: team-dashboards\n    folder: Platform\n    type: file\n    options:\n      path: /var/lib/grafana/dashboards\n```\nఆ path లోని ప్రతి dashboard JSON file \"Platform\" folder లో కనిపిస్తుంది. Alert rules, contact points, notification policies ని కూడా `provisioning/alerting/` కింద ఇలానే provision చేయొచ్చు. Passwords లాంటి values environment variables (`$DB_PASSWORD`) నుంచి రావొచ్చు. Dashboards data sources ని నమ్మకంగా reference చేయడానికి వాటికి fixed `uid` set చేయండి.\n\n### 2. Terraform provider\nOfficial `grafana/grafana` Terraform provider folders, dashboards, data sources, teams, service accounts, alert rules, contact points, Grafana Cloud resources ని manage చేస్తుంది:\n```\nprovider \"grafana\" {\n  url  = \"https://grafana.example.com\"\n  auth = var.grafana_sa_token\n}\nresource \"grafana_folder\" \"payments\" {\n  title = \"Payments\"\n}\nresource \"grafana_dashboard\" \"api\" {\n  folder      = grafana_folder.payments.uid\n  config_json = file(\"dashboards/payments-api.json\")\n}\n```\nఇప్పటికే cloud infrastructure ని Terraform తో manage చేస్తుంటే ఇది బాగుంటుంది.\n\n### 3. Dashboard JSON generate చేయడం\nపెద్ద JSON ని చేతితో edit చేయడం కష్టం. Reusable building blocks తో code నుంచి dashboards generate చేయడానికి teams **Grafonnet** (Jsonnet library) లేదా **Grafana Foundation SDK** (Go, TypeScript, Python, Java) వాడతాయి.\n\n### 4. Grafana లోనే Git integration\nRecent Grafana versions (Grafana 13 లో Git Sync generally available అయింది) dashboards ని Git repository తో sync చేయగలవు, అప్పుడు UI edits pull requests అవుతాయి. Export, import కోసం Grafana CLI, HTTP API కూడా ఉన్నాయి.\n\n### Interviewers కి నచ్చే workflow\nUI లో design → JSON export → Git లో commit → CI validate చేసి provisioning లేదా Terraform తో deploy → prod లో provisioned dashboards ని read-only చేయడం (లేదా UI edits ని dev లో మాత్రమే allow చేయడం). Prod dashboards ఎప్పుడూ Git నుంచి drift అవ్వకూడదు."
+   }
+  },
+  {
+   "id": "grafana-a2",
+   "level": "advanced",
+   "minutes": 11,
+   "title": {
+    "en": "Full observability: Tempo traces, correlations and Grafana Cloud",
+    "te": "పూర్తి observability: Tempo traces, correlations, Grafana Cloud"
+   },
+   "body": {
+    "en": "### The LGTM stack\nGrafana Labs' open-source backends are often called **LGTM**: **L**oki (logs), **G**rafana (UI), **T**empo (traces), **M**imir (metrics). Add **Pyroscope** for continuous profiling and **Alloy** as the collector. For a quick local playground, Grafana publishes a single Docker image, `grafana/otel-lgtm`, that runs an OpenTelemetry collector with these backends.\n\n### Tempo and traces in short\nA **trace** follows one request across services. Each step is a **span** with a start time, duration and attributes (service name, HTTP route, status). Apps send traces using **OpenTelemetry** SDKs (or auto-instrumentation agents) to a collector, which forwards to **Tempo**. Tempo stores traces cheaply in object storage, and you search them with **TraceQL**:\n```\n{ resource.service.name = \"checkout\" && span.http.response.status_code >= 500 }\n{ duration > 2s }\n```\n\n### Correlations: the real power\nObservability is useful when you can **jump between signals**:\n- **Exemplars**: Prometheus histograms can carry a sample trace ID. Grafana shows dots on a latency graph; click one to open that slow request's trace.\n- **Trace to logs**: from a span, open Loki logs filtered by the same service and time (or trace ID).\n- **Trace to metrics**: from a span, open the service's RED metrics.\n- **Logs to traces**: a derived field in the Loki data source turns a `traceID=...` text in a log line into a link to Tempo.\n- **Data links** on panels: link a server row to its own dashboard or a runbook.\n\n### Grafana Cloud free tier\nGrafana Cloud hosts all of this for you. At the time of writing, the **Free** plan includes 10k active metrics series, 50 GB each of logs, traces and profiles per month, 14-day retention, and 3 active users, with no credit card required. Limits change, so check the pricing page before planning anything serious. It is a good way to practise Alloy, remote_write, Loki and Tempo without running servers.\n\n### When to choose what\n- Small team, little ops time: Grafana Cloud or another managed service.\n- Strict data residency or very large volume with a strong platform team: self-hosted LGTM (often on Kubernetes with Helm).\n- Already on AWS/Azure/GCP-native tools: Grafana can sit on top of CloudWatch, Azure Monitor or Cloud Monitoring as data sources.",
+    "te": "### LGTM stack\nGrafana Labs open-source backends ని తరచుగా **LGTM** అంటారు: **L**oki (logs), **G**rafana (UI), **T**empo (traces), **M**imir (metrics). Continuous profiling కోసం **Pyroscope**, collector గా **Alloy** add చేయండి. Quick local playground కోసం Grafana `grafana/otel-lgtm` అనే ఒకే Docker image publish చేస్తుంది, అది ఈ backends తో పాటు OpenTelemetry collector ని run చేస్తుంది.\n\n### Tempo, traces క్లుప్తంగా\n**Trace** ఒక request ని services అంతటా follow చేస్తుంది. ప్రతి step ఒక **span**, దానికి start time, duration, attributes (service name, HTTP route, status) ఉంటాయి. Apps **OpenTelemetry** SDKs (లేదా auto-instrumentation agents) వాడి traces ని collector కి పంపుతాయి, అది **Tempo** కి forward చేస్తుంది. Tempo traces ని object storage లో cheap గా store చేస్తుంది, వాటిని **TraceQL** తో search చేస్తారు:\n```\n{ resource.service.name = \"checkout\" && span.http.response.status_code >= 500 }\n{ duration > 2s }\n```\n\n### Correlations: అసలు బలం\n**Signals మధ్య jump చేయగలిగినప్పుడే** observability ఉపయోగపడుతుంది:\n- **Exemplars**: Prometheus histograms ఒక sample trace ID తీసుకెళ్ళగలవు. Grafana latency graph మీద dots చూపిస్తుంది; ఒకదాని మీద click చేస్తే ఆ slow request trace open అవుతుంది.\n- **Trace to logs**: ఒక span నుంచి, అదే service, time (లేదా trace ID) తో filter చేసిన Loki logs open చేయడం.\n- **Trace to metrics**: ఒక span నుంచి service RED metrics open చేయడం.\n- **Logs to traces**: Loki data source లోని derived field, log line లోని `traceID=...` text ని Tempo link గా మారుస్తుంది.\n- Panels మీద **Data links**: ఒక server row ని దాని సొంత dashboard కి లేదా runbook కి link చేయడం.\n\n### Grafana Cloud free tier\nGrafana Cloud ఇవన్నీ మీ కోసం host చేస్తుంది. ఇది రాసే సమయానికి **Free** plan లో 10k active metrics series, నెలకి logs, traces, profiles ఒక్కొక్కటి 50 GB, 14-day retention, 3 active users ఉన్నాయి, credit card అవసరం లేదు. Limits మారుతుంటాయి, అందుకే serious గా plan చేసే ముందు pricing page check చేయండి. Servers run చేయకుండా Alloy, remote_write, Loki, Tempo practice చేయడానికి ఇది మంచి మార్గం.\n\n### ఎప్పుడు ఏది ఎంచుకోవాలి\n- చిన్న team, ops కి తక్కువ time: Grafana Cloud లేదా ఇంకో managed service.\n- Strict data residency లేదా strong platform team తో చాలా ఎక్కువ volume: self-hosted LGTM (తరచుగా Helm తో Kubernetes మీద).\n- ఇప్పటికే AWS/Azure/GCP-native tools మీద ఉంటే: Grafana CloudWatch, Azure Monitor లేదా Cloud Monitoring పైన data sources గా పని చేయగలదు."
+   }
+  },
+  {
+   "id": "grafana-a3",
+   "level": "advanced",
+   "minutes": 12,
+   "title": {
+    "en": "Dashboards for on-call, and fixing 'No data'",
+    "te": "On-call కోసం dashboards, 'No data' ని fix చేయడం"
+   },
+   "body": {
+    "en": "### Design for someone tired at 2 AM\n- **Start with the question**: \"Is checkout healthy? If not, where is it broken?\" Every panel should help answer that.\n- **Top row = health at a glance**: stat panels for request rate, error %, p95/p99 latency, saturation (the golden signals / RED). Thresholds in green, orange, red.\n- **Then drill-down rows**: per endpoint, per dependency (DB, cache, queue), per instance. Collapse rows that are rarely needed.\n- **Hierarchy of dashboards**: overview of all services → one service → one instance/pod. Link them with **data links** and dashboard links, passing variables along.\n- **Consistency**: same colours for the same meaning, same units, same legend style, same time range defaults across team dashboards.\n- **Context on the screen**: panel descriptions, a text panel with the runbook link, and **annotations** showing deployments and incidents on graphs.\n- **Keep it small**: around 10-20 panels. A dashboard nobody understands is noise.\n- **Performance**: use recording rules for heavy queries, avoid huge regex variables with hundreds of values, set sensible refresh (30s-1m, not 5s), and limit table rows.\n\n### Troubleshooting \"No data\" (checklist)\n1. **Time range**: is the dashboard looking at the right time? Try \"Last 1 hour\".\n2. **Query inspector**: open the panel menu → **Inspect → Query** to see the exact request sent and the raw response or error.\n3. **Run the query in Explore** or directly in Prometheus. If it is empty there too, the problem is the data, not Grafana.\n4. **Variables**: an empty or wrong variable value (for example `$instance` matches nothing, or All produces a regex that does not match). Check **Settings → Variables** preview.\n5. **Data source**: the panel may point to the wrong data source or a deleted UID (common after importing dashboards). Use **Save & test** on the data source.\n6. **Network**: Grafana cannot reach the data source (localhost inside containers, firewall, TLS, expired token).\n7. **Rate window too small**: `rate(x[15s])` with a 15s scrape returns nothing; use `$__rate_interval`.\n8. **Metric or label renamed** after an exporter upgrade, for example old dashboard IDs built for older node_exporter names.\n9. **Permissions**: the user cannot query that data source.\n10. **Transformations or overrides** hiding all series, or \"hide series\" in the legend.\n\n> Say this in interviews: \"First I check whether the data exists using Explore or the Query inspector. That tells me if it's a data problem or a dashboard problem.\"",
+    "te": "### రాత్రి 2 గంటలకు అలసిపోయిన వ్యక్తి కోసం design చేయండి\n- **ప్రశ్నతో మొదలుపెట్టండి**: \"Checkout healthy గా ఉందా? లేకపోతే ఎక్కడ పాడైంది?\" ప్రతి panel దానికి answer ఇవ్వడంలో help చేయాలి.\n- **Top row = ఒక్క చూపులో health**: request rate, error %, p95/p99 latency, saturation కోసం stat panels (golden signals / RED). Green, orange, red thresholds.\n- **తర్వాత drill-down rows**: ప్రతి endpoint, ప్రతి dependency (DB, cache, queue), ప్రతి instance. అరుదుగా అవసరమయ్యే rows ని collapse చేయండి.\n- **Dashboards hierarchy**: అన్ని services overview → ఒక service → ఒక instance/pod. Variables pass చేస్తూ **data links**, dashboard links తో వాటిని కలపండి.\n- **Consistency**: ఒకే అర్థానికి ఒకే colours, ఒకే units, ఒకే legend style, team dashboards అంతటా ఒకే default time range.\n- **Screen మీద context**: panel descriptions, runbook link ఉన్న text panel, graphs మీద deployments, incidents చూపించే **annotations**.\n- **చిన్నగా ఉంచండి**: సుమారు 10-20 panels. ఎవరికీ అర్థం కాని dashboard noise మాత్రమే.\n- **Performance**: heavy queries కి recording rules, వందల values ఉన్న పెద్ద regex variables తగ్గించడం, సరైన refresh (30s-1m, 5s కాదు), table rows limit చేయడం.\n\n### \"No data\" troubleshooting (checklist)\n1. **Time range**: dashboard సరైన time ని చూస్తోందా? \"Last 1 hour\" try చేయండి.\n2. **Query inspector**: panel menu → **Inspect → Query** open చేసి పంపిన exact request, raw response లేదా error చూడండి.\n3. **Query ని Explore లో** లేదా నేరుగా Prometheus లో run చేయండి. అక్కడ కూడా ఖాళీగా ఉంటే problem data లో ఉంది, Grafana లో కాదు.\n4. **Variables**: ఖాళీ లేదా తప్పు variable value (ఉదా: `$instance` దేనికీ match అవ్వదు, లేదా All match అవ్వని regex ఇస్తుంది). **Settings → Variables** preview check చేయండి.\n5. **Data source**: panel తప్పు data source కి లేదా delete అయిన UID కి point చేస్తుండొచ్చు (dashboards import చేశాక common). Data source మీద **Save & test** వాడండి.\n6. **Network**: Grafana data source ని reach అవ్వలేకపోతోంది (containers లోపల localhost, firewall, TLS, expire అయిన token).\n7. **Rate window చాలా చిన్నది**: 15s scrape తో `rate(x[15s])` ఏమీ ఇవ్వదు; `$__rate_interval` వాడండి.\n8. Exporter upgrade తర్వాత **metric లేదా label rename** అయింది, ఉదా: పాత node_exporter names కోసం build చేసిన పాత dashboard IDs.\n9. **Permissions**: ఆ data source ని user query చేయలేరు.\n10. **Transformations లేదా overrides** అన్ని series ని దాచేస్తున్నాయి, లేదా legend లో \"hide series\".\n\n> Interviews లో ఇలా చెప్పండి: \"ముందు Explore లేదా Query inspector వాడి data ఉందో లేదో check చేస్తాను. అది data problem ఆ, dashboard problem ఆ అని చెప్తుంది.\""
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "grafana-lab1",
+   "level": "beginner",
+   "minutes": 20,
+   "title": {
+    "en": "Explore real dashboards on Grafana Play (no install)",
+    "te": "Grafana Play లో real dashboards explore చేయండి (install అవసరం లేదు)"
+   },
+   "goal": {
+    "en": "Learn to read and use dashboards before you build them: time ranges, variables, panel menus, the query behind a panel, and Explore.",
+    "te": "Dashboards build చేసే ముందు వాటిని చదవడం, వాడటం నేర్చుకోండి: time ranges, variables, panel menus, panel వెనుక ఉన్న query, Explore."
+   },
+   "where": {
+    "en": "Any web browser: play.grafana.org is Grafana Labs' free public demo. No account needed. It is a shared demo, so you can look and experiment but cannot save changes.",
+    "te": "ఏ web browser అయినా: play.grafana.org Grafana Labs free public demo. Account అవసరం లేదు. ఇది shared demo, అందుకే చూడొచ్చు, experiment చేయొచ్చు కానీ changes save చేయలేరు."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Open https://play.grafana.org. Use the search (top bar) or Dashboards menu and open any dashboard that shows server or service metrics.",
+      "te": "https://play.grafana.org open చేయండి. పైన search లేదా Dashboards menu వాడి server లేదా service metrics చూపించే ఏదైనా dashboard open చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Change the time range at the top right: Last 5 minutes, Last 24 hours, Last 7 days. Drag across a graph to zoom in, and use the zoom-out button to go back.",
+      "te": "పైన కుడివైపు time range మార్చండి: Last 5 minutes, Last 24 hours, Last 7 days. Zoom in చేయడానికి graph మీద drag చేయండి, వెనక్కి వెళ్ళడానికి zoom-out button వాడండి."
+     }
+    },
+    {
+     "text": {
+      "en": "If the dashboard has drop-downs at the top (variables), change them and watch every panel update.",
+      "te": "Dashboard పైన drop-downs (variables) ఉంటే, వాటిని మార్చి ప్రతి panel update అవ్వడం చూడండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Hover over a panel title, open its menu and choose View (full screen), then Edit. Find the query (PromQL, LogQL or SQL) and the visualisation type on the right. Note the Unit and Thresholds settings.",
+      "te": "ఒక panel title మీద hover చేసి, దాని menu open చేసి View (full screen), తర్వాత Edit ఎంచుకోండి. Query (PromQL, LogQL లేదా SQL), కుడివైపు visualisation type కనుక్కోండి. Unit, Thresholds settings గమనించండి."
+     }
+    },
+    {
+     "text": {
+      "en": "From the panel menu choose Inspect → Data and Inspect → Query to see the raw numbers and the request Grafana sent.",
+      "te": "Panel menu నుంచి Inspect → Data, Inspect → Query ఎంచుకుని raw numbers, Grafana పంపిన request చూడండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Open Explore from the menu. Pick a Prometheus data source from the list (names on the demo change over time) and run a simple query such as `up`, then try Builder mode.",
+      "te": "Menu నుంచి Explore open చేయండి. List నుంచి ఒక Prometheus data source ఎంచుకుని (demo లో names కాలంతో మారుతుంటాయి) `up` లాంటి simple query run చేయండి, తర్వాత Builder mode try చేయండి."
+     }
+    }
+   ],
+   "check": {
+    "en": "You can explain to a friend: which data source a panel uses, what its query is, what unit and thresholds it has, and how the time range and variables change the view. You ran at least one query yourself in Explore.",
+    "te": "ఒక panel ఏ data source వాడుతుంది, దాని query ఏమిటి, దాని unit, thresholds ఏమిటి, time range, variables view ని ఎలా మారుస్తాయి అని మీరు friend కి explain చేయగలరు. Explore లో కనీసం ఒక query మీరే run చేశారు."
+   }
+  },
+  {
+   "id": "grafana-lab2",
+   "level": "beginner",
+   "minutes": 30,
+   "title": {
+    "en": "Run Grafana with Prometheus and import Node Exporter Full",
+    "te": "Prometheus తో Grafana run చేసి Node Exporter Full import చేయండి"
+   },
+   "goal": {
+    "en": "Start Grafana, Prometheus and two node_exporters with Docker Compose, add Prometheus as a data source by hand, and import the community dashboard 1860.",
+    "te": "Docker Compose తో Grafana, Prometheus, రెండు node_exporters start చేసి, Prometheus ని చేతితో data source గా add చేసి, community dashboard 1860 import చేయండి."
+   },
+   "where": {
+    "en": "Your own laptop with Docker and Docker Compose (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). In Killercoda, open port 3000 with the 'Traffic / Ports' option in the menu instead of localhost.",
+    "te": "Docker, Docker Compose ఉన్న మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). Killercoda లో localhost బదులు menu లోని 'Traffic / Ports' option తో port 3000 open చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the files and start the stack. Prometheus scrapes two node_exporters so later you have two instances to choose from.",
+      "te": "Files create చేసి stack start చేయండి. తర్వాత ఎంచుకోవడానికి రెండు instances ఉండేలా Prometheus రెండు node_exporters ని scrape చేస్తుంది."
+     },
+     "cmd": "mkdir -p ~/grafana-lab && cd ~/grafana-lab\ncat > prometheus.yml <<'EOF'\nglobal:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: [\"localhost:9090\"]\n  - job_name: node\n    static_configs:\n      - targets: [\"node-exporter:9100\", \"node-exporter-b:9100\"]\nEOF\ncat > docker-compose.yml <<'EOF'\nservices:\n  grafana:\n    image: grafana/grafana:latest\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - grafana-data:/var/lib/grafana\n\n  prometheus:\n    image: prom/prometheus:latest\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro\n\n  node-exporter:\n    image: prom/node-exporter:latest\n\n  node-exporter-b:\n    image: prom/node-exporter:latest\n\nvolumes:\n  grafana-data:\nEOF\ndocker compose up -d\ndocker compose ps"
+    },
+    {
+     "text": {
+      "en": "Check Grafana is healthy, then open http://localhost:3000 and log in with admin / admin. Set a new password when asked and remember it.",
+      "te": "Grafana healthy గా ఉందో check చేసి, http://localhost:3000 open చేసి admin / admin తో login అవ్వండి. అడిగినప్పుడు కొత్త password set చేసి గుర్తుంచుకోండి."
+     },
+     "cmd": "curl -s http://localhost:3000/api/health"
+    },
+    {
+     "text": {
+      "en": "Add the data source: Connections → Data sources → Add data source → Prometheus. URL: http://prometheus:9090 (the Compose service name, NOT localhost). Click Save & test.",
+      "te": "Data source add చేయండి: Connections → Data sources → Add data source → Prometheus. URL: http://prometheus:9090 (Compose service name, localhost కాదు). Save & test click చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Try the mistake on purpose: change the URL to http://localhost:9090, click Save & test, read the error, then change it back.",
+      "te": "కావాలని mistake try చేయండి: URL ని http://localhost:9090 కి మార్చి, Save & test click చేసి, error చదివి, మళ్ళీ వెనక్కి మార్చండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Open Explore, choose Prometheus, and run `up`. You should see the prometheus job and two node instances.",
+      "te": "Explore open చేసి, Prometheus ఎంచుకుని `up` run చేయండి. prometheus job, రెండు node instances కనిపించాలి."
+     }
+    },
+    {
+     "text": {
+      "en": "Import the dashboard: Dashboards → New → Import → type 1860 → Load → choose your Prometheus data source → Import. Pick the job and host drop-downs at the top.",
+      "te": "Dashboard import చేయండి: Dashboards → New → Import → 1860 type చేయండి → Load → మీ Prometheus data source ఎంచుకోండి → Import. పైన job, host drop-downs ఎంచుకోండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Open one panel with Edit and read its PromQL. Compare it with the queries from the Prometheus lessons.",
+      "te": "ఒక panel ని Edit తో open చేసి దాని PromQL చదవండి. Prometheus lessons లోని queries తో compare చేయండి."
+     }
+    }
+   ],
+   "check": {
+    "en": "/api/health returns JSON with \"database\": \"ok\"; Save & test shows success with http://prometheus:9090 and an error with localhost; Explore shows 3 series for `up`; the Node Exporter Full dashboard shows CPU, memory and network graphs with data. Keep this stack running for Labs 3-5.",
+    "te": "/api/health \"database\": \"ok\" ఉన్న JSON ఇస్తుంది; http://prometheus:9090 తో Save & test success, localhost తో error చూపిస్తుంది; Explore లో `up` కి 3 series కనిపిస్తాయి; Node Exporter Full dashboard data తో CPU, memory, network graphs చూపిస్తుంది. Labs 3-5 కోసం ఈ stack ని run అవుతూ ఉంచండి."
+   }
+  },
+  {
+   "id": "grafana-lab3",
+   "level": "intermediate",
+   "minutes": 40,
+   "title": {
+    "en": "Build your own dashboard with variables, units and thresholds",
+    "te": "Variables, units, thresholds తో మీ సొంత dashboard build చేయండి"
+   },
+   "goal": {
+    "en": "Create a dashboard from scratch with an instance variable, a time series, a gauge and a stat panel, proper units and thresholds, then export it as JSON (you will reuse it in Lab 4).",
+    "te": "Instance variable, time series, gauge, stat panel, సరైన units, thresholds తో మొదటి నుంచి ఒక dashboard create చేసి, JSON గా export చేయండి (Lab 4 లో మళ్ళీ వాడతారు)."
+   },
+   "where": {
+    "en": "Your own laptop with Docker and Docker Compose (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). In Killercoda, open port 3000 with the 'Traffic / Ports' option in the menu instead of localhost.",
+    "te": "Docker, Docker Compose ఉన్న మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). Killercoda లో localhost బదులు menu లోని 'Traffic / Ports' option తో port 3000 open చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Dashboards → New → New dashboard. Open the dashboard Settings (Edit → Settings) → Variables → Add variable. Type Query, name instance, data source Prometheus, query below. Enable Multi-value and Include All option. Check the preview shows two instances, then go back to the dashboard.",
+      "te": "Dashboards → New → New dashboard. Dashboard Settings (Edit → Settings) → Variables → Add variable open చేయండి. Type Query, name instance, data source Prometheus, query కింద ఉంది. Multi-value, Include All option enable చేయండి. Preview లో రెండు instances కనిపిస్తున్నాయో check చేసి dashboard కి తిరిగి వెళ్ళండి."
+     },
+     "cmd": "label_values(up{job=\"node\"}, instance)"
+    },
+    {
+     "text": {
+      "en": "Add a Time series panel called 'CPU busy %'. Query below, legend {{instance}}, Unit: Percent (0-100), Min 0, Max 100. Thresholds: 70 orange, 90 red, and set 'Show thresholds' to 'As lines'.",
+      "te": "'CPU busy %' అనే Time series panel add చేయండి. Query కింద ఉంది, legend {{instance}}, Unit: Percent (0-100), Min 0, Max 100. Thresholds: 70 orange, 90 red, 'Show thresholds' ని 'As lines' గా set చేయండి."
+     },
+     "cmd": "100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=~\"$instance\"}[$__rate_interval])))"
+    },
+    {
+     "text": {
+      "en": "Add a Gauge panel called 'Memory used %' with this query, Unit Percent (0-100), thresholds 80 orange and 95 red.",
+      "te": "ఈ query తో 'Memory used %' అనే Gauge panel add చేయండి, Unit Percent (0-100), thresholds 80 orange, 95 red."
+     },
+     "cmd": "100 * (1 - node_memory_MemAvailable_bytes{instance=~\"$instance\"} / node_memory_MemTotal_bytes{instance=~\"$instance\"})"
+    },
+    {
+     "text": {
+      "en": "Add a Stat panel called 'Uptime' with this query and Unit: seconds (s). Grafana will show it as hours or days.",
+      "te": "ఈ query, Unit: seconds (s) తో 'Uptime' అనే Stat panel add చేయండి. Grafana దాన్ని hours లేదా days గా చూపిస్తుంది."
+     },
+     "cmd": "time() - node_boot_time_seconds{instance=~\"$instance\"}"
+    },
+    {
+     "text": {
+      "en": "Add a Description to each panel (what it means and what is 'bad'). Arrange the stat and gauge in the top row, the time series below. Set the time range to Last 30 minutes and auto refresh to 30s. Save the dashboard as 'Node health - my first' in a new folder 'Training'.",
+      "te": "ప్రతి panel కి Description add చేయండి (అర్థం ఏమిటి, ఏది 'bad'). Stat, gauge ని top row లో, time series ని కింద అమర్చండి. Time range Last 30 minutes, auto refresh 30s set చేయండి. Dashboard ని 'Training' అనే కొత్త folder లో 'Node health - my first' పేరుతో save చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Switch the instance drop-down between one instance and All. Create CPU load and watch your panel turn orange or red.",
+      "te": "Instance drop-down ని ఒక instance, All మధ్య మార్చండి. CPU load create చేసి మీ panel orange లేదా red అవ్వడం చూడండి."
+     },
+     "cmd": "docker run --rm busybox timeout 120 sh -c 'while true; do :; done'"
+    },
+    {
+     "text": {
+      "en": "Export the dashboard JSON: use Export (or Share → Export) → Export as JSON. Keep 'Export for sharing externally' OFF. Save the file as ~/grafana-lab/node-health.json. Then open Settings → Versions to see your saved versions.",
+      "te": "Dashboard JSON export చేయండి: Export (లేదా Share → Export) → Export as JSON. 'Export for sharing externally' ని OFF లో ఉంచండి. File ని ~/grafana-lab/node-health.json గా save చేయండి. తర్వాత save చేసిన versions చూడటానికి Settings → Versions open చేయండి."
+     },
+     "cmd": "# move the downloaded file, for example:\nmv ~/Downloads/node-health*.json ~/grafana-lab/node-health.json\nhead -c 300 ~/grafana-lab/node-health.json"
+    }
+   ],
+   "check": {
+    "en": "The dashboard has a working instance drop-down, the CPU panel rises above the orange line during the busybox load, units show as % and days/hours (not raw numbers), and you have node-health.json saved.",
+    "te": "Dashboard లో పని చేసే instance drop-down ఉంది, busybox load సమయంలో CPU panel orange line పైకి వెళ్తుంది, units % మరియు days/hours గా కనిపిస్తాయి (raw numbers కాదు), node-health.json save అయింది."
+   }
+  },
+  {
+   "id": "grafana-lab4",
+   "level": "intermediate",
+   "minutes": 35,
+   "title": {
+    "en": "Provision data sources and dashboards as code",
+    "te": "Data sources, dashboards ని code గా provision చేయండి"
+   },
+   "goal": {
+    "en": "Make Grafana configure itself at start-up from files: a Prometheus data source with a fixed UID and a folder of dashboards. Then delete everything and prove it all comes back.",
+    "te": "Start అయ్యేటప్పుడు files నుంచే Grafana తనను తాను configure చేసుకునేలా చేయండి: fixed UID తో Prometheus data source, dashboards folder. తర్వాత అన్నీ delete చేసి, అన్నీ తిరిగి వస్తాయని prove చేయండి."
+   },
+   "where": {
+    "en": "Your own laptop with Docker and Docker Compose (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). In Killercoda, open port 3000 with the 'Traffic / Ports' option in the menu instead of localhost.",
+    "te": "Docker, Docker Compose ఉన్న మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). Killercoda లో localhost బదులు menu లోని 'Traffic / Ports' option తో port 3000 open చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the provisioning files for the data source and the dashboard provider.",
+      "te": "Data source, dashboard provider కోసం provisioning files create చేయండి."
+     },
+     "cmd": "cd ~/grafana-lab\nmkdir -p provisioning/datasources provisioning/dashboards dashboards\ncat > provisioning/datasources/prometheus.yml <<'EOF'\napiVersion: 1\ndatasources:\n  - name: Prometheus\n    type: prometheus\n    uid: prom\n    access: proxy\n    url: http://prometheus:9090\n    isDefault: true\nEOF\ncat > provisioning/dashboards/provider.yml <<'EOF'\napiVersion: 1\nproviders:\n  - name: dari\n    folder: DevOps Dari\n    type: file\n    options:\n      path: /var/lib/grafana/dashboards\nEOF"
+    },
+    {
+     "text": {
+      "en": "Add a small dashboard written by hand. Notice it points to the data source by its UID (prom).",
+      "te": "చేతితో రాసిన చిన్న dashboard add చేయండి. అది data source ని దాని UID (prom) తో point చేస్తుందని గమనించండి."
+     },
+     "cmd": "cat > dashboards/node-basics.json <<'EOF'\n{\n  \"uid\": \"node-basics\",\n  \"title\": \"Node basics (provisioned)\",\n  \"schemaVersion\": 39,\n  \"time\": { \"from\": \"now-30m\", \"to\": \"now\" },\n  \"refresh\": \"30s\",\n  \"panels\": [\n    {\n      \"type\": \"timeseries\",\n      \"title\": \"CPU busy %\",\n      \"gridPos\": { \"x\": 0, \"y\": 0, \"w\": 12, \"h\": 8 },\n      \"datasource\": { \"type\": \"prometheus\", \"uid\": \"prom\" },\n      \"fieldConfig\": { \"defaults\": { \"unit\": \"percent\", \"min\": 0, \"max\": 100 }, \"overrides\": [] },\n      \"targets\": [\n        {\n          \"refId\": \"A\",\n          \"datasource\": { \"type\": \"prometheus\", \"uid\": \"prom\" },\n          \"expr\": \"100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\\\"idle\\\"}[$__rate_interval])))\",\n          \"legendFormat\": \"{{instance}}\"\n        }\n      ]\n    },\n    {\n      \"type\": \"stat\",\n      \"title\": \"Targets down\",\n      \"gridPos\": { \"x\": 12, \"y\": 0, \"w\": 6, \"h\": 8 },\n      \"datasource\": { \"type\": \"prometheus\", \"uid\": \"prom\" },\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"thresholds\": { \"mode\": \"absolute\", \"steps\": [ { \"color\": \"green\", \"value\": null }, { \"color\": \"red\", \"value\": 1 } ] }\n        },\n        \"overrides\": []\n      },\n      \"targets\": [\n        { \"refId\": \"A\", \"datasource\": { \"type\": \"prometheus\", \"uid\": \"prom\" }, \"expr\": \"count(up == 0) or vector(0)\" }\n      ]\n    }\n  ]\n}\nEOF"
+    },
+    {
+     "text": {
+      "en": "Mount the two folders into the grafana service with an override file. Then start Grafana from an EMPTY state (delete its volume), so nothing you clicked in Labs 2-3 remains and your hand-made data source cannot clash with the provisioned one. Your Lab 3 dashboard is safe in node-health.json.",
+      "te": "Override file తో రెండు folders ని grafana service లోకి mount చేయండి. తర్వాత Grafana ని ఖాళీ state నుంచి start చేయండి (దాని volume delete చేయండి), అప్పుడు Labs 2-3 లో మీరు click చేసినవి ఏవీ ఉండవు, చేతితో చేసిన data source provisioned దానితో clash అవ్వదు. మీ Lab 3 dashboard node-health.json లో safe గా ఉంది."
+     },
+     "cmd": "cat > docker-compose.override.yml <<'EOF'\nservices:\n  grafana:\n    volumes:\n      - ./provisioning:/etc/grafana/provisioning\n      - ./dashboards:/var/lib/grafana/dashboards\nEOF\ndocker compose rm -sf grafana\ndocker volume rm grafana-lab_grafana-data\ndocker compose up -d\ndocker compose logs grafana 2>&1 | grep -i provision | tail -5"
+    },
+    {
+     "text": {
+      "en": "In the UI: Connections → Data sources now shows a data source named Prometheus that is marked as provisioned (you cannot edit it in the UI). Dashboards shows a folder 'DevOps Dari' with your dashboards.",
+      "te": "UI లో: Connections → Data sources లో ఇప్పుడు provisioned అని mark చేసిన Prometheus data source కనిపిస్తుంది (UI లో edit చేయలేరు). Dashboards లో మీ dashboards ఉన్న 'DevOps Dari' folder కనిపిస్తుంది."
+     }
+    },
+    {
+     "text": {
+      "en": "Prove it is code: remove Grafana and its volume completely, start again, and check that everything is back without clicking anything.",
+      "te": "ఇది code అని prove చేయండి: Grafana ని, దాని volume ని పూర్తిగా తీసేసి, మళ్ళీ start చేసి, ఏమీ click చేయకుండానే అన్నీ తిరిగి వచ్చాయో check చేయండి."
+     },
+     "cmd": "docker compose rm -sf grafana\ndocker volume rm grafana-lab_grafana-data\ndocker compose up -d grafana"
+    }
+   ],
+   "check": {
+    "en": "After the full reset (log in again with admin/admin), the 'DevOps Dari' folder and the provisioned Prometheus data source exist again, and 'Node basics (provisioned)' shows CPU lines and 'Targets down' = 0 in green. Stop a node exporter (`docker compose stop node-exporter-b`) and within a minute the stat turns red with 1.",
+    "te": "పూర్తి reset తర్వాత (admin/admin తో మళ్ళీ login అవ్వండి), 'DevOps Dari' folder, provisioned Prometheus data source మళ్ళీ ఉంటాయి, 'Node basics (provisioned)' CPU lines, green లో 'Targets down' = 0 చూపిస్తుంది. ఒక node exporter ఆపితే (`docker compose stop node-exporter-b`) ఒక నిమిషంలో stat red లో 1 అవుతుంది."
+   }
+  },
+  {
+   "id": "grafana-lab5",
+   "level": "advanced",
+   "minutes": 60,
+   "title": {
+    "en": "Logs with Loki + Alloy, LogQL, and a log-based alert to a webhook",
+    "te": "Loki + Alloy తో logs, LogQL, webhook కి log-based alert"
+   },
+   "goal": {
+    "en": "Collect Docker container logs with Grafana Alloy into Loki, query them with LogQL, then create a Grafana-managed alert rule on error lines that notifies a webhook contact point through a notification policy.",
+    "te": "Grafana Alloy తో Docker container logs ని Loki లోకి collect చేసి, LogQL తో query చేసి, error lines మీద Grafana-managed alert rule create చేసి, notification policy ద్వారా webhook contact point కి notify చేయండి."
+   },
+   "where": {
+    "en": "Your own laptop with Docker and Docker Compose (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). In Killercoda, open port 3000 with the 'Traffic / Ports' option in the menu instead of localhost.",
+    "te": "Docker, Docker Compose ఉన్న మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). Killercoda లో localhost బదులు menu లోని 'Traffic / Ports' option తో port 3000 open చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the Alloy config. It discovers containers through the Docker socket, adds a 'service' label from the Compose service name, and sends logs to Loki.",
+      "te": "Alloy config create చేయండి. ఇది Docker socket ద్వారా containers ని కనుక్కుని, Compose service name నుంచి 'service' label add చేసి, logs ని Loki కి పంపుతుంది."
+     },
+     "cmd": "cd ~/grafana-lab\ncat > config.alloy <<'EOF'\ndiscovery.docker \"containers\" {\n  host = \"unix:///var/run/docker.sock\"\n}\n\ndiscovery.relabel \"containers\" {\n  targets = discovery.docker.containers.targets\n\n  rule {\n    source_labels = [\"__meta_docker_container_label_com_docker_compose_service\"]\n    target_label  = \"service\"\n  }\n}\n\nloki.source.docker \"default\" {\n  host          = \"unix:///var/run/docker.sock\"\n  targets       = discovery.docker.containers.targets\n  relabel_rules = discovery.relabel.containers.rules\n  forward_to    = [loki.write.local.receiver]\n}\n\nloki.write \"local\" {\n  endpoint {\n    url = \"http://loki:3100/loki/api/v1/push\"\n  }\n}\nEOF"
+    },
+    {
+     "text": {
+      "en": "Add Loki, Alloy, a fake app that writes logs (every 5th line is an error), a webhook receiver that prints what it gets, and a provisioned Loki data source.",
+      "te": "Loki, Alloy, logs రాసే fake app (ప్రతి 5వ line ఒక error), వచ్చినది print చేసే webhook receiver, provisioned Loki data source add చేయండి."
+     },
+     "cmd": "cat > docker-compose.logs.yml <<'EOF'\nservices:\n  loki:\n    image: grafana/loki:latest\n\n  alloy:\n    image: grafana/alloy:latest\n    command: [\"run\", \"--server.http.listen-addr=0.0.0.0:12345\", \"--storage.path=/var/lib/alloy/data\", \"/etc/alloy/config.alloy\"]\n    volumes:\n      - ./config.alloy:/etc/alloy/config.alloy:ro\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n    ports:\n      - \"12345:12345\"\n\n  shop:\n    image: busybox\n    command: sh -c 'i=0; while true; do i=$$((i+1)); if [ $$((i % 5)) -eq 0 ]; then echo \"level=error msg=\\\"payment failed\\\" order=$$i\"; else echo \"level=info msg=\\\"order placed\\\" order=$$i\"; fi; sleep 1; done'\n\n  webhook:\n    image: mendhak/http-https-echo:latest\nEOF\ncat > provisioning/datasources/loki.yml <<'EOF'\napiVersion: 1\ndatasources:\n  - name: Loki\n    type: loki\n    uid: loki\n    access: proxy\n    url: http://loki:3100\nEOF\ndocker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.logs.yml up -d\ndocker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.logs.yml restart grafana"
+    },
+    {
+     "text": {
+      "en": "Open the Alloy UI at http://localhost:12345 and check that the components are healthy. Then in Grafana open Explore → Loki and run these LogQL queries one by one.",
+      "te": "http://localhost:12345 లో Alloy UI open చేసి components healthy గా ఉన్నాయో check చేయండి. తర్వాత Grafana లో Explore → Loki open చేసి ఈ LogQL queries ఒక్కొక్కటిగా run చేయండి."
+     },
+     "cmd": "{service=\"shop\"}\n{service=\"shop\"} |= \"error\"\n{service=\"shop\"} | logfmt | level=\"error\"\nsum by (level) (count_over_time({service=\"shop\"} | logfmt [1m]))"
+    },
+    {
+     "text": {
+      "en": "Create a contact point: Alerting → Contact points → Add contact point. Name lab-webhook, integration Webhook, URL http://webhook:8080/. Save, then use Test and check the webhook container logs.",
+      "te": "Contact point create చేయండి: Alerting → Contact points → Add contact point. Name lab-webhook, integration Webhook, URL http://webhook:8080/. Save చేసి, Test వాడి webhook container logs check చేయండి."
+     },
+     "cmd": "docker compose -f docker-compose.yml -f docker-compose.logs.yml logs --tail 20 webhook"
+    },
+    {
+     "text": {
+      "en": "Route alerts: Alerting → Notification policies → edit the Default policy and set its contact point to lab-webhook (or add a child policy matching team=lab).",
+      "te": "Alerts route చేయండి: Alerting → Notification policies → Default policy edit చేసి దాని contact point ని lab-webhook గా set చేయండి (లేదా team=lab match అయ్యే child policy add చేయండి)."
+     }
+    },
+    {
+     "text": {
+      "en": "Create the alert rule: Alerting → Alert rules → New alert rule. Name 'Shop payment errors'. Data source Loki, query below. Condition: IS ABOVE 5. Folder: DevOps Dari, new evaluation group 'lab' every 1m, pending period 1m. Add label team=lab and a summary annotation. Save.",
+      "te": "Alert rule create చేయండి: Alerting → Alert rules → New alert rule. Name 'Shop payment errors'. Data source Loki, query కింద ఉంది. Condition: IS ABOVE 5. Folder: DevOps Dari, ప్రతి 1m కొత్త evaluation group 'lab', pending period 1m. team=lab label, summary annotation add చేసి Save చేయండి."
+     },
+     "cmd": "sum(count_over_time({service=\"shop\"} |= \"error\" [1m]))"
+    },
+    {
+     "text": {
+      "en": "The fake app writes about 12 error lines per minute, so the rule goes Pending and then Firing within a few minutes. Watch the rule state, then read the webhook logs.",
+      "te": "Fake app నిమిషానికి సుమారు 12 error lines రాస్తుంది, అందుకే కొన్ని నిమిషాల్లో rule Pending తర్వాత Firing అవుతుంది. Rule state గమనించి, తర్వాత webhook logs చదవండి."
+     },
+     "cmd": "docker compose -f docker-compose.yml -f docker-compose.logs.yml logs --tail 50 webhook | grep -i -E 'firing|Shop payment errors'"
+    },
+    {
+     "text": {
+      "en": "Stop the fake app to see the alert resolve, then clean up everything.",
+      "te": "Alert resolve అవ్వడం చూడటానికి fake app ఆపి, తర్వాత అన్నీ clean up చేయండి."
+     },
+     "cmd": "docker compose -f docker-compose.yml -f docker-compose.logs.yml stop shop\n# later, to remove the whole lab:\ndocker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.logs.yml down -v"
+    }
+   ],
+   "check": {
+    "en": "Explore shows shop log lines with level=info and level=error; the count_over_time query shows about 12 errors per minute; the alert rule reaches Firing; the webhook container logs contain a JSON body with \"status\": \"firing\" and your rule name, and later a \"resolved\" message after you stop the app.",
+    "te": "Explore లో level=info, level=error తో shop log lines కనిపిస్తాయి; count_over_time query నిమిషానికి సుమారు 12 errors చూపిస్తుంది; alert rule Firing కి చేరుతుంది; webhook container logs లో \"status\": \"firing\", మీ rule name ఉన్న JSON body ఉంటుంది, app ఆపిన తర్వాత \"resolved\" message వస్తుంది."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "grafana-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Where are your metrics stored when you view them in a Grafana dashboard backed by Prometheus?",
+    "te": "Prometheus తో ఉన్న Grafana dashboard లో metrics చూస్తున్నప్పుడు, అవి ఎక్కడ store అయి ఉంటాయి?"
+   },
+   "options": [
+    {
+     "en": "Inside Grafana's database",
+     "te": "Grafana database లోపల"
+    },
+    {
+     "en": "In Prometheus; Grafana queries it each time",
+     "te": "Prometheus లో; Grafana ప్రతిసారీ దాన్ని query చేస్తుంది"
+    },
+    {
+     "en": "In the browser cache only",
+     "te": "Browser cache లో మాత్రమే"
+    },
+    {
+     "en": "In the dashboard JSON file",
+     "te": "Dashboard JSON file లో"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Grafana is a visualisation layer. It stores dashboards, users and alert rules, but the data stays in the data source.",
+    "te": "Grafana visualisation layer. Dashboards, users, alert rules store చేస్తుంది, కానీ data data source లోనే ఉంటుంది."
+   }
+  },
+  {
+   "id": "grafana-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What is Grafana's default web port?",
+    "te": "Grafana default web port ఏది?"
+   },
+   "options": [
+    {
+     "en": "9090",
+     "te": "9090"
+    },
+    {
+     "en": "8080",
+     "te": "8080"
+    },
+    {
+     "en": "3000",
+     "te": "3000"
+    },
+    {
+     "en": "5601",
+     "te": "5601"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Grafana listens on 3000. 9090 is Prometheus, 5601 is Kibana.",
+    "te": "Grafana 3000 మీద ఉంటుంది. 9090 Prometheus, 5601 Kibana."
+   }
+  },
+  {
+   "id": "grafana-q3",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the docker command that runs the open-source Grafana image in the background and publishes port 3000.",
+    "te": "Open-source Grafana image ని background లో run చేసి port 3000 publish చేసే docker command type చేయండి."
+   },
+   "accept": [
+    "docker run -d -p 3000:3000 grafana/grafana",
+    "docker run -d -p 3000:3000 --name grafana grafana/grafana",
+    "docker run -d --name grafana -p 3000:3000 grafana/grafana",
+    "docker run -d -p 3000:3000 grafana/grafana:latest",
+    "docker run -d --name=grafana -p 3000:3000 grafana/grafana"
+   ],
+   "explain": {
+    "en": "grafana/grafana is the OSS image. First login is admin / admin, then you must set a new password.",
+    "te": "grafana/grafana OSS image. మొదటి login admin / admin, తర్వాత కొత్త password set చేయాలి."
+   }
+  },
+  {
+   "id": "grafana-q4",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Grafana runs in Docker Compose next to a service called prometheus. Which data source URL is correct?",
+    "te": "Grafana Docker Compose లో prometheus అనే service పక్కన run అవుతోంది. ఏ data source URL సరైనది?"
+   },
+   "options": [
+    {
+     "en": "http://localhost:9090",
+     "te": "http://localhost:9090"
+    },
+    {
+     "en": "http://grafana:3000",
+     "te": "http://grafana:3000"
+    },
+    {
+     "en": "prometheus.yml",
+     "te": "prometheus.yml"
+    },
+    {
+     "en": "http://prometheus:9090",
+     "te": "http://prometheus:9090"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Inside a container, localhost is the container itself. Use the Compose service name so Docker's DNS finds Prometheus.",
+    "te": "Container లోపల localhost అంటే ఆ container నే. Docker DNS Prometheus ని కనుక్కోవడానికి Compose service name వాడండి."
+   }
+  },
+  {
+   "id": "grafana-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "You want one big number showing 'current error %' with a colour. Which visualisation fits best?",
+    "te": "'ప్రస్తుత error %' ని colour తో ఒక పెద్ద number గా చూపించాలి. ఏ visualisation బాగా సరిపోతుంది?"
+   },
+   "options": [
+    {
+     "en": "Stat",
+     "te": "Stat"
+    },
+    {
+     "en": "Table",
+     "te": "Table"
+    },
+    {
+     "en": "Logs",
+     "te": "Logs"
+    },
+    {
+     "en": "Pie chart",
+     "te": "Pie chart"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Stat shows a single value, optional sparkline, and threshold colours. Time series is better for trends.",
+    "te": "Stat ఒక value, కావాలంటే sparkline, threshold colours చూపిస్తుంది. Trends కి time series మంచిది."
+   }
+  },
+  {
+   "id": "grafana-q6",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does importing dashboard ID 1860 give you?",
+    "te": "Dashboard ID 1860 import చేస్తే ఏం వస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "A Kubernetes cluster",
+     "te": "ఒక Kubernetes cluster"
+    },
+    {
+     "en": "The community 'Node Exporter Full' dashboard for Linux host metrics from Prometheus",
+     "te": "Prometheus నుంచి Linux host metrics కోసం community 'Node Exporter Full' dashboard"
+    },
+    {
+     "en": "A Loki installation",
+     "te": "Loki installation"
+    },
+    {
+     "en": "Grafana Cloud credits",
+     "te": "Grafana Cloud credits"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Community dashboards on grafana.com have IDs. 1860 is Node Exporter Full; you choose your Prometheus data source during import.",
+    "te": "grafana.com లో community dashboards కి IDs ఉంటాయి. 1860 Node Exporter Full; import సమయంలో మీ Prometheus data source ఎంచుకుంటారు."
+   }
+  },
+  {
+   "id": "grafana-q7",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type a curl command that checks the health endpoint of Grafana running on localhost port 3000.",
+    "te": "localhost port 3000 లో run అవుతున్న Grafana health endpoint ని check చేసే curl command type చేయండి."
+   },
+   "accept": [
+    "curl http://localhost:3000/api/health",
+    "curl -s http://localhost:3000/api/health",
+    "curl localhost:3000/api/health",
+    "curl -s localhost:3000/api/health"
+   ],
+   "explain": {
+    "en": "/api/health needs no login and returns the version and database status. Handy in scripts and container health checks.",
+    "te": "/api/health కి login అవసరం లేదు, version, database status ఇస్తుంది. Scripts, container health checks లో ఉపయోగపడుతుంది."
+   }
+  },
+  {
+   "id": "grafana-q8",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the variable query that lists all instance label values of the metric up where job=\"node\".",
+    "te": "job=\"node\" ఉన్న up metric లోని అన్ని instance label values ని list చేసే variable query type చేయండి."
+   },
+   "accept": [
+    "label_values(up{job=\"node\"}, instance)",
+    "label_values(up{job=\"node\"},instance)",
+    "label_values(up{job='node'}, instance)"
+   ],
+   "explain": {
+    "en": "label_values(metric{selector}, label) is the Prometheus helper for query variables. Use the variable in panels as instance=~\"$instance\".",
+    "te": "label_values(metric{selector}, label) query variables కోసం Prometheus helper. Panels లో variable ని instance=~\"$instance\" గా వాడండి."
+   }
+  },
+  {
+   "id": "grafana-q9",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Why use instance=~\"$instance\" instead of instance=\"$instance\" with a multi-value variable?",
+    "te": "Multi-value variable తో instance=\"$instance\" బదులు instance=~\"$instance\" ఎందుకు వాడాలి?"
+   },
+   "options": [
+    {
+     "en": "=~ is faster",
+     "te": "=~ ఎక్కువ fast"
+    },
+    {
+     "en": "It is only a style choice",
+     "te": "ఇది style choice మాత్రమే"
+    },
+    {
+     "en": "Several selected values become a regex like a|b, which needs the regex matcher",
+     "te": "ఎంచుకున్న చాలా values a|b లాంటి regex గా మారతాయి, దానికి regex matcher కావాలి"
+    },
+    {
+     "en": "= does not work in Grafana",
+     "te": "Grafana లో = పని చేయదు"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "With one value both work, but 'All' or several selections produce a regex. Only =~ matches it.",
+    "te": "ఒక value ఉంటే రెండూ పని చేస్తాయి, కానీ 'All' లేదా చాలా selections regex ఇస్తాయి. =~ మాత్రమే దాన్ని match చేస్తుంది."
+   }
+  },
+  {
+   "id": "grafana-q10",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "In Prometheus panels, why is $__rate_interval preferred over a fixed [1m] in rate()?",
+    "te": "Prometheus panels లో rate() లో fixed [1m] కంటే $__rate_interval ఎందుకు మంచిది?"
+   },
+   "options": [
+    {
+     "en": "It always equals 5 minutes",
+     "te": "ఎప్పుడూ 5 నిమిషాలకు సమానం"
+    },
+    {
+     "en": "It adapts to the panel's time step and the scrape interval, so rate() always has enough samples",
+     "te": "Panel time step, scrape interval కి తగ్గట్టు మారుతుంది, అందుకే rate() కి ఎప్పుడూ సరిపడా samples ఉంటాయి"
+    },
+    {
+     "en": "It makes Prometheus store less data",
+     "te": "Prometheus తక్కువ data store చేసేలా చేస్తుంది"
+    },
+    {
+     "en": "It is required for alerts",
+     "te": "Alerts కి తప్పనిసరి"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "A fixed small window can return no data when zoomed out or when scrapes are slower; $__rate_interval avoids that.",
+    "te": "Fixed చిన్న window zoom out చేసినప్పుడు లేదా scrapes slow గా ఉన్నప్పుడు no data ఇవ్వొచ్చు; $__rate_interval దాన్ని తప్పిస్తుంది."
+   }
+  },
+  {
+   "id": "grafana-q11",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "In Grafana Alerting, what is the job of a notification policy?",
+    "te": "Grafana Alerting లో notification policy పని ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "It decides which contact point gets an alert, based on labels, and controls grouping and timing",
+     "te": "Labels ఆధారంగా alert ఏ contact point కి వెళ్ళాలో decide చేసి, grouping, timing control చేస్తుంది"
+    },
+    {
+     "en": "It stores the Slack webhook URL",
+     "te": "Slack webhook URL ని store చేస్తుంది"
+    },
+    {
+     "en": "It runs the PromQL query",
+     "te": "PromQL query run చేస్తుంది"
+    },
+    {
+     "en": "It creates dashboards",
+     "te": "Dashboards create చేస్తుంది"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Contact point = where to send (Slack, email, webhook). Notification policy = routing tree from alert labels to contact points.",
+    "te": "Contact point = ఎక్కడికి పంపాలి (Slack, email, webhook). Notification policy = alert labels నుంచి contact points కి routing tree."
+   }
+  },
+  {
+   "id": "grafana-q12",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type a LogQL query that shows log lines containing the word error for streams with label app=\"checkout\".",
+    "te": "app=\"checkout\" label ఉన్న streams లో error అనే పదం ఉన్న log lines చూపించే LogQL query type చేయండి."
+   },
+   "accept": [
+    "{app=\"checkout\"} |= \"error\"",
+    "{app=\"checkout\"}|=\"error\"",
+    "{app=\"checkout\"} |= `error`"
+   ],
+   "explain": {
+    "en": "A stream selector in curly braces, then a line filter. |= contains, != does not contain, |~ regex.",
+    "te": "Curly braces లో stream selector, తర్వాత line filter. |= ఉంది, != లేదు, |~ regex."
+   }
+  },
+  {
+   "id": "grafana-q13",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Why is Loki cheaper to run than many other log systems?",
+    "te": "చాలా ఇతర log systems కంటే Loki run చేయడం ఎందుకు cheap?"
+   },
+   "options": [
+    {
+     "en": "It deletes logs after one hour",
+     "te": "ఒక గంట తర్వాత logs delete చేస్తుంది"
+    },
+    {
+     "en": "It stores only error lines",
+     "te": "Error lines మాత్రమే store చేస్తుంది"
+    },
+    {
+     "en": "It does not compress data",
+     "te": "Data compress చేయదు"
+    },
+    {
+     "en": "It indexes only a small set of labels, not the full text of every line",
+     "te": "ప్రతి line full text కాకుండా, labels చిన్న set ని మాత్రమే index చేస్తుంది"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Small index + compressed chunks in object storage keep costs low. That is also why high-cardinality labels are harmful in Loki.",
+    "te": "చిన్న index + object storage లో compressed chunks cost తక్కువగా ఉంచుతాయి. అందుకే Loki లో high-cardinality labels హానికరం."
+   }
+  },
+  {
+   "id": "grafana-q14",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "A CI pipeline must create dashboards through the Grafana API. What should it use to authenticate?",
+    "te": "ఒక CI pipeline Grafana API ద్వారా dashboards create చేయాలి. Authenticate అవ్వడానికి ఏం వాడాలి?"
+   },
+   "options": [
+    {
+     "en": "The admin user's password",
+     "te": "Admin user password"
+    },
+    {
+     "en": "Anonymous access",
+     "te": "Anonymous access"
+    },
+    {
+     "en": "A service account token with only the role it needs",
+     "te": "అవసరమైన role మాత్రమే ఉన్న service account token"
+    },
+    {
+     "en": "A shared team password in the pipeline file",
+     "te": "Pipeline file లో shared team password"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Service accounts are made for automation; tokens can be limited, expired and rotated, and actions are auditable.",
+    "te": "Service accounts automation కోసమే; tokens ని limit, expire, rotate చేయొచ్చు, actions audit చేయొచ్చు."
+   }
+  },
+  {
+   "id": "grafana-q15",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Which tool should a new setup use to ship container logs to Loki?",
+    "te": "Container logs ని Loki కి పంపడానికి కొత్త setup ఏ tool వాడాలి?"
+   },
+   "options": [
+    {
+     "en": "Grafana Alloy",
+     "te": "Grafana Alloy"
+    },
+    {
+     "en": "Promtail, because it is the newest",
+     "te": "Promtail, ఎందుకంటే అది newest"
+    },
+    {
+     "en": "node_exporter",
+     "te": "node_exporter"
+    },
+    {
+     "en": "Alertmanager",
+     "te": "Alertmanager"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Promtail reached end of life in March 2026. Grafana Alloy is the recommended collector for logs, metrics and traces.",
+    "te": "Promtail March 2026 లో end of life కి చేరింది. Logs, metrics, traces కి recommend చేసే collector Grafana Alloy."
+   }
+  },
+  {
+   "id": "grafana-q16",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A panel shows 'No data'. What is the best FIRST step?",
+    "te": "ఒక panel 'No data' చూపిస్తోంది. Best మొదటి step ఏది?"
+   },
+   "options": [
+    {
+     "en": "Restart Grafana",
+     "te": "Grafana restart చేయడం"
+    },
+    {
+     "en": "Delete and rebuild the panel",
+     "te": "Panel delete చేసి మళ్ళీ build చేయడం"
+    },
+    {
+     "en": "Increase the refresh rate",
+     "te": "Refresh rate పెంచడం"
+    },
+    {
+     "en": "Check the time range and use the Query inspector or Explore to see if the data source returns anything",
+     "te": "Time range check చేసి, data source ఏమైనా ఇస్తోందో చూడటానికి Query inspector లేదా Explore వాడటం"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "This tells you whether it is a data problem (query, labels, data source) or a display problem (variables, transformations, overrides).",
+    "te": "ఇది data problem (query, labels, data source) ఆ, display problem (variables, transformations, overrides) ఆ అని చెప్తుంది."
+   }
+  },
+  {
+   "id": "grafana-q17",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Where does Grafana read provisioning files for data sources and dashboard providers by default in the Docker image?",
+    "te": "Docker image లో data sources, dashboard providers కోసం provisioning files ని Grafana default గా ఎక్కడ చదువుతుంది?"
+   },
+   "options": [
+    {
+     "en": "/var/log/grafana",
+     "te": "/var/log/grafana"
+    },
+    {
+     "en": "/etc/grafana/provisioning/datasources and /etc/grafana/provisioning/dashboards",
+     "te": "/etc/grafana/provisioning/datasources మరియు /etc/grafana/provisioning/dashboards"
+    },
+    {
+     "en": "/usr/share/grafana/public",
+     "te": "/usr/share/grafana/public"
+    },
+    {
+     "en": "/tmp/grafana",
+     "te": "/tmp/grafana"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "The provider YAML then points to a folder of dashboard JSON files (often /var/lib/grafana/dashboards). Alerting resources go under provisioning/alerting.",
+    "te": "Provider YAML తర్వాత dashboard JSON files folder ని point చేస్తుంది (తరచుగా /var/lib/grafana/dashboards). Alerting resources provisioning/alerting కింద ఉంటాయి."
+   }
+  },
+  {
+   "id": "grafana-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You click a dot on a latency graph and Grafana opens the trace of that exact slow request in Tempo. What feature is this?",
+    "te": "Latency graph మీద ఒక dot click చేస్తే, Grafana ఆ slow request trace ని Tempo లో open చేస్తుంది. ఇది ఏ feature?"
+   },
+   "options": [
+    {
+     "en": "Annotations",
+     "te": "Annotations"
+    },
+    {
+     "en": "Snapshots",
+     "te": "Snapshots"
+    },
+    {
+     "en": "Exemplars",
+     "te": "Exemplars"
+    },
+    {
+     "en": "Mute timings",
+     "te": "Mute timings"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Exemplars attach a trace ID to a histogram sample, linking metrics to traces.",
+    "te": "Exemplars histogram sample కి trace ID attach చేసి, metrics ని traces తో link చేస్తాయి."
+   }
+  },
+  {
+   "id": "grafana-q19",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You run 3 Grafana servers behind a load balancer for high availability. What must they share?",
+    "te": "High availability కోసం load balancer వెనుక 3 Grafana servers run చేస్తున్నారు. అవి ఏం share చేసుకోవాలి?"
+   },
+   "options": [
+    {
+     "en": "A MySQL or PostgreSQL database for Grafana's own data (dashboards, users, alert state)",
+     "te": "Grafana సొంత data (dashboards, users, alert state) కోసం MySQL లేదా PostgreSQL database"
+    },
+    {
+     "en": "The same Prometheus TSDB folder",
+     "te": "అదే Prometheus TSDB folder"
+    },
+    {
+     "en": "Nothing; each keeps its own SQLite file",
+     "te": "ఏమీ లేదు; ప్రతిదీ దాని SQLite file ఉంచుకుంటుంది"
+    },
+    {
+     "en": "The same browser session",
+     "te": "అదే browser session"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "SQLite is local to one server. A shared external database keeps all instances consistent; alerting HA also needs the instances to know about each other.",
+    "te": "SQLite ఒక server కే local. Shared external database అన్ని instances ని consistent గా ఉంచుతుంది; alerting HA కోసం instances ఒకదాని గురించి ఒకటి తెలుసుకోవాలి కూడా."
+   }
+  },
+  {
+   "id": "grafana-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Which is the best design for an on-call service dashboard?",
+    "te": "On-call service dashboard కి best design ఏది?"
+   },
+   "options": [
+    {
+     "en": "60 panels with every metric available, all expanded",
+     "te": "అందుబాటులో ఉన్న ప్రతి metric తో 60 panels, అన్నీ expand చేసి"
+    },
+    {
+     "en": "Only pie charts",
+     "te": "Pie charts మాత్రమే"
+    },
+    {
+     "en": "Top row of golden-signal stats with thresholds, drill-down rows below, deploy annotations and a runbook link",
+     "te": "Thresholds తో golden-signal stats top row, కింద drill-down rows, deploy annotations, runbook link"
+    },
+    {
+     "en": "Raw numbers without units so nothing is hidden",
+     "te": "ఏదీ దాగకుండా units లేని raw numbers"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "On-call needs to answer 'is it broken and where?' in seconds. Fewer, clearer panels with units and context win.",
+    "te": "'పాడైందా, ఎక్కడ?' అనే ప్రశ్నకు on-call seconds లో answer తెలుసుకోవాలి. Units, context తో తక్కువ, స్పష్టమైన panels గెలుస్తాయి."
+   }
+  },
+  {
+   "id": "grafana-q21",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type a LogQL metric query that counts lines containing \"error\" over the last 5 minutes for app=\"checkout\".",
+    "te": "app=\"checkout\" కి గత 5 నిమిషాల్లో \"error\" ఉన్న lines count చేసే LogQL metric query type చేయండి."
+   },
+   "accept": [
+    "count_over_time({app=\"checkout\"} |= \"error\" [5m])",
+    "count_over_time({app=\"checkout\"} |= \"error\"[5m])",
+    "sum(count_over_time({app=\"checkout\"} |= \"error\" [5m]))"
+   ],
+   "explain": {
+    "en": "Range functions like count_over_time and rate turn log queries into numbers you can graph or alert on.",
+    "te": "count_over_time, rate లాంటి range functions log queries ని graph లేదా alert చేయగల numbers గా మారుస్తాయి."
+   }
+  },
+  {
+   "id": "grafana-q22",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Your team manages AWS with Terraform and wants Grafana folders, dashboards and alert rules reviewed in pull requests. Which option fits best?",
+    "te": "మీ team AWS ని Terraform తో manage చేస్తుంది, Grafana folders, dashboards, alert rules pull requests లో review అవ్వాలని అనుకుంటోంది. ఏ option బాగా సరిపోతుంది?"
+   },
+   "options": [
+    {
+     "en": "Edit everything in the UI and take screenshots",
+     "te": "అన్నీ UI లో edit చేసి screenshots తీయడం"
+    },
+    {
+     "en": "The official Grafana Terraform provider with dashboard JSON stored in Git",
+     "te": "Git లో dashboard JSON ఉంచి official Grafana Terraform provider"
+    },
+    {
+     "en": "Snapshots",
+     "te": "Snapshots"
+    },
+    {
+     "en": "Public dashboards",
+     "te": "Public dashboards"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "The grafana/grafana provider manages folders, dashboards, data sources, alerting and more, with plan/apply in CI like the rest of the infrastructure.",
+    "te": "grafana/grafana provider folders, dashboards, data sources, alerting ఇంకా చాలా manage చేస్తుంది, మిగతా infrastructure లాగే CI లో plan/apply తో."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "grafana-iv1",
+   "level": "beginner",
+   "q": {
+    "en": "What is Grafana and how is it different from Prometheus?",
+    "te": "Grafana అంటే ఏమిటి? Prometheus నుంచి అది ఎలా వేరు?"
+   },
+   "a": {
+    "en": "Grafana is an open-source **visualisation and alerting** platform. It connects to data sources and shows their data in dashboards, and it can send alerts.\n\nPrometheus is a **metrics collection system and time-series database**: it scrapes targets, stores the data and answers PromQL queries.\n\nSo Prometheus **collects and stores**, Grafana **queries and displays**. Grafana does not store metrics; if Prometheus is down, Grafana panels show No data. Grafana can also combine many sources on one dashboard: Prometheus metrics, Loki logs, Tempo traces, CloudWatch, SQL databases. Prometheus has its own basic UI, but teams use Grafana for shared, polished dashboards.",
+    "te": "Grafana ఒక open-source **visualisation, alerting** platform. ఇది data sources కి connect అయి, వాటి data ని dashboards లో చూపిస్తుంది, alerts కూడా పంపగలదు.\n\nPrometheus ఒక **metrics collection system, time-series database**: targets ని scrape చేసి, data store చేసి, PromQL queries కి answer ఇస్తుంది.\n\nఅంటే Prometheus **collect చేసి store చేస్తుంది**, Grafana **query చేసి display చేస్తుంది**. Grafana metrics store చేయదు; Prometheus down అయితే Grafana panels No data చూపిస్తాయి. Grafana ఒకే dashboard మీద చాలా sources ని కలపగలదు: Prometheus metrics, Loki logs, Tempo traces, CloudWatch, SQL databases. Prometheus కి దాని సొంత basic UI ఉంది, కానీ shared, polished dashboards కోసం teams Grafana వాడతాయి."
+   }
+  },
+  {
+   "id": "grafana-iv2",
+   "level": "beginner",
+   "q": {
+    "en": "What is a data source in Grafana? Which ones have you used?",
+    "te": "Grafana లో data source అంటే ఏమిటి? మీరు ఏవి వాడారు?"
+   },
+   "a": {
+    "en": "A data source is a configured connection to a backend: its type, URL, authentication and options. Panels and alert rules reference it by name or UID, and Grafana sends queries to it in that backend's language.\n\nIn my labs I used **Prometheus** (PromQL for metrics) and **Loki** (LogQL for logs). I know Grafana also supports Tempo for traces, CloudWatch, Azure Monitor, Google Cloud Monitoring, Elasticsearch, MySQL, PostgreSQL and many plugins.\n\nPractical points: the URL must be reachable **from the Grafana server**, not from my browser (so inside Docker, use the service name, not localhost); always click **Save & test**; give data sources a fixed UID when provisioning; and use read-only credentials for databases.",
+    "te": "Data source అంటే backend కి configure చేసిన connection: దాని type, URL, authentication, options. Panels, alert rules దాన్ని name లేదా UID తో reference చేస్తాయి, Grafana ఆ backend భాషలో దానికి queries పంపుతుంది.\n\nనా labs లో **Prometheus** (metrics కోసం PromQL), **Loki** (logs కోసం LogQL) వాడాను. Grafana traces కోసం Tempo, CloudWatch, Azure Monitor, Google Cloud Monitoring, Elasticsearch, MySQL, PostgreSQL, చాలా plugins కూడా support చేస్తుందని తెలుసు.\n\nPractical points: URL నా browser నుంచి కాకుండా **Grafana server నుంచి** reach అవ్వాలి (అందుకే Docker లోపల localhost కాకుండా service name వాడాలి); ఎప్పుడూ **Save & test** click చేయాలి; provisioning చేసేటప్పుడు data sources కి fixed UID ఇవ్వాలి; databases కి read-only credentials వాడాలి."
+   }
+  },
+  {
+   "id": "grafana-iv3",
+   "level": "beginner",
+   "q": {
+    "en": "Which panel types do you know, and when would you use each?",
+    "te": "మీకు ఏ panel types తెలుసు, ఒక్కోటి ఎప్పుడు వాడతారు?"
+   },
+   "a": {
+    "en": "- **Time series**: trends over time, for example CPU or requests per second. The default.\n- **Stat**: one current value with colour, for headline numbers like error %.\n- **Gauge / Bar gauge**: a value against limits, like disk or memory used %.\n- **Table**: lists, for example top endpoints by latency or pods with most restarts.\n- **Bar chart**: comparing categories.\n- **Heatmap**: latency distributions from histograms.\n- **Logs**: log lines from Loki next to metrics.\n- **State timeline / Status history**: up/down or status over time.\n- **Text**: instructions and runbook links.\n\nThe rule I follow: choose the panel that answers the question fastest, always set the **unit**, and add **thresholds** where there is a clear good/bad line.",
+    "te": "- **Time series**: time తో పాటు trends, ఉదా: CPU లేదా second కి requests. Default.\n- **Stat**: colour తో ఒక current value, error % లాంటి headline numbers కి.\n- **Gauge / Bar gauge**: limits తో పోలిస్తే ఒక value, disk లేదా memory used % లాంటిది.\n- **Table**: lists, ఉదా: latency ప్రకారం top endpoints, ఎక్కువ restarts ఉన్న pods.\n- **Bar chart**: categories compare చేయడం.\n- **Heatmap**: histograms నుంచి latency distributions.\n- **Logs**: metrics పక్కన Loki log lines.\n- **State timeline / Status history**: time తో పాటు up/down లేదా status.\n- **Text**: instructions, runbook links.\n\nనేను follow అయ్యే rule: ప్రశ్నకు అతి fast గా answer ఇచ్చే panel ఎంచుకోవడం, ఎప్పుడూ **unit** set చేయడం, స్పష్టమైన good/bad line ఉన్న చోట **thresholds** add చేయడం."
+   }
+  },
+  {
+   "id": "grafana-iv4",
+   "level": "beginner",
+   "q": {
+    "en": "How do you import a community dashboard, and what do you check after importing?",
+    "te": "Community dashboard ఎలా import చేస్తారు, import చేశాక ఏం check చేస్తారు?"
+   },
+   "a": {
+    "en": "On grafana.com/grafana/dashboards I find a dashboard and note its **ID** (for example 1860, Node Exporter Full). In Grafana: **Dashboards → New → Import**, enter the ID (or paste/upload the JSON), click **Load**, pick the folder and the data source, then **Import**.\n\nAfter importing I check:\n- Panels show data; if some show No data, the dashboard may expect different metric or label names (exporter version, job name) or a different variable setup.\n- The variables at the top match my labels (job, instance).\n- The queries are reasonable and not too heavy for our Prometheus.\n- I remove panels nobody needs and save it into the right team folder. For production I would export the cleaned JSON into Git and provision it, rather than relying on a manual import.",
+    "te": "grafana.com/grafana/dashboards లో ఒక dashboard వెతికి దాని **ID** note చేస్తాను (ఉదా: 1860, Node Exporter Full). Grafana లో: **Dashboards → New → Import**, ID enter చేసి (లేదా JSON paste/upload చేసి), **Load** click చేసి, folder, data source ఎంచుకుని, **Import**.\n\nImport తర్వాత check చేసేవి:\n- Panels data చూపిస్తున్నాయా; కొన్ని No data చూపిస్తే, dashboard వేరే metric లేదా label names (exporter version, job name) లేదా వేరే variable setup expect చేస్తుండొచ్చు.\n- పైన ఉన్న variables నా labels (job, instance) కి match అవుతున్నాయా.\n- Queries సరిగ్గా ఉన్నాయా, మా Prometheus కి చాలా heavy కాదా.\n- ఎవరికీ అవసరం లేని panels తీసేసి, సరైన team folder లో save చేస్తాను. Production కోసం manual import మీద ఆధారపడకుండా, cleaned JSON ని Git లోకి export చేసి provision చేస్తాను."
+   }
+  },
+  {
+   "id": "grafana-iv5",
+   "level": "beginner",
+   "q": {
+    "en": "What are Viewer, Editor and Admin roles in Grafana?",
+    "te": "Grafana లో Viewer, Editor, Admin roles ఏమిటి?"
+   },
+   "a": {
+    "en": "They are **organisation roles**:\n- **Viewer**: can open dashboards, change time range and variables, and use Explore if allowed, but cannot save changes.\n- **Editor**: can create and edit dashboards and alert rules in folders they have access to.\n- **Admin**: manages the organisation: users, teams, data sources, plugins and settings.\nSeparately, a **Grafana server admin** controls the whole instance across organisations.\n\nIn practice I give most people Viewer, give Editor to dashboard owners, keep Admin for a few platform engineers, and control access per **folder** using **teams**. With single sign-on, roles and teams can be mapped automatically from identity-provider groups.",
+    "te": "ఇవి **organisation roles**:\n- **Viewer**: dashboards open చేయొచ్చు, time range, variables మార్చొచ్చు, allow చేస్తే Explore వాడొచ్చు, కానీ changes save చేయలేరు.\n- **Editor**: తమకు access ఉన్న folders లో dashboards, alert rules create చేసి edit చేయొచ్చు.\n- **Admin**: organisation ని manage చేస్తారు: users, teams, data sources, plugins, settings.\nవేరుగా, **Grafana server admin** organisations అంతటా మొత్తం instance ని control చేస్తారు.\n\nPractice లో చాలా మందికి Viewer, dashboard owners కి Editor, కొద్ది మంది platform engineers కి మాత్రమే Admin ఇస్తాను, **teams** వాడి ప్రతి **folder** మీద access control చేస్తాను. Single sign-on తో identity-provider groups నుంచి roles, teams automatic గా map అవుతాయి."
+   }
+  },
+  {
+   "id": "grafana-iv6",
+   "level": "beginner",
+   "q": {
+    "en": "How would you install Grafana for a small team, and keep its data safe?",
+    "te": "చిన్న team కోసం Grafana ఎలా install చేస్తారు, దాని data ని safe గా ఎలా ఉంచుతారు?"
+   },
+   "a": {
+    "en": "For a small team I would run the official `grafana/grafana` container (or the free Enterprise image) with Docker Compose or a Helm chart on Kubernetes, behind HTTPS (a reverse proxy or ingress).\n\nTo keep it safe:\n- Mount a **persistent volume** for `/var/lib/grafana` (SQLite database, plugins), and back it up; for more than one instance use an external MySQL/PostgreSQL database.\n- Change the default admin password, disable sign-up, and connect company **SSO**.\n- Keep data sources, dashboards and alert rules in **Git** with provisioning, so a rebuild is quick.\n- Pin the image version and upgrade deliberately after reading release notes.\n- Monitor Grafana itself (it exposes /metrics) and check `/api/health`.",
+    "te": "చిన్న team కోసం official `grafana/grafana` container (లేదా free Enterprise image) ని Docker Compose తో, లేదా Kubernetes మీద Helm chart తో, HTTPS వెనుక (reverse proxy లేదా ingress) run చేస్తాను.\n\nSafe గా ఉంచడానికి:\n- `/var/lib/grafana` (SQLite database, plugins) కి **persistent volume** mount చేసి backup తీయడం; ఒకటి కంటే ఎక్కువ instances కి external MySQL/PostgreSQL database.\n- Default admin password మార్చడం, sign-up disable చేయడం, company **SSO** connect చేయడం.\n- Rebuild త్వరగా అవ్వడానికి data sources, dashboards, alert rules ని provisioning తో **Git** లో ఉంచడం.\n- Image version pin చేసి, release notes చదివాకే upgrade చేయడం.\n- Grafana ని కూడా monitor చేయడం (అది /metrics expose చేస్తుంది), `/api/health` check చేయడం."
+   }
+  },
+  {
+   "id": "grafana-iv7",
+   "level": "beginner",
+   "q": {
+    "en": "What is Explore and when do you use it instead of a dashboard?",
+    "te": "Explore అంటే ఏమిటి? Dashboard బదులు దాన్ని ఎప్పుడు వాడతారు?"
+   },
+   "a": {
+    "en": "**Explore** is Grafana's ad-hoc query view. You pick a data source and type a query without creating a dashboard. It has a builder mode for PromQL and LogQL, a query history, split view for side-by-side comparison, and it shows logs and traces nicely.\n\nI use it when:\n- **Debugging**: \"is this metric even there?\", \"what labels does it have?\" — the first step for any No data problem.\n- **Incidents**: jumping from a metric spike to the matching logs or traces in a split pane.\n- **Building queries**: I perfect a query in Explore, then use **Add to dashboard**.\n\nDashboards are for known, repeated questions that many people look at; Explore is for new questions.",
+    "te": "**Explore** Grafana ad-hoc query view. Dashboard create చేయకుండానే data source ఎంచుకుని query type చేయొచ్చు. ఇందులో PromQL, LogQL కోసం builder mode, query history, పక్కపక్కన compare చేయడానికి split view ఉన్నాయి, logs, traces ని బాగా చూపిస్తుంది.\n\nనేను దాన్ని ఎప్పుడు వాడతానంటే:\n- **Debugging**: \"ఈ metric అసలు ఉందా?\", \"దానికి ఏ labels ఉన్నాయి?\" — ఏ No data problem కైనా మొదటి step.\n- **Incidents**: metric spike నుంచి split pane లో matching logs లేదా traces కి వెళ్ళడం.\n- **Queries build చేయడం**: Explore లో query ని perfect చేసి, తర్వాత **Add to dashboard**.\n\nచాలా మంది చూసే, తెలిసిన, మళ్ళీ మళ్ళీ వచ్చే ప్రశ్నలకు dashboards; కొత్త ప్రశ్నలకు Explore."
+   }
+  },
+  {
+   "id": "grafana-iv8",
+   "level": "intermediate",
+   "q": {
+    "en": "How do dashboard variables work? Give an example with chained variables.",
+    "te": "Dashboard variables ఎలా పని చేస్తాయి? Chained variables తో example ఇవ్వండి."
+   },
+   "a": {
+    "en": "Variables are drop-downs whose values are substituted into queries before they run. A **query variable** gets its options from the data source, for example `label_values(up, env)`.\n\nChained example:\n- `env` = `label_values(up, env)`\n- `service` = `label_values(up{env=\"$env\"}, service)`\n- `instance` = `label_values(up{env=\"$env\", service=\"$service\"}, instance)`\n\nPanels then use `{env=\"$env\", service=\"$service\", instance=~\"$instance\"}`. Choosing `prod` limits the service list, and choosing a service limits the instances.\n\nDetails I mention: use `=~` with multi-value or All; set a custom \"All value\" like `.*` when needed; use `$__rate_interval` in rate(); **repeat** panels or rows per selected value; and avoid variables with thousands of values because they slow the dashboard.",
+    "te": "Variables అంటే drop-downs, queries run అయ్యే ముందు వాటి values queries లో పెట్టబడతాయి. **Query variable** దాని options ని data source నుంచి తీసుకుంటుంది, ఉదా: `label_values(up, env)`.\n\nChained example:\n- `env` = `label_values(up, env)`\n- `service` = `label_values(up{env=\"$env\"}, service)`\n- `instance` = `label_values(up{env=\"$env\", service=\"$service\"}, instance)`\n\nతర్వాత panels `{env=\"$env\", service=\"$service\", instance=~\"$instance\"}` వాడతాయి. `prod` ఎంచుకుంటే service list తగ్గుతుంది, ఒక service ఎంచుకుంటే instances తగ్గుతాయి.\n\nనేను చెప్పే details: multi-value లేదా All తో `=~` వాడటం; అవసరమైతే `.*` లాంటి custom \"All value\" set చేయడం; rate() లో `$__rate_interval` వాడటం; ఎంచుకున్న ప్రతి value కి panels లేదా rows **repeat** చేయడం; వేల values ఉన్న variables వాడకపోవడం, అవి dashboard ని slow చేస్తాయి."
+   }
+  },
+  {
+   "id": "grafana-iv9",
+   "level": "intermediate",
+   "q": {
+    "en": "Explain Grafana Alerting: alert rules, contact points and notification policies.",
+    "te": "Grafana Alerting explain చేయండి: alert rules, contact points, notification policies."
+   },
+   "a": {
+    "en": "- **Alert rule**: one or more queries plus a condition (for example error ratio above 0.05), evaluated by an **evaluation group** at an interval, with a **pending period** before it fires. It has labels (severity, team, service) and annotations (summary, description, runbook URL, dashboard link). You also choose behaviour for **No Data** and **Error** states.\n- **Contact point**: where notifications go — Slack, email, Teams, PagerDuty, Opsgenie, webhook — with optional message templates.\n- **Notification policy**: a tree that matches alert labels to contact points and controls **grouping** (`group_by`), group wait, group interval and repeat interval. Nested policies handle special cases.\n- **Silences** mute alerts temporarily; **mute timings** mute by schedule, for example outside business hours for non-critical alerts.\n\nIt is similar to Prometheus + Alertmanager, but rules can query any data source and everything is managed in one UI or as code.",
+    "te": "- **Alert rule**: ఒకటి లేదా ఎక్కువ queries + ఒక condition (ఉదా: error ratio 0.05 పైన), ఒక **evaluation group** ఒక interval లో evaluate చేస్తుంది, fire అయ్యే ముందు **pending period** ఉంటుంది. దానికి labels (severity, team, service), annotations (summary, description, runbook URL, dashboard link) ఉంటాయి. **No Data**, **Error** states కి ఎలా behave అవ్వాలో కూడా ఎంచుకుంటారు.\n- **Contact point**: notifications ఎక్కడికి వెళ్ళాలి — Slack, email, Teams, PagerDuty, Opsgenie, webhook — కావాలంటే message templates తో.\n- **Notification policy**: alert labels ని contact points కి match చేసి, **grouping** (`group_by`), group wait, group interval, repeat interval control చేసే tree. Special cases ని nested policies handle చేస్తాయి.\n- **Silences** alerts ని temporary గా mute చేస్తాయి; **mute timings** schedule ప్రకారం mute చేస్తాయి, ఉదా: non-critical alerts కి business hours బయట.\n\nఇది Prometheus + Alertmanager లాంటిదే, కానీ rules ఏ data source నైనా query చేయగలవు, అన్నీ ఒకే UI లో లేదా code గా manage అవుతాయి."
+   }
+  },
+  {
+   "id": "grafana-iv10",
+   "level": "intermediate",
+   "q": {
+    "en": "Scenario: a dashboard panel shows 'No data'. How do you troubleshoot it?",
+    "te": "Scenario: ఒక dashboard panel 'No data' చూపిస్తోంది. ఎలా troubleshoot చేస్తారు?"
+   },
+   "a": {
+    "en": "I separate a **data problem** from a **display problem**:\n1. Check the **time range** and whether other panels on the same data source work.\n2. Open **Inspect → Query** to see the exact query after variable substitution, the response and any error.\n3. Run that query in **Explore** or in Prometheus directly. If it is empty there, the issue is the data: wrong metric or label name (exporter upgraded, job renamed), target down (`up == 0`), or a `rate()` window shorter than two scrapes.\n4. Check **variables**: an empty value or an \"All\" regex that matches nothing.\n5. Check the **data source**: wrong one selected, UID missing after an import, or Grafana cannot reach it (localhost inside Docker, firewall, expired token). Use **Save & test**.\n6. If the query returns data but the panel is blank: transformations, overrides, hidden series, a min interval or unit/threshold settings.\n7. Check permissions for that user.",
+    "te": "**Data problem** ని **display problem** నుంచి వేరు చేస్తాను:\n1. **Time range**, అదే data source మీద ఇతర panels పని చేస్తున్నాయో check చేయడం.\n2. Variable substitution తర్వాత exact query, response, ఏదైనా error చూడటానికి **Inspect → Query** open చేయడం.\n3. ఆ query ని **Explore** లో లేదా నేరుగా Prometheus లో run చేయడం. అక్కడ ఖాళీగా ఉంటే issue data లో ఉంది: తప్పు metric లేదా label name (exporter upgrade అయింది, job rename అయింది), target down (`up == 0`), లేదా రెండు scrapes కంటే చిన్న `rate()` window.\n4. **Variables** check చేయడం: ఖాళీ value లేదా దేనికీ match అవ్వని \"All\" regex.\n5. **Data source** check చేయడం: తప్పుది ఎంచుకున్నారు, import తర్వాత UID లేదు, లేదా Grafana దాన్ని reach అవ్వలేకపోతోంది (Docker లోపల localhost, firewall, expire అయిన token). **Save & test** వాడటం.\n6. Query data ఇస్తున్నా panel ఖాళీగా ఉంటే: transformations, overrides, hidden series, min interval లేదా unit/threshold settings.\n7. ఆ user కి permissions check చేయడం."
+   }
+  },
+  {
+   "id": "grafana-iv11",
+   "level": "intermediate",
+   "q": {
+    "en": "What is Loki and how does LogQL work?",
+    "te": "Loki అంటే ఏమిటి, LogQL ఎలా పని చేస్తుంది?"
+   },
+   "a": {
+    "en": "Loki is a horizontally scalable log database from Grafana Labs, designed to be cost-efficient: it indexes only **labels** (like app, namespace, env, level) and stores the log text compressed in chunks, usually in object storage. Logs are shipped by a collector such as **Grafana Alloy** (Promtail is end-of-life since March 2026).\n\nLogQL has two kinds of queries:\n- **Log queries**: a stream selector `{app=\"checkout\", env=\"prod\"}`, then filters `|= \"error\"`, `!= \"health\"`, `|~ \"timeout|refused\"`, then parsers `| json` or `| logfmt` and field filters like `| status >= 500`.\n- **Metric queries**: wrap with range functions like `count_over_time(...[5m])` or `rate(...[1m])`, then aggregate with `sum by (app)`. These can drive panels and alerts.\n\nLike Prometheus, keep labels low-cardinality; filter IDs in the query, not as labels.",
+    "te": "Loki Grafana Labs నుంచి వచ్చిన horizontally scalable log database, cost-efficient గా design చేశారు: ఇది **labels** (app, namespace, env, level లాంటివి) ని మాత్రమే index చేసి, log text ని compress చేసి chunks గా, సాధారణంగా object storage లో store చేస్తుంది. **Grafana Alloy** లాంటి collector logs పంపుతుంది (Promtail March 2026 నుంచి end-of-life).\n\nLogQL లో రెండు రకాల queries:\n- **Log queries**: stream selector `{app=\"checkout\", env=\"prod\"}`, తర్వాత filters `|= \"error\"`, `!= \"health\"`, `|~ \"timeout|refused\"`, తర్వాత parsers `| json` లేదా `| logfmt`, `| status >= 500` లాంటి field filters.\n- **Metric queries**: `count_over_time(...[5m])` లేదా `rate(...[1m])` లాంటి range functions తో wrap చేసి, `sum by (app)` తో aggregate చేయడం. ఇవి panels, alerts ని నడిపించగలవు.\n\nPrometheus లాగే labels low-cardinality గా ఉంచండి; IDs ని labels గా కాకుండా query లో filter చేయండి."
+   }
+  },
+  {
+   "id": "grafana-iv12",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you organise dashboards and permissions for 10 teams?",
+    "te": "10 teams కోసం dashboards, permissions ఎలా organise చేస్తారు?"
+   },
+   "a": {
+    "en": "- One **folder per team** (and maybe a shared \"Platform\" or \"Overview\" folder). Alert rules live in the same folders.\n- **Teams** in Grafana mapped from SSO groups, so joiners and leavers are handled automatically.\n- **Folder permissions**: the owning team gets Edit (or Admin), other teams and on-call get View. Avoid per-dashboard permissions; they become unmanageable.\n- Org role defaults: most users Viewer; Editor only via folder permissions where needed.\n- **Naming conventions**: \"Team – Service – Purpose\", tags like `payments`, `slo`, `k8s`.\n- A small set of **standard dashboards** (service RED overview, Kubernetes, node USE) provisioned from Git, plus team-owned dashboards.\n- **Service accounts** per automation, with least privilege.\n- Regular clean-up of unused dashboards (Grafana shows view counts in some editions).",
+    "te": "- **ప్రతి team కి ఒక folder** (కావాలంటే shared \"Platform\" లేదా \"Overview\" folder). Alert rules అదే folders లో ఉంటాయి.\n- SSO groups నుంచి map చేసిన Grafana **teams**, అప్పుడు చేరేవాళ్ళు, వెళ్ళేవాళ్ళు automatic గా handle అవుతారు.\n- **Folder permissions**: own చేసే team కి Edit (లేదా Admin), ఇతర teams, on-call కి View. ప్రతి dashboard permissions వాడకండి; అవి manage చేయలేనంత అవుతాయి.\n- Org role defaults: చాలా users Viewer; అవసరమైన చోట folder permissions ద్వారా మాత్రమే Editor.\n- **Naming conventions**: \"Team – Service – Purpose\", `payments`, `slo`, `k8s` లాంటి tags.\n- Git నుంచి provision చేసిన కొన్ని **standard dashboards** (service RED overview, Kubernetes, node USE), plus teams own చేసే dashboards.\n- ప్రతి automation కి least privilege తో **service accounts**.\n- వాడని dashboards ని regular గా clean up చేయడం (కొన్ని editions లో Grafana view counts చూపిస్తుంది)."
+   }
+  },
+  {
+   "id": "grafana-iv13",
+   "level": "intermediate",
+   "q": {
+    "en": "What are annotations, data links and transformations?",
+    "te": "Annotations, data links, transformations అంటే ఏమిటి?"
+   },
+   "a": {
+    "en": "- **Annotations** mark events on time series graphs: deployments, incidents, config changes. They can come from a query (for example a deploy metric or Loki logs), from the API (CI posts \"deployed v2.3\"), or be added by hand. They make \"did the deploy cause this?\" obvious.\n- **Data links** turn values into clickable links: from a service row to its detailed dashboard (passing variables and time range), to a runbook, to Explore with logs, or to a trace.\n- **Transformations** reshape query results inside Grafana before display: join two queries by a field, rename or organise fields, filter rows, calculate a new field, group by, or convert series to rows for a table.\n\nTogether they turn a dashboard from \"pictures\" into a tool for investigation.",
+    "te": "- **Annotations** time series graphs మీద events ని mark చేస్తాయి: deployments, incidents, config changes. ఇవి ఒక query నుంచి (ఉదా: deploy metric లేదా Loki logs), API నుంచి (CI \"deployed v2.3\" post చేస్తుంది) రావొచ్చు, లేదా చేతితో add చేయొచ్చు. \"ఈ deploy వల్లే ఇది జరిగిందా?\" అనేది స్పష్టంగా కనిపిస్తుంది.\n- **Data links** values ని clickable links గా మారుస్తాయి: ఒక service row నుంచి దాని detailed dashboard కి (variables, time range pass చేస్తూ), runbook కి, logs తో Explore కి, లేదా trace కి.\n- **Transformations** display ముందు Grafana లోపలే query results ని reshape చేస్తాయి: రెండు queries ని ఒక field ద్వారా join చేయడం, fields rename లేదా organise చేయడం, rows filter చేయడం, కొత్త field calculate చేయడం, group by, table కోసం series ని rows గా మార్చడం.\n\nఇవన్నీ కలిసి dashboard ని \"బొమ్మలు\" నుంచి investigation tool గా మారుస్తాయి."
+   }
+  },
+  {
+   "id": "grafana-iv14",
+   "level": "intermediate",
+   "q": {
+    "en": "Should alerts live in Grafana or in Prometheus/Alertmanager? How do you decide?",
+    "te": "Alerts Grafana లో ఉండాలా, Prometheus/Alertmanager లో ఉండాలా? ఎలా decide చేస్తారు?"
+   },
+   "a": {
+    "en": "Both work; I decide by the team's situation:\n- **Prometheus rules + Alertmanager** (or Mimir/Loki rulers): rules live next to the data, keep working if Grafana is down, are easy to unit-test with `promtool`, and fit Kubernetes setups with PrometheusRule objects. Good when the team is Prometheus-centric.\n- **Grafana-managed alerts**: one place for rules on **any** data source (CloudWatch, SQL, Loki, Prometheus), friendly UI for less technical teams, built-in contact points and policies, easy links to dashboards.\n\nImportant: pick **one main routing system** so people do not get duplicate or missing notifications, store rules as code either way, and monitor the alerting path itself (for example a \"Watchdog\" always-firing alert that must keep reaching an external dead-man's switch).",
+    "te": "రెండూ పని చేస్తాయి; team పరిస్థితిని బట్టి decide చేస్తాను:\n- **Prometheus rules + Alertmanager** (లేదా Mimir/Loki rulers): rules data పక్కనే ఉంటాయి, Grafana down అయినా పని చేస్తాయి, `promtool` తో unit-test చేయడం సులభం, PrometheusRule objects తో Kubernetes setups కి సరిపోతాయి. Team Prometheus-centric అయితే బాగుంటుంది.\n- **Grafana-managed alerts**: **ఏ** data source (CloudWatch, SQL, Loki, Prometheus) మీదైనా rules కి ఒకే చోటు, తక్కువ technical teams కి friendly UI, built-in contact points, policies, dashboards కి సులభమైన links.\n\nముఖ్యం: జనాలకు duplicate లేదా miss అయిన notifications రాకుండా **ఒకే main routing system** ఎంచుకోవడం, ఏ విధంగా అయినా rules ని code గా store చేయడం, alerting path ని కూడా monitor చేయడం (ఉదా: external dead-man's switch కి ఎప్పుడూ చేరుతూ ఉండాల్సిన \"Watchdog\" always-firing alert)."
+   }
+  },
+  {
+   "id": "grafana-iv15",
+   "level": "advanced",
+   "q": {
+    "en": "How do you manage Grafana as code across dev, staging and prod?",
+    "te": "dev, staging, prod అంతటా Grafana ని code గా ఎలా manage చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Source of truth in Git**: dashboard JSON (or generated from Grafonnet / Foundation SDK), data source definitions, alert rules, contact points and notification policies.\n- **Delivery**: either Grafana **file provisioning** (YAML + JSON mounted into the container, good for self-hosted and Kubernetes ConfigMaps/sidecars), or the **Terraform provider** (`grafana/grafana`), which fits teams already using Terraform and also manages Grafana Cloud stacks. Newer Grafana versions add Git Sync so UI edits can become pull requests.\n- **Environment differences** through variables: data source UIDs kept identical across environments, URLs and secrets injected via environment variables or Terraform variables.\n- **CI**: validate JSON, lint dashboards, `terraform plan` on PRs, apply on merge.\n- **Prod is read-only** for provisioned content; people experiment in dev and export changes back to Git.",
+    "te": "- **Git లో source of truth**: dashboard JSON (లేదా Grafonnet / Foundation SDK నుంచి generate చేసింది), data source definitions, alert rules, contact points, notification policies.\n- **Delivery**: Grafana **file provisioning** (container లోకి mount చేసిన YAML + JSON, self-hosted, Kubernetes ConfigMaps/sidecars కి బాగుంటుంది), లేదా **Terraform provider** (`grafana/grafana`), ఇది ఇప్పటికే Terraform వాడే teams కి సరిపోతుంది, Grafana Cloud stacks ని కూడా manage చేస్తుంది. కొత్త Grafana versions లో Git Sync ఉంది, UI edits pull requests గా మారొచ్చు.\n- Variables ద్వారా **environment తేడాలు**: data source UIDs అన్ని environments లో ఒకేలా, URLs, secrets environment variables లేదా Terraform variables ద్వారా inject చేయడం.\n- **CI**: JSON validate చేయడం, dashboards lint చేయడం, PRs మీద `terraform plan`, merge మీద apply.\n- Provisioned content కి **prod read-only**; జనాలు dev లో experiment చేసి changes ని Git కి export చేస్తారు."
+   }
+  },
+  {
+   "id": "grafana-iv16",
+   "level": "advanced",
+   "q": {
+    "en": "Design a dashboard set for a microservices platform that on-call engineers will actually use.",
+    "te": "On-call engineers నిజంగా వాడే, microservices platform కోసం dashboard set design చేయండి."
+   },
+   "a": {
+    "en": "I would build a **hierarchy**:\n1. **Platform overview**: one row per critical service with RED stats (rate, error %, p99) coloured by SLO thresholds, plus current firing alerts. Answers \"what is broken?\" in 10 seconds.\n2. **Service dashboard** (one template, variables `env`, `service`): golden signals, per-endpoint breakdown, dependencies (DB, cache, queues, downstream calls), saturation of pods, deploy **annotations**, a logs panel, and links to traces and the runbook.\n3. **Infrastructure dashboards**: Kubernetes cluster/namespace/pod, node USE metrics, database dashboards.\n\nPrinciples: consistent units and colours, descriptions on panels, recording rules for heavy queries, 30s-1m refresh, data links that carry variables and time range down the hierarchy, and all of it provisioned from Git. I would review it with on-call after a few incidents and remove panels nobody used.",
+    "te": "నేను ఒక **hierarchy** build చేస్తాను:\n1. **Platform overview**: ప్రతి critical service కి ఒక row, SLO thresholds ప్రకారం colour చేసిన RED stats (rate, error %, p99), ప్రస్తుతం firing అవుతున్న alerts. \"ఏది పాడైంది?\" అనే ప్రశ్నకు 10 seconds లో answer.\n2. **Service dashboard** (ఒకే template, variables `env`, `service`): golden signals, ప్రతి endpoint breakdown, dependencies (DB, cache, queues, downstream calls), pods saturation, deploy **annotations**, logs panel, traces, runbook కి links.\n3. **Infrastructure dashboards**: Kubernetes cluster/namespace/pod, node USE metrics, database dashboards.\n\nPrinciples: consistent units, colours, panels మీద descriptions, heavy queries కి recording rules, 30s-1m refresh, hierarchy కిందకి variables, time range తీసుకెళ్ళే data links, అన్నీ Git నుంచి provision. కొన్ని incidents తర్వాత on-call తో review చేసి, ఎవరూ వాడని panels తీసేస్తాను."
+   }
+  },
+  {
+   "id": "grafana-iv17",
+   "level": "advanced",
+   "q": {
+    "en": "How do you correlate metrics, logs and traces in Grafana?",
+    "te": "Grafana లో metrics, logs, traces ని ఎలా correlate చేస్తారు?"
+   },
+   "a": {
+    "en": "The goal is to go from \"latency is high\" to \"this exact request was slow because of this database call\" in a few clicks.\n- **Common labels**: the same `service`, `namespace`, `env` labels on metrics (Prometheus/Mimir), logs (Loki) and resource attributes of traces (Tempo), usually set by the OpenTelemetry SDK and Alloy.\n- **Exemplars**: latency histograms carry trace IDs; Grafana shows them as dots that open the trace in Tempo.\n- **Trace to logs / trace to metrics**: configured on the Tempo data source to open Loki logs or RED metrics for the span's service and time window.\n- **Derived fields** on the Loki data source turn `traceID=abc` in log lines into Tempo links.\n- **Split view in Explore** and **data links** on panels to move between signals while keeping the time range.\nFor a local demo I would use the `grafana/otel-lgtm` image with an OpenTelemetry-instrumented app.",
+    "te": "\"Latency ఎక్కువగా ఉంది\" నుంచి \"ఈ database call వల్ల ఈ exact request slow అయింది\" వరకు కొన్ని clicks లో వెళ్ళడమే goal.\n- **Common labels**: metrics (Prometheus/Mimir), logs (Loki), traces resource attributes (Tempo) మీద ఒకే `service`, `namespace`, `env` labels, సాధారణంగా OpenTelemetry SDK, Alloy set చేస్తాయి.\n- **Exemplars**: latency histograms trace IDs తీసుకెళ్తాయి; Grafana వాటిని Tempo లో trace open చేసే dots గా చూపిస్తుంది.\n- **Trace to logs / trace to metrics**: span service, time window కోసం Loki logs లేదా RED metrics open చేయడానికి Tempo data source మీద configure చేస్తారు.\n- Loki data source మీద **derived fields** log lines లోని `traceID=abc` ని Tempo links గా మారుస్తాయి.\n- Time range ఉంచుకుంటూ signals మధ్య వెళ్ళడానికి **Explore లో split view**, panels మీద **data links**.\nLocal demo కోసం OpenTelemetry-instrumented app తో `grafana/otel-lgtm` image వాడతాను."
+   }
+  },
+  {
+   "id": "grafana-iv18",
+   "level": "advanced",
+   "q": {
+    "en": "How would you run Grafana in production with high availability on Kubernetes?",
+    "te": "Kubernetes మీద high availability తో production లో Grafana ని ఎలా run చేస్తారు?"
+   },
+   "a": {
+    "en": "- Deploy with the official Helm chart (or the Grafana Operator) with **2+ replicas** behind a Service and Ingress with TLS.\n- Use an **external database** (PostgreSQL or MySQL, ideally managed) instead of SQLite, so all replicas share dashboards, users and alert state.\n- For Grafana Alerting HA, configure the instances to **cluster** (Grafana's alerting HA settings with peer discovery) so notifications are deduplicated and silences are shared.\n- Sessions: stateless replicas with the shared DB; optionally a remote cache (Redis) for performance.\n- **Provision** data sources and dashboards from Git (sidecar watching ConfigMaps, or Terraform/Git Sync).\n- SSO, resource requests/limits, PodDisruptionBudget, readiness on `/api/health`.\n- Monitor Grafana's own metrics and back up the database. Pin versions and upgrade in staging first.",
+    "te": "- Official Helm chart (లేదా Grafana Operator) తో **2+ replicas**, TLS తో Service, Ingress వెనుక deploy చేయడం.\n- SQLite బదులు **external database** (PostgreSQL లేదా MySQL, వీలైతే managed), అప్పుడు అన్ని replicas dashboards, users, alert state share చేసుకుంటాయి.\n- Grafana Alerting HA కోసం instances ని **cluster** గా configure చేయడం (peer discovery తో Grafana alerting HA settings), notifications deduplicate అవుతాయి, silences share అవుతాయి.\n- Sessions: shared DB తో stateless replicas; performance కోసం కావాలంటే remote cache (Redis).\n- Git నుంచి data sources, dashboards **provision** చేయడం (ConfigMaps ని watch చేసే sidecar, లేదా Terraform/Git Sync).\n- SSO, resource requests/limits, PodDisruptionBudget, `/api/health` మీద readiness.\n- Grafana సొంత metrics monitor చేసి database backup తీయడం. Versions pin చేసి ముందు staging లో upgrade చేయడం."
+   }
+  },
+  {
+   "id": "grafana-iv19",
+   "level": "advanced",
+   "q": {
+    "en": "A dashboard takes 30 seconds to load and slows Prometheus. How do you fix it?",
+    "te": "ఒక dashboard load అవ్వడానికి 30 seconds పడుతోంది, Prometheus ని slow చేస్తోంది. ఎలా fix చేస్తారు?"
+   },
+   "a": {
+    "en": "1. **Find the slow panels**: Query inspector shows each query's time and data size; Prometheus query logs or Grafana's query metrics help too.\n2. **Recording rules** for heavy aggregations used in many panels (for example per-service RED), so panels read pre-computed series.\n3. **Reduce series**: aggregate early (`sum by (service)`), avoid regex on high-cardinality labels, use `topk` for tables.\n4. **Time range and resolution**: sensible default range, `$__rate_interval`, set Max data points / min interval so Grafana does not request too many points.\n5. **Variables**: avoid \"All\" across thousands of values by default; refresh variables on dashboard load, not on every time change, if possible.\n6. **Fewer panels**, collapsed rows (collapsed rows do not query until opened), refresh 1m not 5s.\n7. Use query caching where available (Enterprise/Cloud) or a query frontend (Mimir/Thanos) with results cache.",
+    "te": "1. **Slow panels కనుక్కోవడం**: Query inspector ప్రతి query time, data size చూపిస్తుంది; Prometheus query logs, Grafana query metrics కూడా help చేస్తాయి.\n2. చాలా panels లో వాడే heavy aggregations కి **recording rules** (ఉదా: per-service RED), అప్పుడు panels ముందే compute అయిన series చదువుతాయి.\n3. **Series తగ్గించడం**: ముందే aggregate చేయడం (`sum by (service)`), high-cardinality labels మీద regex తగ్గించడం, tables కి `topk`.\n4. **Time range, resolution**: సరైన default range, `$__rate_interval`, Grafana చాలా points అడగకుండా Max data points / min interval set చేయడం.\n5. **Variables**: default గా వేల values మీద \"All\" వద్దు; వీలైతే ప్రతి time change కి కాకుండా dashboard load మీద మాత్రమే variables refresh.\n6. **తక్కువ panels**, collapsed rows (open చేసే వరకు collapsed rows query చేయవు), 5s కాకుండా 1m refresh.\n7. అందుబాటులో ఉంటే query caching (Enterprise/Cloud) లేదా results cache తో query frontend (Mimir/Thanos)."
+   }
+  },
+  {
+   "id": "grafana-iv20",
+   "level": "advanced",
+   "q": {
+    "en": "When would you recommend Grafana Cloud over self-hosting Grafana, Prometheus and Loki?",
+    "te": "Grafana, Prometheus, Loki ని self-host చేయడం కంటే Grafana Cloud ని ఎప్పుడు recommend చేస్తారు?"
+   },
+   "a": {
+    "en": "**Grafana Cloud** makes sense when the team is small or wants to focus on product work, not on running stateful observability systems. You get managed Mimir, Loki, Tempo and Grafana, upgrades and scaling handled for you, and a free tier for learning and small workloads (at the time of writing: 10k active metrics series, 50 GB of logs/traces/profiles per month, 14-day retention, 3 active users — always check current pricing). You send data with Alloy or `remote_write`.\n\n**Self-hosting** makes sense with very large volumes where cost per GB matters, strict data residency or air-gapped environments, or a strong platform team that already runs Kubernetes and object storage.\n\nIn the interview I would compare: total cost (people + infra vs subscription), retention needs, compliance, required features, and lock-in (data is in open formats, so migration is possible either way).",
+    "te": "Team చిన్నదిగా ఉన్నప్పుడు, లేదా stateful observability systems run చేయడం కాకుండా product పని మీద focus చేయాలనుకున్నప్పుడు **Grafana Cloud** సరిపోతుంది. Managed Mimir, Loki, Tempo, Grafana వస్తాయి, upgrades, scaling వాళ్ళే చూసుకుంటారు, నేర్చుకోవడానికి, చిన్న workloads కి free tier ఉంది (ఇది రాసే సమయానికి: 10k active metrics series, నెలకి 50 GB logs/traces/profiles, 14-day retention, 3 active users — ఎప్పుడూ current pricing check చేయండి). Alloy లేదా `remote_write` తో data పంపుతారు.\n\nGB కి cost ముఖ్యమయ్యే చాలా పెద్ద volumes, strict data residency లేదా air-gapped environments, లేదా ఇప్పటికే Kubernetes, object storage run చేసే strong platform team ఉన్నప్పుడు **self-hosting** సరిపోతుంది.\n\nInterview లో compare చేసేవి: total cost (people + infra vs subscription), retention అవసరాలు, compliance, కావాల్సిన features, lock-in (data open formats లో ఉంటుంది, అందుకే ఏ విధంగా అయినా migration సాధ్యమే)."
+   }
+  },
+  {
+   "id": "grafana-iv21",
+   "level": "advanced",
+   "q": {
+    "en": "Scenario: an important alert did not notify anyone during an outage. How do you investigate?",
+    "te": "Scenario: outage సమయంలో ఒక ముఖ్యమైన alert ఎవరికీ notify చేయలేదు. ఎలా investigate చేస్తారు?"
+   },
+   "a": {
+    "en": "I follow the alert's path step by step:\n1. **Rule evaluation**: did the rule's state change? Check its state history. Was it stuck in Pending (pending period too long), in **No Data** or **Error** (data source down, query timeout, label changed), or was it paused?\n2. **Query**: run it in Explore for the outage window. Maybe the outage itself stopped the metric (target down → no data) and No Data handling was set to \"OK\".\n3. **Routing**: which notification policy matched the alert's labels? A label typo can send it to the default policy or to a muted branch. Check **mute timings** and **silences** active at that time.\n4. **Contact point**: delivery errors (expired Slack webhook, SMTP failure, PagerDuty key). Grafana shows the last delivery attempt and errors; check server logs.\n5. **Grafana itself**: was Grafana or its database down during the outage?\nFixes: alert on absence (`absent()` / No Data → Alerting), add a Watchdog heartbeat to an external service, and run a test notification after every change.",
+    "te": "Alert వెళ్ళే path ని step by step follow చేస్తాను:\n1. **Rule evaluation**: rule state మారిందా? దాని state history check చేయడం. Pending లో ఇరుక్కుపోయిందా (pending period చాలా ఎక్కువ), **No Data** లేదా **Error** లో ఉందా (data source down, query timeout, label మారింది), లేదా pause అయిందా?\n2. **Query**: outage window కోసం Explore లో run చేయడం. బహుశా outage వల్లే metric ఆగిపోయి ఉండొచ్చు (target down → no data), No Data handling \"OK\" గా set అయి ఉండొచ్చు.\n3. **Routing**: alert labels కి ఏ notification policy match అయింది? Label typo వల్ల అది default policy కి లేదా muted branch కి వెళ్ళొచ్చు. ఆ సమయంలో active గా ఉన్న **mute timings**, **silences** check చేయడం.\n4. **Contact point**: delivery errors (expire అయిన Slack webhook, SMTP failure, PagerDuty key). Grafana చివరి delivery attempt, errors చూపిస్తుంది; server logs check చేయడం.\n5. **Grafana నే**: outage సమయంలో Grafana లేదా దాని database down అయిందా?\nFixes: లేకపోవడం మీద alert (`absent()` / No Data → Alerting), external service కి Watchdog heartbeat add చేయడం, ప్రతి change తర్వాత test notification run చేయడం."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "docker run -d --name grafana -p 3000:3000 grafana/grafana",
+   "desc": {
+    "en": "Run open-source Grafana; first login admin / admin",
+    "te": "Open-source Grafana run చేయండి; మొదటి login admin / admin"
+   }
+  },
+  {
+   "cmd": "docker run -d -p 3000:3000 -v grafana-data:/var/lib/grafana grafana/grafana",
+   "desc": {
+    "en": "Run Grafana with a persistent volume",
+    "te": "Persistent volume తో Grafana run చేయండి"
+   }
+  },
+  {
+   "cmd": "curl -s http://localhost:3000/api/health",
+   "desc": {
+    "en": "Health check (no login needed)",
+    "te": "Health check (login అవసరం లేదు)"
+   }
+  },
+  {
+   "cmd": "GF_<SECTION>_<KEY>=value",
+   "desc": {
+    "en": "Override any grafana.ini setting with an environment variable, e.g. GF_SERVER_ROOT_URL",
+    "te": "ఏ grafana.ini setting నైనా environment variable తో override చేయండి, ఉదా: GF_SERVER_ROOT_URL"
+   }
+  },
+  {
+   "cmd": "/etc/grafana/provisioning/{datasources,dashboards,alerting}/",
+   "desc": {
+    "en": "Folders Grafana reads at start-up for provisioning as code",
+    "te": "Code గా provisioning కోసం start అయ్యేటప్పుడు Grafana చదివే folders"
+   }
+  },
+  {
+   "cmd": "label_values(up{job=\"node\"}, instance)",
+   "desc": {
+    "en": "Query variable: list label values from Prometheus",
+    "te": "Query variable: Prometheus నుంచి label values list చేస్తుంది"
+   }
+  },
+  {
+   "cmd": "{instance=~\"$instance\"}",
+   "desc": {
+    "en": "Use a multi-value variable in PromQL (regex match)",
+    "te": "Multi-value variable ని PromQL లో వాడటం (regex match)"
+   }
+  },
+  {
+   "cmd": "rate(x[$__rate_interval])",
+   "desc": {
+    "en": "Safe rate window that adapts to scrape and panel interval",
+    "te": "Scrape, panel interval కి తగ్గట్టు మారే safe rate window"
+   }
+  },
+  {
+   "cmd": "increase(x[$__range])",
+   "desc": {
+    "en": "Total increase over the whole selected time range",
+    "te": "ఎంచుకున్న మొత్తం time range లో మొత్తం పెరుగుదల"
+   }
+  },
+  {
+   "cmd": "{app=\"checkout\"} |= \"error\"",
+   "desc": {
+    "en": "LogQL: lines containing error",
+    "te": "LogQL: error ఉన్న lines"
+   }
+  },
+  {
+   "cmd": "{app=\"checkout\"} | logfmt | level=\"error\"",
+   "desc": {
+    "en": "LogQL: parse logfmt and filter by a field",
+    "te": "LogQL: logfmt parse చేసి ఒక field తో filter చేయడం"
+   }
+  },
+  {
+   "cmd": "{app=\"checkout\"} | json | status >= 500",
+   "desc": {
+    "en": "LogQL: parse JSON logs and filter by status",
+    "te": "LogQL: JSON logs parse చేసి status తో filter చేయడం"
+   }
+  },
+  {
+   "cmd": "sum by (app) (count_over_time({env=\"prod\"} |= \"error\" [5m]))",
+   "desc": {
+    "en": "LogQL metric: error lines per app in 5 minutes",
+    "te": "LogQL metric: 5 నిమిషాల్లో ప్రతి app కి error lines"
+   }
+  },
+  {
+   "cmd": "{ resource.service.name = \"checkout\" && duration > 2s }",
+   "desc": {
+    "en": "TraceQL: slow spans of one service in Tempo",
+    "te": "TraceQL: Tempo లో ఒక service slow spans"
+   }
+  },
+  {
+   "cmd": "Dashboards → New → Import → 1860",
+   "desc": {
+    "en": "Import the Node Exporter Full community dashboard",
+    "te": "Node Exporter Full community dashboard import చేయండి"
+   }
+  },
+  {
+   "cmd": "Panel menu → Inspect → Query",
+   "desc": {
+    "en": "See the exact query, response and errors of a panel",
+    "te": "ఒక panel exact query, response, errors చూడండి"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "Get started with Grafana Open Source (official docs)",
+   "url": "https://grafana.com/docs/grafana/latest/getting-started/",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official first steps and links to every core topic.",
+    "te": "Official మొదటి steps, ప్రతి core topic కి links."
+   }
+  },
+  {
+   "title": "Grafana Play",
+   "url": "https://play.grafana.org/",
+   "kind": "playground",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free public demo with many real dashboards. Explore panels and queries without installing anything.",
+    "te": "చాలా real dashboards ఉన్న free public demo. ఏమీ install చేయకుండా panels, queries explore చేయండి."
+   }
+  },
+  {
+   "title": "Grafana fundamentals (tutorial)",
+   "url": "https://grafana.com/tutorials/grafana-fundamentals/",
+   "kind": "course",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Hands-on official tutorial with Docker (or an in-browser Killercoda environment): data sources, dashboards, annotations, alerts.",
+    "te": "Docker తో (లేదా browser లో Killercoda environment) official hands-on tutorial: data sources, dashboards, annotations, alerts."
+   }
+  },
+  {
+   "title": "Run Grafana Docker image (official docs)",
+   "url": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Which image to use, volumes, environment variables and plugins in Docker.",
+    "te": "ఏ image వాడాలి, Docker లో volumes, environment variables, plugins."
+   }
+  },
+  {
+   "title": "Node Exporter Full dashboard (ID 1860)",
+   "url": "https://grafana.com/grafana/dashboards/1860-node-exporter-full/",
+   "kind": "repo",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The most used community dashboard for Linux servers. Import it and read its queries.",
+    "te": "Linux servers కి అత్యధికంగా వాడే community dashboard. Import చేసి దాని queries చదవండి."
+   }
+  },
+  {
+   "title": "Provision dashboards and data sources (tutorial)",
+   "url": "https://grafana.com/tutorials/provision-dashboards-and-data-sources/",
+   "kind": "course",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official walkthrough of provisioning as code.",
+    "te": "Code గా provisioning కి official walkthrough."
+   }
+  },
+  {
+   "title": "Get started with Grafana Alerting (tutorial)",
+   "url": "https://grafana.com/tutorials/alerting-get-started/",
+   "kind": "course",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Create and receive your first Grafana alert in a few minutes.",
+    "te": "కొన్ని నిమిషాల్లో మీ మొదటి Grafana alert create చేసి receive చేయండి."
+   }
+  },
+  {
+   "title": "Introduction to Grafana Alerting (docs)",
+   "url": "https://grafana.com/docs/grafana/latest/alerting/fundamentals/",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Concepts: alert rules, contact points, notification policies, silences.",
+    "te": "ముఖ్యమైన concepts: alert rules, contact points, notification policies, silences."
+   }
+  },
+  {
+   "title": "Loki log queries (LogQL docs)",
+   "url": "https://grafana.com/docs/loki/latest/query/log_queries/",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Stream selectors, line filters, parsers and formatting, with examples.",
+    "te": "Stream selectors, line filters, parsers, formatting, examples తో."
+   }
+  },
+  {
+   "title": "Docker OpenTelemetry LGTM (grafana/otel-lgtm)",
+   "url": "https://grafana.com/docs/opentelemetry/docker-lgtm/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "One container with Grafana, Loki, Tempo, Mimir-compatible metrics and an OTel collector for local practice of correlations.",
+    "te": "Correlations local గా practice చేయడానికి Grafana, Loki, Tempo, metrics, OTel collector ఉన్న ఒకే container."
+   }
+  },
+  {
+   "title": "grafana/terraform-provider-grafana",
+   "url": "https://github.com/grafana/terraform-provider-grafana",
+   "kind": "repo",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Manage folders, dashboards, data sources and alerting as Terraform code.",
+    "te": "Folders, dashboards, data sources, alerting ని Terraform code గా manage చేయండి."
+   }
+  },
+  {
+   "title": "What's included in Grafana Cloud Free",
+   "url": "https://grafana.com/products/cloud/free-tier",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Current free-tier offer. Check limits here before planning; they change over time.",
+    "te": "ప్రస్తుత free-tier offer. Plan చేసే ముందు limits ఇక్కడ check చేయండి; కాలంతో మారుతుంటాయి."
+   }
+  },
+  {
+   "title": "Grafana on YouTube (official channel)",
+   "url": "https://www.youtube.com/grafana",
+   "kind": "video",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official videos, including Grafana Office Hours and feature walkthroughs.",
+    "te": "Grafana Office Hours, feature walkthroughs తో సహా official videos."
+   }
+  }
+ ],
+ "credits": []
+}

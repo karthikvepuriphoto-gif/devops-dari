@@ -1,0 +1,1504 @@
+{
+ "id": "jfrog",
+ "name": "JFrog Artifactory",
+ "icon": "🐸",
+ "group": "artifacts",
+ "summary": {
+  "en": "JFrog Artifactory is a universal artifact repository: one place to store, version, secure and share every kind of built package (Maven, npm, PyPI, Docker, Helm, Go and many more), and the heart of the wider JFrog Platform.",
+  "te": "JFrog Artifactory ఒక universal artifact repository: ప్రతి రకమైన built package (Maven, npm, PyPI, Docker, Helm, Go, ఇంకా చాలా) ని store, version, secure, share చేయడానికి ఒకే చోటు. ఇది పెద్ద JFrog Platform కి గుండె లాంటిది."
+ },
+ "whyJobs": {
+  "en": "Large banks, telecoms, product companies and many Indian IT services projects use Artifactory, often with Xray for security scanning. Job posts ask for \"JFrog Artifactory administration\", \"JFrog CLI\", \"Docker registry\", \"Xray policies\" and \"Jenkins / GitHub Actions integration\". Knowing local, remote and virtual repositories, access tokens, build info and how to fix a 401 on docker push is expected even at junior level.",
+  "te": "పెద్ద banks, telecoms, product companies, చాలా Indian IT services projects Artifactory ని వాడతాయి, తరచుగా security scanning కి Xray తో కలిపి. Job posts లో \"JFrog Artifactory administration\", \"JFrog CLI\", \"Docker registry\", \"Xray policies\", \"Jenkins / GitHub Actions integration\" అడుగుతారు. Local, remote, virtual repositories, access tokens, build info, docker push మీద 401 ఎలా fix చేయాలో junior level లో కూడా తెలిసి ఉండాలని expect చేస్తారు."
+ },
+ "prereqs": [
+  "jenkins"
+ ],
+ "lessons": [
+  {
+   "id": "jfrog-b1",
+   "level": "beginner",
+   "minutes": 6,
+   "title": {
+    "en": "What is JFrog Artifactory and the JFrog Platform?",
+    "te": "JFrog Artifactory, JFrog Platform అంటే ఏమిటి?"
+   },
+   "body": {
+    "en": "### The warehouse picture\nThink of a big **godown (warehouse)** next to a factory. Finished goods come off the production line, get a label with name, batch number and date, and are stored on numbered shelves. Trucks then take exactly the labelled boxes to shops. The godown also keeps stock bought from outside suppliers, so the factory never waits for them.\n\n**Artifactory** is that godown for software:\n- CI pipelines (Jenkins, GitHub Actions) put **built packages** in it: JAR files, Docker images, npm packages, Helm charts.\n- Every package has a path and a **version**, plus checksums, so you always get exactly the same bytes.\n- It keeps **cached copies of public packages** from Maven Central, npmjs, PyPI and Docker Hub.\n- Deployments pull from it, so the same tested package goes to test, staging and production.\n\n### \"Universal\"\nArtifactory supports 30+ package types in one product. One team can store Java, Python, Node.js, Docker and Terraform providers side by side.\n\n### The JFrog Platform around it\nArtifactory is the core. JFrog sells other products that plug into it:\n- **Xray**: scans packages for known vulnerabilities (CVEs) and licence problems.\n- **Curation**: blocks risky open-source packages before developers download them.\n- **Advanced Security**: deeper scanning, for example secrets and infrastructure-as-code checks.\n- **Distribution**: delivers signed releases to edge locations.\n- **JFrog CLI** (`jf`): one command-line tool for all of them.\n\n> JFrog Pipelines, JFrog's own CI/CD tool, reached end of life on 1 May 2026. Companies use Jenkins, GitHub Actions, GitLab CI or others with Artifactory instead.\n\n### Where it runs\n- **JFrog SaaS** (cloud, at an address like `yourcompany.jfrog.io`).\n- **Self-hosted** on your own servers or Kubernetes.",
+    "te": "### Godown example\nఒక factory పక్కన ఉన్న పెద్ద **godown (warehouse)** ని ఊహించుకోండి. Production line నుంచి వచ్చిన finished goods కి name, batch number, date తో label వేసి, numbers ఉన్న shelves మీద పెడతారు. తర్వాత trucks ఆ label ఉన్న exact boxes ని shops కి తీసుకెళ్తాయి. బయటి suppliers నుంచి కొన్న stock కూడా godown లో ఉంటుంది, factory వాళ్ళ కోసం ఎప్పుడూ wait చేయదు.\n\nSoftware కి **Artifactory** అదే godown:\n- CI pipelines (Jenkins, GitHub Actions) **built packages** ని అందులో పెడతాయి: JAR files, Docker images, npm packages, Helm charts.\n- ప్రతి package కి path, **version**, checksums ఉంటాయి, అందుకే ఎప్పుడూ exact same bytes వస్తాయి.\n- Maven Central, npmjs, PyPI, Docker Hub నుంచి **public packages cached copies** ఉంచుతుంది.\n- Deployments దాని నుంచే pull చేస్తాయి, అందుకే test చేసిన అదే package test, staging, production కి వెళ్తుంది.\n\n### \"Universal\" అంటే\nArtifactory ఒకే product లో 30+ package types support చేస్తుంది. ఒక team Java, Python, Node.js, Docker, Terraform providers అన్నీ పక్క పక్కనే store చేయొచ్చు.\n\n### చుట్టూ ఉన్న JFrog Platform\nArtifactory core. JFrog దానికి plug అయ్యే ఇతర products కూడా అమ్ముతుంది:\n- **Xray**: packages లో known vulnerabilities (CVEs), licence problems scan చేస్తుంది.\n- **Curation**: developers download చేసే ముందే risky open-source packages ని block చేస్తుంది.\n- **Advanced Security**: ఇంకా లోతైన scanning, ఉదా: secrets, infrastructure-as-code checks.\n- **Distribution**: signed releases ని edge locations కి deliver చేస్తుంది.\n- **JFrog CLI** (`jf`): అన్నిటికీ ఒకే command-line tool.\n\n> JFrog సొంత CI/CD tool JFrog Pipelines 1 May 2026 న end of life అయింది. Companies దాని బదులు Artifactory తో Jenkins, GitHub Actions, GitLab CI లాంటివి వాడతాయి.\n\n### ఎక్కడ run అవుతుంది\n- **JFrog SaaS** (cloud, `yourcompany.jfrog.io` లాంటి address లో).\n- **Self-hosted**: మీ సొంత servers లేదా Kubernetes మీద."
+   }
+  },
+  {
+   "id": "jfrog-b2",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Repositories: local, remote and virtual",
+    "te": "Repositories: local, remote, virtual రకాలు"
+   },
+   "body": {
+    "en": "Every Artifactory repository has a **package type** (Maven, npm, Docker, Generic...) and one of these kinds:\n\n### Local: your own shelf\nStores what your team uploads. Example: `libs-release-local` for released JARs, `docker-local` for your images.\n\n### Remote: a cache of an outside registry\nPoints to a public URL such as `https://repo1.maven.org/maven2/` or `https://registry-1.docker.io/`. The first request downloads and caches the package; later requests use the cache. Cached files show up in a special `<repo>-cache` view.\n\n### Virtual: one address for many\nCombines local and remote repositories of the **same package type** behind one URL, searched in order. It also has a **default deployment repository**, so uploads to the virtual one land in a chosen local repository.\n```\nlibs-virtual (virtual, Maven)\n  |-- libs-release-local  (local)\n  |-- libs-snapshot-local (local)\n  |-- maven-central-remote (remote -> internet)\n```\n\n> Same rule as Nexus: **resolve (download) from virtual, deploy (upload) to local.** Nexus calls these hosted, proxy and group.\n\n### Federated (advanced)\nA federated repository is a set of local repositories on different Artifactory instances that mirror each other both ways, used by global teams in several regions.\n\n### Generic repositories\nType **Generic** stores any file (zips, installers, reports) without package-specific indexing.\n\n### Naming conventions\nJFrog recommends lowercase letters and hyphens, no underscores or special characters. A common company pattern is `<team>-<technology>-<maturity>-<locator>`, for example `payments-maven-dev-local`, `payments-maven-prod-local`, `payments-docker-remote`. Docker repository names must not contain uppercase letters or underscores.\n\n### URLs\nMost clients use `https://<server>/artifactory/api/<type>/<repo-key>/...`; the **Set Me Up** button on each repository shows the exact client configuration to copy.",
+    "te": "ప్రతి Artifactory repository కి ఒక **package type** (Maven, npm, Docker, Generic...), ఈ kinds లో ఒకటి ఉంటాయి:\n\n### Local: మీ సొంత shelf\nమీ team upload చేసేవాటిని store చేస్తుంది. Example: released JARs కి `libs-release-local`, మీ images కి `docker-local`.\n\n### Remote: బయటి registry cache\n`https://repo1.maven.org/maven2/` లేదా `https://registry-1.docker.io/` లాంటి public URL కి point చేస్తుంది. మొదటి request package ని download చేసి cache చేస్తుంది; తర్వాత requests cache వాడతాయి. Cached files ప్రత్యేకమైన `<repo>-cache` view లో కనిపిస్తాయి.\n\n### Virtual: చాలా వాటికి ఒకే address\n**Same package type** ఉన్న local, remote repositories ని ఒకే URL వెనక కలిపి, order లో వెతుకుతుంది. దీనికి **default deployment repository** కూడా ఉంటుంది, అప్పుడు virtual కి చేసిన uploads ఎంచుకున్న local repository లో పడతాయి.\n```\nlibs-virtual (virtual, Maven)\n  |-- libs-release-local  (local)\n  |-- libs-snapshot-local (local)\n  |-- maven-central-remote (remote -> internet)\n```\n\n> Nexus లో ఉన్న same rule: **virtual నుంచి resolve (download), local కి deploy (upload).** Nexus వీటిని hosted, proxy, group అంటుంది.\n\n### Federated (advanced)\nFederated repository అంటే వేర్వేరు Artifactory instances మీద ఉండి రెండు వైపులా ఒకదాన్నొకటి mirror చేసే local repositories set. చాలా regions లో ఉండే global teams వాడతాయి.\n\n### Generic repositories\n**Generic** type package-specific indexing లేకుండా ఏ file అయినా (zips, installers, reports) store చేస్తుంది.\n\n### Naming conventions\nJFrog lowercase letters, hyphens recommend చేస్తుంది, underscores లేదా special characters వద్దు. Companies లో common pattern `<team>-<technology>-<maturity>-<locator>`, ఉదా: `payments-maven-dev-local`, `payments-maven-prod-local`, `payments-docker-remote`. Docker repository names లో uppercase letters, underscores ఉండకూడదు.\n\n### URLs\nచాలా clients `https://<server>/artifactory/api/<type>/<repo-key>/...` వాడతారు; ప్రతి repository మీద ఉండే **Set Me Up** button exact client configuration చూపిస్తుంది, copy చేసుకోవచ్చు."
+   }
+  },
+  {
+   "id": "jfrog-b3",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "How to practise Artifactory for free",
+    "te": "Artifactory ని free గా ఎలా practise చేయాలి"
+   },
+   "body": {
+    "en": "The full JFrog Platform is a paid product, but there are free ways to learn. Check JFrog's website for the current offers, because they change.\n\n### 1. Cloud trial (time-limited)\nJFrog offers a **free trial of the cloud platform** (14 days at the time of writing). You get a real `something.jfrog.io` instance with Artifactory and Xray, which is the closest thing to what companies use. Plan your practice before you start the trial so you use the days well. JFrog's site has at times also listed a small free cloud tier; look at the \"start free\" page to see what is available today.\n\n### 2. JFrog Container Registry (free, self-hosted)\nA free edition of Artifactory for **Docker, OCI, Helm and Generic** repositories, which you run yourself (it cannot run on JFrog SaaS). Perfect for Docker registry practice on a laptop or in GitHub Codespaces. Image: `releases-docker.jfrog.io/jfrog/artifactory-jcr`.\n\n### 3. Artifactory OSS (free, self-hosted)\nThe open-source edition for **Java build tools** (Maven, Gradle and similar). Image: `releases-docker.jfrog.io/jfrog/artifactory-oss`.\n\n### What the self-hosted editions need\n- Docker with about 4 GB of RAM for the container.\n- A database: recent versions support only PostgreSQL in the default setup, so our lab runs a small PostgreSQL container next to Artifactory.\n- Ports: **8082** for the web UI and most client traffic (through the JFrog Router), **8081** for the Artifactory service directly.\n- First login: user `admin`, password `password`; you are forced to change it.\n\n### Your first look\nOpen `http://localhost:8082/ui/`. In the left menu:\n- **Application > Artifactory > Artifacts**: browse repositories and files.\n- **Administration > Repositories**: create local, remote and virtual repositories.\n- **Administration > User Management**: users, groups, permissions, access tokens.\n\n> Quick health check from a terminal: `curl http://localhost:8082/artifactory/api/system/ping` prints `OK`.",
+    "te": "Full JFrog Platform paid product, కానీ నేర్చుకోవడానికి free ways ఉన్నాయి. Offers మారుతూ ఉంటాయి కాబట్టి JFrog website లో current offers check చేయండి.\n\n### 1. Cloud trial (time-limited)\nJFrog **cloud platform free trial** ఇస్తుంది (ఇది రాసే సమయానికి 14 రోజులు). Artifactory, Xray తో real `something.jfrog.io` instance వస్తుంది, companies వాడేదానికి ఇది చాలా దగ్గర. Trial start చేసే ముందే practice plan చేసుకోండి, రోజులు బాగా వాడుకోవచ్చు. JFrog site లో కొన్నిసార్లు చిన్న free cloud tier కూడా list చేశారు; ఈ రోజు ఏం available గా ఉందో \"start free\" page లో చూడండి.\n\n### 2. JFrog Container Registry (free, self-hosted)\n**Docker, OCI, Helm, Generic** repositories కోసం Artifactory free edition, మీరే run చేస్తారు (JFrog SaaS మీద run అవ్వదు). Laptop లో లేదా GitHub Codespaces లో Docker registry practice కి perfect. Image: `releases-docker.jfrog.io/jfrog/artifactory-jcr`.\n\n### 3. Artifactory OSS (free, self-hosted)\n**Java build tools** (Maven, Gradle లాంటివి) కోసం open-source edition. Image: `releases-docker.jfrog.io/jfrog/artifactory-oss`.\n\n### Self-hosted editions కి ఏం కావాలి\n- Container కోసం సుమారు 4 GB RAM ఉన్న Docker.\n- Database: recent versions default setup లో PostgreSQL ని మాత్రమే support చేస్తాయి, అందుకే మన lab Artifactory పక్కన చిన్న PostgreSQL container run చేస్తుంది.\n- Ports: web UI, చాలా client traffic కి **8082** (JFrog Router ద్వారా), Artifactory service కి నేరుగా **8081**.\n- మొదటి login: user `admin`, password `password`; దాన్ని మార్చమని force చేస్తుంది.\n\n### మొదటి look\n`http://localhost:8082/ui/` open చేయండి. Left menu లో:\n- **Application > Artifactory > Artifacts**: repositories, files browse చేయండి.\n- **Administration > Repositories**: local, remote, virtual repositories create చేయండి.\n- **Administration > User Management**: users, groups, permissions, access tokens.\n\n> Terminal నుంచి quick health check: `curl http://localhost:8082/artifactory/api/system/ping` `OK` print చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-i1",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "JFrog CLI (jf): configure, upload, download, search",
+    "te": "JFrog CLI (jf): configure, upload, download, search ఎలా చేయాలి"
+   },
+   "body": {
+    "en": "The JFrog CLI is a single binary called `jf`. It talks to Artifactory, Xray and the rest of the platform, retries failed transfers, uploads in parallel and skips files that are already there (by checksum).\n\n### Install\n```\ncurl -fL https://install-cli.jfrog.io | sh      # Linux/macOS\nbrew install jfrog-cli                          # macOS with Homebrew\njf --version\n```\n\n### Configure a server\n```\njf config add my-jfrog --url=https://mycompany.jfrog.io --access-token=\"$JF_TOKEN\" --interactive=false\njf config show\njf rt ping            # prints OK\n```\nUse access tokens, not passwords. Config is stored in `~/.jfrog/`. With several servers, choose one with `jf config use <id>` or `--server-id`.\n\n### Upload and download\n```\njf rt u \"dist/*.zip\" generic-local/myapp/1.0/ --flat=true\njf rt dl \"generic-local/myapp/1.0/*.zip\" downloads/ --flat=true\njf rt s \"generic-local/myapp/*\"                  # search, JSON output\njf rt del \"generic-local/myapp/0.9/*\" --quiet    # delete\n```\nPatterns use `*`. `--flat=true` ignores the local folder structure. Add `--dry-run` to see what would happen first.\n\n### File specs\nFor repeatable jobs, put the patterns in a JSON **file spec** and run `jf rt u --spec=upload.json`:\n```\n{\n  \"files\": [\n    { \"pattern\": \"dist/*.zip\", \"target\": \"generic-local/myapp/1.0/\", \"flat\": \"true\" }\n  ]\n}\n```\nFile specs can also contain **AQL** (Artifactory Query Language) queries for searching and deleting, for example \"everything in this repo created more than 30 days ago\".\n\n### Package managers through jf\n`jf mvn-config`, `jf npm-config` and similar commands set up resolve and deploy repositories. Then `jf mvn install`, `jf npm install` and `jf docker push` work like the normal tools but also record **build info**.",
+    "te": "JFrog CLI `jf` అనే ఒకే binary. ఇది Artifactory, Xray, platform లో మిగతా వాటితో మాట్లాడుతుంది, failed transfers retry చేస్తుంది, parallel గా upload చేస్తుంది, ఇప్పటికే ఉన్న files ని (checksum బట్టి) skip చేస్తుంది.\n\n### Install\n```\ncurl -fL https://install-cli.jfrog.io | sh      # Linux/macOS\nbrew install jfrog-cli                          # macOS with Homebrew\njf --version\n```\n\n### Server configure చేయడం\n```\njf config add my-jfrog --url=https://mycompany.jfrog.io --access-token=\"$JF_TOKEN\" --interactive=false\njf config show\njf rt ping            # prints OK\n```\nPasswords కాకుండా access tokens వాడండి. Config `~/.jfrog/` లో store అవుతుంది. చాలా servers ఉంటే `jf config use <id>` లేదా `--server-id` తో ఒకటి ఎంచుకోండి.\n\n### Upload, download\n```\njf rt u \"dist/*.zip\" generic-local/myapp/1.0/ --flat=true\njf rt dl \"generic-local/myapp/1.0/*.zip\" downloads/ --flat=true\njf rt s \"generic-local/myapp/*\"                  # search, JSON output\njf rt del \"generic-local/myapp/0.9/*\" --quiet    # delete\n```\nPatterns లో `*` వాడతారు. `--flat=true` local folder structure ని ignore చేస్తుంది. ముందు ఏం జరుగుతుందో చూడడానికి `--dry-run` add చేయండి.\n\n### File specs\nమళ్ళీ మళ్ళీ చేసే jobs కి patterns ని JSON **file spec** లో పెట్టి `jf rt u --spec=upload.json` run చేయండి:\n```\n{\n  \"files\": [\n    { \"pattern\": \"dist/*.zip\", \"target\": \"generic-local/myapp/1.0/\", \"flat\": \"true\" }\n  ]\n}\n```\nFile specs లో search, delete కోసం **AQL** (Artifactory Query Language) queries కూడా పెట్టొచ్చు, ఉదా: \"ఈ repo లో 30 రోజుల కంటే ముందు create అయినవన్నీ\".\n\n### jf ద్వారా package managers\n`jf mvn-config`, `jf npm-config` లాంటి commands resolve, deploy repositories set up చేస్తాయి. తర్వాత `jf mvn install`, `jf npm install`, `jf docker push` normal tools లాగే పని చేస్తాయి, plus **build info** కూడా record చేస్తాయి."
+   }
+  },
+  {
+   "id": "jfrog-i2",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Docker registry in Artifactory",
+    "te": "Artifactory లో Docker registry"
+   },
+   "body": {
+    "en": "Artifactory is a full Docker (and OCI) registry. A typical setup uses three repositories of type Docker:\n- `docker-local` (local): your team's images.\n- `docker-remote` (remote, URL `https://registry-1.docker.io/`): a cache of Docker Hub that also protects you from its pull rate limits.\n- `docker-virtual` (virtual): includes both; developers and Kubernetes pull from here.\n\n### Image names (repository path method)\nThe repository key is part of the image path:\n```\ndocker login mycompany.jfrog.io\ndocker tag app:1.0 mycompany.jfrog.io/docker-local/team/app:1.0\ndocker push mycompany.jfrog.io/docker-local/team/app:1.0\ndocker pull mycompany.jfrog.io/docker-virtual/library/nginx:1.27\n```\nOn a self-hosted lab it is `localhost:8082/<repo-key>/<image>:<tag>`. Some companies use a subdomain or port method instead (for example `docker-local.mycompany.com/app:1.0`) through a reverse proxy.\n\n### Logging in safely\nUse an **access token** or an identity token as the password, not your real password:\n```\necho \"$JF_TOKEN\" | docker login mycompany.jfrog.io -u ci-user --password-stdin\n```\n\n### Kubernetes\nCreate an image pull secret with a read-only token and reference it in the pod spec or service account:\n```\nkubectl create secret docker-registry jfrog-pull \\\n  --docker-server=mycompany.jfrog.io --docker-username=k8s-reader --docker-password=\"$READ_TOKEN\"\n```\n\n### Typical errors\n- **401 Unauthorized on push or pull**: not logged in to this exact host, expired token, or anonymous access is off.\n- **403 Forbidden on push**: the user has read but not deploy permission on `docker-local`, or you pushed to a remote repo.\n- **\"manifest unknown\"**: wrong repository key or tag in the path.\n- Pushing to a virtual repository works only if it has a default deployment repository set.\n\nWith `jf docker push` instead of `docker push`, the CLI also records the image layers in **build info**.",
+    "te": "Artifactory పూర్తి Docker (OCI కూడా) registry. Typical setup Docker type లో మూడు repositories వాడుతుంది:\n- `docker-local` (local): మీ team images.\n- `docker-remote` (remote, URL `https://registry-1.docker.io/`): Docker Hub cache, దాని pull rate limits నుంచి కూడా protect చేస్తుంది.\n- `docker-virtual` (virtual): రెండిటినీ include చేస్తుంది; developers, Kubernetes ఇక్కడి నుంచే pull చేస్తారు.\n\n### Image names (repository path method)\nRepository key image path లో భాగం:\n```\ndocker login mycompany.jfrog.io\ndocker tag app:1.0 mycompany.jfrog.io/docker-local/team/app:1.0\ndocker push mycompany.jfrog.io/docker-local/team/app:1.0\ndocker pull mycompany.jfrog.io/docker-virtual/library/nginx:1.27\n```\nSelf-hosted lab లో అది `localhost:8082/<repo-key>/<image>:<tag>`. కొన్ని companies reverse proxy ద్వారా subdomain లేదా port method వాడతాయి (ఉదా: `docker-local.mycompany.com/app:1.0`).\n\n### Safe గా login అవ్వడం\nమీ real password కాకుండా **access token** లేదా identity token ని password గా వాడండి:\n```\necho \"$JF_TOKEN\" | docker login mycompany.jfrog.io -u ci-user --password-stdin\n```\n\n### Kubernetes\nRead-only token తో image pull secret create చేసి pod spec లో లేదా service account లో reference చేయండి:\n```\nkubectl create secret docker-registry jfrog-pull \\\n  --docker-server=mycompany.jfrog.io --docker-username=k8s-reader --docker-password=\"$READ_TOKEN\"\n```\n\n### Typical errors\n- **Push లేదా pull మీద 401 Unauthorized**: ఈ exact host కి login అవ్వలేదు, token expire అయింది, లేదా anonymous access off.\n- **Push మీద 403 Forbidden**: user కి `docker-local` మీద read ఉంది కానీ deploy permission లేదు, లేదా remote repo కి push చేశారు.\n- **\"manifest unknown\"**: path లో repository key లేదా tag తప్పు.\n- Virtual repository కి push చేయడం దానికి default deployment repository set చేసి ఉంటేనే పని చేస్తుంది.\n\n`docker push` బదులు `jf docker push` వాడితే CLI image layers ని **build info** లో కూడా record చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-i3",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Access control: users, groups, permissions and tokens",
+    "te": "Access control: users, groups, permissions, tokens అర్థం చేసుకోవడం"
+   },
+   "body": {
+    "en": "### Building blocks\n- **Users**: people and service accounts. Can be local or come from LDAP, SAML or OpenID Connect single sign-on.\n- **Groups**: collect users, for example `payments-devs`, `ci-robots`. Give permissions to groups, not to single people.\n- **Permissions** (called **permission targets** in older versions and docs): say *which repositories* (or builds, release bundles) and *which actions* a user or group may do. Actions include Read, Annotate, Deploy/Cache, Delete/Overwrite and Manage.\n- **Projects**: an optional layer that groups repositories, members and roles per team.\n\nExample: permission `payments-repos` covers repositories matching `payments-*`; group `payments-devs` gets Read; group `ci-robots` gets Read and Deploy; only admins get Delete.\n\n### Tokens instead of passwords\n- **Access tokens**: created by an admin (Administration > User Management > Access Tokens) or through the API. They have a **scope**, an **expiry** and can be revoked. Use them for CI pipelines and automation.\n- **Identity tokens** (also called reference tokens): a user generates one in their profile and uses it like a password in Maven, npm, Docker or the CLI.\n- **OpenID Connect (OIDC)**: CI systems such as GitHub Actions can exchange their own short-lived identity for a JFrog token, so no long-lived secret is stored at all. This is the modern best practice.\n\n### Good practice\n- One service account or token per pipeline, least privilege, short expiry, and rotation.\n- Disable anonymous access unless there is a clear read-only use case.\n- Never commit tokens to Git; store them in Jenkins credentials or GitHub secrets.\n- Review who has Delete/Overwrite on release repositories; that is how production artifacts get damaged.",
+    "te": "### Building blocks\n- **Users**: people, service accounts. Local గా ఉండొచ్చు, లేదా LDAP, SAML, OpenID Connect single sign-on నుంచి రావొచ్చు.\n- **Groups**: users ని కలుపుతాయి, ఉదా: `payments-devs`, `ci-robots`. Permissions ఒక్కొక్క వ్యక్తికి కాకుండా groups కి ఇవ్వండి.\n- **Permissions** (పాత versions, docs లో **permission targets** అంటారు): user లేదా group *ఏ repositories* (లేదా builds, release bundles) మీద *ఏ actions* చేయొచ్చో చెబుతాయి. Actions: Read, Annotate, Deploy/Cache, Delete/Overwrite, Manage.\n- **Projects**: ప్రతి team కి repositories, members, roles ని group చేసే optional layer.\n\nExample: `payments-repos` permission `payments-*` match అయ్యే repositories ని cover చేస్తుంది; `payments-devs` group కి Read; `ci-robots` group కి Read, Deploy; Delete admins కి మాత్రమే.\n\n### Passwords బదులు tokens\n- **Access tokens**: admin create చేస్తారు (Administration > User Management > Access Tokens) లేదా API ద్వారా. వీటికి **scope**, **expiry** ఉంటాయి, revoke చేయొచ్చు. CI pipelines, automation కి వీటినే వాడండి.\n- **Identity tokens** (reference tokens అని కూడా అంటారు): user తన profile లో generate చేసుకుని Maven, npm, Docker, CLI లో password లాగా వాడతారు.\n- **OpenID Connect (OIDC)**: GitHub Actions లాంటి CI systems తమ short-lived identity ని JFrog token గా మార్చుకోవచ్చు, అప్పుడు long-lived secret ఏదీ store చేయక్కర్లేదు. ఇదే modern best practice.\n\n### Good practice\n- ప్రతి pipeline కి ఒక service account లేదా token, least privilege, short expiry, rotation.\n- Clear read-only use case లేకపోతే anonymous access disable చేయండి.\n- Tokens ని Git లో ఎప్పుడూ commit చేయొద్దు; Jenkins credentials లేదా GitHub secrets లో ఉంచండి.\n- Release repositories మీద Delete/Overwrite ఎవరికి ఉందో review చేయండి; production artifacts damage అయ్యేది అలాగే."
+   }
+  },
+  {
+   "id": "jfrog-i4",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Build info, promotion, and CI with Jenkins and GitHub Actions",
+    "te": "Build info, promotion, Jenkins, GitHub Actions తో CI"
+   },
+   "body": {
+    "en": "### Build info: the birth certificate of a build\n**Build info** is a record that Artifactory stores for each CI run: build name and number, the artifacts it produced, the dependencies it used (with checksums), environment variables, Git commit and URL. It answers questions like \"which commit produced the image running in production?\" and \"which builds used the vulnerable log4j version?\".\n\nWith the CLI:\n```\njf rt u \"dist/*.zip\" generic-local/myapp/ --build-name=myapp --build-number=42\njf rt bce myapp 42        # collect environment variables\njf rt bag myapp 42        # add Git commit details\njf rt bp myapp 42         # publish the build info\n```\n\n### Promotion: moving a build forward\nInstead of rebuilding for each stage, you **promote** the same build: copy or move its artifacts from `myapp-dev-local` to `myapp-qa-local` to `myapp-prod-local`, and set a status.\n```\njf rt bpr myapp 42 myapp-prod-local --status=released --copy=true\n```\nCombine this with permissions (only the release pipeline can write to prod repositories) and you have a clean \"build once, promote many\" flow. Newer JFrog features such as release bundles build on the same idea.\n\n### Jenkins\nThe **JFrog plugin** installs the CLI as a Jenkins tool and uses a JFrog Platform instance configured under Manage Jenkins > System (with credentials from the Jenkins credential store):\n```\npipeline {\n  agent any\n  tools { jfrog 'jfrog-cli' }\n  stages {\n    stage('Publish') {\n      steps {\n        jf 'rt u target/*.jar libs-release-local/myapp/'\n        jf 'rt build-publish'\n      }\n    }\n  }\n}\n```\nThe plugin sets the build name and number from the Jenkins job automatically. The older \"Artifactory plugin\" is now legacy.\n\n### GitHub Actions\nThe `jfrog/setup-jfrog-cli` action installs and configures `jf`:\n```\n- uses: jfrog/setup-jfrog-cli@v4\n  env:\n    JF_URL: ${{ vars.JF_URL }}\n    JF_ACCESS_TOKEN: ${{ secrets.JF_ACCESS_TOKEN }}\n- run: jf rt ping\n```\nIt can also authenticate with OIDC (no stored token), and it publishes build info automatically when the job ends.",
+    "te": "### Build info: build కి birth certificate\n**Build info** అనేది ప్రతి CI run కి Artifactory store చేసే record: build name, number, తయారు చేసిన artifacts, వాడిన dependencies (checksums తో), environment variables, Git commit, URL. \"Production లో run అవుతున్న image ఏ commit నుంచి వచ్చింది?\", \"Vulnerable log4j version ఏ builds వాడాయి?\" లాంటి questions కి ఇది answer ఇస్తుంది.\n\nCLI తో:\n```\njf rt u \"dist/*.zip\" generic-local/myapp/ --build-name=myapp --build-number=42\njf rt bce myapp 42        # collect environment variables\njf rt bag myapp 42        # add Git commit details\njf rt bp myapp 42         # publish the build info\n```\n\n### Promotion: build ని ముందుకు తీసుకెళ్ళడం\nప్రతి stage కి మళ్ళీ build చేయకుండా, same build ని **promote** చేస్తారు: దాని artifacts ని `myapp-dev-local` నుంచి `myapp-qa-local` కి, తర్వాత `myapp-prod-local` కి copy లేదా move చేసి, status set చేయడం.\n```\njf rt bpr myapp 42 myapp-prod-local --status=released --copy=true\n```\nదీనికి permissions కలపండి (prod repositories కి release pipeline మాత్రమే write చేయగలదు), అప్పుడు clean \"build once, promote many\" flow వస్తుంది. Release bundles లాంటి కొత్త JFrog features కూడా ఇదే idea మీద built.\n\n### Jenkins\n**JFrog plugin** CLI ని Jenkins tool గా install చేసి, Manage Jenkins > System కింద configure చేసిన JFrog Platform instance ని (Jenkins credential store నుంచి credentials తో) వాడుతుంది:\n```\npipeline {\n  agent any\n  tools { jfrog 'jfrog-cli' }\n  stages {\n    stage('Publish') {\n      steps {\n        jf 'rt u target/*.jar libs-release-local/myapp/'\n        jf 'rt build-publish'\n      }\n    }\n  }\n}\n```\nPlugin Jenkins job నుంచి build name, number automatic గా set చేస్తుంది. పాత \"Artifactory plugin\" ఇప్పుడు legacy.\n\n### GitHub Actions\n`jfrog/setup-jfrog-cli` action `jf` ని install చేసి configure చేస్తుంది:\n```\n- uses: jfrog/setup-jfrog-cli@v4\n  env:\n    JF_URL: ${{ vars.JF_URL }}\n    JF_ACCESS_TOKEN: ${{ secrets.JF_ACCESS_TOKEN }}\n- run: jf rt ping\n```\nOIDC తో కూడా authenticate అవ్వగలదు (stored token అక్కర్లేదు), job అయిపోయాక build info ని automatic గా publish చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-a1",
+   "level": "advanced",
+   "minutes": 8,
+   "title": {
+    "en": "Xray: security scanning, policies and watches",
+    "te": "Xray: security scanning, policies, watches ఎలా పని చేస్తాయి"
+   },
+   "body": {
+    "en": "**JFrog Xray** scans what is stored in Artifactory: it opens every package and Docker layer, lists the components inside (a software bill of materials) and matches them against vulnerability and licence databases.\n\n### Three key objects\n- **Policy**: the rules. A *security* policy says, for example, \"critical CVEs with a fix available\". A *licence* policy says \"GPL-3.0 is not allowed\". An *operational risk* policy can flag old or unmaintained packages. Each rule has **actions**: notify, fail the build, or **block download**.\n- **Watch**: *what* to apply the policies to: chosen repositories, builds or projects.\n- **Violation**: a result when something in a watched resource breaks a policy. Teams review violations and can create **ignore rules** with an expiry for accepted risks.\n\nExample: watch `prod-watch` covers `*-prod-local` repositories and production builds, with a policy that blocks downloads of images having critical vulnerabilities older than 30 days.\n\n### Scanning before it reaches Artifactory\nDevelopers and pipelines can scan early with the CLI:\n```\njf audit                       # scan the project's dependencies (npm, Maven, pip, Go...)\njf scan \"dist/*.zip\"           # scan local files\njf docker scan myapp:1.0       # scan a local Docker image\n```\nResults show CVE ids, severity and fixed versions. Failing a CI stage on high or critical issues is a common requirement.\n\n### Indexing\nXray only scans resources that are **indexed**. A frequent \"Xray shows nothing\" cause is that the repository or build was never added to the indexed resources.\n\n### Related products\n- **Curation** checks packages *before* they are downloaded from public registries and blocks malicious or banned ones.\n- **Advanced Security** adds checks such as whether a CVE is actually reachable in your code, exposed secrets and infrastructure-as-code issues.\n\n> Interview tip: \"Policy = what is bad, Watch = where to look, Violation = what was found.\"",
+    "te": "**JFrog Xray** Artifactory లో store అయినవాటిని scan చేస్తుంది: ప్రతి package, Docker layer ని open చేసి, లోపల ఉన్న components ని list చేసి (software bill of materials), vulnerability, licence databases తో match చేస్తుంది.\n\n### మూడు key objects\n- **Policy**: rules. *Security* policy ఉదా: \"fix available ఉన్న critical CVEs\". *Licence* policy: \"GPL-3.0 allowed కాదు\". *Operational risk* policy పాత లేదా maintain చేయని packages ని flag చేయొచ్చు. ప్రతి rule కి **actions** ఉంటాయి: notify, build fail చేయడం, లేదా **download block** చేయడం.\n- **Watch**: policies ని *దేని మీద* apply చేయాలి: ఎంచుకున్న repositories, builds, projects.\n- **Violation**: watch చేసే resource లో ఏదైనా policy break చేస్తే వచ్చే result. Teams violations review చేసి, accept చేసిన risks కి expiry తో **ignore rules** create చేయొచ్చు.\n\nExample: `prod-watch` watch `*-prod-local` repositories, production builds ని cover చేస్తుంది, 30 రోజుల కంటే పాత critical vulnerabilities ఉన్న images downloads ని block చేసే policy తో.\n\n### Artifactory కి చేరకముందే scanning\nDevelopers, pipelines CLI తో ముందే scan చేయొచ్చు:\n```\njf audit                       # scan the project's dependencies (npm, Maven, pip, Go...)\njf scan \"dist/*.zip\"           # scan local files\njf docker scan myapp:1.0       # scan a local Docker image\n```\nResults లో CVE ids, severity, fixed versions ఉంటాయి. High లేదా critical issues ఉంటే CI stage fail చేయడం common requirement.\n\n### Indexing\nXray **indexed** resources ని మాత్రమే scan చేస్తుంది. \"Xray ఏమీ చూపించట్లేదు\" అనడానికి తరచుగా వచ్చే కారణం: repository లేదా build ని indexed resources లో ఎప్పుడూ add చేయలేదు.\n\n### Related products\n- **Curation** public registries నుంచి download అయ్యే *ముందే* packages check చేసి malicious లేదా banned వాటిని block చేస్తుంది.\n- **Advanced Security** ఒక CVE మీ code లో నిజంగా reachable అవుతుందా, exposed secrets, infrastructure-as-code issues లాంటి checks add చేస్తుంది.\n\n> Interview tip: \"Policy = ఏది bad, Watch = ఎక్కడ చూడాలి, Violation = ఏం దొరికింది.\""
+   }
+  },
+  {
+   "id": "jfrog-a2",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Storage, cleanup, replication and high availability",
+    "te": "Storage, cleanup, replication, high availability లోతుగా"
+   },
+   "body": {
+    "en": "### Checksum-based storage\nArtifactory stores each binary **once**, named by its SHA checksum, in the **filestore** (local disk, NFS, or cloud object storage like S3, GCS or Azure Blob). The database (PostgreSQL recommended) holds paths and metadata. If the same JAR is in ten repositories, it uses disk space only once. Copying between repositories is instant because only metadata changes.\n\n### Why deleted files do not free space at once\n1. Deleted items go to the **Trash Can** (kept for a configurable number of days, 14 by default).\n2. After that, **garbage collection** removes binaries that no path references any more.\nSo \"I deleted 500 GB but disk did not change\" usually means trash and GC have not run yet.\n\n### Cleanup\n- **Cleanup policies** (in recent versions) delete artifacts by rules such as \"not downloaded for 90 days\" or \"keep only the last 10 versions\", per repository or project.\n- **AQL + CLI** for custom rules:\n```\n{\n  \"files\": [{\n    \"aql\": { \"items.find\": {\n      \"repo\": \"myapp-snapshot-local\",\n      \"created\": { \"$before\": \"30d\" }\n    }}\n  }]\n}\n```\n`jf rt del --spec=old-snapshots.json --dry-run` first, then without `--dry-run`.\n- Remote repository caches can be limited with \"keep unused artifacts\" periods.\n- Watch storage per repository in **Administration > Monitoring > Storage**.\n\n### Replication and federation\n- **Push / pull replication**: copy a repository's content to another Artifactory instance on a schedule or on events. Used for disaster recovery and to bring artifacts close to remote teams.\n- **Federated repositories**: several instances keep the same local repository in sync in both directions.\n\n### High availability (HA)\nSeveral Artifactory nodes behind a load balancer, sharing one database and one filestore (usually object storage). Nodes can be upgraded one by one without downtime. HA needs an enterprise-level licence; JFrog SaaS gives it as a service.\n\n### Capacity basics\nPlan database size, filestore growth per month, and network. Docker repositories usually dominate storage, so clean them first.",
+    "te": "### Checksum-based storage\nArtifactory ప్రతి binary ని **ఒక్కసారే** store చేస్తుంది, దాని SHA checksum పేరుతో, **filestore** లో (local disk, NFS, లేదా S3, GCS, Azure Blob లాంటి cloud object storage). Database (PostgreSQL recommended) paths, metadata ఉంచుతుంది. Same JAR పది repositories లో ఉన్నా disk space ఒక్కసారే వాడుతుంది. Repositories మధ్య copy instant, ఎందుకంటే metadata మాత్రమే మారుతుంది.\n\n### Delete చేసిన files వెంటనే space ఎందుకు free చేయవు\n1. Delete చేసినవి **Trash Can** కి వెళ్తాయి (configure చేయగల రోజులు ఉంటాయి, default 14).\n2. తర్వాత, ఏ path reference చేయని binaries ని **garbage collection** తీసేస్తుంది.\nఅందుకే \"500 GB delete చేశాను కానీ disk మారలేదు\" అంటే సాధారణంగా trash, GC ఇంకా run అవ్వలేదని అర్థం.\n\n### Cleanup\n- **Cleanup policies** (recent versions లో) \"90 రోజులుగా download కాలేదు\", \"last 10 versions మాత్రమే ఉంచు\" లాంటి rules తో, repository లేదా project వారీగా artifacts delete చేస్తాయి.\n- Custom rules కి **AQL + CLI**:\n```\n{\n  \"files\": [{\n    \"aql\": { \"items.find\": {\n      \"repo\": \"myapp-snapshot-local\",\n      \"created\": { \"$before\": \"30d\" }\n    }}\n  }]\n}\n```\nముందు `jf rt del --spec=old-snapshots.json --dry-run`, తర్వాత `--dry-run` లేకుండా.\n- Remote repository caches ని \"keep unused artifacts\" periods తో limit చేయొచ్చు.\n- **Administration > Monitoring > Storage** లో ప్రతి repository storage చూడండి.\n\n### Replication, federation\n- **Push / pull replication**: ఒక repository content ని schedule ప్రకారం లేదా events మీద ఇంకో Artifactory instance కి copy చేయడం. Disaster recovery కి, remote teams దగ్గరకు artifacts తీసుకెళ్ళడానికి వాడతారు.\n- **Federated repositories**: చాలా instances same local repository ని రెండు వైపులా sync లో ఉంచుతాయి.\n\n### High availability (HA)\nLoad balancer వెనక చాలా Artifactory nodes, ఒకే database, ఒకే filestore (సాధారణంగా object storage) share చేసుకుంటాయి. Downtime లేకుండా nodes ని ఒక్కొక్కటిగా upgrade చేయొచ్చు. HA కి enterprise-level licence కావాలి; JFrog SaaS దాన్ని service గా ఇస్తుంది.\n\n### Capacity basics\nDatabase size, నెలకి filestore growth, network plan చేయండి. Storage లో సాధారణంగా Docker repositories నే ఎక్కువ, అందుకే వాటిని ముందు clean చేయండి."
+   }
+  },
+  {
+   "id": "jfrog-a3",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Troubleshooting Artifactory, and Artifactory vs Nexus",
+    "te": "Artifactory troubleshooting, Artifactory vs Nexus పోలిక"
+   },
+   "body": {
+    "en": "### Scenario 1: \"docker push to Artifactory gives 401\"\n1. Did you `docker login` to the **same host** that is in the image name? Logging in to `mycompany.jfrog.io` does not cover `docker.mycompany.com`.\n2. Is the token expired or revoked? Test it: `curl -u user:$TOKEN https://<host>/artifactory/api/system/ping`.\n3. Is the image path right: `<host>/<repo-key>/<image>:<tag>`?\n4. Check the Access log in the platform for the failed request.\nA **403** instead means the user is authenticated but lacks Deploy permission on that repository.\n\n### Scenario 2: \"Maven or npm cannot resolve a dependency\"\n- The client must point to the **virtual** repository, and the virtual must include the right remote.\n- Open the remote repository: is it offline, or is the URL wrong? Test the remote URL from the Artifactory server; a corporate outbound proxy may be needed (Administration > Proxies).\n- Artifactory may cache \"not found\" answers for a short time (missed retrieval cache). After fixing, zap the cache for that repository or wait.\n- An Xray or Curation policy may be blocking the package; the error message usually says so.\n\n### Scenario 3: \"Upload works but the file is not where expected\"\nCheck `--flat` and the target path in the CLI, and the virtual repository's default deployment repository.\n\n### Scenario 4: \"Disk is filling up\"\nLook at Storage per repository, empty the trash can, run garbage collection, add cleanup rules, and move the filestore to object storage if growth continues.\n\n### Useful places\n- `GET /artifactory/api/system/ping` and `/artifactory/api/system/version`.\n- Logs: `artifactory-service.log`, `artifactory-request.log`, `access-service.log`, `router-service.log` under `$JFROG_HOME/artifactory/var/log`.\n- Support bundles for JFrog support cases.\n\n### Artifactory vs Nexus\n- Concepts map one to one: local/remote/virtual = hosted/proxy/group.\n- Artifactory strengths: many package types in one product, the `jf` CLI, rich build info and promotion, Xray and Curation integration, federated repositories, a mature SaaS.\n- Nexus strengths: a free Community Edition supporting many formats (with usage limits), simple self-hosting, Sonatype's Firewall/Lifecycle for security.\n- Artifactory's free options are narrower (Container Registry for Docker/Helm, OSS for Java). The choice is usually about budget, SaaS vs self-hosted, formats and existing tooling.",
+    "te": "### Scenario 1: \"Artifactory కి docker push చేస్తే 401 వస్తోంది\"\n1. Image name లో ఉన్న **same host** కి `docker login` అయ్యారా? `mycompany.jfrog.io` కి login అయితే `docker.mycompany.com` cover అవ్వదు.\n2. Token expire లేదా revoke అయిందా? Test చేయండి: `curl -u user:$TOKEN https://<host>/artifactory/api/system/ping`.\n3. Image path సరిగ్గా ఉందా: `<host>/<repo-key>/<image>:<tag>`?\n4. Failed request కోసం platform లో Access log check చేయండి.\nబదులుగా **403** వస్తే user authenticate అయ్యాడు కానీ ఆ repository మీద Deploy permission లేదు అని అర్థం.\n\n### Scenario 2: \"Maven లేదా npm ఒక dependency resolve చేయలేకపోతోంది\"\n- Client **virtual** repository కి point చేయాలి, virtual లో సరైన remote ఉండాలి.\n- Remote repository open చేయండి: offline గా ఉందా, URL తప్పా? Artifactory server నుంచి remote URL test చేయండి; corporate outbound proxy కావాల్సి రావొచ్చు (Administration > Proxies).\n- Artifactory \"not found\" answers ని కొంతసేపు cache చేయొచ్చు (missed retrieval cache). Fix చేశాక ఆ repository cache ని zap చేయండి లేదా wait చేయండి.\n- Xray లేదా Curation policy package ని block చేస్తూ ఉండొచ్చు; error message లో సాధారణంగా అది చెబుతుంది.\n\n### Scenario 3: \"Upload పని చేస్తోంది కానీ file expect చేసిన చోట లేదు\"\nCLI లో `--flat`, target path, virtual repository default deployment repository check చేయండి.\n\n### Scenario 4: \"Disk నిండిపోతోంది\"\nప్రతి repository Storage చూడండి, trash can empty చేయండి, garbage collection run చేయండి, cleanup rules add చేయండి, growth ఆగకపోతే filestore ని object storage కి move చేయండి.\n\n### Useful places\n- `GET /artifactory/api/system/ping`, `/artifactory/api/system/version`.\n- Logs: `$JFROG_HOME/artifactory/var/log` కింద `artifactory-service.log`, `artifactory-request.log`, `access-service.log`, `router-service.log`.\n- JFrog support cases కి support bundles.\n\n### Artifactory vs Nexus\n- Concepts ఒకదానికి ఒకటి match: local/remote/virtual = hosted/proxy/group.\n- Artifactory strengths: ఒకే product లో చాలా package types, `jf` CLI, rich build info, promotion, Xray, Curation integration, federated repositories, mature SaaS.\n- Nexus strengths: చాలా formats support చేసే free Community Edition (usage limits తో), simple self-hosting, security కి Sonatype Firewall/Lifecycle.\n- Artifactory free options narrow (Docker/Helm కి Container Registry, Java కి OSS). Choice సాధారణంగా budget, SaaS vs self-hosted, formats, existing tooling మీద ఆధారపడుతుంది."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "jfrog-lab1",
+   "level": "beginner",
+   "minutes": 30,
+   "title": {
+    "en": "Run the free JFrog Container Registry with Docker Compose",
+    "te": "Docker Compose తో free JFrog Container Registry run చేయండి"
+   },
+   "goal": {
+    "en": "Start a self-hosted, free Artifactory edition (JFrog Container Registry) with a PostgreSQL database, log in, change the default password and check the health endpoint.",
+    "te": "PostgreSQL database తో self-hosted, free Artifactory edition (JFrog Container Registry) start చేసి, login అయి, default password మార్చి, health endpoint check చేయండి."
+   },
+   "where": {
+    "en": "A GitHub Codespace (choose the 4-core type; it uses free hours faster) or a Linux laptop with Docker and at least 4 GB free RAM. On Docker Desktop for Mac, use chmod -R 777 instead of chown in step 2.",
+    "te": "GitHub Codespace (4-core type ఎంచుకోండి; free hours త్వరగా అయిపోతాయి) లేదా Docker, కనీసం 4 GB free RAM ఉన్న Linux laptop. Mac Docker Desktop మీద step 2 లో chown బదులు chmod -R 777 వాడండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the folders and the Artifactory system.yaml that points to the PostgreSQL container named postgres.",
+      "te": "Folders, postgres అనే PostgreSQL container కి point చేసే Artifactory system.yaml create చేయండి."
+     },
+     "cmd": "mkdir -p ~/jcr/var/etc && cd ~/jcr\ncat > var/etc/system.yaml <<'EOF'\nshared:\n  database:\n    type: postgresql\n    driver: org.postgresql.Driver\n    url: jdbc:postgresql://postgres:5432/artifactory\n    username: artifactory\n    password: password\nEOF"
+    },
+    {
+     "text": {
+      "en": "The Artifactory container runs as user id 1030, so that user must own the data folder.",
+      "te": "Artifactory container user id 1030 తో run అవుతుంది, అందుకే data folder ఆ user ది అయి ఉండాలి."
+     },
+     "cmd": "sudo chown -R 1030:1030 ~/jcr/var"
+    },
+    {
+     "text": {
+      "en": "Create docker-compose.yml with PostgreSQL and the JFrog Container Registry image. For real use, pin a specific version instead of latest.",
+      "te": "PostgreSQL, JFrog Container Registry image తో docker-compose.yml create చేయండి. Real use లో latest బదులు specific version pin చేయండి."
+     },
+     "cmd": "cat > docker-compose.yml <<'EOF'\nservices:\n  postgres:\n    image: postgres:16\n    container_name: postgres\n    environment:\n      POSTGRES_USER: artifactory\n      POSTGRES_PASSWORD: password\n      POSTGRES_DB: artifactory\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n  artifactory:\n    image: releases-docker.jfrog.io/jfrog/artifactory-jcr:latest\n    container_name: jcr\n    depends_on:\n      - postgres\n    ports:\n      - \"8081:8081\"\n      - \"8082:8082\"\n    volumes:\n      - ./var:/var/opt/jfrog/artifactory\nvolumes:\n  pgdata:\nEOF"
+    },
+    {
+     "text": {
+      "en": "Start it and wait. The first start takes a few minutes. Repeat the ping until it prints OK.",
+      "te": "Start చేసి wait చేయండి. మొదటి start కి కొన్ని నిమిషాలు పడుతుంది. OK print అయ్యే వరకు ping repeat చేయండి."
+     },
+     "cmd": "docker compose up -d\ndocker logs -f jcr     # Ctrl+C when the logs calm down\ncurl -s http://localhost:8082/artifactory/api/system/ping"
+    },
+    {
+     "text": {
+      "en": "Open http://localhost:8082/ui/ and log in as admin with password password. The wizard forces a new password (at least 8 characters with upper case, lower case and a number). Set the Base URL to http://localhost:8082 and skip the repository step for now.",
+      "te": "http://localhost:8082/ui/ open చేసి admin, password password తో login అవ్వండి. Wizard కొత్త password ఇవ్వమని force చేస్తుంది (కనీసం 8 characters, upper case, lower case, number తో). Base URL ని http://localhost:8082 గా set చేసి, repository step ని ఇప్పటికి skip చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Check the version through the REST API with your new password. Put your real new password in the variable instead of the example.",
+      "te": "మీ కొత్త password తో REST API ద్వారా version check చేయండి. Example బదులు మీ నిజమైన కొత్త password ని variable లో పెట్టండి."
+     },
+     "cmd": "export PASS='YourNewPass1'\ncurl -s -u admin:$PASS http://localhost:8082/artifactory/api/system/version"
+    }
+   ],
+   "check": {
+    "en": "The ping prints OK, you can log in to the UI with your new password, and the version call returns JSON that includes the Artifactory version number.",
+    "te": "Ping OK print చేస్తుంది, కొత్త password తో UI లో login అవ్వగలరు, version call Artifactory version number ఉన్న JSON return చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-lab2",
+   "level": "beginner",
+   "minutes": 20,
+   "title": {
+    "en": "Upload and download files in a Generic repository with curl",
+    "te": "curl తో Generic repository లో files upload, download చేయండి"
+   },
+   "goal": {
+    "en": "Create a local Generic repository, deploy a file with the REST API, read its checksums, download it, and see 401 with a wrong password.",
+    "te": "Local Generic repository create చేసి, REST API తో file deploy చేసి, దాని checksums చదివి, download చేసి, wrong password తో 401 చూడండి."
+   },
+   "where": {
+    "en": "The JFrog Container Registry from Lab 1. Keep PASS set in your terminal.",
+    "te": "Lab 1 JFrog Container Registry. Terminal లో PASS set చేసి ఉంచండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "In the UI: Administration > Repositories > Create a Repository > Local > Generic. Repository key: generic-local. Click Create Local Repository.",
+      "te": "UI లో: Administration > Repositories > Create a Repository > Local > Generic. Repository key: generic-local. Create Local Repository click చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Make a file and upload it with an HTTP PUT. The response is JSON with the path and checksums.",
+      "te": "ఒక file తయారు చేసి HTTP PUT తో upload చేయండి. Response path, checksums ఉన్న JSON."
+     },
+     "cmd": "echo \"release notes for myapp 1.0\" > notes.txt\ncurl -s -u admin:$PASS -T notes.txt http://localhost:8082/artifactory/generic-local/myapp/1.0/notes.txt"
+    },
+    {
+     "text": {
+      "en": "Compare the sha256 in the response with your local file.",
+      "te": "Response లో sha256 ని మీ local file తో compare చేయండి."
+     },
+     "cmd": "sha256sum notes.txt"
+    },
+    {
+     "text": {
+      "en": "Read the file's storage information, then download it under another name.",
+      "te": "File storage information చదివి, తర్వాత వేరే పేరుతో download చేయండి."
+     },
+     "cmd": "curl -s -u admin:$PASS http://localhost:8082/artifactory/api/storage/generic-local/myapp/1.0/notes.txt\ncurl -s -u admin:$PASS -o copy.txt http://localhost:8082/artifactory/generic-local/myapp/1.0/notes.txt\ndiff notes.txt copy.txt && echo SAME"
+    },
+    {
+     "text": {
+      "en": "Try with a wrong password and print only the status code.",
+      "te": "Wrong password తో try చేసి status code మాత్రమే print చేయండి."
+     },
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -u admin:wrong http://localhost:8082/artifactory/generic-local/myapp/1.0/notes.txt"
+    },
+    {
+     "text": {
+      "en": "Find the file in the UI under Application > Artifactory > Artifacts > generic-local and look at its General and Checksums information.",
+      "te": "UI లో Application > Artifactory > Artifacts > generic-local కింద file ని కనుక్కుని దాని General, Checksums information చూడండి."
+     }
+    }
+   ],
+   "check": {
+    "en": "The upload JSON shows \"repo\" generic-local and a sha256 equal to the sha256sum output, diff prints SAME, the wrong password prints 401, and the file is visible in the Artifacts tree.",
+    "te": "Upload JSON లో \"repo\" generic-local, sha256sum output కి సమానమైన sha256 ఉన్నాయి, diff SAME print చేసింది, wrong password 401 print చేసింది, Artifacts tree లో file కనిపిస్తోంది."
+   }
+  },
+  {
+   "id": "jfrog-lab3",
+   "level": "intermediate",
+   "minutes": 35,
+   "title": {
+    "en": "Docker registry: local, remote and virtual repositories",
+    "te": "Docker registry: local, remote, virtual repositories తయారు చేయడం"
+   },
+   "goal": {
+    "en": "Build the standard Docker trio in Artifactory, pull a public image through the virtual repository (which caches it), and push your own image to the local repository.",
+    "te": "Artifactory లో standard Docker trio build చేసి, virtual repository ద్వారా public image pull చేసి (అది cache అవుతుంది), మీ సొంత image ని local repository కి push చేయండి."
+   },
+   "where": {
+    "en": "The JFrog Container Registry from Lab 1. Docker allows plain HTTP to registries on localhost, so no daemon changes are needed.",
+    "te": "Lab 1 JFrog Container Registry. localhost మీద registries కి Docker plain HTTP allow చేస్తుంది, అందుకే daemon changes అక్కర్లేదు."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create three repositories in Administration > Repositories: (1) Local > Docker, key docker-local; (2) Remote > Docker, key docker-remote, URL https://registry-1.docker.io/; (3) Virtual > Docker, key docker-virtual, add docker-local and docker-remote, and set Default Deployment Repository to docker-local.",
+      "te": "Administration > Repositories లో మూడు repositories create చేయండి: (1) Local > Docker, key docker-local; (2) Remote > Docker, key docker-remote, URL https://registry-1.docker.io/; (3) Virtual > Docker, key docker-virtual, docker-local, docker-remote add చేసి Default Deployment Repository ని docker-local గా set చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Log in to the registry with your admin user.",
+      "te": "మీ admin user తో registry కి login అవ్వండి."
+     },
+     "cmd": "echo \"$PASS\" | docker login localhost:8082 -u admin --password-stdin"
+    },
+    {
+     "text": {
+      "en": "Pull a public image through the virtual repository. Official Docker Hub images live under library/.",
+      "te": "Virtual repository ద్వారా ఒక public image pull చేయండి. Official Docker Hub images library/ కింద ఉంటాయి."
+     },
+     "cmd": "docker pull localhost:8082/docker-virtual/library/alpine:3.20"
+    },
+    {
+     "text": {
+      "en": "In the UI, open Artifacts and expand docker-remote-cache. You see library/alpine/3.20, cached by Artifactory.",
+      "te": "UI లో Artifacts open చేసి docker-remote-cache expand చేయండి. Artifactory cache చేసిన library/alpine/3.20 కనిపిస్తుంది."
+     }
+    },
+    {
+     "text": {
+      "en": "Tag the image as your own and push it to the local repository.",
+      "te": "Image ని మీ సొంతది గా tag చేసి local repository కి push చేయండి."
+     },
+     "cmd": "docker tag localhost:8082/docker-virtual/library/alpine:3.20 localhost:8082/docker-local/team/base:1.0\ndocker push localhost:8082/docker-local/team/base:1.0"
+    },
+    {
+     "text": {
+      "en": "Remove local copies and pull your image back through the virtual repository.",
+      "te": "Local copies తీసేసి, మీ image ని virtual repository ద్వారా మళ్ళీ pull చేయండి."
+     },
+     "cmd": "docker rmi localhost:8082/docker-local/team/base:1.0 localhost:8082/docker-virtual/library/alpine:3.20\ndocker pull localhost:8082/docker-virtual/team/base:1.0"
+    },
+    {
+     "text": {
+      "en": "List the tags through the Docker API that Artifactory exposes per repository.",
+      "te": "Artifactory ప్రతి repository కి expose చేసే Docker API ద్వారా tags list చేయండి."
+     },
+     "cmd": "curl -s -u admin:$PASS http://localhost:8082/artifactory/api/docker/docker-local/v2/team/base/tags/list"
+    }
+   ],
+   "check": {
+    "en": "docker-remote-cache contains library/alpine, docker-local contains team/base with tag 1.0, the final pull through docker-virtual succeeds, and the tags list JSON contains \"1.0\".",
+    "te": "docker-remote-cache లో library/alpine ఉంది, docker-local లో 1.0 tag తో team/base ఉంది, docker-virtual ద్వారా final pull success అయింది, tags list JSON లో \"1.0\" ఉంది."
+   }
+  },
+  {
+   "id": "jfrog-lab4",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Work like a pro with the JFrog CLI",
+    "te": "JFrog CLI తో pro లాగా పని చేయండి"
+   },
+   "goal": {
+    "en": "Install jf, connect it with an access token, then upload with patterns, search, download, and delete with a dry run first.",
+    "te": "jf install చేసి, access token తో connect చేసి, తర్వాత patterns తో upload, search, download, ముందు dry run తో delete చేయండి."
+   },
+   "where": {
+    "en": "The JFrog Container Registry from Lab 1 and the generic-local repository from Lab 2, in a Codespace or Linux laptop.",
+    "te": "Lab 1 JFrog Container Registry, Lab 2 generic-local repository, Codespace లేదా Linux laptop లో."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Install the JFrog CLI and check the version.",
+      "te": "JFrog CLI install చేసి version check చేయండి."
+     },
+     "cmd": "curl -fL https://install-cli.jfrog.io | sh\njf --version"
+    },
+    {
+     "text": {
+      "en": "In the UI create a token: Administration > User Management > Access Tokens > Generate Token, scoped to the admin user, with an expiry. Copy it once (it is shown only once) and keep it in a variable.",
+      "te": "UI లో token create చేయండి: Administration > User Management > Access Tokens > Generate Token, admin user కి scope, expiry తో. ఒక్కసారి copy చేయండి (ఒక్కసారే చూపిస్తుంది), variable లో ఉంచండి."
+     },
+     "cmd": "export JF_TOKEN='paste-the-token-here'"
+    },
+    {
+     "text": {
+      "en": "Add the server to the CLI configuration and test it.",
+      "te": "Server ని CLI configuration కి add చేసి test చేయండి."
+     },
+     "cmd": "jf config add jcr --url=http://localhost:8082 --access-token=\"$JF_TOKEN\" --interactive=false\njf config show\njf rt ping"
+    },
+    {
+     "text": {
+      "en": "Create some report files and upload all .txt files in one command. --flat=true stores them directly under the target folder.",
+      "te": "కొన్ని report files తయారు చేసి, అన్ని .txt files ని ఒకే command తో upload చేయండి. --flat=true వాటిని నేరుగా target folder కింద store చేస్తుంది."
+     },
+     "cmd": "mkdir -p reports && for d in mon tue wed; do echo \"report $d\" > reports/$d.txt; done\njf rt u \"reports/*.txt\" generic-local/reports/ --flat=true"
+    },
+    {
+     "text": {
+      "en": "Search for them, then download them into a new folder.",
+      "te": "వాటిని search చేసి, తర్వాత కొత్త folder లోకి download చేయండి."
+     },
+     "cmd": "jf rt s \"generic-local/reports/*.txt\"\njf rt dl \"generic-local/reports/*.txt\" downloaded/ --flat=true\nls downloaded"
+    },
+    {
+     "text": {
+      "en": "Delete one file safely. First run with --dry-run to see what would be deleted, then for real.",
+      "te": "ఒక file ని safe గా delete చేయండి. ముందు ఏం delete అవుతుందో చూడడానికి --dry-run తో, తర్వాత నిజంగా."
+     },
+     "cmd": "jf rt del \"generic-local/reports/mon.txt\" --dry-run\njf rt del \"generic-local/reports/mon.txt\" --quiet\njf rt s \"generic-local/reports/*.txt\""
+    },
+    {
+     "text": {
+      "en": "Run the CLI upload again and notice it is very fast, because files with the same checksum are not sent again.",
+      "te": "CLI upload మళ్ళీ run చేసి చాలా fast గా అవ్వడం గమనించండి, ఎందుకంటే same checksum ఉన్న files మళ్ళీ పంపదు."
+     },
+     "cmd": "jf rt u \"reports/*.txt\" generic-local/reports/ --flat=true"
+    }
+   ],
+   "check": {
+    "en": "jf rt ping prints OK, the first search lists 3 files, downloaded/ contains mon.txt, tue.txt and wed.txt, and the last search after the delete lists only tue.txt and wed.txt (until the final upload puts mon.txt back).",
+    "te": "jf rt ping OK print చేసింది, మొదటి search 3 files list చేసింది, downloaded/ లో mon.txt, tue.txt, wed.txt ఉన్నాయి, delete తర్వాత చివరి search tue.txt, wed.txt మాత్రమే list చేసింది (final upload mon.txt ని మళ్ళీ పెట్టే వరకు)."
+   }
+  },
+  {
+   "id": "jfrog-lab5",
+   "level": "advanced",
+   "minutes": 60,
+   "title": {
+    "en": "GitHub Actions to Artifactory with build info and promotion (cloud trial)",
+    "te": "Build info, promotion తో GitHub Actions నుంచి Artifactory కి (cloud trial)"
+   },
+   "goal": {
+    "en": "Connect a GitHub repository to a JFrog cloud instance with the setup-jfrog-cli action, publish an artifact with build info on every push, and promote a build to a release repository.",
+    "te": "setup-jfrog-cli action తో GitHub repository ని JFrog cloud instance కి connect చేసి, ప్రతి push కి build info తో artifact publish చేసి, ఒక build ని release repository కి promote చేయండి."
+   },
+   "where": {
+    "en": "A free GitHub account plus a JFrog Platform cloud trial. The trial is time-limited (14 days at the time of writing), so do this lab when you have a few free evenings. Your instance address looks like https://yourname.jfrog.io.",
+    "te": "Free GitHub account, plus JFrog Platform cloud trial. Trial time-limited (ఇది రాసే సమయానికి 14 రోజులు), అందుకే కొన్ని free evenings ఉన్నప్పుడు ఈ lab చేయండి. మీ instance address https://yourname.jfrog.io లాగా ఉంటుంది."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Start the trial from JFrog's website. In your instance create two Local Generic repositories: demo-dev-local and demo-release-local.",
+      "te": "JFrog website నుంచి trial start చేయండి. మీ instance లో రెండు Local Generic repositories create చేయండి: demo-dev-local, demo-release-local."
+     }
+    },
+    {
+     "text": {
+      "en": "Create an access token (Administration > User Management > Access Tokens) with an expiry. In your GitHub repository go to Settings > Secrets and variables > Actions: add a secret JF_ACCESS_TOKEN with the token and a variable JF_URL with your instance URL.",
+      "te": "Expiry తో access token create చేయండి (Administration > User Management > Access Tokens). మీ GitHub repository లో Settings > Secrets and variables > Actions కి వెళ్ళి: token తో JF_ACCESS_TOKEN secret, మీ instance URL తో JF_URL variable add చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Add this workflow file to the repository as .github/workflows/publish.yml and push. The action sets the build name (the workflow name) and number (the run number) and publishes build info when the job ends.",
+      "te": "ఈ workflow file ని repository లో .github/workflows/publish.yml గా add చేసి push చేయండి. Action build name (workflow name), number (run number) set చేసి, job అయిపోయాక build info publish చేస్తుంది."
+     },
+     "cmd": "name: demo-publish\non: [push, workflow_dispatch]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: jfrog/setup-jfrog-cli@v4\n        env:\n          JF_URL: ${{ vars.JF_URL }}\n          JF_ACCESS_TOKEN: ${{ secrets.JF_ACCESS_TOKEN }}\n      - name: Ping\n        run: jf rt ping\n      - name: Build and upload\n        run: |\n          mkdir -p dist\n          echo \"demo build ${{ github.run_number }} from ${{ github.sha }}\" > dist/app-${{ github.run_number }}.txt\n          jf rt u \"dist/*.txt\" demo-dev-local/app/ --flat=true\n          jf rt bce\n          jf rt bag"
+    },
+    {
+     "text": {
+      "en": "Open the Actions tab and watch the run. Every step should be green, and the log of the last step shows the upload summary.",
+      "te": "Actions tab open చేసి run చూడండి. ప్రతి step green గా ఉండాలి, చివరి step log upload summary చూపిస్తుంది."
+     }
+    },
+    {
+     "text": {
+      "en": "In the JFrog UI open Application > Artifactory > Builds. Open demo-publish, then the run number. Look at Published Modules (your file), Environment and the Git commit.",
+      "te": "JFrog UI లో Application > Artifactory > Builds open చేయండి. demo-publish, తర్వాత run number open చేయండి. Published Modules (మీ file), Environment, Git commit చూడండి."
+     }
+    },
+    {
+     "text": {
+      "en": "From your own terminal (with jf configured for the trial instance using the same token), promote build 1 by copying its artifacts to the release repository and marking it released.",
+      "te": "మీ సొంత terminal నుంచి (same token తో trial instance కి jf configure చేసి), build 1 artifacts ని release repository కి copy చేసి, released గా mark చేసి promote చేయండి."
+     },
+     "cmd": "export JF_TOKEN='paste-your-trial-token-here'\njf config add trial --url=https://yourname.jfrog.io --access-token=\"$JF_TOKEN\" --interactive=false\njf rt bpr demo-publish 1 demo-release-local --status=released --copy=true --server-id=trial\njf rt s \"demo-release-local/*\" --server-id=trial"
+    },
+    {
+     "text": {
+      "en": "Clean up when you finish practising. Revoke the token in the JFrog UI and delete the GitHub secret, because tokens should never outlive their purpose.",
+      "te": "Practice అయిపోయాక clean up చేయండి. JFrog UI లో token revoke చేసి, GitHub secret delete చేయండి, ఎందుకంటే tokens వాటి పని అయిపోయాక ఉండకూడదు."
+     }
+    }
+   ],
+   "check": {
+    "en": "The workflow run is green, the Builds page shows demo-publish with your artifact and Git commit, the build's status history shows \"released\", and the search on demo-release-local lists the promoted file.",
+    "te": "Workflow run green, Builds page లో మీ artifact, Git commit తో demo-publish ఉంది, build status history లో \"released\" ఉంది, demo-release-local మీద search promote చేసిన file ని list చేసింది."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "jfrog-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What is JFrog Artifactory mainly used for?",
+    "te": "JFrog Artifactory ముఖ్యంగా దేనికి వాడతారు?"
+   },
+   "options": [
+    {
+     "en": "Writing and reviewing source code",
+     "te": "Source code రాయడం, review చేయడం"
+    },
+    {
+     "en": "Storing and serving built packages of many types (Maven, npm, Docker and more)",
+     "te": "చాలా రకాల built packages (Maven, npm, Docker, ఇంకా) store చేసి serve చేయడం"
+    },
+    {
+     "en": "Running virtual machines",
+     "te": "Virtual machines run చేయడం"
+    },
+    {
+     "en": "Sending monitoring alerts",
+     "te": "Monitoring alerts పంపడం"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Artifactory is a universal artifact repository. It stores versioned build outputs and caches public packages for 30+ package types.",
+    "te": "Artifactory ఒక universal artifact repository. 30+ package types కి versioned build outputs store చేసి, public packages cache చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which Artifactory repository kind keeps a cached copy of images from Docker Hub?",
+    "te": "Docker Hub images cached copy ఉంచే Artifactory repository kind ఏది?"
+   },
+   "options": [
+    {
+     "en": "Local",
+     "te": "Local"
+    },
+    {
+     "en": "Virtual",
+     "te": "Virtual"
+    },
+    {
+     "en": "Generic",
+     "te": "Generic"
+    },
+    {
+     "en": "Remote",
+     "te": "Remote"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "A remote repository points to an outside registry (for Docker Hub, https://registry-1.docker.io/) and caches what is downloaded.",
+    "te": "Remote repository బయటి registry కి point చేస్తుంది (Docker Hub కి https://registry-1.docker.io/), download అయినవాటిని cache చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-q3",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the JFrog CLI command that checks whether Artifactory is reachable (it prints OK).",
+    "te": "Artifactory reach అవుతోందో check చేసే JFrog CLI command type చేయండి (అది OK print చేస్తుంది)."
+   },
+   "accept": [
+    "jf rt ping",
+    "jfrog rt ping"
+   ],
+   "explain": {
+    "en": "jf rt ping calls the system ping API on the configured server. It is the first check after jf config add.",
+    "te": "jf rt ping configure చేసిన server మీద system ping API ని call చేస్తుంది. jf config add తర్వాత మొదటి check ఇదే."
+   }
+  },
+  {
+   "id": "jfrog-q4",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which statement about a virtual repository is true?",
+    "te": "Virtual repository గురించి ఏ statement నిజం?"
+   },
+   "options": [
+    {
+     "en": "It combines local and remote repositories of the same package type behind one URL",
+     "te": "Same package type ఉన్న local, remote repositories ని ఒకే URL వెనక కలుపుతుంది"
+    },
+    {
+     "en": "It stores files on its own separate disk",
+     "te": "Files ని తన సొంత వేరే disk మీద store చేస్తుంది"
+    },
+    {
+     "en": "It can mix Maven and npm repositories together",
+     "te": "Maven, npm repositories ని కలిపి mix చేయగలదు"
+    },
+    {
+     "en": "It is only available in the free edition",
+     "te": "Free edition లో మాత్రమే ఉంటుంది"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "A virtual repository only aggregates repositories of one package type. Clients resolve from it; uploads go to its default deployment repository.",
+    "te": "Virtual repository ఒకే package type repositories ని మాత్రమే aggregate చేస్తుంది. Clients దాని నుంచి resolve చేస్తారు; uploads దాని default deployment repository కి వెళ్తాయి."
+   }
+  },
+  {
+   "id": "jfrog-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "On a self-hosted Artifactory 7 started with Docker, which port do you open in the browser for the web UI?",
+    "te": "Docker తో start చేసిన self-hosted Artifactory 7 లో web UI కోసం browser లో ఏ port open చేస్తారు?"
+   },
+   "options": [
+    {
+     "en": "9092",
+     "te": "9092"
+    },
+    {
+     "en": "8080",
+     "te": "8080"
+    },
+    {
+     "en": "8082",
+     "te": "8082"
+    },
+    {
+     "en": "5432",
+     "te": "5432"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "The JFrog Router serves the UI and most traffic on 8082 (http://host:8082/ui/). Port 8081 is the Artifactory service itself. 5432 is PostgreSQL.",
+    "te": "JFrog Router UI ని, చాలా traffic ని 8082 మీద serve చేస్తుంది (http://host:8082/ui/). Port 8081 Artifactory service. 5432 PostgreSQL."
+   }
+  },
+  {
+   "id": "jfrog-q6",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which JFrog product scans artifacts for known vulnerabilities and licence problems?",
+    "te": "Artifacts లో known vulnerabilities, licence problems ని ఏ JFrog product scan చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "JFrog Distribution",
+     "te": "JFrog Distribution"
+    },
+    {
+     "en": "JFrog Xray",
+     "te": "JFrog Xray"
+    },
+    {
+     "en": "JFrog CLI",
+     "te": "JFrog CLI"
+    },
+    {
+     "en": "JFrog Pipelines",
+     "te": "JFrog Pipelines"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Xray indexes packages and Docker layers, matches components against vulnerability and licence data, and applies policies through watches.",
+    "te": "Xray packages, Docker layers ని index చేసి, components ని vulnerability, licence data తో match చేసి, watches ద్వారా policies apply చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-q7",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the JFrog CLI command that uploads app.zip to the folder myapp/ in the repository generic-local.",
+    "te": "app.zip ని generic-local repository లో myapp/ folder కి upload చేసే JFrog CLI command type చేయండి."
+   },
+   "accept": [
+    "jf rt u app.zip generic-local/myapp/",
+    "jf rt upload app.zip generic-local/myapp/",
+    "jf rt u app.zip generic-local/myapp/ --flat=true",
+    "jf rt upload app.zip generic-local/myapp/ --flat=true",
+    "jf rt u \"app.zip\" \"generic-local/myapp/\""
+   ],
+   "explain": {
+    "en": "jf rt u takes a source pattern and a target path that starts with the repository key. A trailing slash means \"into this folder\".",
+    "te": "jf rt u source pattern, repository key తో మొదలయ్యే target path తీసుకుంటుంది. చివర slash అంటే \"ఈ folder లోకి\"."
+   }
+  },
+  {
+   "id": "jfrog-q8",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "docker push to Artifactory returns 403 Forbidden. Login worked. What is the most likely cause?",
+    "te": "Artifactory కి docker push 403 Forbidden return చేస్తోంది. Login పని చేసింది. Most likely cause ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "The token has expired",
+     "te": "Token expire అయింది"
+    },
+    {
+     "en": "Docker is not installed",
+     "te": "Docker install అవ్వలేదు"
+    },
+    {
+     "en": "The image is too small",
+     "te": "Image చాలా చిన్నది"
+    },
+    {
+     "en": "The user lacks Deploy permission on that repository, or the path points to a remote repository",
+     "te": "User కి ఆ repository మీద Deploy permission లేదు, లేదా path remote repository కి point చేస్తోంది"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "403 means you are authenticated but not allowed. An expired token would give 401. Pushing to a remote repository is also refused.",
+    "te": "403 అంటే authenticate అయ్యారు కానీ allow కాదు. Token expire అయితే 401 వస్తుంది. Remote repository కి push కూడా refuse అవుతుంది."
+   }
+  },
+  {
+   "id": "jfrog-q9",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Why should a CI pipeline use an access token instead of a user's password?",
+    "te": "CI pipeline user password బదులు access token ఎందుకు వాడాలి?"
+   },
+   "options": [
+    {
+     "en": "Tokens can be scoped, given an expiry and revoked without touching the user's password",
+     "te": "Tokens కి scope, expiry ఇవ్వొచ్చు, user password ముట్టుకోకుండా revoke చేయొచ్చు"
+    },
+    {
+     "en": "Tokens make uploads faster",
+     "te": "Tokens uploads ని fast చేస్తాయి"
+    },
+    {
+     "en": "Passwords do not work with Docker at all",
+     "te": "Passwords Docker తో అసలు పని చేయవు"
+    },
+    {
+     "en": "Tokens never expire, so they are easier",
+     "te": "Tokens ఎప్పుడూ expire అవ్వవు, అందుకే easy"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Tokens limit damage if leaked: limited scope, an expiry date and easy revocation. Even better is OIDC, where the CI system gets a short-lived token without storing any secret.",
+    "te": "Leak అయినా tokens damage తగ్గిస్తాయి: limited scope, expiry date, easy revocation. ఇంకా better OIDC, అందులో CI system ఏ secret store చేయకుండానే short-lived token పొందుతుంది."
+   }
+  },
+  {
+   "id": "jfrog-q10",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Your JFrog cloud instance is acme.jfrog.io. Type the command to log Docker in to it.",
+    "te": "మీ JFrog cloud instance acme.jfrog.io. దానికి Docker login చేసే command type చేయండి."
+   },
+   "accept": [
+    "docker login acme.jfrog.io",
+    "docker login https://acme.jfrog.io",
+    "docker login acme.jfrog.io -u ci-user",
+    "docker login -u ci-user acme.jfrog.io"
+   ],
+   "explain": {
+    "en": "Log in to the same host that appears at the start of the image name, then push images like acme.jfrog.io/docker-local/app:1.0. Use a token as the password.",
+    "te": "Image name మొదట్లో ఉన్న same host కే login అవ్వండి, తర్వాత acme.jfrog.io/docker-local/app:1.0 లాంటి images push చేయండి. Password గా token వాడండి."
+   }
+  },
+  {
+   "id": "jfrog-q11",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What does Artifactory \"build info\" contain?",
+    "te": "Artifactory \"build info\" లో ఏం ఉంటుంది?"
+   },
+   "options": [
+    {
+     "en": "Only the Jenkins console log",
+     "te": "Jenkins console log మాత్రమే"
+    },
+    {
+     "en": "The source code of the build",
+     "te": "Build source code"
+    },
+    {
+     "en": "The artifacts produced, dependencies used, environment and Git details of a CI run",
+     "te": "ఒక CI run తయారు చేసిన artifacts, వాడిన dependencies, environment, Git details"
+    },
+    {
+     "en": "The list of Artifactory users",
+     "te": "Artifactory users list"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Build info is a structured record per build name and number. It enables traceability, promotion and Xray scanning of whole builds.",
+    "te": "Build info ప్రతి build name, number కి structured record. Traceability, promotion, మొత్తం builds ని Xray scan చేయడం దీని వల్ల సాధ్యం."
+   }
+  },
+  {
+   "id": "jfrog-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "You run jf rt u \"build/libs/*.jar\" libs-local/app/ and the files appear under libs-local/app/build/libs/. Which option puts them directly under app/?",
+    "te": "jf rt u \"build/libs/*.jar\" libs-local/app/ run చేస్తే files libs-local/app/build/libs/ కింద కనిపిస్తున్నాయి. వాటిని నేరుగా app/ కింద పెట్టే option ఏది?"
+   },
+   "options": [
+    {
+     "en": "--recursive=false",
+     "te": "--recursive=false"
+    },
+    {
+     "en": "--flat=true",
+     "te": "--flat=true"
+    },
+    {
+     "en": "--dry-run",
+     "te": "--dry-run"
+    },
+    {
+     "en": "--quiet",
+     "te": "--quiet"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "With --flat=true the CLI ignores the local folder structure and places files directly in the target path.",
+    "te": "--flat=true తో CLI local folder structure ని ignore చేసి files ని నేరుగా target path లో పెడుతుంది."
+   }
+  },
+  {
+   "id": "jfrog-q13",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the JFrog CLI command that downloads generic-local/myapp/app.zip into the current folder.",
+    "te": "generic-local/myapp/app.zip ని current folder లోకి download చేసే JFrog CLI command type చేయండి."
+   },
+   "accept": [
+    "jf rt dl generic-local/myapp/app.zip",
+    "jf rt download generic-local/myapp/app.zip",
+    "jf rt dl generic-local/myapp/app.zip --flat=true",
+    "jf rt download generic-local/myapp/app.zip --flat=true",
+    "jf rt dl generic-local/myapp/app.zip ./ --flat=true",
+    "jf rt dl generic-local/myapp/app.zip ."
+   ],
+   "explain": {
+    "en": "jf rt dl takes the repository path as the source and an optional local target. Without --flat it recreates the repository folders locally.",
+    "te": "jf rt dl repository path ని source గా, optional local target తీసుకుంటుంది. --flat లేకపోతే repository folders ని local గా మళ్ళీ create చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-q14",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "In Xray, what does a watch define?",
+    "te": "Xray లో watch ఏం define చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Which CVE database to download",
+     "te": "ఏ CVE database download చేయాలి"
+    },
+    {
+     "en": "The severity of each vulnerability",
+     "te": "ప్రతి vulnerability severity"
+    },
+    {
+     "en": "The password policy for users",
+     "te": "Users కి password policy"
+    },
+    {
+     "en": "Which repositories, builds or projects the policies are applied to",
+     "te": "Policies ఏ repositories, builds, projects మీద apply అవ్వాలి"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "A policy says what is not allowed and what action to take; a watch says where to apply it; a violation is what is found.",
+    "te": "Policy ఏది allowed కాదు, ఏ action తీసుకోవాలి చెబుతుంది; watch ఎక్కడ apply చేయాలి చెబుతుంది; violation దొరికింది."
+   }
+  },
+  {
+   "id": "jfrog-q15",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "An admin deleted 500 GB of old artifacts, but the filestore size did not change. Why?",
+    "te": "ఒక admin 500 GB పాత artifacts delete చేశాడు, కానీ filestore size మారలేదు. ఎందుకు?"
+   },
+   "options": [
+    {
+     "en": "Deleted items sit in the Trash Can, and binaries are removed only by garbage collection later",
+     "te": "Delete చేసినవి Trash Can లో ఉంటాయి, binaries తర్వాత garbage collection తోనే తీసేయబడతాయి"
+    },
+    {
+     "en": "Artifactory never deletes files",
+     "te": "Artifactory files ఎప్పుడూ delete చేయదు"
+    },
+    {
+     "en": "The database is read-only",
+     "te": "Database read-only"
+    },
+    {
+     "en": "Xray is blocking the delete",
+     "te": "Xray delete ని block చేస్తోంది"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Checksum-based storage frees a binary only when no path refers to it, after the trash retention and garbage collection run. The same binary may also still be used by other repositories.",
+    "te": "Checksum-based storage లో ఏ path reference చేయని binary మాత్రమే, trash retention, garbage collection run అయ్యాక free అవుతుంది. Same binary ఇంకా వేరే repositories వాడుతూ ఉండొచ్చు కూడా."
+   }
+  },
+  {
+   "id": "jfrog-q16",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the JFrog CLI command that publishes the collected build info for build name myapp, number 42.",
+    "te": "Build name myapp, number 42 కి collect చేసిన build info ని publish చేసే JFrog CLI command type చేయండి."
+   },
+   "accept": [
+    "jf rt bp myapp 42",
+    "jf rt build-publish myapp 42"
+   ],
+   "explain": {
+    "en": "Upload and build commands only collect build info locally; jf rt bp sends it to Artifactory, where it appears under Builds.",
+    "te": "Upload, build commands build info ని local గా collect చేస్తాయి మాత్రమే; jf rt bp దాన్ని Artifactory కి పంపుతుంది, అది Builds కింద కనిపిస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-q17",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What does build promotion do?",
+    "te": "Build promotion ఏం చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Rebuilds the code with a new version",
+     "te": "కొత్త version తో code ని మళ్ళీ build చేస్తుంది"
+    },
+    {
+     "en": "Sends an email to the release manager",
+     "te": "Release manager కి email పంపుతుంది"
+    },
+    {
+     "en": "Copies or moves an existing build's artifacts to the next repository and records a status",
+     "te": "ఉన్న build artifacts ని next repository కి copy లేదా move చేసి, status record చేస్తుంది"
+    },
+    {
+     "en": "Deletes old builds",
+     "te": "పాత builds delete చేస్తుంది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Promotion moves the exact tested binaries from dev to QA to prod repositories without rebuilding, for example jf rt bpr myapp 42 myapp-prod-local --status=released --copy=true.",
+    "te": "Promotion test చేసిన exact binaries ని rebuild చేయకుండా dev నుంచి QA కి, prod repositories కి తీసుకెళ్తుంది, ఉదా: jf rt bpr myapp 42 myapp-prod-local --status=released --copy=true."
+   }
+  },
+  {
+   "id": "jfrog-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What do the nodes of a highly available (HA) Artifactory cluster share?",
+    "te": "Highly available (HA) Artifactory cluster nodes ఏం share చేసుకుంటాయి?"
+   },
+   "options": [
+    {
+     "en": "Nothing; each node has its own database and files",
+     "te": "ఏమీ లేదు; ప్రతి node కి సొంత database, files"
+    },
+    {
+     "en": "One database and one filestore, behind a load balancer",
+     "te": "Load balancer వెనక ఒకే database, ఒకే filestore"
+    },
+    {
+     "en": "Only the Docker images",
+     "te": "Docker images మాత్రమే"
+    },
+    {
+     "en": "Only the admin password",
+     "te": "Admin password మాత్రమే"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "HA nodes are stateless application servers sharing the same database and filestore (often object storage), so any node can serve any request and nodes can be upgraded one at a time.",
+    "te": "HA nodes same database, filestore (తరచుగా object storage) share చేసుకునే stateless application servers, అందుకే ఏ node అయినా ఏ request అయినా serve చేయొచ్చు, nodes ని ఒక్కొక్కటిగా upgrade చేయొచ్చు."
+   }
+  },
+  {
+   "id": "jfrog-q19",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A watch includes docker-prod-local, but Xray shows no scan results for images in it. What should you check first?",
+    "te": "ఒక watch లో docker-prod-local ఉంది, కానీ అందులోని images కి Xray scan results చూపించట్లేదు. ముందు ఏం check చేయాలి?"
+   },
+   "options": [
+    {
+     "en": "Whether Docker Hub is up",
+     "te": "Docker Hub up గా ఉందా"
+    },
+    {
+     "en": "Whether the images are older than one year",
+     "te": "Images ఒక సంవత్సరం కంటే పాతవా"
+    },
+    {
+     "en": "The admin's email address",
+     "te": "Admin email address"
+    },
+    {
+     "en": "Whether the repository is added to Xray's indexed resources",
+     "te": "Repository Xray indexed resources లో add అయిందా"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Xray scans only indexed resources. Add the repository (or build) to indexing, and index existing artifacts if needed, then results and violations appear.",
+    "te": "Xray indexed resources ని మాత్రమే scan చేస్తుంది. Repository (లేదా build) ని indexing కి add చేసి, అవసరమైతే ఉన్న artifacts ని index చేస్తే results, violations కనిపిస్తాయి."
+   }
+  },
+  {
+   "id": "jfrog-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A team still uses JFrog Pipelines for CI in late 2026. What is the situation?",
+    "te": "ఒక team 2026 చివర్లో కూడా CI కి JFrog Pipelines వాడుతోంది. Situation ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "It reached end of life on 1 May 2026, so they should migrate to another CI tool such as Jenkins or GitHub Actions",
+     "te": "1 May 2026 న end of life అయింది, అందుకే Jenkins లేదా GitHub Actions లాంటి వేరే CI tool కి migrate అవ్వాలి"
+    },
+    {
+     "en": "It is JFrog's newest product and fully supported",
+     "te": "ఇది JFrog newest product, పూర్తిగా supported"
+    },
+    {
+     "en": "It became part of Xray",
+     "te": "ఇది Xray లో భాగం అయింది"
+    },
+    {
+     "en": "It only works with Nexus now",
+     "te": "ఇప్పుడు Nexus తో మాత్రమే పని చేస్తుంది"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "JFrog ended support for Pipelines (no fixes or new support cases) on 1 May 2026. Artifactory and Xray keep working with all major CI tools.",
+    "te": "JFrog 1 May 2026 న Pipelines support ఆపేసింది (fixes లేవు, కొత్త support cases లేవు). Artifactory, Xray అన్ని major CI tools తో పని చేస్తూనే ఉంటాయి."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "jfrog-iv1",
+   "level": "beginner",
+   "q": {
+    "en": "What is JFrog Artifactory and why do teams use it?",
+    "te": "JFrog Artifactory అంటే ఏమిటి, teams ఎందుకు వాడతాయి?"
+   },
+   "a": {
+    "en": "Artifactory is a universal binary or artifact repository manager. It stores the outputs of our builds, such as JARs, Docker images, npm and Python packages and Helm charts, with versions and checksums, and it proxies and caches public registries like Maven Central, npmjs and Docker Hub.\n\nTeams use it to build once and deploy the same artifact everywhere, to speed up and stabilise builds through caching, to control who can publish, and to trace every artifact back to the build and commit that produced it through build info. It also connects to Xray for vulnerability and licence scanning, and it works with all major CI tools such as Jenkins and GitHub Actions.",
+    "te": "Artifactory ఒక universal binary లేదా artifact repository manager. మన builds outputs, అంటే JARs, Docker images, npm, Python packages, Helm charts ని versions, checksums తో store చేస్తుంది, Maven Central, npmjs, Docker Hub లాంటి public registries ని proxy చేసి cache చేస్తుంది.\n\nఒక్కసారి build చేసి అదే artifact ని అన్ని చోట్లా deploy చేయడానికి, caching తో builds ని fast గా, stable గా చేయడానికి, ఎవరు publish చేయొచ్చో control చేయడానికి, build info ద్వారా ప్రతి artifact ని దాన్ని తయారు చేసిన build, commit వరకు trace చేయడానికి teams దీన్ని వాడతాయి. Vulnerability, licence scanning కి Xray తో connect అవుతుంది, Jenkins, GitHub Actions లాంటి అన్ని major CI tools తో పని చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-iv2",
+   "level": "beginner",
+   "q": {
+    "en": "Explain local, remote and virtual repositories.",
+    "te": "Local, remote, virtual repositories explain చేయండి."
+   },
+   "a": {
+    "en": "- **Local**: physically stores artifacts that we deploy, for example `libs-release-local` or `docker-local`.\n- **Remote**: a caching proxy for an external registry such as Maven Central or Docker Hub. The first request downloads and caches the package; later requests are served from the cache, even if the external site is slow or down.\n- **Virtual**: a single URL that aggregates local and remote repositories of the same package type in a defined order. It has a default deployment repository for uploads.\n\nDevelopers and CI resolve from the virtual repository and deploy to local repositories. This hides the internal layout, so admins can add or reorder repositories without changing every project. In Nexus the same ideas are called hosted, proxy and group.",
+    "te": "- **Local**: మనం deploy చేసే artifacts ని physically store చేస్తుంది, ఉదా: `libs-release-local` లేదా `docker-local`.\n- **Remote**: Maven Central లేదా Docker Hub లాంటి external registry కి caching proxy. మొదటి request package ని download చేసి cache చేస్తుంది; external site slow గా ఉన్నా down అయినా, తర్వాత requests cache నుంచే serve అవుతాయి.\n- **Virtual**: same package type ఉన్న local, remote repositories ని ఒక order లో aggregate చేసే ఒకే URL. Uploads కోసం default deployment repository ఉంటుంది.\n\nDevelopers, CI virtual repository నుంచి resolve చేసి local repositories కి deploy చేస్తారు. ఇది internal layout ని దాచిపెడుతుంది, అందుకే admins ప్రతి project మార్చకుండానే repositories add లేదా reorder చేయొచ్చు. Nexus లో ఇవే ideas ని hosted, proxy, group అంటారు."
+   }
+  },
+  {
+   "id": "jfrog-iv3",
+   "level": "beginner",
+   "q": {
+    "en": "What is the JFrog Platform? Name its main products.",
+    "te": "JFrog Platform అంటే ఏమిటి? దాని main products చెప్పండి."
+   },
+   "a": {
+    "en": "The JFrog Platform is JFrog's set of products for managing and securing software packages from build to release, with Artifactory at the centre.\n- **Artifactory**: the universal artifact repository.\n- **Xray**: scans artifacts and builds for vulnerabilities, licence issues and operational risk, using policies and watches.\n- **Curation**: blocks risky open-source packages before they enter the organisation.\n- **Advanced Security**: extra checks such as reachability of CVEs, secrets and infrastructure-as-code issues.\n- **Distribution**: delivers signed release bundles to edge nodes.\n- **JFrog CLI** (`jf`): one command-line tool for all of these.\n\nJFrog Pipelines, its CI/CD product, reached end of life in May 2026, so CI is done with Jenkins, GitHub Actions or similar tools. The platform is available as SaaS or self-hosted.",
+    "te": "JFrog Platform అంటే build నుంచి release వరకు software packages ని manage, secure చేయడానికి JFrog products set, మధ్యలో Artifactory.\n- **Artifactory**: universal artifact repository.\n- **Xray**: policies, watches వాడి artifacts, builds లో vulnerabilities, licence issues, operational risk scan చేస్తుంది.\n- **Curation**: risky open-source packages organisation లోకి రాకముందే block చేస్తుంది.\n- **Advanced Security**: CVEs reachability, secrets, infrastructure-as-code issues లాంటి extra checks.\n- **Distribution**: signed release bundles ని edge nodes కి deliver చేస్తుంది.\n- **JFrog CLI** (`jf`): వీటన్నిటికీ ఒకే command-line tool.\n\nదాని CI/CD product JFrog Pipelines May 2026 లో end of life అయింది, అందుకే CI Jenkins, GitHub Actions లాంటి tools తో చేస్తారు. Platform SaaS గా లేదా self-hosted గా available."
+   }
+  },
+  {
+   "id": "jfrog-iv4",
+   "level": "beginner",
+   "q": {
+    "en": "How can a beginner practise Artifactory without paying?",
+    "te": "Beginner డబ్బు కట్టకుండా Artifactory ని ఎలా practise చేయొచ్చు?"
+   },
+   "a": {
+    "en": "There are a few options; I would check JFrog's site because offers change.\n- The **JFrog Platform cloud trial**, which is time-limited (14 days when I checked). It gives a real cloud instance with Artifactory and Xray, so I plan the exercises before starting it.\n- **JFrog Container Registry**, a free self-hosted edition for Docker, OCI, Helm and Generic repositories. I run it with Docker Compose next to a PostgreSQL container on my laptop or in GitHub Codespaces.\n- **Artifactory OSS**, the free self-hosted edition for Java build tools such as Maven and Gradle.\n\nWith these I practised creating local, remote and virtual repositories, pushing and pulling Docker images, using the JFrog CLI, and publishing build info from GitHub Actions on the trial.",
+    "te": "కొన్ని options ఉన్నాయి; offers మారుతూ ఉంటాయి కాబట్టి JFrog site check చేస్తాను.\n- **JFrog Platform cloud trial**, ఇది time-limited (నేను check చేసినప్పుడు 14 రోజులు). Artifactory, Xray తో real cloud instance వస్తుంది, అందుకే start చేసే ముందే exercises plan చేసుకుంటాను.\n- **JFrog Container Registry**, Docker, OCI, Helm, Generic repositories కోసం free self-hosted edition. నా laptop లో లేదా GitHub Codespaces లో PostgreSQL container పక్కన Docker Compose తో run చేస్తాను.\n- **Artifactory OSS**, Maven, Gradle లాంటి Java build tools కోసం free self-hosted edition.\n\nవీటితో local, remote, virtual repositories create చేయడం, Docker images push, pull చేయడం, JFrog CLI వాడడం, trial మీద GitHub Actions నుంచి build info publish చేయడం practise చేశాను."
+   }
+  },
+  {
+   "id": "jfrog-iv5",
+   "level": "beginner",
+   "q": {
+    "en": "What is the JFrog CLI and which commands do you use most?",
+    "te": "JFrog CLI అంటే ఏమిటి, మీరు ఎక్కువగా వాడే commands ఏవి?"
+   },
+   "a": {
+    "en": "The JFrog CLI is a single binary, `jf`, that works with Artifactory, Xray and the rest of the platform. It adds parallel uploads, retries, checksum-based skipping of existing files, wildcard patterns and file specs, and it records build info.\n\nCommands I use most:\n- `jf config add` to connect a server with an access token, and `jf rt ping` to test it.\n- `jf rt u` and `jf rt dl` to upload and download with patterns, often with `--flat=true`.\n- `jf rt s` to search and `jf rt del` (with `--dry-run` first) to clean up.\n- `jf docker push` and `jf mvn`/`jf npm` for package managers with build info.\n- `jf rt bp` to publish build info and `jf rt bpr` to promote a build.\n- `jf audit` and `jf scan` for security scanning with Xray.",
+    "te": "JFrog CLI `jf` అనే ఒకే binary, Artifactory, Xray, platform లో మిగతా వాటితో పని చేస్తుంది. Parallel uploads, retries, checksum బట్టి ఉన్న files skip చేయడం, wildcard patterns, file specs add చేస్తుంది, build info record చేస్తుంది.\n\nనేను ఎక్కువగా వాడే commands:\n- Access token తో server connect చేయడానికి `jf config add`, test చేయడానికి `jf rt ping`.\n- Patterns తో upload, download కి `jf rt u`, `jf rt dl`, తరచుగా `--flat=true` తో.\n- Search కి `jf rt s`, clean up కి `jf rt del` (ముందు `--dry-run` తో).\n- Build info తో package managers కి `jf docker push`, `jf mvn`/`jf npm`.\n- Build info publish కి `jf rt bp`, build promote కి `jf rt bpr`.\n- Xray తో security scanning కి `jf audit`, `jf scan`."
+   }
+  },
+  {
+   "id": "jfrog-iv6",
+   "level": "beginner",
+   "q": {
+    "en": "How do you push a Docker image to Artifactory?",
+    "te": "Artifactory కి Docker image ని ఎలా push చేస్తారు?"
+   },
+   "a": {
+    "en": "First a Docker local repository must exist, for example `docker-local`, and I need a user or token with Deploy permission on it.\n\n```\necho \"$JF_TOKEN\" | docker login acme.jfrog.io -u ci-user --password-stdin\ndocker tag myapp:1.0 acme.jfrog.io/docker-local/team/myapp:1.0\ndocker push acme.jfrog.io/docker-local/team/myapp:1.0\n```\nWith the default repository path method, the repository key is the first part of the image path. I log in to exactly the same host as in the image name. If I want build info, I use `jf docker push` instead. Pulls normally go through a Docker virtual repository that also contains a remote repository for Docker Hub.",
+    "te": "ముందు `docker-local` లాంటి Docker local repository ఉండాలి, దాని మీద Deploy permission ఉన్న user లేదా token కావాలి.\n\n```\necho \"$JF_TOKEN\" | docker login acme.jfrog.io -u ci-user --password-stdin\ndocker tag myapp:1.0 acme.jfrog.io/docker-local/team/myapp:1.0\ndocker push acme.jfrog.io/docker-local/team/myapp:1.0\n```\nDefault repository path method లో repository key image path లో మొదటి భాగం. Image name లో ఉన్న exact same host కే login అవుతాను. Build info కావాలంటే `jf docker push` వాడతాను. Pulls సాధారణంగా Docker Hub కి remote repository కూడా ఉన్న Docker virtual repository ద్వారా జరుగుతాయి."
+   }
+  },
+  {
+   "id": "jfrog-iv7",
+   "level": "intermediate",
+   "q": {
+    "en": "Scenario: docker push to Artifactory fails with 401 Unauthorized. How do you troubleshoot?",
+    "te": "Scenario: Artifactory కి docker push 401 Unauthorized తో fail అవుతోంది. ఎలా troubleshoot చేస్తారు?"
+   },
+   "a": {
+    "en": "401 means Artifactory could not identify the caller.\n1. Check that `docker login` was done for the exact registry host in the image name; credentials for another host or port are not used.\n2. Check whether the token or password expired or was revoked: test it with `curl -u user:$TOKEN https://host/artifactory/api/system/ping`.\n3. In CI, confirm the secret is actually injected (an empty variable often causes this) and that `--password-stdin` received it.\n4. Check `~/.docker/config.json` or a credential helper that may hold stale credentials.\n5. If the instance sits behind a reverse proxy, confirm the Docker access method and URL match what the proxy expects.\n6. Read the access and request logs for the failed call.\n\nIf the error is 403 instead, the identity is fine and I check Deploy permission on the target repository.",
+    "te": "401 అంటే caller ఎవరో Artifactory identify చేయలేకపోయింది.\n1. Image name లో ఉన్న exact registry host కే `docker login` చేశారా check చేస్తాను; వేరే host లేదా port credentials వాడబడవు.\n2. Token లేదా password expire లేదా revoke అయిందా check: `curl -u user:$TOKEN https://host/artifactory/api/system/ping` తో test చేస్తాను.\n3. CI లో secret నిజంగా inject అవుతోందా (empty variable తరచుగా దీనికి కారణం), `--password-stdin` కి అది అందిందా confirm చేస్తాను.\n4. పాత credentials ఉంచుకున్న `~/.docker/config.json` లేదా credential helper check చేస్తాను.\n5. Instance reverse proxy వెనక ఉంటే, Docker access method, URL proxy expect చేసేదానితో match అవుతున్నాయా confirm చేస్తాను.\n6. Failed call కోసం access, request logs చదువుతాను.\n\nబదులుగా 403 వస్తే identity సరిగ్గా ఉంది, target repository మీద Deploy permission check చేస్తాను."
+   }
+  },
+  {
+   "id": "jfrog-iv8",
+   "level": "intermediate",
+   "q": {
+    "en": "How do permissions work in Artifactory? Give an example setup for a team.",
+    "te": "Artifactory లో permissions ఎలా పని చేస్తాయి? ఒక team కి example setup చెప్పండి."
+   },
+   "a": {
+    "en": "Users belong to groups, and **permissions** (permission targets) connect groups or users to resources such as repositories, builds or release bundles, with actions like Read, Annotate, Deploy/Cache, Delete/Overwrite and Manage. Repositories can be selected by name or by include and exclude patterns.\n\nExample for the payments team:\n- Permission `payments-dev`: repositories `payments-*-dev-local` and the team's virtual repositories. Group `payments-devs` gets Read and Annotate; group `payments-ci` gets Read and Deploy.\n- Permission `payments-prod`: repositories `payments-*-prod-local`. Only the release pipeline's service account gets Deploy; developers get Read; nobody except admins gets Delete/Overwrite.\n\nPeople come from SSO or LDAP groups, pipelines use scoped access tokens or OIDC, and anonymous access is off.",
+    "te": "Users groups లో ఉంటారు, **permissions** (permission targets) groups లేదా users ని repositories, builds, release bundles లాంటి resources కి Read, Annotate, Deploy/Cache, Delete/Overwrite, Manage లాంటి actions తో connect చేస్తాయి. Repositories ని name తో లేదా include, exclude patterns తో select చేయొచ్చు.\n\nPayments team కి example:\n- Permission `payments-dev`: `payments-*-dev-local` repositories, team virtual repositories. `payments-devs` group కి Read, Annotate; `payments-ci` group కి Read, Deploy.\n- Permission `payments-prod`: `payments-*-prod-local` repositories. Release pipeline service account కి మాత్రమే Deploy; developers కి Read; admins తప్ప ఎవరికీ Delete/Overwrite లేదు.\n\nPeople SSO లేదా LDAP groups నుంచి వస్తారు, pipelines scoped access tokens లేదా OIDC వాడతాయి, anonymous access off."
+   }
+  },
+  {
+   "id": "jfrog-iv9",
+   "level": "intermediate",
+   "q": {
+    "en": "What is build info and why is it valuable?",
+    "te": "Build info అంటే ఏమిటి, ఎందుకు valuable?"
+   },
+   "a": {
+    "en": "Build info is metadata that Artifactory stores for each build name and number: the artifacts produced, the dependencies resolved (with checksums), environment variables, the VCS commit and branch, the CI job URL and the build's status history.\n\nIt is valuable because it gives full traceability. From a Docker image in production I can find the CI run and Git commit that made it; from a vulnerable library I can find every build that used it. Build info enables **promotion**, moving the exact tested artifacts to the next stage without rebuilding, and Xray can scan a whole build and fail it on policy violations. The JFrog CLI collects build info automatically with `--build-name` and `--build-number` or through the Jenkins plugin and GitHub Action, and `jf rt bp` publishes it.",
+    "te": "Build info అంటే ప్రతి build name, number కి Artifactory store చేసే metadata: తయారైన artifacts, resolve చేసిన dependencies (checksums తో), environment variables, VCS commit, branch, CI job URL, build status history.\n\nFull traceability ఇస్తుంది కాబట్టి valuable. Production లోని Docker image నుంచి దాన్ని తయారు చేసిన CI run, Git commit కనుక్కోవచ్చు; vulnerable library నుంచి దాన్ని వాడిన ప్రతి build కనుక్కోవచ్చు. Build info వల్ల **promotion** సాధ్యం, అంటే test చేసిన exact artifacts ని rebuild చేయకుండా next stage కి తీసుకెళ్ళడం, Xray మొత్తం build ని scan చేసి policy violations మీద fail చేయగలదు. JFrog CLI `--build-name`, `--build-number` తో లేదా Jenkins plugin, GitHub Action ద్వారా build info ని automatic గా collect చేస్తుంది, `jf rt bp` publish చేస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-iv10",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you integrate Artifactory with Jenkins and with GitHub Actions?",
+    "te": "Artifactory ని Jenkins తో, GitHub Actions తో ఎలా integrate చేస్తారు?"
+   },
+   "a": {
+    "en": "**Jenkins:** install the JFrog plugin, add a JFrog CLI tool installation (for example named `jfrog-cli`) and configure the JFrog Platform instance under Manage Jenkins > System, using credentials from the Jenkins credential store. In a pipeline: `tools { jfrog 'jfrog-cli' }`, then steps like `jf 'rt u target/*.jar libs-release-local/app/'` and `jf 'rt build-publish'`. The plugin fills the build name and number from the job.\n\n**GitHub Actions:** use `jfrog/setup-jfrog-cli@v4` with `JF_URL` as a variable and either `JF_ACCESS_TOKEN` as a secret or, better, OIDC with `permissions: id-token: write` and an `oidc-provider-name` configured in JFrog. Then run `jf` commands; build info is published automatically at the end of the job.\n\nIn both cases I keep secrets out of code and give the CI identity only the permissions it needs.",
+    "te": "**Jenkins:** JFrog plugin install చేసి, JFrog CLI tool installation (ఉదా: `jfrog-cli` పేరుతో) add చేసి, Jenkins credential store నుంచి credentials వాడి Manage Jenkins > System కింద JFrog Platform instance configure చేస్తాను. Pipeline లో: `tools { jfrog 'jfrog-cli' }`, తర్వాత `jf 'rt u target/*.jar libs-release-local/app/'`, `jf 'rt build-publish'` లాంటి steps. Plugin job నుంచి build name, number fill చేస్తుంది.\n\n**GitHub Actions:** `jfrog/setup-jfrog-cli@v4` వాడతాను, `JF_URL` variable గా, `JF_ACCESS_TOKEN` secret గా, లేదా ఇంకా better, `permissions: id-token: write`, JFrog లో configure చేసిన `oidc-provider-name` తో OIDC. తర్వాత `jf` commands run చేస్తాను; job చివర్లో build info automatic గా publish అవుతుంది.\n\nరెండు cases లోనూ secrets ని code బయట ఉంచి, CI identity కి కావాల్సిన permissions మాత్రమే ఇస్తాను."
+   }
+  },
+  {
+   "id": "jfrog-iv11",
+   "level": "intermediate",
+   "q": {
+    "en": "Scenario: npm install through Artifactory fails for one package. What do you check?",
+    "te": "Scenario: Artifactory ద్వారా npm install ఒక package కి fail అవుతోంది. ఏం check చేస్తారు?"
+   },
+   "a": {
+    "en": "1. The `.npmrc` registry points to the npm **virtual** repository, and the auth token in it is valid.\n2. The virtual includes the npm **remote** repository, and the remote URL (https://registry.npmjs.org) is correct and online.\n3. From the Artifactory server, the remote is reachable; corporate networks may need an outbound proxy configured in Artifactory.\n4. If the package was just published upstream, the remote may have cached a \"not found\" answer; I zap the cache or wait for the missed-retrieval period.\n5. The error may come from a security control: an Xray policy that blocks downloads or a Curation policy that bans the package. The response usually says so, and the security team decides on exceptions.\n6. Exclude patterns on the repository may hide the package.\n7. The request log shows the exact status code for the failed path.",
+    "te": "1. `.npmrc` registry npm **virtual** repository కి point చేస్తోందా, అందులో auth token valid గా ఉందా.\n2. Virtual లో npm **remote** repository ఉందా, remote URL (https://registry.npmjs.org) సరైనదా, online గా ఉందా.\n3. Artifactory server నుంచి remote reach అవుతోందా; corporate networks కి Artifactory లో outbound proxy configure చేయాల్సి రావొచ్చు.\n4. Package upstream లో ఇప్పుడే publish అయితే, remote \"not found\" answer ని cache చేసి ఉండొచ్చు; cache zap చేస్తాను లేదా missed-retrieval period వరకు wait చేస్తాను.\n5. Error security control నుంచి రావొచ్చు: downloads block చేసే Xray policy, లేదా package ని ban చేసే Curation policy. Response లో సాధారణంగా అది చెబుతుంది, exceptions security team decide చేస్తుంది.\n6. Repository మీద exclude patterns package ని దాచేస్తూ ఉండొచ్చు.\n7. Failed path కి exact status code request log లో కనిపిస్తుంది."
+   }
+  },
+  {
+   "id": "jfrog-iv12",
+   "level": "intermediate",
+   "q": {
+    "en": "What naming convention would you use for repositories, and why does it matter?",
+    "te": "Repositories కి ఏ naming convention వాడతారు, అది ఎందుకు ముఖ్యం?"
+   },
+   "a": {
+    "en": "I use lowercase words separated by hyphens, as JFrog recommends (no underscores or special characters; Docker repository keys must not have uppercase or underscores). A common pattern is `<team>-<technology>-<maturity>-<locator>`, for example `payments-maven-dev-local`, `payments-maven-prod-local`, `payments-docker-remote` and `payments-npm-virtual`.\n\nIt matters because:\n- Permissions can use patterns such as `payments-*-prod-local`, so access rules stay short and safe.\n- Promotion flows read naturally from dev to QA to prod repositories.\n- Cleanup and Xray watches can target groups of repositories by pattern.\n- New engineers understand the layout immediately.\nSmaller repositories per team and maturity also perform better than one huge shared repository.",
+    "te": "JFrog recommend చేసినట్టు hyphens తో వేరు చేసిన lowercase words వాడతాను (underscores, special characters వద్దు; Docker repository keys లో uppercase, underscores ఉండకూడదు). Common pattern `<team>-<technology>-<maturity>-<locator>`, ఉదా: `payments-maven-dev-local`, `payments-maven-prod-local`, `payments-docker-remote`, `payments-npm-virtual`.\n\nఎందుకు ముఖ్యం అంటే:\n- Permissions `payments-*-prod-local` లాంటి patterns వాడొచ్చు, access rules చిన్నగా, safe గా ఉంటాయి.\n- Promotion flows dev నుంచి QA, prod repositories కి natural గా చదవొచ్చు.\n- Cleanup, Xray watches pattern తో repositories groups ని target చేయొచ్చు.\n- కొత్త engineers layout ని వెంటనే అర్థం చేసుకుంటారు.\nఒక పెద్ద shared repository కంటే team, maturity వారీగా చిన్న repositories performance కూడా బాగుంటుంది."
+   }
+  },
+  {
+   "id": "jfrog-iv13",
+   "level": "advanced",
+   "q": {
+    "en": "Explain Xray policies, watches and violations. How would you use them to protect production?",
+    "te": "Xray policies, watches, violations explain చేయండి. Production ని protect చేయడానికి వాటిని ఎలా వాడతారు?"
+   },
+   "a": {
+    "en": "- A **policy** is a set of rules: security (for example CVSS severity or \"critical with fix available\"), licence (allowed or banned licences) or operational risk. Each rule has actions such as notify, fail build, or block download.\n- A **watch** applies one or more policies to resources: repositories, builds or projects. Only indexed resources are scanned.\n- A **violation** is created when a watched resource breaks a policy; teams triage it, fix it or add a time-limited ignore rule with a reason.\n\nFor production I create a strict policy (block download of artifacts with critical CVEs that have a fix, and banned licences) and a watch on the production repositories and release builds. Earlier stages get a \"fail build\" policy so problems appear in CI, and developers run `jf audit` locally. Violations go to the team's channel, with clear owners and SLAs for fixing.",
+    "te": "- **Policy** అంటే rules set: security (ఉదా: CVSS severity లేదా \"fix available ఉన్న critical\"), licence (allowed లేదా banned licences), operational risk. ప్రతి rule కి notify, fail build, block download లాంటి actions ఉంటాయి.\n- **Watch** ఒకటి లేదా ఎక్కువ policies ని resources మీద apply చేస్తుంది: repositories, builds, projects. Indexed resources మాత్రమే scan అవుతాయి.\n- Watch చేసే resource policy break చేసినప్పుడు **violation** create అవుతుంది; teams దాన్ని triage చేసి, fix చేస్తారు లేదా reason తో time-limited ignore rule add చేస్తారు.\n\nProduction కి strict policy create చేస్తాను (fix ఉన్న critical CVEs ఉన్న artifacts, banned licences download block చేయడం), production repositories, release builds మీద watch. ముందు stages కి \"fail build\" policy పెడతాను, problems CI లోనే కనిపిస్తాయి, developers local గా `jf audit` run చేస్తారు. Violations team channel కి వెళ్తాయి, fix చేయడానికి clear owners, SLAs తో."
+   }
+  },
+  {
+   "id": "jfrog-iv14",
+   "level": "advanced",
+   "q": {
+    "en": "Scenario: Artifactory storage is growing 500 GB a month. What do you do?",
+    "te": "Scenario: Artifactory storage నెలకి 500 GB పెరుగుతోంది. ఏం చేస్తారు?"
+   },
+   "a": {
+    "en": "1. **Measure**: Storage summary per repository to find the biggest and fastest-growing ones; usually Docker and snapshot repositories, sometimes remote caches.\n2. **Agree retention** with teams: for example keep dev images 30 days, the last 20 snapshot versions, releases for as long as compliance requires.\n3. **Automate cleanup**: cleanup policies where available, or scheduled AQL-based deletions with the CLI (`jf rt del --spec` with `--dry-run` first), and limits on remote caches for unused artifacts.\n4. **Make deletes count**: remember the trash can retention and that garbage collection frees binaries only when nothing references them.\n5. **Prevent growth**: promote instead of rebuilding (checksum storage then dedupes), avoid pushing a new image for every commit to long-lived repositories, and add storage alerts.\n6. **Scale storage**: move the filestore to object storage such as S3 if growth is real business growth.",
+    "te": "1. **Measure**: ప్రతి repository Storage summary చూసి పెద్దవి, త్వరగా పెరుగుతున్నవి కనుక్కుంటాను; సాధారణంగా Docker, snapshot repositories, కొన్నిసార్లు remote caches.\n2. **Retention agree చేయడం** teams తో: ఉదా: dev images 30 రోజులు, last 20 snapshot versions, compliance కావాల్సినంత కాలం releases.\n3. **Cleanup automate చేయడం**: available అయితే cleanup policies, లేదా CLI తో scheduled AQL-based deletions (ముందు `--dry-run` తో `jf rt del --spec`), unused artifacts కి remote caches మీద limits.\n4. **Deletes నిజంగా పని చేసేలా**: trash can retention గుర్తుపెట్టుకోవాలి, ఏదీ reference చేయనప్పుడే garbage collection binaries ని free చేస్తుంది.\n5. **Growth ఆపడం**: rebuild కాకుండా promote చేయడం (checksum storage అప్పుడు dedupe చేస్తుంది), long-lived repositories కి ప్రతి commit కి కొత్త image push చేయకపోవడం, storage alerts add చేయడం.\n6. **Storage scale చేయడం**: growth నిజమైన business growth అయితే filestore ని S3 లాంటి object storage కి move చేయడం."
+   }
+  },
+  {
+   "id": "jfrog-iv15",
+   "level": "advanced",
+   "q": {
+    "en": "How does Artifactory store binaries, and what is the benefit?",
+    "te": "Artifactory binaries ని ఎలా store చేస్తుంది, దాని benefit ఏమిటి?"
+   },
+   "a": {
+    "en": "Artifactory uses **checksum-based storage**. Each binary is stored once in the filestore, named by its checksum, and the database maps every repository path to that checksum along with metadata and properties.\n\nBenefits:\n- **Deduplication**: the same JAR or Docker layer in many repositories uses disk space once. Docker images share base layers, which saves a lot.\n- **Fast copy, move and promotion**: these are metadata operations, so promoting a 2 GB image is almost instant.\n- **Integrity**: clients can verify checksums, and corrupted files can be detected.\n- **Flexible storage**: the filestore can be local disk, NFS or object storage such as S3, GCS or Azure Blob, with caching for performance.\n\nThe trade-off is that deletes free space only after the trash can and garbage collection, and only when no other path references the binary.",
+    "te": "Artifactory **checksum-based storage** వాడుతుంది. ప్రతి binary filestore లో ఒక్కసారే, దాని checksum పేరుతో store అవుతుంది, database ప్రతి repository path ని metadata, properties తో పాటు ఆ checksum కి map చేస్తుంది.\n\nBenefits:\n- **Deduplication**: చాలా repositories లో ఉన్న same JAR లేదా Docker layer disk space ఒక్కసారే వాడుతుంది. Docker images base layers share చేసుకుంటాయి, చాలా save అవుతుంది.\n- **Fast copy, move, promotion**: ఇవి metadata operations, అందుకే 2 GB image promote చేయడం దాదాపు instant.\n- **Integrity**: clients checksums verify చేయొచ్చు, corrupted files detect చేయొచ్చు.\n- **Flexible storage**: filestore local disk, NFS, లేదా S3, GCS, Azure Blob లాంటి object storage కావొచ్చు, performance కోసం caching తో.\n\nTrade-off: trash can, garbage collection తర్వాతే, ఇంకో path ఏదీ binary ని reference చేయనప్పుడే deletes space free చేస్తాయి."
+   }
+  },
+  {
+   "id": "jfrog-iv16",
+   "level": "advanced",
+   "q": {
+    "en": "How would you design Artifactory for high availability and disaster recovery?",
+    "te": "High availability, disaster recovery కోసం Artifactory ని ఎలా design చేస్తారు?"
+   },
+   "a": {
+    "en": "**High availability (one site):** at least two or three Artifactory nodes behind a load balancer, sharing an external highly available PostgreSQL database and a shared filestore, ideally object storage such as S3 with a local cache on each node. Nodes are stateless, so we patch and upgrade them one by one without downtime. This needs an enterprise-level licence, or we use JFrog SaaS, which provides it.\n\n**Disaster recovery (second site or region):** replicate repositories to a standby instance with push or event-based replication, or use federated repositories for active-active teams. Back up the database and rely on object-storage replication or versioning for binaries. Keep configuration as code (repositories, permissions) so the DR instance can be rebuilt. Document RPO and RTO targets and run failover drills, including DNS or load-balancer switching and token validity on the DR side.",
+    "te": "**High availability (ఒక site):** load balancer వెనక కనీసం రెండు లేదా మూడు Artifactory nodes, external highly available PostgreSQL database, shared filestore share చేసుకుంటూ, ideally ప్రతి node మీద local cache తో S3 లాంటి object storage. Nodes stateless, అందుకే downtime లేకుండా ఒక్కొక్కటిగా patch, upgrade చేస్తాం. దీనికి enterprise-level licence కావాలి, లేదా దాన్ని ఇచ్చే JFrog SaaS వాడతాం.\n\n**Disaster recovery (రెండో site లేదా region):** push లేదా event-based replication తో repositories ని standby instance కి replicate చేయడం, లేదా active-active teams కి federated repositories. Database backup చేసి, binaries కి object-storage replication లేదా versioning మీద ఆధారపడడం. DR instance ని rebuild చేయగలిగేలా configuration as code (repositories, permissions) ఉంచడం. RPO, RTO targets document చేసి, DNS లేదా load-balancer switching, DR side మీద token validity తో సహా failover drills run చేయడం."
+   }
+  },
+  {
+   "id": "jfrog-iv17",
+   "level": "advanced",
+   "q": {
+    "en": "How would you set up a secure CI-to-Artifactory flow without long-lived secrets?",
+    "te": "Long-lived secrets లేకుండా secure CI-to-Artifactory flow ఎలా setup చేస్తారు?"
+   },
+   "a": {
+    "en": "I would use **OpenID Connect (OIDC)**. In the JFrog Platform I create an OIDC integration that trusts the CI provider, for example GitHub, and an identity mapping that only accepts tokens with specific claims, such as our organisation, a given repository and the main branch or release tags. The mapping issues a short-lived JFrog token with a scope limited to a service user or group with Deploy rights on just the needed repositories.\n\nIn GitHub Actions the job gets `permissions: id-token: write` and uses `jfrog/setup-jfrog-cli@v4` with `oidc-provider-name`, so no `JF_ACCESS_TOKEN` secret is stored. Jenkins can use the same idea where supported, or short-expiry scoped tokens stored in the credential store and rotated automatically. Add Xray checks in the pipeline and audit logs to complete the picture.",
+    "te": "**OpenID Connect (OIDC)** వాడతాను. JFrog Platform లో CI provider (ఉదా: GitHub) ని trust చేసే OIDC integration create చేస్తాను, specific claims ఉన్న tokens ని మాత్రమే accept చేసే identity mapping తో, ఉదా: మన organisation, ఒక repository, main branch లేదా release tags. Mapping కావాల్సిన repositories మీద మాత్రమే Deploy rights ఉన్న service user లేదా group కి scope limit చేసిన short-lived JFrog token issue చేస్తుంది.\n\nGitHub Actions లో job కి `permissions: id-token: write` ఇచ్చి, `oidc-provider-name` తో `jfrog/setup-jfrog-cli@v4` వాడతాను, అందుకే ఏ `JF_ACCESS_TOKEN` secret store చేయం. Support ఉన్న చోట Jenkins కూడా ఇదే idea వాడొచ్చు, లేదా credential store లో ఉంచి automatic గా rotate చేసే short-expiry scoped tokens. Picture పూర్తి చేయడానికి pipeline లో Xray checks, audit logs add చేస్తాను."
+   }
+  },
+  {
+   "id": "jfrog-iv18",
+   "level": "advanced",
+   "q": {
+    "en": "Your company is choosing between Artifactory and Nexus. What would you consider?",
+    "te": "మీ company Artifactory, Nexus మధ్య ఎంచుకుంటోంది. మీరు ఏం consider చేస్తారు?"
+   },
+   "a": {
+    "en": "Both solve the core problem well, and their concepts map directly (local/remote/virtual vs hosted/proxy/group), so I would decide on fit:\n- **Formats**: list every package type we use now and soon; Artifactory covers a very wide range in one product.\n- **Hosting**: do we want SaaS? JFrog's SaaS is mature; Nexus is strongest self-hosted, with a cloud option in paid editions.\n- **Cost**: Nexus Community Edition is free with usage limits; Artifactory's free editions are narrow, so full features mean a paid plan. Compare total cost including people time.\n- **Security**: Xray and Curation versus Sonatype's Firewall and Lifecycle; which fits our policies?\n- **CI/CD and traceability**: build info, promotion and the `jf` CLI are strong points for Artifactory.\n- **Scale and HA**: both need paid editions for HA.\n- **Skills and migration**: what the team knows and what is already in use.\nI would run a two-week proof of concept with real pipelines.",
+    "te": "రెండూ core problem ని బాగా solve చేస్తాయి, concepts నేరుగా match అవుతాయి (local/remote/virtual vs hosted/proxy/group), అందుకే fit బట్టి decide చేస్తాను:\n- **Formats**: ఇప్పుడు, త్వరలో వాడే ప్రతి package type list చేస్తాను; Artifactory ఒకే product లో చాలా wide range cover చేస్తుంది.\n- **Hosting**: SaaS కావాలా? JFrog SaaS mature; Nexus self-hosted లో strongest, paid editions లో cloud option ఉంది.\n- **Cost**: Nexus Community Edition usage limits తో free; Artifactory free editions narrow, full features కి paid plan. People time తో కలిపి total cost compare చేస్తాను.\n- **Security**: Xray, Curation vs Sonatype Firewall, Lifecycle; మన policies కి ఏది fit?\n- **CI/CD, traceability**: build info, promotion, `jf` CLI Artifactory strong points.\n- **Scale, HA**: రెండిటికీ HA కి paid editions కావాలి.\n- **Skills, migration**: team కి ఏం తెలుసు, ఇప్పటికే ఏం వాడుతున్నారు.\nReal pipelines తో రెండు వారాల proof of concept run చేస్తాను."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "curl -fL https://install-cli.jfrog.io | sh",
+   "desc": {
+    "en": "Install the JFrog CLI (jf) on Linux or macOS",
+    "te": "Linux లేదా macOS మీద JFrog CLI (jf) install చేయండి"
+   }
+  },
+  {
+   "cmd": "jf config add my-jfrog --url=https://acme.jfrog.io --access-token=\"$JF_TOKEN\" --interactive=false",
+   "desc": {
+    "en": "Connect the CLI to a JFrog instance with a token",
+    "te": "Token తో CLI ని JFrog instance కి connect చేయండి"
+   }
+  },
+  {
+   "cmd": "jf rt ping",
+   "desc": {
+    "en": "Check that Artifactory is reachable (prints OK)",
+    "te": "Artifactory reach అవుతోందో check చేయండి (OK print చేస్తుంది)"
+   }
+  },
+  {
+   "cmd": "jf rt u \"dist/*.zip\" generic-local/myapp/1.0/ --flat=true",
+   "desc": {
+    "en": "Upload all matching files into a repository folder",
+    "te": "Match అయ్యే అన్ని files ని repository folder లోకి upload చేయండి"
+   }
+  },
+  {
+   "cmd": "jf rt dl \"generic-local/myapp/1.0/*\" downloads/ --flat=true",
+   "desc": {
+    "en": "Download matching files",
+    "te": "Match అయ్యే files download చేయండి"
+   }
+  },
+  {
+   "cmd": "jf rt s \"generic-local/myapp/*\"",
+   "desc": {
+    "en": "Search artifacts (JSON output)",
+    "te": "Artifacts search చేయండి (JSON output)"
+   }
+  },
+  {
+   "cmd": "jf rt del \"generic-local/myapp/0.9/*\" --dry-run",
+   "desc": {
+    "en": "Preview a delete safely, then run again without --dry-run",
+    "te": "Delete ని safe గా preview చేయండి, తర్వాత --dry-run లేకుండా run చేయండి"
+   }
+  },
+  {
+   "cmd": "jf rt bp myapp 42",
+   "desc": {
+    "en": "Publish collected build info for build myapp number 42",
+    "te": "myapp build number 42 కి collect చేసిన build info publish చేయండి"
+   }
+  },
+  {
+   "cmd": "jf rt bpr myapp 42 myapp-prod-local --status=released --copy=true",
+   "desc": {
+    "en": "Promote a build to the production repository",
+    "te": "Build ని production repository కి promote చేయండి"
+   }
+  },
+  {
+   "cmd": "jf docker push acme.jfrog.io/docker-local/team/app:1.0",
+   "desc": {
+    "en": "Push an image and record it in build info",
+    "te": "Image push చేసి build info లో record చేయండి"
+   }
+  },
+  {
+   "cmd": "jf audit",
+   "desc": {
+    "en": "Scan the current project's dependencies with Xray",
+    "te": "Current project dependencies ని Xray తో scan చేయండి"
+   }
+  },
+  {
+   "cmd": "curl -u user:$TOKEN -T app.zip https://acme.jfrog.io/artifactory/generic-local/myapp/app.zip",
+   "desc": {
+    "en": "Upload a file with the REST API (no CLI)",
+    "te": "REST API తో file upload చేయండి (CLI లేకుండా)"
+   }
+  },
+  {
+   "cmd": "curl https://acme.jfrog.io/artifactory/api/system/ping",
+   "desc": {
+    "en": "Health check of Artifactory",
+    "te": "Artifactory health check చేయండి"
+   }
+  },
+  {
+   "cmd": "echo \"$JF_TOKEN\" | docker login acme.jfrog.io -u ci-user --password-stdin",
+   "desc": {
+    "en": "Docker login with a token, safely from a variable",
+    "te": "Variable నుంచి safe గా token తో Docker login"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "JFrog Platform – free trial",
+   "url": "https://jfrog.com/platform/free-trial/",
+   "kind": "playground",
+   "level": "beginner",
+   "note": {
+    "en": "Start the time-limited cloud trial (14 days at the time of writing) when you are ready for Lab 5.",
+    "te": "Lab 5 కి ready అయినప్పుడు time-limited cloud trial (ఇది రాసే సమయానికి 14 రోజులు) start చేయండి."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Get started with JFrog Container Registry",
+   "url": "https://docs.jfrog.com/artifactory/docs/get-started-jfrog-container-registry",
+   "kind": "docs",
+   "level": "beginner",
+   "note": {
+    "en": "The free self-hosted edition for Docker and Helm used in Labs 1-4.",
+    "te": "Labs 1-4 లో వాడిన Docker, Helm కోసం free self-hosted edition."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Install Artifactory with Docker",
+   "url": "https://docs.jfrog.com/installation/docs/docker",
+   "kind": "docs",
+   "level": "beginner",
+   "note": {
+    "en": "Official single-node Docker install with PostgreSQL, ports 8081 and 8082.",
+    "te": "PostgreSQL, ports 8081, 8082 తో official single-node Docker install."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Artifactory – repository management overview",
+   "url": "https://docs.jfrog.com/artifactory/docs/repository-management-overview",
+   "kind": "docs",
+   "level": "beginner",
+   "note": {
+    "en": "Local, remote, virtual and federated repositories, plus naming rules.",
+    "te": "Local, remote, virtual, federated repositories, naming rules అన్నీ ఇక్కడ ఉన్నాయి."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Install JFrog CLI",
+   "url": "https://docs.jfrog.com/integrations/docs/download-and-install-the-jfrog-cli",
+   "kind": "docs",
+   "level": "intermediate",
+   "note": {
+    "en": "All ways to install jf (script, Homebrew, npm, Docker).",
+    "te": "jf install చేసే అన్ని ways (script, Homebrew, npm, Docker)."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "JFrog CLI command reference",
+   "url": "https://docs.jfrog.com/integrations/docs/jfrog-cli-command-reference",
+   "kind": "docs",
+   "level": "intermediate",
+   "note": {
+    "en": "Syntax and options for every jf command; keep it open while practising.",
+    "te": "ప్రతి jf command syntax, options; practise చేసేటప్పుడు open గా ఉంచండి."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "jfrog/setup-jfrog-cli GitHub Action",
+   "url": "https://github.com/jfrog/setup-jfrog-cli",
+   "kind": "repo",
+   "level": "advanced",
+   "note": {
+    "en": "Official action for GitHub Actions, with token and OIDC examples and automatic build info.",
+    "te": "GitHub Actions కి official action, token, OIDC examples, automatic build info తో."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Jenkins JFrog Plugin",
+   "url": "https://docs.jfrog.com/integrations/docs/jenkins-jfrog-plugin",
+   "kind": "docs",
+   "level": "intermediate",
+   "note": {
+    "en": "How to use jf inside Jenkins pipelines with the current plugin.",
+    "te": "Current plugin తో Jenkins pipelines లోపల jf ఎలా వాడాలి."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "JFrog Academy",
+   "url": "https://academy.jfrog.com/page/about-academy",
+   "kind": "course",
+   "level": "beginner",
+   "note": {
+    "en": "JFrog's own learning site; on-demand courses are listed as free. Start with the Artifactory beginner path.",
+    "te": "JFrog సొంత learning site; on-demand courses free అని ఉంది. Artifactory beginner path తో మొదలుపెట్టండి."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "JFrog Pipelines end of life notice",
+   "url": "https://docs.jfrog.com/releases/docs/pipeline-deprecation-end-of-life",
+   "kind": "docs",
+   "level": "advanced",
+   "note": {
+    "en": "Official note that Pipelines ended on 1 May 2026; useful when interviewers ask about JFrog CI.",
+    "te": "Pipelines 1 May 2026 న ముగిసిందని official note; interviewers JFrog CI గురించి అడిగినప్పుడు useful."
+   },
+   "free": true,
+   "lang": "en"
+  }
+ ],
+ "credits": []
+}

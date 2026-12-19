@@ -1,0 +1,1716 @@
+{
+ "id": "prometheus",
+ "name": "Prometheus",
+ "icon": "🔥",
+ "group": "monitoring",
+ "summary": {
+  "en": "Prometheus is a free, open-source monitoring system that regularly collects numbers (metrics) from servers and apps, stores them over time, lets you query them with PromQL, and sends alerts when something goes wrong.",
+  "te": "Prometheus ఒక free, open-source monitoring system. ఇది servers, apps నుంచి regular గా numbers (metrics) collect చేసి, time తో పాటు store చేసి, PromQL తో query చేయనిచ్చి, ఏదైనా తప్పు జరిగితే alerts పంపుతుంది."
+ },
+ "whyJobs": {
+  "en": "Prometheus is the default metrics tool in Kubernetes and cloud-native companies, so DevOps, SRE and cloud job posts regularly ask for 'Prometheus and Grafana'. On the job you will add exporters, write PromQL for dashboards, create alert rules and investigate alerts during incidents. Knowing PromQL and alerting well quickly sets you apart from other freshers.",
+  "te": "Kubernetes, cloud-native companies లో Prometheus default metrics tool, అందుకే DevOps, SRE, cloud job posts లో 'Prometheus and Grafana' అని తరచుగా అడుగుతారు. Job లో మీరు exporters add చేస్తారు, dashboards కోసం PromQL రాస్తారు, alert rules create చేస్తారు, incidents సమయంలో alerts investigate చేస్తారు. PromQL, alerting బాగా తెలిస్తే ఇతర freshers కంటే మీరు త్వరగా ముందుంటారు."
+ },
+ "prereqs": [
+  "linux"
+ ],
+ "lessons": [
+  {
+   "id": "prometheus-b1",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "What is monitoring? Metrics, logs and traces",
+    "te": "Monitoring అంటే ఏమిటి? Metrics, logs, traces"
+   },
+   "body": {
+    "en": "When an app runs in production, someone must know: Is it up? Is it slow? Is it about to break? **Monitoring** answers these questions all day and all night, and wakes a human only when needed.\n\n### An everyday picture\nThink of a hospital patient connected to a BP and heart-rate machine. Every few minutes the machine takes a reading and writes it down. A nurse looks at the trend on a screen, and if the numbers cross a danger line, an alarm rings. Prometheus is that machine for your servers and apps: it **collects numbers regularly, stores them with time, and raises alerts**.\n\n### Three kinds of signals (the \"three pillars\")\n- **Metrics**: numbers over time. \"CPU is 72%\", \"120 requests per second\", \"3 errors in the last minute\". Small, cheap, perfect for graphs and alerts. **Prometheus is a metrics system.**\n- **Logs**: text lines that apps write. \"User 42 failed to pay: card declined\". Good for details of one event. (Tools: Loki, Elasticsearch.)\n- **Traces**: the path of one request through many services, with time spent in each. (Tools: Tempo, Jaeger.)\n\n### What to measure: the four golden signals\nGoogle's SRE book suggests watching four things for any user-facing service:\n1. **Latency**: how long requests take.\n2. **Traffic**: how many requests come in.\n3. **Errors**: how many requests fail.\n4. **Saturation**: how full the system is (CPU, memory, disk, queue).\n\nIf you only remember one thing, remember these four.\n\n> Monitoring is not only for big companies. Even a fresher on a support or DevOps team will be asked to \"check the dashboard\" or \"see why this alert fired\" in the first week.",
+    "te": "App production లో run అవుతున్నప్పుడు ఎవరో ఒకరికి తెలియాలి: అది up లో ఉందా? Slow గా ఉందా? Break అవ్వబోతోందా? **Monitoring** ఈ ప్రశ్నలకు పగలు, రాత్రి answer ఇస్తుంది, అవసరమైనప్పుడు మాత్రమే మనిషిని లేపుతుంది.\n\n### రోజువారీ ఉదాహరణ\nHospital లో BP, heart-rate machine కి connect చేసిన patient ని ఊహించుకోండి. ప్రతి కొన్ని నిమిషాలకు machine ఒక reading తీసుకుని రాసి పెడుతుంది. Nurse screen మీద trend చూస్తుంది, numbers danger line దాటితే alarm మోగుతుంది. మీ servers, apps కి Prometheus అదే machine: ఇది **regular గా numbers collect చేసి, time తో పాటు store చేసి, alerts raise చేస్తుంది**.\n\n### మూడు రకాల signals (\"three pillars\")\n- **Metrics**: time తో పాటు numbers. \"CPU 72%\", \"second కి 120 requests\", \"గత minute లో 3 errors\". చిన్నవి, cheap, graphs, alerts కి perfect. **Prometheus ఒక metrics system.**\n- **Logs**: apps రాసే text lines. \"User 42 failed to pay: card declined\". ఒక event details కి బాగుంటాయి. (Tools: Loki, Elasticsearch.)\n- **Traces**: ఒక request చాలా services గుండా వెళ్ళే path, ప్రతి దాంట్లో ఎంత time పట్టిందో. (Tools: Tempo, Jaeger.)\n\n### ఏం measure చేయాలి: four golden signals\nUser వాడే ఏ service కైనా నాలుగు విషయాలు చూడమని Google SRE book చెప్తుంది:\n1. **Latency**: requests కి ఎంత time పడుతోంది.\n2. **Traffic**: ఎన్ని requests వస్తున్నాయి.\n3. **Errors**: ఎన్ని requests fail అవుతున్నాయి.\n4. **Saturation**: system ఎంత నిండిపోయింది (CPU, memory, disk, queue).\n\nఒక్క విషయం గుర్తుంచుకోవాలంటే, ఈ నాలుగు గుర్తుంచుకోండి.\n\n> Monitoring పెద్ద companies కి మాత్రమే కాదు. Support లేదా DevOps team లో చేరిన fresher ని కూడా మొదటి వారంలోనే \"dashboard check చేయి\" లేదా \"ఈ alert ఎందుకు fire అయిందో చూడు\" అని అడుగుతారు."
+   }
+  },
+  {
+   "id": "prometheus-b2",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "How Prometheus works: the parts and the pull model",
+    "te": "Prometheus ఎలా పని చేస్తుంది: parts మరియు pull model"
+   },
+   "body": {
+    "en": "Prometheus is a free, open-source monitoring system and time-series database, a graduated project of the CNCF (the same foundation as Kubernetes).\n\n### The main parts\n- **Prometheus server**: the heart. It **scrapes** (collects) metrics, stores them in its own **time-series database (TSDB)** on local disk, and evaluates rules.\n- **Targets**: anything that shows metrics on an HTTP page, usually `/metrics`. Your app can expose them directly using a **client library**.\n- **Exporters**: small helper programs that read metrics from something that cannot speak Prometheus (Linux, MySQL, Nginx) and show them on `/metrics`. Example: **node_exporter** for Linux servers (port 9100).\n- **Alertmanager**: receives alerts from Prometheus, groups them, removes duplicates and sends notifications to email, Slack, PagerDuty and others.\n- **Pushgateway**: a place for short batch jobs to **push** their final metrics, because they may finish before Prometheus scrapes them.\n- **Grafana**: not part of Prometheus, but the most common tool to build dashboards on top of it.\n\n### The pull model\nMost monitoring tools wait for agents to send data. Prometheus does the opposite: every few seconds (the **scrape interval**, often 15s) it **visits each target and pulls** the current numbers. Benefits:\n- If a target does not answer, Prometheus knows immediately: the metric `up` becomes `0`.\n- You control load from one place.\n- You can open any target's `/metrics` page in a browser to debug.\n\n### A metric line looks like this\n```\nhttp_requests_total{method=\"GET\", status=\"200\"} 1027\n```\nName, then **labels** in curly braces, then the value. Prometheus adds the timestamp when it scrapes.\n\n> Prometheus 3.x is the current major version (with a new web UI). Most PromQL and config you learn applies to 2.x too.",
+    "te": "Prometheus ఒక free, open-source monitoring system మరియు time-series database. ఇది CNCF (Kubernetes ఉన్న foundation నే) లో graduated project.\n\n### ముఖ్యమైన parts\n- **Prometheus server**: గుండె లాంటిది. ఇది metrics ని **scrape** (collect) చేసి, local disk మీద తన సొంత **time-series database (TSDB)** లో store చేసి, rules evaluate చేస్తుంది.\n- **Targets**: HTTP page లో metrics చూపించే ఏదైనా, సాధారణంగా `/metrics`. మీ app **client library** వాడి నేరుగా metrics చూపించొచ్చు.\n- **Exporters**: Prometheus భాష మాట్లాడలేని వాటి (Linux, MySQL, Nginx) నుంచి metrics చదివి `/metrics` లో చూపించే చిన్న helper programs. Example: Linux servers కోసం **node_exporter** (port 9100).\n- **Alertmanager**: Prometheus నుంచి alerts తీసుకుని, group చేసి, duplicates తీసేసి, email, Slack, PagerDuty లాంటి వాటికి notifications పంపుతుంది.\n- **Pushgateway**: చిన్న batch jobs తమ చివరి metrics ని **push** చేసే చోటు, ఎందుకంటే Prometheus scrape చేసేలోపే అవి finish అవ్వొచ్చు.\n- **Grafana**: Prometheus లో భాగం కాదు, కానీ దాని మీద dashboards build చేయడానికి ఎక్కువగా వాడే tool.\n\n### Pull model\nచాలా monitoring tools agents data పంపే వరకు wait చేస్తాయి. Prometheus దానికి opposite: ప్రతి కొన్ని seconds కి (**scrape interval**, తరచుగా 15s) అది **ప్రతి target దగ్గరికి వెళ్ళి** ప్రస్తుత numbers ని **pull** చేస్తుంది. Benefits:\n- Target answer ఇవ్వకపోతే Prometheus కి వెంటనే తెలుస్తుంది: `up` metric `0` అవుతుంది.\n- Load ని ఒకే చోటు నుంచి control చేయొచ్చు.\n- Debug చేయడానికి ఏ target `/metrics` page నైనా browser లో open చేయొచ్చు.\n\n### ఒక metric line ఇలా ఉంటుంది\n```\nhttp_requests_total{method=\"GET\", status=\"200\"} 1027\n```\nName, తర్వాత curly braces లో **labels**, తర్వాత value. Scrape చేసినప్పుడు Prometheus timestamp add చేస్తుంది.\n\n> ప్రస్తుత major version Prometheus 3.x (కొత్త web UI తో). మీరు నేర్చుకునే చాలా PromQL, config 2.x కి కూడా వర్తిస్తుంది."
+   }
+  },
+  {
+   "id": "prometheus-b3",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "Install Prometheus with Docker and read prometheus.yml",
+    "te": "Docker తో Prometheus install చేసి prometheus.yml చదవండి"
+   },
+   "body": {
+    "en": "The easiest way to try Prometheus is Docker. The official image is `prom/prometheus` and the web UI listens on port **9090**.\n\n### A minimal config file: prometheus.yml\n```\nglobal:\n  scrape_interval: 15s\n  evaluation_interval: 15s\n\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: [\"localhost:9090\"]\n\n  - job_name: node\n    static_configs:\n      - targets: [\"node-exporter:9100\"]\n```\n- `global.scrape_interval`: how often to pull metrics.\n- `evaluation_interval`: how often to check rules.\n- `scrape_configs`: a list of **jobs**. Each job has targets (`host:port`). Prometheus adds the labels `job` and `instance` to every series it scrapes.\n- By default Prometheus reads `/metrics` on each target over HTTP.\n\n### Run it\n```\ndocker run -d --name prometheus -p 9090:9090 \\\n  -v \"$PWD/prometheus.yml:/etc/prometheus/prometheus.yml\" \\\n  prom/prometheus\n```\nOpen `http://localhost:9090`. Useful pages:\n- **Query** (the home page): type PromQL and see a table or graph.\n- **Status → Targets** (called *Target health* in newer versions): every target with state UP or DOWN and the last error.\n- **Alerts**: alerting rules and their state.\n- **Status → Configuration**: the config Prometheus really loaded.\n\n### Your first queries\n- `up` — 1 if the last scrape worked, 0 if it failed.\n- `prometheus_http_requests_total` — a counter from Prometheus itself.\n- `process_resident_memory_bytes` — memory used by each scraped process.\n\n### Validate before you restart\nThe image ships `promtool`:\n```\ndocker exec prometheus promtool check config /etc/prometheus/prometheus.yml\n```\nA wrong indentation in YAML is the number one beginner mistake. Always check.",
+    "te": "Prometheus try చేయడానికి సులభమైన మార్గం Docker. Official image `prom/prometheus`, web UI port **9090** లో ఉంటుంది.\n\n### చిన్న config file: prometheus.yml\n```\nglobal:\n  scrape_interval: 15s\n  evaluation_interval: 15s\n\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: [\"localhost:9090\"]\n\n  - job_name: node\n    static_configs:\n      - targets: [\"node-exporter:9100\"]\n```\n- `global.scrape_interval`: ఎంత తరచుగా metrics pull చేయాలి.\n- `evaluation_interval`: ఎంత తరచుగా rules check చేయాలి.\n- `scrape_configs`: **jobs** list. ప్రతి job కి targets (`host:port`) ఉంటాయి. Scrape చేసిన ప్రతి series కి Prometheus `job`, `instance` labels add చేస్తుంది.\n- Default గా Prometheus ప్రతి target లో HTTP మీద `/metrics` చదువుతుంది.\n\n### Run చేయండి\n```\ndocker run -d --name prometheus -p 9090:9090 \\\n  -v \"$PWD/prometheus.yml:/etc/prometheus/prometheus.yml\" \\\n  prom/prometheus\n```\n`http://localhost:9090` open చేయండి. ఉపయోగపడే pages:\n- **Query** (home page): PromQL type చేసి table లేదా graph చూడండి.\n- **Status → Targets** (కొత్త versions లో *Target health* అంటారు): ప్రతి target, UP లేదా DOWN state, చివరి error తో.\n- **Alerts**: alerting rules, వాటి state.\n- **Status → Configuration**: Prometheus నిజంగా load చేసిన config.\n\n### మీ మొదటి queries\n- `up` — చివరి scrape పని చేస్తే 1, fail అయితే 0.\n- `prometheus_http_requests_total` — Prometheus దాని నుంచే వచ్చే counter.\n- `process_resident_memory_bytes` — scrape చేసిన ప్రతి process వాడుతున్న memory.\n\n### Restart ముందు validate చేయండి\nImage లో `promtool` ఉంటుంది:\n```\ndocker exec prometheus promtool check config /etc/prometheus/prometheus.yml\n```\nYAML లో తప్పు indentation beginners చేసే number one mistake. ఎప్పుడూ check చేయండి."
+   }
+  },
+  {
+   "id": "prometheus-b4",
+   "level": "beginner",
+   "minutes": 9,
+   "title": {
+    "en": "Metric types and labels",
+    "te": "Metric types మరియు labels"
+   },
+   "body": {
+    "en": "### Four metric types\n1. **Counter**: a number that only goes **up** (or resets to 0 when the app restarts). Example: `http_requests_total`, `errors_total`. Like a car's odometer. You almost never look at the raw value; you ask \"how fast is it growing?\" with `rate()`. Counter names usually end in `_total`.\n2. **Gauge**: a number that goes **up and down**. Example: `node_memory_MemAvailable_bytes`, temperature, queue length, number of logged-in users. Like a fuel meter. You can graph it directly.\n3. **Histogram**: counts observations (like request durations) into **buckets**: how many took under 0.1s, under 0.5s, under 1s... It creates several series: `_bucket{le=\"0.5\"}`, `_sum` and `_count`. Lets you calculate percentiles like p95 across many servers.\n4. **Summary**: also measures durations, but calculates the percentiles **inside the app**. Easy to read, but you cannot correctly combine percentiles from many instances. Prefer histograms for services that run as many copies.\n\n> Newer Prometheus versions also support **native histograms**, a more efficient histogram format. Learn classic histograms first; the queries are similar.\n\n### Labels\nLabels are key-value pairs that split one metric into many **time series**:\n```\nhttp_requests_total{method=\"GET\", path=\"/cart\", status=\"200\"}\nhttp_requests_total{method=\"POST\", path=\"/pay\", status=\"500\"}\n```\nEach unique combination of name + labels is **one series**. Labels let you filter (`status=\"500\"`) and group (`sum by (path)`).\n\n### Cardinality: the classic mistake\nNever put values with **unlimited variety** in labels: user IDs, email addresses, full URLs with IDs, timestamps, request IDs. Every new value creates a new series. Millions of series means huge memory use and a slow or crashing Prometheus. Good labels have a small, fixed set of values: `method`, `status`, `region`, `service`.\n\n### Naming tips\n- Use base units: `_seconds`, `_bytes`, not milliseconds or MB.\n- Use snake_case: `app_orders_failed_total`.",
+    "te": "### నాలుగు metric types\n1. **Counter**: ఎప్పుడూ **పెరిగే** number (app restart అయితే 0 కి reset అవుతుంది). Example: `http_requests_total`, `errors_total`. Car odometer లాంటిది. Raw value ని దాదాపు ఎప్పుడూ చూడం; \"ఎంత fast గా పెరుగుతోంది?\" అని `rate()` తో అడుగుతాం. Counter names సాధారణంగా `_total` తో end అవుతాయి.\n2. **Gauge**: **పెరిగే, తగ్గే** number. Example: `node_memory_MemAvailable_bytes`, temperature, queue length, logged-in users సంఖ్య. Fuel meter లాంటిది. నేరుగా graph చేయొచ్చు.\n3. **Histogram**: observations (request durations లాంటివి) ని **buckets** లో count చేస్తుంది: 0.1s లోపు ఎన్ని, 0.5s లోపు ఎన్ని, 1s లోపు ఎన్ని... దీని వల్ల చాలా series వస్తాయి: `_bucket{le=\"0.5\"}`, `_sum`, `_count`. చాలా servers మీద p95 లాంటి percentiles calculate చేయడానికి ఉపయోగపడుతుంది.\n4. **Summary**: ఇది కూడా durations measure చేస్తుంది, కానీ percentiles ని **app లోపలే** calculate చేస్తుంది. చదవడం సులభం, కానీ చాలా instances నుంచి వచ్చిన percentiles ని సరిగ్గా కలపలేం. చాలా copies గా run అయ్యే services కి histograms వాడండి.\n\n> కొత్త Prometheus versions **native histograms** ని కూడా support చేస్తాయి, ఇది మరింత efficient histogram format. ముందు classic histograms నేర్చుకోండి; queries దాదాపు ఒకేలా ఉంటాయి.\n\n### Labels\nLabels అంటే ఒక metric ని చాలా **time series** గా విడగొట్టే key-value pairs:\n```\nhttp_requests_total{method=\"GET\", path=\"/cart\", status=\"200\"}\nhttp_requests_total{method=\"POST\", path=\"/pay\", status=\"500\"}\n```\nName + labels ప్రతి unique combination **ఒక series**. Labels తో filter (`status=\"500\"`), group (`sum by (path)`) చేయొచ్చు.\n\n### Cardinality: classic mistake\n**అంతులేని రకాలు** ఉండే values ని labels లో ఎప్పుడూ పెట్టకండి: user IDs, email addresses, IDs ఉన్న full URLs, timestamps, request IDs. ప్రతి కొత్త value కొత్త series create చేస్తుంది. లక్షల series అంటే చాలా memory, slow అయ్యే లేదా crash అయ్యే Prometheus. మంచి labels కి చిన్న, fixed values set ఉంటుంది: `method`, `status`, `region`, `service`.\n\n### Naming tips\n- Base units వాడండి: `_seconds`, `_bytes`, milliseconds లేదా MB కాదు.\n- snake_case వాడండి: `app_orders_failed_total`."
+   }
+  },
+  {
+   "id": "prometheus-i1",
+   "level": "intermediate",
+   "minutes": 11,
+   "title": {
+    "en": "PromQL: the Prometheus query language",
+    "te": "PromQL: Prometheus query భాష"
+   },
+   "body": {
+    "en": "### Selectors\n```\nhttp_requests_total                              # all series of this metric\nhttp_requests_total{job=\"api\", status=\"500\"}     # exact match\nhttp_requests_total{status=~\"5..\"}               # regex: any 5xx\nhttp_requests_total{path!=\"/health\"}             # not equal\n```\nMatchers: `=`, `!=`, `=~` (regex), `!~` (not regex).\n\n### Instant vector vs range vector\n- `http_requests_total` → an **instant vector**: the latest value of each series.\n- `http_requests_total[5m]` → a **range vector**: all samples from the last 5 minutes. You cannot graph a range vector directly; you pass it to a function.\n\n### Counters need rate()\n- `rate(http_requests_total[5m])` → average **per-second** increase over 5 minutes. Handles counter resets. Use this for graphs and alerts.\n- `irate(http_requests_total[5m])` → uses only the **last two** samples. Very spiky; good for zoomed-in graphs, bad for alerts.\n- `increase(http_requests_total[1h])` → **total** increase over 1 hour (\"how many requests in the last hour\").\nRule: the range should be at least 4 times the scrape interval (with 15s scrapes, use `[1m]` or more).\n\n### Aggregation\n```\nsum(rate(http_requests_total[5m]))                       # total requests/second\nsum by (status) (rate(http_requests_total[5m]))          # per status code\navg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m]))\ntopk(5, sum by (path) (rate(http_requests_total[5m])))   # 5 busiest paths\ncount(up == 0)                                           # how many targets are down\n```\n`by (...)` keeps those labels; `without (...)` drops them. Always `rate` first, then `sum`, never the other way.\n\n### Over time functions (for gauges)\n`avg_over_time(node_load1[10m])`, `max_over_time(...)`, `min_over_time(...)`.\n\n### Maths and ratios\nError percentage:\n```\n100 * sum(rate(http_requests_total{status=~\"5..\"}[5m]))\n    / sum(rate(http_requests_total[5m]))\n```\nMemory used percent:\n```\n100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)\n```\n\n### Percentiles from histograms\n```\nhistogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))\n```\nKeep the `le` label when you sum. This gives \"95% of requests were faster than X seconds\".",
+    "te": "### Selectors\n```\nhttp_requests_total                              # all series of this metric\nhttp_requests_total{job=\"api\", status=\"500\"}     # exact match\nhttp_requests_total{status=~\"5..\"}               # regex: any 5xx\nhttp_requests_total{path!=\"/health\"}             # not equal\n```\nMatchers: `=`, `!=`, `=~` (regex), `!~` (regex కాదు).\n\n### Instant vector vs range vector\n- `http_requests_total` → **instant vector**: ప్రతి series లోని latest value.\n- `http_requests_total[5m]` → **range vector**: గత 5 నిమిషాల అన్ని samples. Range vector ని నేరుగా graph చేయలేం; దాన్ని ఒక function కి ఇస్తాం.\n\n### Counters కి rate() కావాలి\n- `rate(http_requests_total[5m])` → 5 నిమిషాల్లో average **per-second** పెరుగుదల. Counter resets ని handle చేస్తుంది. Graphs, alerts కి ఇదే వాడండి.\n- `irate(http_requests_total[5m])` → **చివరి రెండు** samples మాత్రమే వాడుతుంది. చాలా spiky; zoom చేసిన graphs కి బాగుంటుంది, alerts కి మంచిది కాదు.\n- `increase(http_requests_total[1h])` → 1 గంటలో **మొత్తం** పెరుగుదల (\"గత గంటలో ఎన్ని requests\").\nRule: range కనీసం scrape interval కి 4 రెట్లు ఉండాలి (15s scrapes అయితే `[1m]` లేదా ఎక్కువ వాడండి).\n\n### Aggregation\n```\nsum(rate(http_requests_total[5m]))                       # total requests/second\nsum by (status) (rate(http_requests_total[5m]))          # per status code\navg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m]))\ntopk(5, sum by (path) (rate(http_requests_total[5m])))   # 5 busiest paths\ncount(up == 0)                                           # how many targets are down\n```\n`by (...)` ఆ labels ని ఉంచుతుంది; `without (...)` వాటిని తీసేస్తుంది. ఎప్పుడూ ముందు `rate`, తర్వాత `sum`, ఎప్పుడూ రివర్స్ కాదు.\n\n### Over time functions (gauges కోసం)\n`avg_over_time(node_load1[10m])`, `max_over_time(...)`, `min_over_time(...)`.\n\n### Maths, ratios\nError percentage:\n```\n100 * sum(rate(http_requests_total{status=~\"5..\"}[5m]))\n    / sum(rate(http_requests_total[5m]))\n```\nMemory used percent:\n```\n100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)\n```\n\n### Histograms నుంచి percentiles\n```\nhistogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))\n```\nSum చేసేటప్పుడు `le` label ఉంచండి. దీని అర్థం \"95% requests X seconds కంటే fast గా అయ్యాయి\"."
+   }
+  },
+  {
+   "id": "prometheus-i2",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Exporters, scrape configs and service discovery",
+    "te": "Exporters, scrape configs మరియు service discovery"
+   },
+   "body": {
+    "en": "### Popular exporters\n- **node_exporter** (port 9100): Linux host metrics — CPU, memory, disk, filesystem, network, load. Install it on every Linux server (often with Ansible!). Windows has **windows_exporter**.\n- **blackbox_exporter** (port 9115): tests from the **outside**: HTTP status, SSL certificate expiry, DNS, TCP, ICMP. Answers \"can users reach my website?\"\n- **mysqld_exporter**, **postgres_exporter**, **redis_exporter**, **nginx exporter**, **kafka exporters**, **JMX exporter** for Java apps, **cAdvisor** for containers, **kube-state-metrics** for Kubernetes objects.\n\n### Blackbox scrape example\nblackbox_exporter is special: Prometheus asks it to probe another URL. We use **relabeling** to pass the URL:\n```\n  - job_name: blackbox-http\n    metrics_path: /probe\n    params:\n      module: [http_2xx]\n    static_configs:\n      - targets: [\"https://example.com\", \"https://my-shop.in/health\"]\n    relabel_configs:\n      - source_labels: [__address__]\n        target_label: __param_target\n      - source_labels: [__param_target]\n        target_label: instance\n      - target_label: __address__\n        replacement: blackbox-exporter:9115\n```\nThen alert on `probe_success == 0` or `probe_ssl_earliest_cert_expiry - time() < 14 * 86400` (certificate expires in under 14 days).\n\n### Useful scrape settings\n`scrape_interval`, `scrape_timeout`, `metrics_path`, `scheme: https`, `basic_auth`, `tls_config`, `honor_labels`.\n\n### Relabeling in one minute\n- `relabel_configs` runs **before** the scrape, on target labels: rename, drop targets, set `instance`.\n- `metric_relabel_configs` runs **after** the scrape, on each series: drop noisy metrics or high-cardinality labels before they are stored.\n\n### Service discovery\nStatic target lists do not work in clouds where IPs change. Prometheus can discover targets automatically: `kubernetes_sd_configs`, `ec2_sd_configs`, `azure_sd_configs`, `gce_sd_configs`, `consul_sd_configs`, `dns_sd_configs` and `file_sd_configs` (a JSON/YAML file that another tool updates). Discovery adds `__meta_*` labels (for example EC2 tags), which you turn into real labels with relabeling.",
+    "te": "### ఎక్కువగా వాడే exporters\n- **node_exporter** (port 9100): Linux host metrics — CPU, memory, disk, filesystem, network, load. ప్రతి Linux server మీద install చేయండి (తరచుగా Ansible తో!). Windows కి **windows_exporter** ఉంది.\n- **blackbox_exporter** (port 9115): **బయట నుంచి** test చేస్తుంది: HTTP status, SSL certificate expiry, DNS, TCP, ICMP. \"Users నా website ని reach అవ్వగలుగుతున్నారా?\" అనే ప్రశ్నకు answer.\n- **mysqld_exporter**, **postgres_exporter**, **redis_exporter**, **nginx exporter**, **kafka exporters**, Java apps కి **JMX exporter**, containers కి **cAdvisor**, Kubernetes objects కి **kube-state-metrics**.\n\n### Blackbox scrape example\nblackbox_exporter special: Prometheus దాన్ని ఇంకో URL probe చేయమని అడుగుతుంది. URL పంపడానికి **relabeling** వాడతాం:\n```\n  - job_name: blackbox-http\n    metrics_path: /probe\n    params:\n      module: [http_2xx]\n    static_configs:\n      - targets: [\"https://example.com\", \"https://my-shop.in/health\"]\n    relabel_configs:\n      - source_labels: [__address__]\n        target_label: __param_target\n      - source_labels: [__param_target]\n        target_label: instance\n      - target_label: __address__\n        replacement: blackbox-exporter:9115\n```\nతర్వాత `probe_success == 0` మీద, లేదా `probe_ssl_earliest_cert_expiry - time() < 14 * 86400` (certificate 14 రోజుల్లోపు expire అవుతుంది) మీద alert పెట్టండి.\n\n### ఉపయోగపడే scrape settings\n`scrape_interval`, `scrape_timeout`, `metrics_path`, `scheme: https`, `basic_auth`, `tls_config`, `honor_labels`.\n\n### ఒక్క నిమిషంలో relabeling\n- `relabel_configs` scrape **ముందు**, target labels మీద run అవుతుంది: rename, targets drop చేయడం, `instance` set చేయడం.\n- `metric_relabel_configs` scrape **తర్వాత**, ప్రతి series మీద run అవుతుంది: store అయ్యే ముందే noisy metrics లేదా high-cardinality labels drop చేయడం.\n\n### Service discovery\nIPs మారే clouds లో static target lists పని చేయవు. Prometheus targets ని automatic గా కనుక్కోగలదు: `kubernetes_sd_configs`, `ec2_sd_configs`, `azure_sd_configs`, `gce_sd_configs`, `consul_sd_configs`, `dns_sd_configs`, `file_sd_configs` (ఇంకో tool update చేసే JSON/YAML file). Discovery `__meta_*` labels add చేస్తుంది (ఉదా: EC2 tags), వాటిని relabeling తో అసలు labels గా మారుస్తారు."
+   }
+  },
+  {
+   "id": "prometheus-i3",
+   "level": "intermediate",
+   "minutes": 12,
+   "title": {
+    "en": "Recording rules, alerting rules and Alertmanager",
+    "te": "Recording rules, alerting rules మరియు Alertmanager"
+   },
+   "body": {
+    "en": "### Rules files\nRules live in YAML files listed under `rule_files:` in prometheus.yml.\n\n**Recording rules** pre-calculate expensive queries and save the result as a new series. Dashboards and alerts become fast and consistent.\n```\ngroups:\n  - name: api\n    rules:\n      - record: job:http_requests:rate5m\n        expr: sum by (job) (rate(http_requests_total[5m]))\n```\nNaming convention: `level:metric:operations`.\n\n**Alerting rules** describe a bad condition:\n```\n      - alert: HighErrorRate\n        expr: |\n          sum(rate(http_requests_total{status=~\"5..\"}[5m]))\n            / sum(rate(http_requests_total[5m])) > 0.05\n        for: 10m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"More than 5% of requests are failing\"\n          runbook_url: \"https://wiki.example.com/runbooks/high-error-rate\"\n```\n- `for: 10m`: the condition must stay true for 10 minutes. Until then the alert is **Pending**; after that it is **Firing**. This avoids alerts for short blips.\n- `labels`: used for routing (severity, team).\n- `annotations`: human text. Always add a **runbook** link that says what to check.\nCheck files with `promtool check rules rules.yml`.\n\n### Alertmanager\nPrometheus only decides that an alert is firing. **Alertmanager** decides **who gets told, how, and how often**:\n- **Routing**: a tree of routes matching labels, for example `severity=\"critical\"` → PagerDuty for on-call, `team=\"db\"` → DB team's Slack, everything else → email.\n- **Grouping**: `group_by: [alertname, cluster]` turns 50 \"InstanceDown\" alerts into one message during an outage. `group_wait`, `group_interval` and `repeat_interval` control timing.\n- **Silences**: mute alerts that match labels for a time window, for example during planned maintenance. Created in the UI or with `amtool`.\n- **Inhibition**: if a critical alert is firing (for example the whole data centre is down), suppress related warning alerts so on-call sees the root cause.\n- **Deduplication and HA**: two Prometheus servers can send the same alert; Alertmanager sends it once. Run Alertmanager as a cluster of 2-3 for high availability.\n\n> Good alerting means alerting on **symptoms users feel** (errors, latency), not on every high CPU spike. Every page should need a human action.",
+    "te": "### Rules files\nRules YAML files లో ఉంటాయి, వాటిని prometheus.yml లో `rule_files:` కింద list చేస్తారు.\n\n**Recording rules** ఖరీదైన queries ని ముందే calculate చేసి result ని కొత్త series గా save చేస్తాయి. Dashboards, alerts fast గా, consistent గా అవుతాయి.\n```\ngroups:\n  - name: api\n    rules:\n      - record: job:http_requests:rate5m\n        expr: sum by (job) (rate(http_requests_total[5m]))\n```\nNaming convention: `level:metric:operations`.\n\n**Alerting rules** ఒక చెడ్డ పరిస్థితిని describe చేస్తాయి:\n```\n      - alert: HighErrorRate\n        expr: |\n          sum(rate(http_requests_total{status=~\"5..\"}[5m]))\n            / sum(rate(http_requests_total[5m])) > 0.05\n        for: 10m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"More than 5% of requests are failing\"\n          runbook_url: \"https://wiki.example.com/runbooks/high-error-rate\"\n```\n- `for: 10m`: condition 10 నిమిషాలు true గా ఉండాలి. అప్పటి వరకు alert **Pending**; తర్వాత **Firing**. చిన్న blips కి alerts రాకుండా ఇది ఆపుతుంది.\n- `labels`: routing కోసం (severity, team).\n- `annotations`: మనుషులు చదివే text. ఏం check చేయాలో చెప్పే **runbook** link ఎప్పుడూ add చేయండి.\n`promtool check rules rules.yml` తో files check చేయండి.\n\n### Alertmanager\nAlert firing అని decide చేయడం వరకే Prometheus పని. **ఎవరికి, ఎలా, ఎంత తరచుగా** చెప్పాలో **Alertmanager** decide చేస్తుంది:\n- **Routing**: labels match చేసే routes tree, ఉదా: `severity=\"critical\"` → on-call కోసం PagerDuty, `team=\"db\"` → DB team Slack, మిగతావన్నీ → email.\n- **Grouping**: `group_by: [alertname, cluster]` outage సమయంలో 50 \"InstanceDown\" alerts ని ఒకే message గా మారుస్తుంది. Timing ని `group_wait`, `group_interval`, `repeat_interval` control చేస్తాయి.\n- **Silences**: labels match అయ్యే alerts ని కొంత time వరకు mute చేయడం, ఉదా: planned maintenance సమయంలో. UI లో లేదా `amtool` తో create చేస్తారు.\n- **Inhibition**: ఒక critical alert firing అవుతుంటే (ఉదా: మొత్తం data centre down), related warning alerts ని ఆపేయడం, అప్పుడు on-call కి root cause కనిపిస్తుంది.\n- **Deduplication, HA**: రెండు Prometheus servers ఒకే alert పంపొచ్చు; Alertmanager దాన్ని ఒక్కసారే పంపుతుంది. High availability కోసం Alertmanager ని 2-3 cluster గా run చేయండి.\n\n> మంచి alerting అంటే **users అనుభవించే symptoms** (errors, latency) మీద alert చేయడం, ప్రతి high CPU spike మీద కాదు. ప్రతి page కి ఒక మనిషి action అవసరం అవ్వాలి."
+   }
+  },
+  {
+   "id": "prometheus-i4",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Instrumenting your own app: RED and USE methods",
+    "te": "మీ సొంత app ని instrument చేయడం: RED, USE methods"
+   },
+   "body": {
+    "en": "Exporters cover infrastructure, but the most useful metrics come from **inside your application**. Adding them is called **instrumentation**. Official and community **client libraries** exist for Go, Java, Python, Node.js, .NET, Ruby, Rust and more.\n\n### Python example\n```\nfrom prometheus_client import Counter, Histogram, start_http_server\nimport random, time\n\nREQUESTS = Counter(\"shop_requests_total\", \"Requests handled\", [\"path\", \"status\"])\nLATENCY = Histogram(\"shop_request_duration_seconds\", \"Request time\", [\"path\"])\n\nstart_http_server(8000)          # metrics on http://localhost:8000/metrics\nwhile True:\n    with LATENCY.labels(path=\"/cart\").time():\n        time.sleep(random.uniform(0.05, 0.3))\n    REQUESTS.labels(path=\"/cart\", status=\"200\").inc()\n```\nFor web frameworks (Spring Boot with Micrometer, Express, FastAPI, Django) there are ready middlewares that do this for every HTTP endpoint.\n\n### What should a service measure? The RED method\nFor every **request-driven service** (APIs, web apps):\n- **R**ate: requests per second — `sum(rate(shop_requests_total[5m]))`\n- **E**rrors: failed requests per second or as a ratio\n- **D**uration: latency distribution, for example p50/p95/p99 from a histogram\n\n### The USE method for resources\nFor every **resource** (CPU, memory, disk, network, connection pool):\n- **U**tilisation: how busy (CPU 80%)\n- **S**aturation: extra work waiting (load average, run queue, swap, queue length)\n- **E**rrors: device or resource errors\n\nRED tells you **users are hurting**; USE helps you find **which resource is the cause**. Together with the four golden signals, this is what interviewers expect you to talk about.\n\n### Good habits\n- Expose `/metrics` on a separate port or path that is not public.\n- Add a `version` or `build_info` gauge so you can link problems to deployments.\n- Keep label values bounded (route templates like `/user/:id`, not `/user/12345`).\n- Batch jobs that finish quickly can push to the **Pushgateway**, but long-running services should always be scraped.\n- Prometheus 3 can also receive metrics in the OpenTelemetry (OTLP) format, so apps instrumented with OpenTelemetry can send metrics to it when that receiver is enabled.",
+    "te": "Exporters infrastructure ని cover చేస్తాయి, కానీ ఎక్కువ ఉపయోగపడే metrics **మీ application లోపల నుంచే** వస్తాయి. వాటిని add చేయడాన్ని **instrumentation** అంటారు. Go, Java, Python, Node.js, .NET, Ruby, Rust ఇంకా చాలా languages కి official, community **client libraries** ఉన్నాయి.\n\n### Python example\n```\nfrom prometheus_client import Counter, Histogram, start_http_server\nimport random, time\n\nREQUESTS = Counter(\"shop_requests_total\", \"Requests handled\", [\"path\", \"status\"])\nLATENCY = Histogram(\"shop_request_duration_seconds\", \"Request time\", [\"path\"])\n\nstart_http_server(8000)          # metrics on http://localhost:8000/metrics\nwhile True:\n    with LATENCY.labels(path=\"/cart\").time():\n        time.sleep(random.uniform(0.05, 0.3))\n    REQUESTS.labels(path=\"/cart\", status=\"200\").inc()\n```\nWeb frameworks కి (Micrometer తో Spring Boot, Express, FastAPI, Django) ప్రతి HTTP endpoint కి ఇది చేసే ready middlewares ఉన్నాయి.\n\n### ఒక service ఏం measure చేయాలి? RED method\nప్రతి **request-driven service** కి (APIs, web apps):\n- **R**ate: second కి requests — `sum(rate(shop_requests_total[5m]))`\n- **E**rrors: second కి fail అయిన requests, లేదా ratio గా\n- **D**uration: latency distribution, ఉదా: histogram నుంచి p50/p95/p99\n\n### Resources కి USE method\nప్రతి **resource** కి (CPU, memory, disk, network, connection pool):\n- **U**tilisation: ఎంత busy (CPU 80%)\n- **S**aturation: wait చేస్తున్న extra పని (load average, run queue, swap, queue length)\n- **E**rrors: device లేదా resource errors\n\n**Users ఇబ్బంది పడుతున్నారు** అని RED చెప్తుంది; **ఏ resource కారణం** అని కనుక్కోవడానికి USE help చేస్తుంది. Four golden signals తో కలిపి, interviewers మీరు మాట్లాడాలని expect చేసేది ఇదే.\n\n### మంచి అలవాట్లు\n- `/metrics` ని public కాని వేరే port లేదా path లో expose చేయండి.\n- Problems ని deployments తో link చేయడానికి `version` లేదా `build_info` gauge add చేయండి.\n- Label values ని limit లో ఉంచండి (`/user/12345` కాదు, `/user/:id` లాంటి route templates).\n- త్వరగా finish అయ్యే batch jobs **Pushgateway** కి push చేయొచ్చు, కానీ ఎక్కువ సేపు run అయ్యే services ని ఎప్పుడూ scrape చేయాలి.\n- Prometheus 3 OpenTelemetry (OTLP) format లో కూడా metrics తీసుకోగలదు, అందుకే ఆ receiver enable చేస్తే OpenTelemetry తో instrument చేసిన apps దానికి metrics పంపొచ్చు."
+   }
+  },
+  {
+   "id": "prometheus-a1",
+   "level": "advanced",
+   "minutes": 12,
+   "title": {
+    "en": "Monitoring Kubernetes: kube-prometheus-stack and the Prometheus Operator",
+    "te": "Kubernetes monitoring: kube-prometheus-stack మరియు Prometheus Operator"
+   },
+   "body": {
+    "en": "In Kubernetes, pods come and go every minute, so static configs are useless. The standard setup is the **kube-prometheus-stack** Helm chart from the prometheus-community repo. One install gives you:\n- The **Prometheus Operator**, which manages Prometheus and Alertmanager using Kubernetes custom resources (CRDs).\n- Prometheus and Alertmanager instances.\n- **node-exporter** as a DaemonSet (one per node) and **kube-state-metrics** (object state: deployments, pods, restarts, replicas).\n- Grafana with ready dashboards, and a large set of ready alerting rules.\n\n```\nhelm repo add prometheus-community https://prometheus-community.github.io/helm-charts\nhelm repo update\nhelm install kps prometheus-community/kube-prometheus-stack -n monitoring --create-namespace\n```\n\n### The key custom resources\n- **ServiceMonitor**: \"scrape every Service with these labels, on this named port and path\". This is how you add your own apps.\n- **PodMonitor**: the same, directly on pods without a Service.\n- **PrometheusRule**: recording and alerting rules as a Kubernetes object.\n- **Probe**: blackbox-style probing.\n- **Prometheus**, **Alertmanager**, **AlertmanagerConfig**: the servers and routing themselves.\n\n```\napiVersion: monitoring.coreos.com/v1\nkind: ServiceMonitor\nmetadata:\n  name: shop-api\n  namespace: shop\n  labels:\n    release: kps\nspec:\n  selector:\n    matchLabels:\n      app: shop-api\n  endpoints:\n    - port: http-metrics\n      interval: 30s\n```\n\n### The number one gotcha\nPrometheus only picks up ServiceMonitors that match its **serviceMonitorSelector** (and namespace selector). With this chart the default is the label `release: <helm release name>`. If your new ServiceMonitor \"does nothing\", compare its labels with `kubectl get prometheus -n monitoring -o yaml`. Also check that the Service **port name** matches `endpoints.port`, and the Service selector really matches the pods.\n\n### Useful Kubernetes queries\n```\nsum by (namespace, pod) (rate(container_cpu_usage_seconds_total{container!=\"\"}[5m]))\nkube_deployment_status_replicas_available < kube_deployment_spec_replicas\nincrease(kube_pod_container_status_restarts_total[1h]) > 3\n```\nManaged alternatives exist too: Amazon Managed Service for Prometheus, Google Cloud Managed Service for Prometheus, Azure Monitor managed service for Prometheus and Grafana Cloud.",
+    "te": "Kubernetes లో pods ప్రతి నిమిషం వస్తూ పోతూ ఉంటాయి, అందుకే static configs పనికిరావు. Standard setup prometheus-community repo లోని **kube-prometheus-stack** Helm chart. ఒక్క install తో ఇవి వస్తాయి:\n- **Prometheus Operator**: Kubernetes custom resources (CRDs) వాడి Prometheus, Alertmanager ని manage చేస్తుంది.\n- Prometheus, Alertmanager instances.\n- DaemonSet గా **node-exporter** (ప్రతి node కి ఒకటి), **kube-state-metrics** (objects state: deployments, pods, restarts, replicas).\n- Ready dashboards తో Grafana, చాలా ready alerting rules.\n\n```\nhelm repo add prometheus-community https://prometheus-community.github.io/helm-charts\nhelm repo update\nhelm install kps prometheus-community/kube-prometheus-stack -n monitoring --create-namespace\n```\n\n### ముఖ్యమైన custom resources\n- **ServiceMonitor**: \"ఈ labels ఉన్న ప్రతి Service ని, ఈ named port, path మీద scrape చేయి\". మీ సొంత apps ని ఇలానే add చేస్తారు.\n- **PodMonitor**: అదే, Service లేకుండా నేరుగా pods మీద.\n- **PrometheusRule**: recording, alerting rules ని Kubernetes object గా.\n- **Probe**: blackbox-style probing.\n- **Prometheus**, **Alertmanager**, **AlertmanagerConfig**: servers, routing.\n\n```\napiVersion: monitoring.coreos.com/v1\nkind: ServiceMonitor\nmetadata:\n  name: shop-api\n  namespace: shop\n  labels:\n    release: kps\nspec:\n  selector:\n    matchLabels:\n      app: shop-api\n  endpoints:\n    - port: http-metrics\n      interval: 30s\n```\n\n### Number one gotcha\nPrometheus తన **serviceMonitorSelector** (మరియు namespace selector) కి match అయ్యే ServiceMonitors ని మాత్రమే తీసుకుంటుంది. ఈ chart లో default `release: <helm release name>` label. మీ కొత్త ServiceMonitor \"ఏమీ చేయట్లేదు\" అంటే, దాని labels ని `kubectl get prometheus -n monitoring -o yaml` తో compare చేయండి. Service **port name** `endpoints.port` తో match అవుతుందో, Service selector నిజంగా pods కి match అవుతుందో కూడా check చేయండి.\n\n### ఉపయోగపడే Kubernetes queries\n```\nsum by (namespace, pod) (rate(container_cpu_usage_seconds_total{container!=\"\"}[5m]))\nkube_deployment_status_replicas_available < kube_deployment_spec_replicas\nincrease(kube_pod_container_status_restarts_total[1h]) > 3\n```\nManaged alternatives కూడా ఉన్నాయి: Amazon Managed Service for Prometheus, Google Cloud Managed Service for Prometheus, Azure Monitor managed service for Prometheus, Grafana Cloud."
+   }
+  },
+  {
+   "id": "prometheus-a2",
+   "level": "advanced",
+   "minutes": 12,
+   "title": {
+    "en": "Scale, cardinality, high availability and long-term storage",
+    "te": "Scale, cardinality, high availability మరియు long-term storage"
+   },
+   "body": {
+    "en": "### How Prometheus stores data\nThe TSDB keeps recent data in memory (the **head block**, protected by a write-ahead log) and writes compressed 2-hour **blocks** to disk, which are later merged. Default retention is **15 days** (`--storage.tsdb.retention.time`, or `retention.size`). Memory use grows mainly with the number of **active series**, not with the number of targets.\n\n### Cardinality control\n- Find the worst metrics: **Status → TSDB Status** in the UI, or the query `topk(10, count by (__name__) ({__name__=~\".+\"}))` (heavy; run it carefully).\n- Fix at the source (remove `user_id` labels), or drop with `metric_relabel_configs` (`action: drop` / `labeldrop`).\n- Set safety limits per job: `sample_limit`, `label_limit`, `target_limit`, so one bad deploy cannot kill Prometheus.\n\n### High availability\nA single Prometheus is a single point of failure. The common pattern is **two identical Prometheus servers** scraping the same targets. Both send alerts to an **Alertmanager cluster**, which deduplicates them. Dashboards can use either, but the two copies may differ slightly in data.\n\n### Scaling out\n- **Functional sharding**: one Prometheus per team, cluster or region.\n- **Federation**: a global Prometheus scrapes aggregated series from others via `/federate`. Good for a few high-level metrics, not for copying everything.\n- **remote_write**: stream samples to a long-term, horizontally scalable backend.\n\n### Long-term storage options (overview)\n- **Thanos**: a sidecar uploads blocks to object storage (S3, GCS); a querier gives one global view across many Prometheus servers with deduplication; a compactor downsamples old data.\n- **Grafana Mimir** (successor of Cortex): a horizontally scalable, multi-tenant backend that receives `remote_write`; it also powers Grafana Cloud metrics.\n- Others: VictoriaMetrics, and cloud managed Prometheus services.\n\n### Prometheus 3 changes worth knowing\nA new default web UI, support for UTF-8 metric and label names (needs quoting in some cases), an OTLP receiver for OpenTelemetry metrics, Remote Write 2.0, and growing support for native histograms. Upgrades from 2.x are documented in the official migration guide; some flags and PromQL edge cases changed, so test rules with `promtool` before upgrading.",
+    "te": "### Prometheus data ఎలా store చేస్తుంది\nTSDB recent data ని memory లో ఉంచుతుంది (**head block**, write-ahead log protection తో), compressed 2-గంటల **blocks** ని disk మీద రాస్తుంది, తర్వాత అవి merge అవుతాయి. Default retention **15 రోజులు** (`--storage.tsdb.retention.time`, లేదా `retention.size`). Memory వాడకం ముఖ్యంగా **active series** సంఖ్యతో పెరుగుతుంది, targets సంఖ్యతో కాదు.\n\n### Cardinality control\n- చెత్త metrics కనుక్కోండి: UI లో **Status → TSDB Status**, లేదా `topk(10, count by (__name__) ({__name__=~\".+\"}))` query (heavy; జాగ్రత్తగా run చేయండి).\n- Source దగ్గరే fix చేయండి (`user_id` labels తీసేయండి), లేదా `metric_relabel_configs` తో drop చేయండి (`action: drop` / `labeldrop`).\n- ప్రతి job కి safety limits పెట్టండి: `sample_limit`, `label_limit`, `target_limit`, అప్పుడు ఒక bad deploy Prometheus ని చంపలేదు.\n\n### High availability\nఒక్క Prometheus single point of failure. Common pattern: ఒకే targets ని scrape చేసే **రెండు identical Prometheus servers**. రెండూ alerts ని **Alertmanager cluster** కి పంపుతాయి, అది duplicates తీసేస్తుంది. Dashboards ఏదైనా ఒకటి వాడొచ్చు, కానీ రెండు copies data లో కొంచెం తేడా ఉండొచ్చు.\n\n### Scale out చేయడం\n- **Functional sharding**: ప్రతి team, cluster లేదా region కి ఒక Prometheus.\n- **Federation**: ఒక global Prometheus ఇతరుల నుంచి `/federate` ద్వారా aggregated series scrape చేస్తుంది. కొన్ని high-level metrics కి బాగుంటుంది, అన్నీ copy చేయడానికి కాదు.\n- **remote_write**: samples ని long-term, horizontally scalable backend కి stream చేయడం.\n\n### Long-term storage options (overview)\n- **Thanos**: sidecar blocks ని object storage (S3, GCS) కి upload చేస్తుంది; querier deduplication తో చాలా Prometheus servers మీద ఒకే global view ఇస్తుంది; compactor పాత data ని downsample చేస్తుంది.\n- **Grafana Mimir** (Cortex successor): `remote_write` తీసుకునే horizontally scalable, multi-tenant backend; Grafana Cloud metrics కూడా దీని మీదే నడుస్తాయి.\n- ఇతరాలు: VictoriaMetrics, cloud managed Prometheus services.\n\n### తెలుసుకోవాల్సిన Prometheus 3 మార్పులు\nకొత్త default web UI, UTF-8 metric, label names support (కొన్ని cases లో quoting కావాలి), OpenTelemetry metrics కోసం OTLP receiver, Remote Write 2.0, native histograms కి పెరుగుతున్న support. 2.x నుంచి upgrade official migration guide లో document చేశారు; కొన్ని flags, PromQL edge cases మారాయి, అందుకే upgrade ముందు `promtool` తో rules test చేయండి."
+   }
+  },
+  {
+   "id": "prometheus-a3",
+   "level": "advanced",
+   "minutes": 13,
+   "title": {
+    "en": "SLOs, burn-rate alerts and troubleshooting Prometheus",
+    "te": "SLOs, burn-rate alerts మరియు Prometheus troubleshooting"
+   },
+   "body": {
+    "en": "### SLI, SLO and error budget\n- **SLI** (indicator): a measured ratio, for example \"good requests / all requests\".\n- **SLO** (objective): the target, for example \"99.9% of requests succeed over 30 days\".\n- **Error budget**: what you are allowed to fail: 0.1% of requests in 30 days. If you spend it too fast, slow down releases.\n\n### Why burn-rate alerts\n\"Error rate > 1% for 5 minutes\" pages people for small blips and misses slow leaks. A **burn rate** says how fast you are using the error budget. Burn rate 1 = you would use exactly the whole budget in 30 days. Burn rate 14.4 = you would use 2% of the monthly budget in one hour.\n\nThe common **multi-window, multi-burn-rate** pattern (from Google's SRE workbook) for a 99.9% SLO:\n```\n# page: fast burn, checked over a long and a short window\n(\n  job:slo_errors_per_request:ratio_rate1h > (14.4 * 0.001)\n  and\n  job:slo_errors_per_request:ratio_rate5m > (14.4 * 0.001)\n)\nor\n(\n  job:slo_errors_per_request:ratio_rate6h > (6 * 0.001)\n  and\n  job:slo_errors_per_request:ratio_rate30m > (6 * 0.001)\n)\n```\nThe ratios are recording rules (errors / total over each window). The short window makes the alert stop quickly after recovery. Slower burns (for example over 3 days) create tickets instead of pages. Tools like **Sloth** or **Pyrra** generate these rules for you.\n\n### Troubleshooting checklist\n**Target is DOWN** (`up == 0`): open Targets and read the error. Typical causes: wrong port or path, firewall/security group, TLS or auth error, the app is crashing, or `scrape_timeout` too short. Test with `curl http://target:port/metrics` from the Prometheus host.\n\n**\"No data\" for a query**: the metric name changed, label values differ (case!), the time range is wrong, the target was never scraped, or `rate()` window is shorter than two scrapes.\n\n**Prometheus uses too much memory or OOMs**: cardinality explosion after a deploy. Check TSDB Status, find the new label, drop it with `metric_relabel_configs`, and add `sample_limit`.\n\n**Alert did not reach anyone**: check the rule state (Pending vs Firing), whether Prometheus is connected to Alertmanager (Status → Runtime & Build Information), the Alertmanager route tree (`amtool config routes test`), active silences and inhibitions, and the receiver's own errors in Alertmanager logs.\n\n**Gaps in graphs**: scrapes slower than the interval, Prometheus restarts, or clock problems. Check `scrape_duration_seconds` and `prometheus_target_scrapes_exceeded_sample_limit_total`.",
+    "te": "### SLI, SLO, error budget\n- **SLI** (indicator): measure చేసిన ratio, ఉదా: \"good requests / అన్ని requests\".\n- **SLO** (objective): target, ఉదా: \"30 రోజుల్లో 99.9% requests succeed అవ్వాలి\".\n- **Error budget**: మీరు fail అవ్వడానికి అనుమతి ఉన్నది: 30 రోజుల్లో 0.1% requests. దాన్ని చాలా fast గా ఖర్చు చేస్తే releases slow చేయండి.\n\n### Burn-rate alerts ఎందుకు\n\"5 నిమిషాలు error rate > 1%\" చిన్న blips కి జనాలని page చేస్తుంది, slow leaks ని miss చేస్తుంది. **Burn rate** మీరు error budget ని ఎంత fast గా వాడుతున్నారో చెప్తుంది. Burn rate 1 = 30 రోజుల్లో మొత్తం budget సరిగ్గా వాడతారు. Burn rate 14.4 = ఒక్క గంటలో monthly budget లో 2% వాడతారు.\n\n99.9% SLO కి common **multi-window, multi-burn-rate** pattern (Google SRE workbook నుంచి):\n```\n# page: fast burn, checked over a long and a short window\n(\n  job:slo_errors_per_request:ratio_rate1h > (14.4 * 0.001)\n  and\n  job:slo_errors_per_request:ratio_rate5m > (14.4 * 0.001)\n)\nor\n(\n  job:slo_errors_per_request:ratio_rate6h > (6 * 0.001)\n  and\n  job:slo_errors_per_request:ratio_rate30m > (6 * 0.001)\n)\n```\nRatios అన్నీ recording rules (ప్రతి window లో errors / total). Short window వల్ల recovery తర్వాత alert త్వరగా ఆగిపోతుంది. Slow burns (ఉదా: 3 రోజుల మీద) pages కాకుండా tickets create చేస్తాయి. **Sloth** లేదా **Pyrra** లాంటి tools ఈ rules ని మీ కోసం generate చేస్తాయి.\n\n### Troubleshooting checklist\n**Target DOWN** (`up == 0`): Targets open చేసి error చదవండి. Typical causes: తప్పు port లేదా path, firewall/security group, TLS లేదా auth error, app crash అవుతోంది, లేదా `scrape_timeout` చాలా తక్కువ. Prometheus host నుంచి `curl http://target:port/metrics` తో test చేయండి.\n\n**Query కి \"No data\"**: metric name మారింది, label values వేరుగా ఉన్నాయి (case కూడా!), time range తప్పు, target అసలు scrape కాలేదు, లేదా `rate()` window రెండు scrapes కంటే చిన్నది.\n\n**Prometheus చాలా memory వాడుతోంది లేదా OOM అవుతోంది**: deploy తర్వాత cardinality explosion. TSDB Status check చేసి, కొత్త label కనుక్కుని, `metric_relabel_configs` తో drop చేసి, `sample_limit` add చేయండి.\n\n**Alert ఎవరికీ చేరలేదు**: rule state (Pending vs Firing), Prometheus Alertmanager కి connect అయిందా (Status → Runtime & Build Information), Alertmanager route tree (`amtool config routes test`), active silences, inhibitions, Alertmanager logs లో receiver errors check చేయండి.\n\n**Graphs లో gaps**: scrapes interval కంటే slow, Prometheus restarts, లేదా clock problems. `scrape_duration_seconds`, `prometheus_target_scrapes_exceeded_sample_limit_total` check చేయండి."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "prometheus-lab1",
+   "level": "beginner",
+   "minutes": 20,
+   "title": {
+    "en": "Run Prometheus in Docker and write your first queries",
+    "te": "Docker లో Prometheus run చేసి, మీ మొదటి queries రాయండి"
+   },
+   "goal": {
+    "en": "Start Prometheus with your own config file, see it scrape itself, and run your first PromQL queries in the web UI and with the HTTP API.",
+    "te": "మీ సొంత config file తో Prometheus start చేసి, అది తనని తానే scrape చేయడం చూసి, web UI లో, HTTP API తో మీ మొదటి PromQL queries run చేయండి."
+   },
+   "where": {
+    "en": "Your own laptop with Docker and Docker Compose (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground in your browser (killercoda.com/playgrounds/scenario/ubuntu). In Killercoda, open port 9090 with the 'Traffic / Ports' option in the menu instead of localhost.",
+    "te": "Docker, Docker Compose ఉన్న మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా browser లో free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). Killercoda లో localhost బదులు menu లోని 'Traffic / Ports' option తో port 9090 open చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a folder and a minimal prometheus.yml.",
+      "te": "ఒక folder, చిన్న prometheus.yml create చేయండి."
+     },
+     "cmd": "mkdir -p ~/prom-lab1 && cd ~/prom-lab1\ncat > prometheus.yml <<'EOF'\nglobal:\n  scrape_interval: 15s\n\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: [\"localhost:9090\"]\nEOF"
+    },
+    {
+     "text": {
+      "en": "Start Prometheus and mount your config into the container.",
+      "te": "Prometheus start చేసి, మీ config ని container లోకి mount చేయండి."
+     },
+     "cmd": "docker run -d --name prometheus -p 9090:9090 -v \"$PWD/prometheus.yml:/etc/prometheus/prometheus.yml\" prom/prometheus\ndocker logs prometheus 2>&1 | tail -5"
+    },
+    {
+     "text": {
+      "en": "Validate the config with promtool, which is inside the image.",
+      "te": "Image లోపల ఉన్న promtool తో config validate చేయండి."
+     },
+     "cmd": "docker exec prometheus promtool check config /etc/prometheus/prometheus.yml"
+    },
+    {
+     "text": {
+      "en": "Open http://localhost:9090 in a browser. Go to Status → Targets (Target health in newer versions). The prometheus job should be UP.",
+      "te": "Browser లో http://localhost:9090 open చేయండి. Status → Targets (కొత్త versions లో Target health) కి వెళ్ళండి. prometheus job UP గా ఉండాలి."
+     }
+    },
+    {
+     "text": {
+      "en": "In the Query page, run these one by one. Switch between Table and Graph views.",
+      "te": "Query page లో వీటిని ఒక్కొక్కటిగా run చేయండి. Table, Graph views మధ్య మారుతూ చూడండి."
+     },
+     "cmd": "up\nprometheus_http_requests_total\nrate(prometheus_http_requests_total[1m])\nsum by (handler) (rate(prometheus_http_requests_total[5m]))\nprocess_resident_memory_bytes / 1024 / 1024"
+    },
+    {
+     "text": {
+      "en": "Use the HTTP API from the terminal. Grafana and other tools talk to Prometheus exactly like this.",
+      "te": "Terminal నుంచి HTTP API వాడండి. Grafana, ఇతర tools Prometheus తో సరిగ్గా ఇలానే మాట్లాడతాయి."
+     },
+     "cmd": "curl -s 'http://localhost:9090/api/v1/query?query=up'\ncurl -s http://localhost:9090/metrics | head -20"
+    },
+    {
+     "text": {
+      "en": "Break the config on purpose (remove a space before 'targets'), check it with promtool again, read the error, then fix it.",
+      "te": "Config ని కావాలని పాడు చేయండి ('targets' ముందు ఒక space తీసేయండి), promtool తో మళ్ళీ check చేసి, error చదివి, తర్వాత fix చేయండి."
+     },
+     "cmd": "docker exec prometheus promtool check config /etc/prometheus/prometheus.yml"
+    }
+   ],
+   "check": {
+    "en": "Targets shows prometheus UP, `up` returns 1, the API call returns JSON with \"status\":\"success\", and promtool reports SUCCESS for the correct file and a clear YAML error for the broken one.",
+    "te": "Targets లో prometheus UP గా ఉంటుంది, `up` 1 ఇస్తుంది, API call \"status\":\"success\" ఉన్న JSON ఇస్తుంది, సరైన file కి promtool SUCCESS, పాడైన file కి స్పష్టమైన YAML error చూపిస్తుంది."
+   }
+  },
+  {
+   "id": "prometheus-lab2",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Monitor a Linux machine with node_exporter (Docker Compose)",
+    "te": "node_exporter తో Linux machine ని monitor చేయండి (Docker Compose)"
+   },
+   "goal": {
+    "en": "Run Prometheus and node_exporter together with Docker Compose, scrape both, and write queries for CPU, memory, load and network — the numbers every server dashboard shows.",
+    "te": "Docker Compose తో Prometheus, node_exporter ని కలిపి run చేసి, రెండింటినీ scrape చేసి, CPU, memory, load, network కోసం queries రాయండి — ప్రతి server dashboard చూపించే numbers ఇవే."
+   },
+   "where": {
+    "en": "Your own laptop with Docker and Docker Compose (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground in your browser (killercoda.com/playgrounds/scenario/ubuntu). In Killercoda, open port 9090 with the 'Traffic / Ports' option in the menu instead of localhost.",
+    "te": "Docker, Docker Compose ఉన్న మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా browser లో free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). Killercoda లో localhost బదులు menu లోని 'Traffic / Ports' option తో port 9090 open చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Stop the container from Lab 1 if it is still running, then create the files.",
+      "te": "Lab 1 container ఇంకా run అవుతుంటే ఆపేసి, files create చేయండి."
+     },
+     "cmd": "docker rm -f prometheus 2>/dev/null\nmkdir -p ~/prom-lab2 && cd ~/prom-lab2\ncat > prometheus.yml <<'EOF'\nglobal:\n  scrape_interval: 15s\n\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: [\"localhost:9090\"]\n\n  - job_name: node\n    static_configs:\n      - targets: [\"node-exporter:9100\"]\nEOF\ncat > docker-compose.yml <<'EOF'\nservices:\n  prometheus:\n    image: prom/prometheus:latest\n    ports:\n      - \"9090:9090\"\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro\n\n  node-exporter:\n    image: prom/node-exporter:latest\n    ports:\n      - \"9100:9100\"\nEOF"
+    },
+    {
+     "text": {
+      "en": "Start both. Inside the Compose network, Prometheus reaches node_exporter by its service name.",
+      "te": "రెండింటినీ start చేయండి. Compose network లోపల Prometheus, node_exporter ని దాని service name తో reach అవుతుంది."
+     },
+     "cmd": "docker compose up -d\ndocker compose ps"
+    },
+    {
+     "text": {
+      "en": "Look at the raw metrics page of node_exporter. This is what Prometheus pulls every 15 seconds.",
+      "te": "node_exporter raw metrics page చూడండి. ప్రతి 15 seconds కి Prometheus pull చేసేది ఇదే."
+     },
+     "cmd": "curl -s http://localhost:9100/metrics | grep -E '^node_(cpu_seconds_total|memory_MemAvailable|load1)' | head"
+    },
+    {
+     "text": {
+      "en": "In the Prometheus UI, check Targets: both jobs UP. Then run these queries and read each result.",
+      "te": "Prometheus UI లో Targets check చేయండి: రెండు jobs UP. తర్వాత ఈ queries run చేసి ప్రతి result చదవండి."
+     },
+     "cmd": "# CPU busy % per instance\n100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))\n\n# Memory available %\n100 * node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes\n\n# 1-minute load average and number of CPUs\nnode_load1\ncount by (instance) (node_cpu_seconds_total{mode=\"idle\"})\n\n# Network receive in bytes per second\nrate(node_network_receive_bytes_total[5m])"
+    },
+    {
+     "text": {
+      "en": "Create some CPU load for 60 seconds and watch the CPU query rise in the Graph tab.",
+      "te": "60 seconds పాటు కొంత CPU load create చేసి, Graph tab లో CPU query పెరగడం చూడండి."
+     },
+     "cmd": "docker run --rm busybox timeout 60 sh -c 'while true; do :; done'"
+    },
+    {
+     "text": {
+      "en": "Stop node_exporter and see what Prometheus shows. Then start it again.",
+      "te": "node_exporter ని ఆపి Prometheus ఏం చూపిస్తుందో చూడండి. తర్వాత మళ్ళీ start చేయండి."
+     },
+     "cmd": "docker compose stop node-exporter\n# wait 30 seconds, then query:  up{job=\"node\"}\ndocker compose start node-exporter"
+    }
+   ],
+   "check": {
+    "en": "Both targets are UP; the CPU % query jumps during the busybox loop; `up{job=\"node\"}` becomes 0 while node_exporter is stopped and 1 again after start. Note: on Docker Desktop you see the numbers of Docker's small Linux VM, which is normal. On a real server you install node_exporter directly on the host.",
+    "te": "రెండు targets UP; busybox loop సమయంలో CPU % query పెరుగుతుంది; node_exporter ఆపినప్పుడు `up{job=\"node\"}` 0 అవుతుంది, start చేశాక మళ్ళీ 1 అవుతుంది. Note: Docker Desktop లో Docker చిన్న Linux VM numbers కనిపిస్తాయి, అది normal. అసలు server మీద node_exporter ని నేరుగా host మీద install చేస్తారు."
+   }
+  },
+  {
+   "id": "prometheus-lab3",
+   "level": "intermediate",
+   "minutes": 40,
+   "title": {
+    "en": "Recording rules, alerts and Alertmanager routing, grouping and silences",
+    "te": "Recording rules, alerts, Alertmanager లో routing, grouping, silences"
+   },
+   "goal": {
+    "en": "Add a recording rule and two alerting rules, connect Prometheus to Alertmanager with a routing tree and an inhibition rule, make an alert fire by stopping a target, and silence it with amtool.",
+    "te": "ఒక recording rule, రెండు alerting rules add చేసి, routing tree, inhibition rule తో Prometheus ని Alertmanager కి connect చేసి, ఒక target ని ఆపి alert fire అయ్యేలా చేసి, amtool తో silence చేయండి."
+   },
+   "where": {
+    "en": "Your own laptop with Docker and Docker Compose (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground in your browser (killercoda.com/playgrounds/scenario/ubuntu). In Killercoda, open port 9090 with the 'Traffic / Ports' option in the menu instead of localhost.",
+    "te": "Docker, Docker Compose ఉన్న మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా browser లో free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). Killercoda లో localhost బదులు menu లోని 'Traffic / Ports' option తో port 9090 open చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a new folder with the rules file.",
+      "te": "Rules file తో కొత్త folder create చేయండి."
+     },
+     "cmd": "docker compose -f ~/prom-lab2/docker-compose.yml down 2>/dev/null\nmkdir -p ~/prom-lab3 && cd ~/prom-lab3\ncat > rules.yml <<'EOF'\ngroups:\n  - name: node-rules\n    rules:\n      - record: instance:node_cpu_busy:ratio_rate5m\n        expr: 1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m]))\n\n      - alert: InstanceDown\n        expr: up{job=\"node\"} == 0\n        for: 30s\n        labels:\n          severity: critical\n        annotations:\n          summary: \"{{ $labels.instance }} is down\"\n          description: \"Prometheus could not scrape {{ $labels.job }} for 30 seconds.\"\n\n      - alert: HighCpu\n        expr: instance:node_cpu_busy:ratio_rate5m > 0.9\n        for: 5m\n        labels:\n          severity: warning\n        annotations:\n          summary: \"CPU above 90% on {{ $labels.instance }}\"\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create prometheus.yml that loads the rules and sends alerts to Alertmanager.",
+      "te": "Rules load చేసి, alerts ని Alertmanager కి పంపే prometheus.yml create చేయండి."
+     },
+     "cmd": "cat > prometheus.yml <<'EOF'\nglobal:\n  scrape_interval: 15s\n  evaluation_interval: 15s\n\nrule_files:\n  - /etc/prometheus/rules.yml\n\nalerting:\n  alertmanagers:\n    - static_configs:\n        - targets: [\"alertmanager:9093\"]\n\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: [\"localhost:9090\"]\n  - job_name: node\n    static_configs:\n      - targets: [\"node-exporter:9100\"]\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create alertmanager.yml: critical alerts go to an on-call receiver, everything else to a team receiver, and a critical alert hides warnings for the same instance. (Receivers have no real destination here, so nothing is actually sent; in a job you would add email, Slack or PagerDuty settings.)",
+      "te": "alertmanager.yml create చేయండి: critical alerts on-call receiver కి, మిగతావన్నీ team receiver కి వెళ్తాయి, అదే instance కి critical alert ఉంటే warnings దాచబడతాయి. (ఇక్కడ receivers కి అసలు destination లేదు, అందుకే ఏదీ నిజంగా పంపబడదు; job లో email, Slack లేదా PagerDuty settings add చేస్తారు.)"
+     },
+     "cmd": "cat > alertmanager.yml <<'EOF'\nroute:\n  receiver: team-email\n  group_by: [alertname, severity]\n  group_wait: 10s\n  group_interval: 1m\n  repeat_interval: 1h\n  routes:\n    - matchers:\n        - severity=\"critical\"\n      receiver: oncall-pager\n\nreceivers:\n  - name: team-email\n  - name: oncall-pager\n\ninhibit_rules:\n  - source_matchers: [severity=\"critical\"]\n    target_matchers: [severity=\"warning\"]\n    equal: [instance]\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create the Compose file and start everything.",
+      "te": "Compose file create చేసి అన్నీ start చేయండి."
+     },
+     "cmd": "cat > docker-compose.yml <<'EOF'\nservices:\n  prometheus:\n    image: prom/prometheus:latest\n    ports:\n      - \"9090:9090\"\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro\n      - ./rules.yml:/etc/prometheus/rules.yml:ro\n\n  alertmanager:\n    image: prom/alertmanager:latest\n    ports:\n      - \"9093:9093\"\n    volumes:\n      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro\n\n  node-exporter:\n    image: prom/node-exporter:latest\nEOF\ndocker compose up -d"
+    },
+    {
+     "text": {
+      "en": "Validate rules and the Alertmanager config, and test which receiver a critical alert would use.",
+      "te": "Rules, Alertmanager config validate చేసి, critical alert ఏ receiver కి వెళ్తుందో test చేయండి."
+     },
+     "cmd": "docker compose exec prometheus promtool check rules /etc/prometheus/rules.yml\ndocker compose exec alertmanager amtool check-config /etc/alertmanager/alertmanager.yml\ndocker compose exec alertmanager amtool config routes test --config.file=/etc/alertmanager/alertmanager.yml severity=critical"
+    },
+    {
+     "text": {
+      "en": "In the Prometheus UI, query the recording rule `instance:node_cpu_busy:ratio_rate5m` and open the Alerts page. Both alerts should be inactive (green).",
+      "te": "Prometheus UI లో `instance:node_cpu_busy:ratio_rate5m` recording rule ని query చేసి, Alerts page open చేయండి. రెండు alerts inactive (green) గా ఉండాలి."
+     }
+    },
+    {
+     "text": {
+      "en": "Cause an outage: stop node_exporter. Refresh the Alerts page: InstanceDown goes Pending, then Firing after about 30-60 seconds. Open Alertmanager at http://localhost:9093 to see it there.",
+      "te": "Outage create చేయండి: node_exporter ని ఆపండి. Alerts page refresh చేయండి: InstanceDown ముందు Pending, తర్వాత సుమారు 30-60 seconds లో Firing అవుతుంది. అక్కడ చూడటానికి http://localhost:9093 లో Alertmanager open చేయండి."
+     },
+     "cmd": "docker compose stop node-exporter"
+    },
+    {
+     "text": {
+      "en": "Silence the alert for 1 hour as if you are doing planned maintenance, then list alerts and silences.",
+      "te": "Planned maintenance చేస్తున్నట్టుగా alert ని 1 గంట silence చేసి, తర్వాత alerts, silences list చేయండి."
+     },
+     "cmd": "docker compose exec alertmanager amtool silence add alertname=InstanceDown --comment=\"planned maintenance lab\" --duration=1h --alertmanager.url=http://localhost:9093\ndocker compose exec alertmanager amtool silence query --alertmanager.url=http://localhost:9093\ndocker compose exec alertmanager amtool alert query --alertmanager.url=http://localhost:9093"
+    },
+    {
+     "text": {
+      "en": "Bring the target back and watch the alert resolve.",
+      "te": "Target ని మళ్ళీ తీసుకొచ్చి alert resolve అవ్వడం చూడండి."
+     },
+     "cmd": "docker compose start node-exporter"
+    }
+   ],
+   "check": {
+    "en": "promtool and amtool print SUCCESS; the routes test prints oncall-pager; InstanceDown moves Inactive → Pending → Firing in Prometheus and appears in Alertmanager under the oncall-pager route; after the silence it shows as silenced (suppressed); after restarting node_exporter the alert goes back to Inactive.",
+    "te": "promtool, amtool SUCCESS print చేస్తాయి; routes test oncall-pager print చేస్తుంది; InstanceDown Prometheus లో Inactive → Pending → Firing గా మారి, Alertmanager లో oncall-pager route కింద కనిపిస్తుంది; silence తర్వాత silenced (suppressed) గా కనిపిస్తుంది; node_exporter restart చేశాక alert మళ్ళీ Inactive అవుతుంది."
+   }
+  },
+  {
+   "id": "prometheus-lab4",
+   "level": "intermediate",
+   "minutes": 35,
+   "title": {
+    "en": "Instrument a Python app and calculate RED metrics",
+    "te": "Python app ని instrument చేసి RED metrics calculate చేయండి"
+   },
+   "goal": {
+    "en": "Write a small Python 'shop' service that exposes a counter, a histogram and a gauge, scrape it, and calculate request rate, error ratio and p95 latency with PromQL.",
+    "te": "Counter, histogram, gauge expose చేసే చిన్న Python 'shop' service రాసి, దాన్ని scrape చేసి, PromQL తో request rate, error ratio, p95 latency calculate చేయండి."
+   },
+   "where": {
+    "en": "Your own laptop with Docker and Docker Compose (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground in your browser (killercoda.com/playgrounds/scenario/ubuntu). In Killercoda, open port 9090 with the 'Traffic / Ports' option in the menu instead of localhost.",
+    "te": "Docker, Docker Compose ఉన్న మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా browser లో free Killercoda Ubuntu playground (killercoda.com/playgrounds/scenario/ubuntu). Killercoda లో localhost బదులు menu లోని 'Traffic / Ports' option తో port 9090 open చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the app. It fakes traffic: random paths, random latency, about 5% errors, and /pay is slower.",
+      "te": "App create చేయండి. ఇది fake traffic తయారు చేస్తుంది: random paths, random latency, సుమారు 5% errors, /pay కొంచెం slow."
+     },
+     "cmd": "mkdir -p ~/prom-lab4 && cd ~/prom-lab4\ncat > app.py <<'EOF'\nimport random\nimport time\nfrom prometheus_client import Counter, Gauge, Histogram, start_http_server\n\nREQUESTS = Counter(\"shop_requests_total\", \"Requests handled\", [\"path\", \"status\"])\nLATENCY = Histogram(\"shop_request_duration_seconds\", \"Request latency\", [\"path\"],\n                    buckets=[0.05, 0.1, 0.25, 0.5, 1, 2])\nIN_PROGRESS = Gauge(\"shop_requests_in_progress\", \"Requests being handled now\")\n\nstart_http_server(8000)\nprint(\"metrics on :8000/metrics\", flush=True)\n\nwhile True:\n    path = random.choice([\"/\", \"/cart\", \"/pay\"])\n    IN_PROGRESS.inc()\n    took = random.uniform(0.2, 1.5) if path == \"/pay\" else random.uniform(0.01, 0.4)\n    time.sleep(took / 10)\n    LATENCY.labels(path=path).observe(took)\n    status = \"500\" if random.random() < 0.05 else \"200\"\n    REQUESTS.labels(path=path, status=status).inc()\n    IN_PROGRESS.dec()\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create the Prometheus config (5 second scrapes so you see results quickly) and the Compose file.",
+      "te": "Prometheus config (results త్వరగా చూడటానికి 5 second scrapes), Compose file create చేయండి."
+     },
+     "cmd": "cat > prometheus.yml <<'EOF'\nglobal:\n  scrape_interval: 5s\nscrape_configs:\n  - job_name: shop\n    static_configs:\n      - targets: [\"app:8000\"]\nEOF\ncat > docker-compose.yml <<'EOF'\nservices:\n  app:\n    image: python:3.12-slim\n    command: sh -c \"pip install --quiet prometheus-client && python /app/app.py\"\n    volumes:\n      - ./app.py:/app/app.py:ro\n\n  prometheus:\n    image: prom/prometheus:latest\n    ports:\n      - \"9090:9090\"\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro\nEOF\ndocker compose up -d\ndocker compose logs app"
+    },
+    {
+     "text": {
+      "en": "Look at the raw metrics your app exposes. Notice the _bucket, _sum and _count series of the histogram.",
+      "te": "మీ app expose చేసే raw metrics చూడండి. Histogram కి _bucket, _sum, _count series ఉండటం గమనించండి."
+     },
+     "cmd": "docker compose exec prometheus wget -qO- http://app:8000/metrics | grep shop_ | head -30"
+    },
+    {
+     "text": {
+      "en": "Wait 1-2 minutes, then run the RED queries in the Prometheus UI.",
+      "te": "1-2 నిమిషాలు wait చేసి, Prometheus UI లో RED queries run చేయండి."
+     },
+     "cmd": "# Rate: requests per second by path\nsum by (path) (rate(shop_requests_total[1m]))\n\n# Errors: percentage of failed requests\n100 * sum(rate(shop_requests_total{status=\"500\"}[5m])) / sum(rate(shop_requests_total[5m]))\n\n# Duration: p95 latency in seconds per path\nhistogram_quantile(0.95, sum by (le, path) (rate(shop_request_duration_seconds_bucket[5m])))\n\n# Average latency per path\nsum by (path) (rate(shop_request_duration_seconds_sum[5m])) / sum by (path) (rate(shop_request_duration_seconds_count[5m]))"
+    },
+    {
+     "text": {
+      "en": "Experiment: change the error chance from 0.05 to 0.3 in app.py, restart the app, and watch the error % climb.",
+      "te": "Experiment: app.py లో error chance ని 0.05 నుంచి 0.3 కి మార్చి, app restart చేసి, error % పెరగడం చూడండి."
+     },
+     "cmd": "sed -i 's/< 0.05/< 0.3/' app.py\ndocker compose restart app"
+    }
+   ],
+   "check": {
+    "en": "Targets shows the shop job UP; the error % is around 5 (then around 30 after your change); p95 for /pay is clearly higher than for / and /cart (close to 1.5 s, while the others stay under about 0.5 s).",
+    "te": "Targets లో shop job UP గా ఉంటుంది; error % సుమారు 5 (మీ మార్పు తర్వాత సుమారు 30); /pay p95, / మరియు /cart కంటే స్పష్టంగా ఎక్కువ (1.5 s దగ్గర, మిగతావి సుమారు 0.5 s లోపు)."
+   }
+  },
+  {
+   "id": "prometheus-lab5",
+   "level": "advanced",
+   "minutes": 50,
+   "title": {
+    "en": "kube-prometheus-stack on Kubernetes with a ServiceMonitor and PrometheusRule",
+    "te": "Kubernetes మీద kube-prometheus-stack, ServiceMonitor, PrometheusRule తో"
+   },
+   "goal": {
+    "en": "Install the kube-prometheus-stack Helm chart, deploy a sample app, make Prometheus discover it with a ServiceMonitor, add an alert with a PrometheusRule, and debug the classic 'ServiceMonitor not picked up' problem.",
+    "te": "kube-prometheus-stack Helm chart install చేసి, ఒక sample app deploy చేసి, ServiceMonitor తో Prometheus దాన్ని కనుక్కునేలా చేసి, PrometheusRule తో alert add చేసి, classic 'ServiceMonitor not picked up' problem ని debug చేయండి."
+   },
+   "where": {
+    "en": "The free Killercoda Kubernetes playground (killercoda.com/playgrounds/scenario/kubernetes), or kind/minikube on a laptop with at least 8 GB RAM.",
+    "te": "Free Killercoda Kubernetes playground (killercoda.com/playgrounds/scenario/kubernetes), లేదా కనీసం 8 GB RAM ఉన్న laptop లో kind/minikube."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Check the cluster and Helm. If helm is missing, install it with the official script.",
+      "te": "Cluster, Helm check చేయండి. helm లేకపోతే official script తో install చేయండి."
+     },
+     "cmd": "kubectl get nodes\nhelm version || (curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 && chmod 700 get_helm.sh && ./get_helm.sh)"
+    },
+    {
+     "text": {
+      "en": "Install the chart with the release name kps. Grafana is turned off here to save memory (the Grafana topic covers it).",
+      "te": "Release name kps తో chart install చేయండి. Memory save చేయడానికి ఇక్కడ Grafana off చేశాం (Grafana topic లో దాన్ని cover చేస్తాం)."
+     },
+     "cmd": "helm repo add prometheus-community https://prometheus-community.github.io/helm-charts\nhelm repo update\nhelm install kps prometheus-community/kube-prometheus-stack -n monitoring --create-namespace --set grafana.enabled=false\nkubectl -n monitoring get pods -w"
+    },
+    {
+     "text": {
+      "en": "When all pods are Running (press Ctrl+C to stop watching), look at the new custom resource types and the selector the Prometheus object uses.",
+      "te": "అన్ని pods Running అయ్యాక (watch ఆపడానికి Ctrl+C), కొత్త custom resource types, Prometheus object వాడే selector చూడండి."
+     },
+     "cmd": "kubectl get crds | grep monitoring.coreos.com\nkubectl -n monitoring get prometheus -o jsonpath='{.items[0].spec.serviceMonitorSelector}'; echo"
+    },
+    {
+     "text": {
+      "en": "Deploy the sample app used in the Prometheus Operator docs. It exposes metrics on a port named web.",
+      "te": "Prometheus Operator docs లో వాడే sample app deploy చేయండి. ఇది web అనే port మీద metrics expose చేస్తుంది."
+     },
+     "cmd": "kubectl create namespace demo\ncat <<'EOF' | kubectl apply -n demo -f -\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: example-app\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: example-app\n  template:\n    metadata:\n      labels:\n        app: example-app\n    spec:\n      containers:\n        - name: example-app\n          image: quay.io/brancz/prometheus-example-app:v0.5.0\n          ports:\n            - name: web\n              containerPort: 8080\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: example-app\n  labels:\n    app: example-app\nspec:\n  selector:\n    app: example-app\n  ports:\n    - name: web\n      port: 8080\nEOF\nkubectl -n demo get pods,svc"
+    },
+    {
+     "text": {
+      "en": "Create a ServiceMonitor WITHOUT the release label first. This is the mistake many people make.",
+      "te": "ముందు release label లేకుండా ServiceMonitor create చేయండి. చాలామంది చేసే mistake ఇదే."
+     },
+     "cmd": "cat <<'EOF' | kubectl apply -n demo -f -\napiVersion: monitoring.coreos.com/v1\nkind: ServiceMonitor\nmetadata:\n  name: example-app\nspec:\n  selector:\n    matchLabels:\n      app: example-app\n  endpoints:\n    - port: web\n      interval: 15s\nEOF"
+    },
+    {
+     "text": {
+      "en": "Port-forward to Prometheus (the operator creates a service called prometheus-operated) and ask for the app's targets. You get an empty result.",
+      "te": "Prometheus కి port-forward చేసి (operator prometheus-operated అనే service create చేస్తుంది) app targets కోసం అడగండి. ఖాళీ result వస్తుంది."
+     },
+     "cmd": "kubectl -n monitoring port-forward svc/prometheus-operated 9090:9090 >/dev/null 2>&1 &\nsleep 60\ncurl -sG http://localhost:9090/api/v1/query --data-urlencode 'query=up{job=\"example-app\"}'; echo"
+    },
+    {
+     "text": {
+      "en": "Fix it: add the label release: kps, which matches the selector you printed earlier. Wait a minute and query again.",
+      "te": "Fix చేయండి: ముందు print చేసిన selector కి match అయ్యే release: kps label add చేయండి. ఒక నిమిషం wait చేసి మళ్ళీ query చేయండి."
+     },
+     "cmd": "kubectl -n demo label servicemonitor example-app release=kps\nsleep 60\ncurl -sG http://localhost:9090/api/v1/query --data-urlencode 'query=up{job=\"example-app\"}'; echo"
+    },
+    {
+     "text": {
+      "en": "Add an alert as a PrometheusRule (also labelled release: kps). It fires when fewer than 2 pods of the app are being scraped.",
+      "te": "PrometheusRule గా ఒక alert add చేయండి (దీనికీ release: kps label). App లో 2 కంటే తక్కువ pods scrape అవుతుంటే ఇది fire అవుతుంది."
+     },
+     "cmd": "cat <<'EOF' | kubectl apply -n demo -f -\napiVersion: monitoring.coreos.com/v1\nkind: PrometheusRule\nmetadata:\n  name: example-app-rules\n  labels:\n    release: kps\nspec:\n  groups:\n    - name: example-app\n      rules:\n        - alert: ExampleAppReplicasMissing\n          expr: sum(up{job=\"example-app\"}) < 2\n          for: 1m\n          labels:\n            severity: warning\n          annotations:\n            summary: \"Fewer than 2 example-app pods are up\"\nEOF\nkubectl -n demo scale deployment example-app --replicas=1"
+    },
+    {
+     "text": {
+      "en": "After about 2 minutes, check the alert through the API. Then scale back to 2.",
+      "te": "సుమారు 2 నిమిషాల తర్వాత API ద్వారా alert check చేయండి. తర్వాత మళ్ళీ 2 కి scale చేయండి."
+     },
+     "cmd": "curl -s http://localhost:9090/api/v1/alerts | grep -o 'ExampleAppReplicasMissing[^}]*'\nkubectl -n demo scale deployment example-app --replicas=2"
+    }
+   ],
+   "check": {
+    "en": "Before the label fix the query returns an empty result list; after adding release=kps it returns two series with value 1 (one per pod). With 1 replica, /api/v1/alerts lists ExampleAppReplicasMissing (pending, then firing). Clean up with `helm uninstall kps -n monitoring` and `kubectl delete ns demo monitoring`.",
+    "te": "Label fix ముందు query ఖాళీ result list ఇస్తుంది; release=kps add చేశాక value 1 తో రెండు series ఇస్తుంది (ప్రతి pod కి ఒకటి). 1 replica ఉన్నప్పుడు /api/v1/alerts లో ExampleAppReplicasMissing (ముందు pending, తర్వాత firing) కనిపిస్తుంది. `helm uninstall kps -n monitoring`, `kubectl delete ns demo monitoring` తో clean up చేయండి."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "prometheus-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "How does Prometheus usually get metrics from a target?",
+    "te": "Prometheus సాధారణంగా ఒక target నుంచి metrics ఎలా తీసుకుంటుంది?"
+   },
+   "options": [
+    {
+     "en": "The target emails them",
+     "te": "Target వాటిని email చేస్తుంది"
+    },
+    {
+     "en": "Prometheus pulls them over HTTP from the target's /metrics page every scrape interval",
+     "te": "ప్రతి scrape interval కి Prometheus target /metrics page నుంచి HTTP ద్వారా pull చేస్తుంది"
+    },
+    {
+     "en": "Prometheus reads the target's log files",
+     "te": "Prometheus target log files చదువుతుంది"
+    },
+    {
+     "en": "An agent pushes them to Prometheus every second",
+     "te": "ఒక agent ప్రతి second Prometheus కి push చేస్తుంది"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Prometheus uses a pull model. Push is only for special cases through the Pushgateway or the OTLP receiver.",
+    "te": "Prometheus pull model వాడుతుంది. Push అనేది Pushgateway లేదా OTLP receiver ద్వారా ప్రత్యేక cases కి మాత్రమే."
+   }
+  },
+  {
+   "id": "prometheus-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What is the default port of the Prometheus web UI and API?",
+    "te": "Prometheus web UI, API default port ఏది?"
+   },
+   "options": [
+    {
+     "en": "3000",
+     "te": "3000"
+    },
+    {
+     "en": "8080",
+     "te": "8080"
+    },
+    {
+     "en": "9090",
+     "te": "9090"
+    },
+    {
+     "en": "9100",
+     "te": "9100"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Prometheus uses 9090. Grafana uses 3000, node_exporter 9100, Alertmanager 9093.",
+    "te": "Prometheus 9090 వాడుతుంది. Grafana 3000, node_exporter 9100, Alertmanager 9093."
+   }
+  },
+  {
+   "id": "prometheus-q3",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which metric type should you use for 'total number of HTTP requests served'?",
+    "te": "'Serve చేసిన మొత్తం HTTP requests సంఖ్య' కి ఏ metric type వాడాలి?"
+   },
+   "options": [
+    {
+     "en": "Counter",
+     "te": "Counter"
+    },
+    {
+     "en": "Gauge",
+     "te": "Gauge"
+    },
+    {
+     "en": "Summary only",
+     "te": "Summary మాత్రమే"
+    },
+    {
+     "en": "Label",
+     "te": "Label"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "A counter only goes up (and resets on restart). You then use rate() or increase() to read it.",
+    "te": "Counter ఎప్పుడూ పెరుగుతుంది (restart అయితే reset అవుతుంది). దాన్ని rate() లేదా increase() తో చదువుతారు."
+   }
+  },
+  {
+   "id": "prometheus-q4",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which of these is best stored as a gauge?",
+    "te": "వీటిలో ఏది gauge గా store చేయడం best?"
+   },
+   "options": [
+    {
+     "en": "Number of errors since start",
+     "te": "Start అయినప్పటి నుంచి errors సంఖ్య"
+    },
+    {
+     "en": "Total bytes sent",
+     "te": "పంపిన మొత్తం bytes"
+    },
+    {
+     "en": "Number of finished jobs",
+     "te": "Finish అయిన jobs సంఖ్య"
+    },
+    {
+     "en": "Current free memory in bytes",
+     "te": "ప్రస్తుత free memory bytes లో"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Free memory goes up and down, so it is a gauge. The other three only increase, so they are counters.",
+    "te": "Free memory పెరుగుతుంది, తగ్గుతుంది, అందుకే gauge. మిగతా మూడు పెరుగుతాయి మాత్రమే, అందుకే counters."
+   }
+  },
+  {
+   "id": "prometheus-q5",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type a PromQL query that shows only the targets that are DOWN.",
+    "te": "DOWN గా ఉన్న targets ని మాత్రమే చూపించే PromQL query type చేయండి."
+   },
+   "accept": [
+    "up == 0",
+    "up==0",
+    "up < 1",
+    "up<1"
+   ],
+   "explain": {
+    "en": "up is 1 when the last scrape succeeded and 0 when it failed. This is the base of every 'target down' alert.",
+    "te": "చివరి scrape succeed అయితే up 1, fail అయితే 0. ప్రతి 'target down' alert కి ఇదే base."
+   }
+  },
+  {
+   "id": "prometheus-q6",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What is node_exporter used for?",
+    "te": "node_exporter దేనికి వాడతారు?"
+   },
+   "options": [
+    {
+     "en": "Drawing dashboards",
+     "te": "Dashboards గీయడానికి"
+    },
+    {
+     "en": "Exposing Linux host metrics such as CPU, memory, disk and network",
+     "te": "CPU, memory, disk, network లాంటి Linux host metrics expose చేయడానికి"
+    },
+    {
+     "en": "Sending alerts to Slack",
+     "te": "Slack కి alerts పంపడానికి"
+    },
+    {
+     "en": "Storing metrics for years",
+     "te": "Metrics ని సంవత్సరాల పాటు store చేయడానికి"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "node_exporter runs on each Linux server (default port 9100). Grafana draws dashboards and Alertmanager sends notifications.",
+    "te": "node_exporter ప్రతి Linux server మీద run అవుతుంది (default port 9100). Dashboards Grafana గీస్తుంది, notifications Alertmanager పంపుతుంది."
+   }
+  },
+  {
+   "id": "prometheus-q7",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which component groups alerts, removes duplicates and sends notifications to email, Slack or PagerDuty?",
+    "te": "Alerts ని group చేసి, duplicates తీసేసి, email, Slack లేదా PagerDuty కి notifications పంపే component ఏది?"
+   },
+   "options": [
+    {
+     "en": "Pushgateway",
+     "te": "Pushgateway"
+    },
+    {
+     "en": "node_exporter",
+     "te": "node_exporter"
+    },
+    {
+     "en": "Alertmanager",
+     "te": "Alertmanager"
+    },
+    {
+     "en": "TSDB",
+     "te": "TSDB"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Prometheus evaluates alert rules; Alertmanager handles routing, grouping, silences and inhibition.",
+    "te": "Prometheus alert rules evaluate చేస్తుంది; routing, grouping, silences, inhibition Alertmanager చూసుకుంటుంది."
+   }
+  },
+  {
+   "id": "prometheus-q8",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the promtool command that checks a config file called prometheus.yml.",
+    "te": "prometheus.yml అనే config file ని check చేసే promtool command type చేయండి."
+   },
+   "accept": [
+    "promtool check config prometheus.yml"
+   ],
+   "explain": {
+    "en": "Run it before every restart or reload. For rules files use promtool check rules.",
+    "te": "ప్రతి restart లేదా reload ముందు run చేయండి. Rules files కి promtool check rules వాడండి."
+   }
+  },
+  {
+   "id": "prometheus-q9",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the PromQL that gives the per-second rate of the counter http_requests_total over the last 5 minutes.",
+    "te": "http_requests_total counter కి గత 5 నిమిషాల per-second rate ఇచ్చే PromQL type చేయండి."
+   },
+   "accept": [
+    "rate(http_requests_total[5m])",
+    "rate( http_requests_total[5m] )"
+   ],
+   "explain": {
+    "en": "rate() works on counters, handles resets, and returns an average per second over the window.",
+    "te": "rate() counters మీద పని చేస్తుంది, resets ని handle చేస్తుంది, window మీద per second average ఇస్తుంది."
+   }
+  },
+  {
+   "id": "prometheus-q10",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the PromQL that sums the 5-minute rate of http_requests_total, grouped by the status label.",
+    "te": "http_requests_total 5-నిమిషాల rate ని status label ప్రకారం group చేసి sum చేసే PromQL type చేయండి."
+   },
+   "accept": [
+    "sum by (status) (rate(http_requests_total[5m]))",
+    "sum by(status) (rate(http_requests_total[5m]))",
+    "sum by (status)(rate(http_requests_total[5m]))",
+    "sum by(status)(rate(http_requests_total[5m]))",
+    "sum(rate(http_requests_total[5m])) by (status)",
+    "sum(rate(http_requests_total[5m])) by(status)"
+   ],
+   "explain": {
+    "en": "First rate(), then sum by (...). Summing raw counters first and then rating gives wrong results when any instance restarts.",
+    "te": "ముందు rate(), తర్వాత sum by (...). ముందు raw counters ని sum చేసి తర్వాత rate చేస్తే, ఏ instance restart అయినా తప్పు results వస్తాయి."
+   }
+  },
+  {
+   "id": "prometheus-q11",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "For an alert on request rate, which is usually the better choice?",
+    "te": "Request rate మీద alert కి సాధారణంగా ఏది మంచి choice?"
+   },
+   "options": [
+    {
+     "en": "rate(), because it averages over the whole window and is less spiky",
+     "te": "rate(), ఎందుకంటే మొత్తం window మీద average చేస్తుంది, తక్కువ spiky"
+    },
+    {
+     "en": "irate(), because it is always more accurate",
+     "te": "irate(), ఎందుకంటే ఎప్పుడూ ఎక్కువ accurate"
+    },
+    {
+     "en": "The raw counter value",
+     "te": "Raw counter value"
+    },
+    {
+     "en": "count() of the counter",
+     "te": "Counter యొక్క count()"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "irate() uses only the last two samples, so it jumps around. Good for zoomed-in debugging graphs, bad for alerts.",
+    "te": "irate() చివరి రెండు samples మాత్రమే వాడుతుంది, అందుకే ఎగిరిపడుతుంది. Zoom చేసిన debugging graphs కి బాగుంటుంది, alerts కి మంచిది కాదు."
+   }
+  },
+  {
+   "id": "prometheus-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "A developer wants to add the label user_id to http_requests_total. What is the main risk?",
+    "te": "ఒక developer http_requests_total కి user_id label add చేయాలనుకుంటున్నారు. ముఖ్యమైన risk ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "PromQL cannot read numbers in labels",
+     "te": "PromQL labels లో numbers చదవలేదు"
+    },
+    {
+     "en": "Grafana cannot show it",
+     "te": "Grafana దాన్ని చూపించలేదు"
+    },
+    {
+     "en": "High cardinality: one new time series per user, which can explode memory and slow or crash Prometheus",
+     "te": "High cardinality: ప్రతి user కి ఒక కొత్త time series, memory పేలిపోయి Prometheus slow అవ్వొచ్చు లేదా crash అవ్వొచ్చు"
+    },
+    {
+     "en": "No risk at all",
+     "te": "అసలు risk లేదు"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Labels must have a small, bounded set of values. Per-user details belong in logs or traces, not in metric labels.",
+    "te": "Labels కి చిన్న, limited values set ఉండాలి. ప్రతి user details logs లేదా traces లో ఉండాలి, metric labels లో కాదు."
+   }
+  },
+  {
+   "id": "prometheus-q13",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "An alerting rule has `for: 10m`. What does it do?",
+    "te": "ఒక alerting rule లో `for: 10m` ఉంది. అది ఏం చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Sends the alert every 10 minutes",
+     "te": "ప్రతి 10 నిమిషాలకు alert పంపుతుంది"
+    },
+    {
+     "en": "Deletes the alert after 10 minutes",
+     "te": "10 నిమిషాల తర్వాత alert ని delete చేస్తుంది"
+    },
+    {
+     "en": "Looks at 10 minutes of data",
+     "te": "10 నిమిషాల data చూస్తుంది"
+    },
+    {
+     "en": "The condition must stay true for 10 minutes before the alert moves from Pending to Firing",
+     "te": "Alert Pending నుంచి Firing కి మారే ముందు condition 10 నిమిషాలు true గా ఉండాలి"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "for: filters out short blips. Repeat timing is controlled in Alertmanager (repeat_interval), and the data window is the [range] in the expression.",
+    "te": "for: చిన్న blips ని filter చేస్తుంది. మళ్ళీ పంపే timing Alertmanager (repeat_interval) control చేస్తుంది, data window expression లోని [range]."
+   }
+  },
+  {
+   "id": "prometheus-q14",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Why would you create a recording rule?",
+    "te": "Recording rule ఎందుకు create చేస్తారు?"
+   },
+   "options": [
+    {
+     "en": "To pre-compute an expensive or often-used query and store it as a new series, making dashboards and alerts faster",
+     "te": "ఖరీదైన లేదా తరచుగా వాడే query ని ముందే calculate చేసి కొత్త series గా store చేయడానికి, dashboards, alerts fast అవుతాయి"
+    },
+    {
+     "en": "To record a video of the dashboard",
+     "te": "Dashboard video record చేయడానికి"
+    },
+    {
+     "en": "To keep logs",
+     "te": "Logs ఉంచడానికి"
+    },
+    {
+     "en": "To send alerts",
+     "te": "Alerts పంపడానికి"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Recording rules save results under a name like job:http_requests:rate5m. Alerting rules are the ones that fire alerts.",
+    "te": "Recording rules results ని job:http_requests:rate5m లాంటి name తో save చేస్తాయి. Alerts fire చేసేవి alerting rules."
+   }
+  },
+  {
+   "id": "prometheus-q15",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "During a network outage, 80 servers go down at once. Which Alertmanager feature turns 80 notifications into one?",
+    "te": "Network outage లో 80 servers ఒకేసారి down అయ్యాయి. 80 notifications ని ఒకటిగా మార్చే Alertmanager feature ఏది?"
+   },
+   "options": [
+    {
+     "en": "Silences",
+     "te": "Silences"
+    },
+    {
+     "en": "Grouping (group_by)",
+     "te": "Grouping (group_by)"
+    },
+    {
+     "en": "Recording rules",
+     "te": "Recording rules"
+    },
+    {
+     "en": "Relabeling",
+     "te": "Relabeling"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "group_by (for example [alertname, cluster]) bundles alerts with the same labels into one notification. Silences mute alerts on purpose for a time window.",
+    "te": "group_by (ఉదా: [alertname, cluster]) ఒకే labels ఉన్న alerts ని ఒక notification గా కలుపుతుంది. Silences కావాలని కొంత time alerts ని mute చేస్తాయి."
+   }
+  },
+  {
+   "id": "prometheus-q16",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "A nightly backup script runs for 20 seconds and then exits. How should it report 'last success time' to Prometheus?",
+    "te": "ఒక nightly backup script 20 seconds run అయి exit అవుతుంది. 'Last success time' ని Prometheus కి ఎలా report చేయాలి?"
+   },
+   "options": [
+    {
+     "en": "Expose /metrics and hope it gets scraped",
+     "te": "/metrics expose చేసి scrape అవుతుందని ఆశించడం"
+    },
+    {
+     "en": "Write it to a log file",
+     "te": "Log file లో రాయడం"
+    },
+    {
+     "en": "Push the metric to the Pushgateway, which Prometheus scrapes",
+     "te": "Metric ని Pushgateway కి push చేయడం, Prometheus దాన్ని scrape చేస్తుంది"
+    },
+    {
+     "en": "Add it to prometheus.yml by hand every night",
+     "te": "ప్రతి రాత్రి prometheus.yml లో చేతితో add చేయడం"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Short-lived batch jobs may finish before a scrape. The Pushgateway keeps their last values. Do not use it for long-running services.",
+    "te": "తక్కువ సేపు run అయ్యే batch jobs scrape ముందే finish అవ్వొచ్చు. Pushgateway వాటి చివరి values ఉంచుతుంది. ఎక్కువ సేపు run అయ్యే services కి దీన్ని వాడకండి."
+   }
+  },
+  {
+   "id": "prometheus-q17",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the PromQL for the 95th percentile latency from the histogram http_request_duration_seconds, using a 5m rate and summing by le.",
+    "te": "http_request_duration_seconds histogram నుంచి 95th percentile latency కి PromQL type చేయండి, 5m rate వాడి le ప్రకారం sum చేయండి."
+   },
+   "accept": [
+    "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
+    "histogram_quantile(0.95, sum by(le) (rate(http_request_duration_seconds_bucket[5m])))",
+    "histogram_quantile(0.95, sum by (le)(rate(http_request_duration_seconds_bucket[5m])))",
+    "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))",
+    "histogram_quantile(0.95,sum by (le) (rate(http_request_duration_seconds_bucket[5m])))"
+   ],
+   "explain": {
+    "en": "Use the _bucket series, rate them, sum while keeping le, then histogram_quantile. Dropping le breaks the calculation.",
+    "te": "_bucket series వాడి, rate చేసి, le ఉంచుతూ sum చేసి, తర్వాత histogram_quantile. le తీసేస్తే calculation పాడవుతుంది."
+   }
+  },
+  {
+   "id": "prometheus-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You created a ServiceMonitor with kube-prometheus-stack, but the target never appears. The Service and pods are fine. What is the most common cause?",
+    "te": "kube-prometheus-stack తో ServiceMonitor create చేశారు, కానీ target అసలు కనిపించట్లేదు. Service, pods బాగానే ఉన్నాయి. అతి common కారణం ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "Prometheus does not support Kubernetes",
+     "te": "Prometheus Kubernetes ని support చేయదు"
+    },
+    {
+     "en": "The ServiceMonitor lacks the label the Prometheus serviceMonitorSelector expects (by default release: <helm release>)",
+     "te": "Prometheus serviceMonitorSelector expect చేసే label ServiceMonitor కి లేదు (default గా release: <helm release>)"
+    },
+    {
+     "en": "Pods must be restarted every time",
+     "te": "ప్రతిసారీ pods restart చేయాలి"
+    },
+    {
+     "en": "ServiceMonitors only work in the default namespace",
+     "te": "ServiceMonitors default namespace లో మాత్రమే పని చేస్తాయి"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Compare the ServiceMonitor labels with spec.serviceMonitorSelector of the Prometheus resource. Also check the port name and namespace selector.",
+    "te": "ServiceMonitor labels ని Prometheus resource spec.serviceMonitorSelector తో compare చేయండి. Port name, namespace selector కూడా check చేయండి."
+   }
+  },
+  {
+   "id": "prometheus-q19",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You need 13 months of metrics and one global query view across 6 clusters. Which option fits?",
+    "te": "మీకు 13 నెలల metrics, 6 clusters మీద ఒకే global query view కావాలి. ఏ option సరిపోతుంది?"
+   },
+   "options": [
+    {
+     "en": "Increase local retention on one Prometheus to 13 months and scrape all clusters from it",
+     "te": "ఒక Prometheus local retention ని 13 నెలలకు పెంచి, దాని నుంచే అన్ని clusters scrape చేయడం"
+    },
+    {
+     "en": "Use the Pushgateway",
+     "te": "Pushgateway వాడటం"
+    },
+    {
+     "en": "Use more recording rules only",
+     "te": "ఎక్కువ recording rules మాత్రమే వాడటం"
+    },
+    {
+     "en": "Thanos or Grafana Mimir with object storage, fed by each cluster's Prometheus",
+     "te": "ప్రతి cluster Prometheus నుంచి data తీసుకునే, object storage తో Thanos లేదా Grafana Mimir"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Prometheus local storage is not built for long-term, global, highly available storage. Thanos and Mimir add that on top of object storage.",
+    "te": "Prometheus local storage long-term, global, highly available storage కోసం తయారు కాలేదు. Thanos, Mimir దాన్ని object storage పైన add చేస్తాయి."
+   }
+  },
+  {
+   "id": "prometheus-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Your SLO is 99.9% availability over 30 days. A burn rate of 14.4 means:",
+    "te": "మీ SLO 30 రోజుల్లో 99.9% availability. Burn rate 14.4 అంటే:"
+   },
+   "options": [
+    {
+     "en": "14.4% of requests are failing",
+     "te": "14.4% requests fail అవుతున్నాయి"
+    },
+    {
+     "en": "The error budget will last 14.4 days",
+     "te": "Error budget 14.4 రోజులు వస్తుంది"
+    },
+    {
+     "en": "You are using the error budget 14.4 times faster than allowed; 1 hour at this rate uses 2% of the monthly budget",
+     "te": "Allow చేసిన దానికంటే 14.4 రెట్లు fast గా error budget వాడుతున్నారు; ఈ rate లో 1 గంట monthly budget లో 2% వాడుతుంది"
+    },
+    {
+     "en": "The alert fires 14.4 times per hour",
+     "te": "Alert గంటకి 14.4 సార్లు fire అవుతుంది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Error ratio = 14.4 × 0.1% = 1.44%. 1 hour is 1/720 of 30 days, and 14.4/720 = 2% of the budget. That is a classic fast-burn paging threshold.",
+    "te": "Error ratio = 14.4 × 0.1% = 1.44%. 1 గంట అంటే 30 రోజుల్లో 1/720, 14.4/720 = budget లో 2%. ఇది classic fast-burn paging threshold."
+   }
+  },
+  {
+   "id": "prometheus-q21",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "After a deploy, Prometheus memory doubles and it starts getting OOM-killed. What do you check first?",
+    "te": "ఒక deploy తర్వాత Prometheus memory రెట్టింపు అయి, OOM-kill అవ్వడం మొదలైంది. ముందుగా ఏం check చేస్తారు?"
+   },
+   "options": [
+    {
+     "en": "Active series growth: TSDB Status for the metric or label that exploded, then drop it with metric_relabel_configs and add sample_limit",
+     "te": "Active series పెరుగుదల: పేలిన metric లేదా label కోసం TSDB Status, తర్వాత metric_relabel_configs తో drop చేసి sample_limit add చేయడం"
+    },
+    {
+     "en": "Grafana dashboards",
+     "te": "Grafana dashboards"
+    },
+    {
+     "en": "Alertmanager silences",
+     "te": "Alertmanager silences"
+    },
+    {
+     "en": "The scrape_interval of node_exporter only",
+     "te": "node_exporter scrape_interval మాత్రమే"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Memory follows the number of active series. A new label with unbounded values (IDs, URLs) is the usual cause.",
+    "te": "Memory active series సంఖ్యని follow చేస్తుంది. అంతులేని values (IDs, URLs) ఉన్న కొత్త label సాధారణ కారణం."
+   }
+  },
+  {
+   "id": "prometheus-q22",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You run two identical Prometheus servers for high availability. Both fire the same alert. How do you avoid double pages?",
+    "te": "High availability కోసం రెండు identical Prometheus servers run చేస్తున్నారు. రెండూ ఒకే alert fire చేస్తాయి. Double pages ఎలా ఆపుతారు?"
+   },
+   "options": [
+    {
+     "en": "Turn off alerting on one of them",
+     "te": "ఒకదాంట్లో alerting off చేయడం"
+    },
+    {
+     "en": "Send both to the same Alertmanager cluster, which deduplicates identical alerts",
+     "te": "రెండింటినీ ఒకే Alertmanager cluster కి పంపడం, అది identical alerts ని deduplicate చేస్తుంది"
+    },
+    {
+     "en": "Use different alert names on each",
+     "te": "ప్రతి దాంట్లో వేరే alert names వాడటం"
+    },
+    {
+     "en": "Use the Pushgateway between them",
+     "te": "వాటి మధ్య Pushgateway వాడటం"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Alertmanager deduplicates alerts with the same labels. Make sure external labels that identify the replica are dropped for alerts, or are identical.",
+    "te": "ఒకే labels ఉన్న alerts ని Alertmanager deduplicate చేస్తుంది. Replica ని గుర్తించే external labels alerts కోసం drop అవుతున్నాయో, లేదా ఒకేలా ఉన్నాయో చూసుకోండి."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "prometheus-iv1",
+   "level": "beginner",
+   "q": {
+    "en": "What is Prometheus and what are its main components?",
+    "te": "Prometheus అంటే ఏమిటి? దాని ముఖ్యమైన components ఏవి?"
+   },
+   "a": {
+    "en": "Prometheus is an open-source monitoring and alerting system built around a **time-series database**. It collects numeric metrics by scraping HTTP endpoints, stores them with timestamps and labels, and lets you query them with **PromQL**.\n\nMain components:\n- **Prometheus server**: service discovery, scraping, the local TSDB, rule evaluation and the HTTP API/UI.\n- **Exporters**: translate metrics from systems like Linux (node_exporter), databases or web servers.\n- **Client libraries**: let applications expose their own metrics.\n- **Alertmanager**: routing, grouping, silencing and sending notifications.\n- **Pushgateway**: for short-lived batch jobs.\n- Usually **Grafana** on top for dashboards.",
+    "te": "Prometheus ఒక open-source monitoring, alerting system, **time-series database** చుట్టూ build చేశారు. HTTP endpoints ని scrape చేసి numeric metrics collect చేసి, timestamps, labels తో store చేసి, **PromQL** తో query చేయనిస్తుంది.\n\nముఖ్యమైన components:\n- **Prometheus server**: service discovery, scraping, local TSDB, rule evaluation, HTTP API/UI.\n- **Exporters**: Linux (node_exporter), databases, web servers లాంటి systems నుంచి metrics translate చేస్తాయి.\n- **Client libraries**: applications తమ సొంత metrics expose చేయడానికి.\n- **Alertmanager**: routing, grouping, silencing, notifications పంపడం.\n- **Pushgateway**: తక్కువ సేపు run అయ్యే batch jobs కోసం.\n- Dashboards కోసం సాధారణంగా పైన **Grafana**."
+   }
+  },
+  {
+   "id": "prometheus-iv2",
+   "level": "beginner",
+   "q": {
+    "en": "Pull vs push: why does Prometheus pull metrics?",
+    "te": "Pull vs push: Prometheus metrics ని ఎందుకు pull చేస్తుంది?"
+   },
+   "a": {
+    "en": "Prometheus scrapes targets on a schedule instead of waiting for them to send data. Advantages:\n- **Health for free**: if a scrape fails, `up` becomes 0, so you immediately know a target is down or unreachable.\n- **Central control**: scrape frequency and which targets to monitor are decided in one place.\n- **Easy debugging**: you can open any target's `/metrics` in a browser or with curl.\n- Targets do not need to know where Prometheus is.\n\nDownsides: Prometheus must be able to reach the targets over the network, and very short jobs can finish before a scrape. For those, the **Pushgateway** exists, and Prometheus 3 can also receive OTLP metrics pushed by OpenTelemetry SDKs when enabled.",
+    "te": "Targets data పంపే వరకు wait చేయకుండా Prometheus schedule ప్రకారం వాటిని scrape చేస్తుంది. Advantages:\n- **Health free గా వస్తుంది**: scrape fail అయితే `up` 0 అవుతుంది, target down లేదా unreachable అని వెంటనే తెలుస్తుంది.\n- **Central control**: scrape frequency, ఏ targets monitor చేయాలో ఒకే చోట decide అవుతుంది.\n- **సులభమైన debugging**: ఏ target `/metrics` నైనా browser లో లేదా curl తో open చేయొచ్చు.\n- Prometheus ఎక్కడ ఉందో targets కి తెలియాల్సిన అవసరం లేదు.\n\nDownsides: Prometheus network ద్వారా targets ని reach అవ్వగలగాలి, చాలా చిన్న jobs scrape ముందే finish అవ్వొచ్చు. వాటి కోసం **Pushgateway** ఉంది, enable చేస్తే OpenTelemetry SDKs push చేసే OTLP metrics ని Prometheus 3 తీసుకోగలదు."
+   }
+  },
+  {
+   "id": "prometheus-iv3",
+   "level": "beginner",
+   "q": {
+    "en": "Explain the four Prometheus metric types with examples.",
+    "te": "నాలుగు Prometheus metric types ని examples తో explain చేయండి."
+   },
+   "a": {
+    "en": "- **Counter**: only increases, resets on restart. Examples: `http_requests_total`, `errors_total`. Read with `rate()` or `increase()`.\n- **Gauge**: goes up and down. Examples: memory in use, temperature, queue length, active connections. Graph directly or with `avg_over_time()`.\n- **Histogram**: counts observations into configurable buckets and exposes `_bucket`, `_sum` and `_count`. Used for latency and sizes; percentiles are calculated at query time with `histogram_quantile()`, and they **can be aggregated** across instances.\n- **Summary**: calculates quantiles inside the client. Cheap to query but **cannot be aggregated** correctly across instances.\n\nFor a service with many replicas I choose histograms. Newer Prometheus versions also offer native histograms, which need no fixed bucket list.",
+    "te": "- **Counter**: పెరుగుతుంది మాత్రమే, restart అయితే reset. Examples: `http_requests_total`, `errors_total`. `rate()` లేదా `increase()` తో చదువుతారు.\n- **Gauge**: పెరుగుతుంది, తగ్గుతుంది. Examples: వాడుతున్న memory, temperature, queue length, active connections. నేరుగా లేదా `avg_over_time()` తో graph చేస్తారు.\n- **Histogram**: observations ని configurable buckets లో count చేసి `_bucket`, `_sum`, `_count` expose చేస్తుంది. Latency, sizes కి వాడతారు; percentiles query time లో `histogram_quantile()` తో calculate అవుతాయి, instances మీద **aggregate చేయొచ్చు**.\n- **Summary**: quantiles ని client లోపలే calculate చేస్తుంది. Query చేయడం cheap, కానీ instances మీద సరిగ్గా **aggregate చేయలేం**.\n\nచాలా replicas ఉన్న service కి నేను histograms ఎంచుకుంటాను. కొత్త Prometheus versions native histograms కూడా ఇస్తాయి, వాటికి fixed bucket list అవసరం లేదు."
+   }
+  },
+  {
+   "id": "prometheus-iv4",
+   "level": "beginner",
+   "q": {
+    "en": "What are labels, and what is cardinality?",
+    "te": "Labels అంటే ఏమిటి? Cardinality అంటే ఏమిటి?"
+   },
+   "a": {
+    "en": "**Labels** are key-value pairs attached to a metric, for example `{method=\"GET\", status=\"500\", service=\"cart\"}`. They let you filter and group in PromQL. Every unique combination of metric name and label values is a separate **time series**.\n\n**Cardinality** is the number of unique series. It drives Prometheus memory and CPU. If a label has unbounded values (user ID, session ID, full URL with IDs, email), every new value creates new series, which can grow to millions and crash Prometheus.\n\nRules I follow: labels only for dimensions with a small, known set of values; use route templates instead of raw paths; put per-request details into logs or traces; and protect Prometheus with `sample_limit` and `metric_relabel_configs` to drop bad labels.",
+    "te": "**Labels** అంటే metric కి attach చేసే key-value pairs, ఉదా: `{method=\"GET\", status=\"500\", service=\"cart\"}`. వాటితో PromQL లో filter, group చేయొచ్చు. Metric name, label values ప్రతి unique combination ఒక వేరే **time series**.\n\n**Cardinality** అంటే unique series సంఖ్య. Prometheus memory, CPU దీని మీదే ఆధారపడతాయి. ఒక label కి అంతులేని values ఉంటే (user ID, session ID, IDs ఉన్న full URL, email), ప్రతి కొత్త value కొత్త series create చేస్తుంది, అవి లక్షల్లోకి పెరిగి Prometheus ని crash చేయొచ్చు.\n\nనేను follow అయ్యే rules: చిన్న, తెలిసిన values set ఉన్న dimensions కి మాత్రమే labels; raw paths బదులు route templates; ప్రతి request details logs లేదా traces లో; `sample_limit`, bad labels drop చేసే `metric_relabel_configs` తో Prometheus ని protect చేయడం."
+   }
+  },
+  {
+   "id": "prometheus-iv5",
+   "level": "beginner",
+   "q": {
+    "en": "What is an exporter? Name a few you know.",
+    "te": "Exporter అంటే ఏమిటి? మీకు తెలిసిన కొన్ని చెప్పండి."
+   },
+   "a": {
+    "en": "An exporter is a small program that collects metrics from a system that does not natively expose Prometheus metrics, converts them to the Prometheus text format and serves them on `/metrics`. Prometheus scrapes the exporter, not the system directly.\n\nExamples:\n- **node_exporter** (9100): Linux CPU, memory, disk, filesystem, network.\n- **windows_exporter**: Windows hosts.\n- **blackbox_exporter** (9115): probes HTTP, TCP, DNS, ICMP and SSL certificate expiry from outside.\n- **mysqld_exporter**, **postgres_exporter**, **redis_exporter**, **kafka exporters**, **JMX exporter** for Java apps.\n- **kube-state-metrics** for Kubernetes object state and **cAdvisor** for container resource use.",
+    "te": "Exporter అంటే Prometheus metrics ని సహజంగా expose చేయని system నుంచి metrics collect చేసి, Prometheus text format లోకి మార్చి, `/metrics` లో serve చేసే చిన్న program. Prometheus system ని నేరుగా కాకుండా exporter ని scrape చేస్తుంది.\n\nExamples:\n- **node_exporter** (9100): Linux CPU, memory, disk, filesystem, network.\n- **windows_exporter**: Windows hosts.\n- **blackbox_exporter** (9115): బయట నుంచి HTTP, TCP, DNS, ICMP, SSL certificate expiry probe చేస్తుంది.\n- **mysqld_exporter**, **postgres_exporter**, **redis_exporter**, **kafka exporters**, Java apps కి **JMX exporter**.\n- Kubernetes object state కి **kube-state-metrics**, container resource వాడకానికి **cAdvisor**."
+   }
+  },
+  {
+   "id": "prometheus-iv6",
+   "level": "beginner",
+   "q": {
+    "en": "What are the four golden signals?",
+    "te": "Four golden signals ఏవి?"
+   },
+   "a": {
+    "en": "From Google's SRE book, the four signals to monitor for any user-facing system:\n1. **Latency**: time to serve a request; track failed requests separately, because fast errors can make averages look good.\n2. **Traffic**: demand, for example HTTP requests per second.\n3. **Errors**: rate of failed requests, explicit (5xx) or implicit (wrong content, too slow).\n4. **Saturation**: how full the most constrained resource is: CPU, memory, disk I/O, queue depth.\n\nIn Prometheus these map to queries like `histogram_quantile` on a latency histogram, `sum(rate(requests_total[5m]))`, the 5xx ratio, and node_exporter resource metrics. They are a good basis for the first dashboard and alerts of any service.",
+    "te": "Google SRE book నుంచి, users వాడే ఏ system కైనా monitor చేయాల్సిన నాలుగు signals:\n1. **Latency**: ఒక request serve చేయడానికి పట్టే time; fail అయిన requests ని వేరుగా track చేయండి, ఎందుకంటే fast errors averages ని బాగున్నట్టు చూపిస్తాయి.\n2. **Traffic**: demand, ఉదా: second కి HTTP requests.\n3. **Errors**: fail అయిన requests rate, explicit (5xx) లేదా implicit (తప్పు content, చాలా slow).\n4. **Saturation**: అతి limited resource ఎంత నిండిపోయింది: CPU, memory, disk I/O, queue depth.\n\nPrometheus లో ఇవి latency histogram మీద `histogram_quantile`, `sum(rate(requests_total[5m]))`, 5xx ratio, node_exporter resource metrics లాంటి queries గా map అవుతాయి. ఏ service కైనా మొదటి dashboard, alerts కి ఇవి మంచి base."
+   }
+  },
+  {
+   "id": "prometheus-iv7",
+   "level": "beginner",
+   "q": {
+    "en": "How do you check if Prometheus is scraping a target correctly?",
+    "te": "Prometheus ఒక target ని సరిగ్గా scrape చేస్తోందో ఎలా check చేస్తారు?"
+   },
+   "a": {
+    "en": "1. Open **Status → Targets** (Target health) in the Prometheus UI. Each target shows UP/DOWN, last scrape time, duration and the last error message.\n2. Query `up{job=\"myjob\"}`: 1 means the last scrape worked.\n3. Check `scrape_duration_seconds` and `scrape_samples_scraped` to see if scrapes are slow or unexpectedly large.\n4. From the Prometheus host, `curl http://target:port/metrics` to confirm the endpoint works and is reachable through firewalls.\n5. Check **Status → Configuration** to confirm the config was actually loaded, and **Service Discovery** to see discovered targets and their labels before and after relabeling.",
+    "te": "1. Prometheus UI లో **Status → Targets** (Target health) open చేయండి. ప్రతి target UP/DOWN, last scrape time, duration, last error message చూపిస్తుంది.\n2. `up{job=\"myjob\"}` query చేయండి: 1 అంటే చివరి scrape పని చేసింది.\n3. Scrapes slow గా ఉన్నాయా, అనుకోకుండా పెద్దవిగా ఉన్నాయా చూడటానికి `scrape_duration_seconds`, `scrape_samples_scraped` check చేయండి.\n4. Endpoint పని చేస్తోందని, firewalls గుండా reach అవుతోందని confirm చేయడానికి Prometheus host నుంచి `curl http://target:port/metrics`.\n5. Config నిజంగా load అయిందో confirm చేయడానికి **Status → Configuration**, discover అయిన targets, relabeling ముందు, తర్వాత వాటి labels చూడటానికి **Service Discovery** check చేయండి."
+   }
+  },
+  {
+   "id": "prometheus-iv8",
+   "level": "intermediate",
+   "q": {
+    "en": "Explain rate(), irate() and increase().",
+    "te": "rate(), irate(), increase() ని explain చేయండి."
+   },
+   "a": {
+    "en": "All three work on **counters** and handle counter resets.\n- `rate(x[5m])`: average per-second increase over the whole 5-minute window. Smooth; the default choice for dashboards and alerts.\n- `irate(x[5m])`: per-second increase using only the **last two samples** in the window. Very responsive but spiky; useful for zoomed-in, high-resolution graphs, not for alerts.\n- `increase(x[1h])`: total increase over the window, roughly `rate × seconds`. Good for \"how many orders in the last hour\". It can return non-integers because of extrapolation at the window edges.\n\nTips: choose a range at least four times the scrape interval; apply `rate` before `sum`; and never use `rate` on a gauge — use `deriv` or `delta` instead.",
+    "te": "మూడూ **counters** మీద పని చేస్తాయి, counter resets ని handle చేస్తాయి.\n- `rate(x[5m])`: మొత్తం 5-నిమిషాల window మీద average per-second పెరుగుదల. Smooth; dashboards, alerts కి default choice.\n- `irate(x[5m])`: window లోని **చివరి రెండు samples** మాత్రమే వాడి per-second పెరుగుదల. చాలా responsive కానీ spiky; zoom చేసిన, high-resolution graphs కి ఉపయోగం, alerts కి కాదు.\n- `increase(x[1h])`: window మీద మొత్తం పెరుగుదల, సుమారుగా `rate × seconds`. \"గత గంటలో ఎన్ని orders\" లాంటి వాటికి బాగుంటుంది. Window అంచుల దగ్గర extrapolation వల్ల integers కాని values రావొచ్చు.\n\nTips: range కనీసం scrape interval కి నాలుగు రెట్లు ఉండాలి; `sum` ముందు `rate`; gauge మీద `rate` ఎప్పుడూ వాడకండి — `deriv` లేదా `delta` వాడండి."
+   }
+  },
+  {
+   "id": "prometheus-iv9",
+   "level": "intermediate",
+   "q": {
+    "en": "Write PromQL for the error percentage of an API, and for its p99 latency.",
+    "te": "ఒక API error percentage కి, దాని p99 latency కి PromQL రాయండి."
+   },
+   "a": {
+    "en": "Error percentage over 5 minutes, per service:\n```\n100 * sum by (service) (rate(http_requests_total{status=~\"5..\"}[5m]))\n    / sum by (service) (rate(http_requests_total[5m]))\n```\np99 latency per service from a histogram:\n```\nhistogram_quantile(0.99,\n  sum by (service, le) (rate(http_request_duration_seconds_bucket[5m])))\n```\nKey points I would mention: use the same labels on both sides of the division so they match; keep `le` when summing buckets; percentile accuracy depends on bucket boundaries, so buckets should be close to your SLO threshold; and for heavy queries used often, I would create recording rules.",
+    "te": "5 నిమిషాల మీద error percentage, ప్రతి service కి:\n```\n100 * sum by (service) (rate(http_requests_total{status=~\"5..\"}[5m]))\n    / sum by (service) (rate(http_requests_total[5m]))\n```\nHistogram నుంచి ప్రతి service కి p99 latency:\n```\nhistogram_quantile(0.99,\n  sum by (service, le) (rate(http_request_duration_seconds_bucket[5m])))\n```\nనేను చెప్పే key points: division రెండు వైపులా ఒకే labels వాడండి, అప్పుడే match అవుతాయి; buckets sum చేసేటప్పుడు `le` ఉంచండి; percentile accuracy bucket boundaries మీద ఆధారపడుతుంది, అందుకే buckets మీ SLO threshold దగ్గరగా ఉండాలి; తరచుగా వాడే heavy queries కి recording rules create చేస్తాను."
+   }
+  },
+  {
+   "id": "prometheus-iv10",
+   "level": "intermediate",
+   "q": {
+    "en": "How does Alertmanager routing, grouping, silencing and inhibition work?",
+    "te": "Alertmanager routing, grouping, silencing, inhibition ఎలా పని చేస్తాయి?"
+   },
+   "a": {
+    "en": "- **Routing**: a tree starting at the root `route`. Each child route has `matchers` on alert labels (`severity`, `team`, `service`) and a `receiver`. The first matching route wins unless `continue: true` is set. The root receiver is the catch-all.\n- **Grouping**: `group_by` labels decide which alerts are bundled into one notification. `group_wait` (wait for more alerts before the first message), `group_interval` (wait before sending updates for the group) and `repeat_interval` (resend if still firing).\n- **Silences**: time-bound mutes created in the UI or with `amtool`, matching labels, used for maintenance or known issues; always with a comment and an end time.\n- **Inhibition**: `inhibit_rules` suppress target alerts while a source alert is firing, with `equal` labels to scope it. Example: a `ClusterDown` critical alert inhibits `PodNotReady` warnings in the same cluster.",
+    "te": "- **Routing**: root `route` నుంచి మొదలయ్యే tree. ప్రతి child route కి alert labels (`severity`, `team`, `service`) మీద `matchers`, ఒక `receiver` ఉంటాయి. `continue: true` లేకపోతే మొదట match అయిన route గెలుస్తుంది. Root receiver catch-all.\n- **Grouping**: ఏ alerts ఒక notification గా కలవాలో `group_by` labels decide చేస్తాయి. `group_wait` (మొదటి message ముందు ఇంకా alerts కోసం wait), `group_interval` (group కి updates పంపే ముందు wait), `repeat_interval` (ఇంకా firing అవుతుంటే మళ్ళీ పంపడం).\n- **Silences**: UI లో లేదా `amtool` తో create చేసే, labels match అయ్యే, time-bound mutes. Maintenance లేదా తెలిసిన issues కోసం; ఎప్పుడూ comment, end time తో.\n- **Inhibition**: source alert firing అవుతున్నప్పుడు target alerts ని `inhibit_rules` ఆపుతాయి, scope కోసం `equal` labels. Example: `ClusterDown` critical alert అదే cluster లోని `PodNotReady` warnings ని inhibit చేస్తుంది."
+   }
+  },
+  {
+   "id": "prometheus-iv11",
+   "level": "intermediate",
+   "q": {
+    "en": "Scenario: an alert for high error rate fires at 2 AM. Walk me through what you do.",
+    "te": "Scenario: రాత్రి 2 గంటలకు high error rate alert fire అయింది. మీరు ఏం చేస్తారో step by step చెప్పండి."
+   },
+   "a": {
+    "en": "1. **Acknowledge** the page so others know someone is on it, and open the alert's **runbook** link.\n2. **Confirm impact**: check the service dashboard — error %, request rate, latency. Is it real and still happening? Which endpoints and regions?\n3. **What changed?** Look for a recent deploy, config change or feature flag (deploy annotations on Grafana help). If a deploy matches the start time, **roll back** first and investigate later.\n4. **Narrow down** with PromQL: `sum by (path, status) (rate(http_requests_total{status=~\"5..\"}[5m]))`, then check dependencies (database, cache, downstream APIs) and resources (CPU, memory, connection pools) using the USE method.\n5. Jump from metrics to **logs** and **traces** for the failing requests.\n6. **Communicate** in the incident channel with short updates.\n7. After recovery, confirm the alert resolves, then write a blameless **post-mortem** and fix the root cause or the alert if it was noisy.",
+    "te": "1. Page ని **acknowledge** చేయండి, ఎవరో చూస్తున్నారని ఇతరులకు తెలుస్తుంది, alert **runbook** link open చేయండి.\n2. **Impact confirm చేయండి**: service dashboard check చేయండి — error %, request rate, latency. ఇది నిజమేనా, ఇంకా జరుగుతోందా? ఏ endpoints, regions?\n3. **ఏం మారింది?** Recent deploy, config change లేదా feature flag చూడండి (Grafana లో deploy annotations help చేస్తాయి). Start time కి ఒక deploy match అయితే, ముందు **roll back** చేసి తర్వాత investigate చేయండి.\n4. PromQL తో **narrow down** చేయండి: `sum by (path, status) (rate(http_requests_total{status=~\"5..\"}[5m]))`, తర్వాత USE method వాడి dependencies (database, cache, downstream APIs), resources (CPU, memory, connection pools) check చేయండి.\n5. Fail అవుతున్న requests కోసం metrics నుంచి **logs**, **traces** కి వెళ్ళండి.\n6. Incident channel లో చిన్న updates తో **communicate** చేయండి.\n7. Recovery తర్వాత alert resolve అయిందో confirm చేసి, blameless **post-mortem** రాసి, root cause ని fix చేయండి, alert noisy అయితే దాన్ని fix చేయండి."
+   }
+  },
+  {
+   "id": "prometheus-iv12",
+   "level": "intermediate",
+   "q": {
+    "en": "What is the difference between relabel_configs and metric_relabel_configs?",
+    "te": "relabel_configs, metric_relabel_configs మధ్య తేడా ఏమిటి?"
+   },
+   "a": {
+    "en": "- **relabel_configs** run **before the scrape**, on the target's labels (including `__address__`, `__metrics_path__` and discovery `__meta_*` labels). Used to keep or drop targets (for example only pods with an annotation), set `instance` or `job`, copy cloud tags into labels, or rewrite the address (as with blackbox_exporter).\n- **metric_relabel_configs** run **after the scrape**, on every scraped sample, before it is stored. Used to drop expensive metrics (`action: drop` on `__name__`), drop or rewrite high-cardinality labels (`labeldrop`), or rename things.\n\nAlso: `write_relabel_configs` under `remote_write` filters what is sent to long-term storage. A typical cost-saving step is dropping unused metrics there.",
+    "te": "- **relabel_configs** **scrape ముందు**, target labels మీద run అవుతాయి (`__address__`, `__metrics_path__`, discovery `__meta_*` labels సహా). Targets ని keep లేదా drop చేయడానికి (ఉదా: annotation ఉన్న pods మాత్రమే), `instance` లేదా `job` set చేయడానికి, cloud tags ని labels లోకి copy చేయడానికి, address rewrite చేయడానికి (blackbox_exporter లాగా) వాడతారు.\n- **metric_relabel_configs** **scrape తర్వాత**, store అయ్యే ముందు, scrape అయిన ప్రతి sample మీద run అవుతాయి. ఖరీదైన metrics drop చేయడానికి (`__name__` మీద `action: drop`), high-cardinality labels drop లేదా rewrite చేయడానికి (`labeldrop`), rename చేయడానికి వాడతారు.\n\nఇంకా: `remote_write` కింద `write_relabel_configs` long-term storage కి ఏం పంపాలో filter చేస్తుంది. వాడని metrics ని అక్కడ drop చేయడం typical cost-saving step."
+   }
+  },
+  {
+   "id": "prometheus-iv13",
+   "level": "intermediate",
+   "q": {
+    "en": "How would you monitor a website's availability and SSL certificate from outside?",
+    "te": "ఒక website availability, SSL certificate ని బయట నుంచి ఎలా monitor చేస్తారు?"
+   },
+   "a": {
+    "en": "With **blackbox_exporter**. I define a module like `http_2xx` (expects a 2xx status, can check TLS and body text), then a Prometheus job with `metrics_path: /probe`, the URLs as targets, and relabeling that moves each URL into `__param_target` and points `__address__` at the exporter.\n\nAlerts:\n- `probe_success == 0` for 2-5 minutes → site down.\n- `probe_http_status_code >= 500`.\n- `probe_ssl_earliest_cert_expiry - time() < 14 * 24 * 3600` → certificate expires within 14 days.\n- `probe_duration_seconds` above a threshold → slow responses.\n\nI would run probes from more than one location (or region) and alert only when several agree, to avoid paging on a single network blip.",
+    "te": "**blackbox_exporter** తో. `http_2xx` లాంటి module define చేస్తాను (2xx status expect చేస్తుంది, TLS, body text check చేయగలదు), తర్వాత `metrics_path: /probe`, URLs ని targets గా, ప్రతి URL ని `__param_target` లోకి మార్చి `__address__` ని exporter కి point చేసే relabeling తో Prometheus job.\n\nAlerts:\n- 2-5 నిమిషాలు `probe_success == 0` → site down.\n- `probe_http_status_code >= 500`.\n- `probe_ssl_earliest_cert_expiry - time() < 14 * 24 * 3600` → certificate 14 రోజుల్లో expire అవుతుంది.\n- `probe_duration_seconds` threshold దాటితే → slow responses.\n\nఒకటి కంటే ఎక్కువ locations (లేదా regions) నుంచి probes run చేసి, చాలా అంగీకరించినప్పుడే alert చేస్తాను, ఒక్క network blip కి page రాకుండా."
+   }
+  },
+  {
+   "id": "prometheus-iv14",
+   "level": "intermediate",
+   "q": {
+    "en": "What makes a good alert? How do you reduce alert fatigue?",
+    "te": "మంచి alert అంటే ఏమిటి? Alert fatigue ఎలా తగ్గిస్తారు?"
+   },
+   "a": {
+    "en": "A good alert is **actionable, urgent and user-relevant**: someone must do something now, and users are or will soon be affected. It has a clear summary, the affected service and a **runbook** link.\n\nTo reduce fatigue:\n- Page on **symptoms** (error rate, latency, SLO burn), not on every cause (CPU 85%). Causes go to dashboards or low-priority tickets.\n- Use `for:` durations and sensible thresholds to ignore blips; prefer burn-rate alerts for SLOs.\n- **Group** and **inhibit** in Alertmanager so one outage is one page.\n- Route by severity: critical → pager, warning → chat/ticket.\n- Review alerts regularly: delete alerts nobody acts on, tune noisy ones, and track pages per on-call shift.",
+    "te": "మంచి alert **actionable, urgent, users కి సంబంధించినది**: ఎవరో ఇప్పుడే ఏదో చేయాలి, users ఇప్పటికే లేదా త్వరలో ఇబ్బంది పడతారు. దానికి స్పష్టమైన summary, affected service, **runbook** link ఉంటాయి.\n\nFatigue తగ్గించడానికి:\n- ప్రతి cause మీద (CPU 85%) కాకుండా **symptoms** మీద (error rate, latency, SLO burn) page చేయండి. Causes dashboards లేదా low-priority tickets కి వెళ్తాయి.\n- Blips ని ignore చేయడానికి `for:` durations, సరైన thresholds వాడండి; SLOs కి burn-rate alerts మంచివి.\n- Alertmanager లో **group**, **inhibit** చేయండి, ఒక outage ఒకే page అవుతుంది.\n- Severity ప్రకారం route చేయండి: critical → pager, warning → chat/ticket.\n- Alerts ని regular గా review చేయండి: ఎవరూ action తీసుకోని alerts delete చేయండి, noisy వాటిని tune చేయండి, ప్రతి on-call shift కి pages track చేయండి."
+   }
+  },
+  {
+   "id": "prometheus-iv15",
+   "level": "advanced",
+   "q": {
+    "en": "How do you monitor Kubernetes with Prometheus? Explain ServiceMonitor and common pitfalls.",
+    "te": "Prometheus తో Kubernetes ని ఎలా monitor చేస్తారు? ServiceMonitor, common pitfalls explain చేయండి."
+   },
+   "a": {
+    "en": "I use the **kube-prometheus-stack** Helm chart: Prometheus Operator, Prometheus, Alertmanager, node-exporter DaemonSet, kube-state-metrics, Grafana dashboards and default rules for nodes, pods and the control plane.\n\nApps are added declaratively with a **ServiceMonitor** (selects Services by label, scrapes a named port/path) or a **PodMonitor**; rules are added as **PrometheusRule** objects, so monitoring config lives with the app's manifests in Git.\n\nPitfalls:\n- ServiceMonitor labels not matching the Prometheus `serviceMonitorSelector` (by default the Helm `release` label) or namespace selector.\n- Service port **name** not matching `endpoints.port`.\n- RBAC: Prometheus cannot list endpoints in the app's namespace.\n- High cardinality from pod labels or container metrics — drop unneeded ones.\n- Not setting resource requests/limits and retention, so Prometheus gets OOM-killed or fills its volume.",
+    "te": "నేను **kube-prometheus-stack** Helm chart వాడతాను: Prometheus Operator, Prometheus, Alertmanager, node-exporter DaemonSet, kube-state-metrics, Grafana dashboards, nodes, pods, control plane కోసం default rules.\n\nApps ని **ServiceMonitor** (label ద్వారా Services ని select చేసి, named port/path scrape చేస్తుంది) లేదా **PodMonitor** తో declarative గా add చేస్తాం; rules ని **PrometheusRule** objects గా add చేస్తాం, అందుకే monitoring config app manifests తో పాటు Git లో ఉంటుంది.\n\nPitfalls:\n- ServiceMonitor labels Prometheus `serviceMonitorSelector` (default గా Helm `release` label) కి లేదా namespace selector కి match అవ్వకపోవడం.\n- Service port **name** `endpoints.port` కి match అవ్వకపోవడం.\n- RBAC: app namespace లో endpoints ని Prometheus list చేయలేకపోవడం.\n- Pod labels లేదా container metrics వల్ల high cardinality — అవసరం లేనివి drop చేయండి.\n- Resource requests/limits, retention set చేయకపోవడం, అప్పుడు Prometheus OOM-kill అవుతుంది లేదా volume నిండిపోతుంది."
+   }
+  },
+  {
+   "id": "prometheus-iv16",
+   "level": "advanced",
+   "q": {
+    "en": "How do you make Prometheus highly available and keep metrics long-term?",
+    "te": "Prometheus ని highly available గా ఎలా చేస్తారు, metrics ని long-term ఎలా ఉంచుతారు?"
+   },
+   "a": {
+    "en": "**HA**: run two identical Prometheus replicas scraping the same targets, each with its own storage, and send alerts to a 3-node **Alertmanager cluster** that deduplicates. Replicas get a `replica` external label so a downstream layer can deduplicate queries.\n\n**Long-term and global view**:\n- **Thanos**: sidecar uploads 2-hour blocks to object storage; Store Gateway serves old data; Querier fans out and deduplicates across replicas and clusters; Compactor downsamples and applies retention.\n- **Grafana Mimir** (or Cortex): Prometheus uses `remote_write` to send samples to a horizontally scalable, multi-tenant cluster backed by object storage. Prometheus can even run in an agent-like mode.\n- Managed options: Amazon Managed Service for Prometheus, Google Cloud Managed Service for Prometheus, Grafana Cloud.\n\nI keep local retention short (for example 15 days), use recording rules to reduce what is stored long-term, and filter `remote_write` with `write_relabel_configs` to control cost.",
+    "te": "**HA**: ఒకే targets ని scrape చేసే రెండు identical Prometheus replicas, ప్రతి దానికి సొంత storage, alerts ని deduplicate చేసే 3-node **Alertmanager cluster** కి పంపడం. Downstream layer queries ని deduplicate చేయగలిగేలా replicas కి `replica` external label ఇస్తారు.\n\n**Long-term, global view**:\n- **Thanos**: sidecar 2-గంటల blocks ని object storage కి upload చేస్తుంది; Store Gateway పాత data serve చేస్తుంది; Querier replicas, clusters మీద fan out చేసి deduplicate చేస్తుంది; Compactor downsample చేసి retention apply చేస్తుంది.\n- **Grafana Mimir** (లేదా Cortex): Prometheus `remote_write` తో samples ని object storage backed, horizontally scalable, multi-tenant cluster కి పంపుతుంది. Prometheus agent లాంటి mode లో కూడా run అవ్వొచ్చు.\n- Managed options: Amazon Managed Service for Prometheus, Google Cloud Managed Service for Prometheus, Grafana Cloud.\n\nLocal retention తక్కువగా ఉంచుతాను (ఉదా: 15 రోజులు), long-term store అయ్యేది తగ్గించడానికి recording rules వాడతాను, cost control కోసం `write_relabel_configs` తో `remote_write` ని filter చేస్తాను."
+   }
+  },
+  {
+   "id": "prometheus-iv17",
+   "level": "advanced",
+   "q": {
+    "en": "Explain SLOs and multi-window burn-rate alerting.",
+    "te": "SLOs, multi-window burn-rate alerting explain చేయండి."
+   },
+   "a": {
+    "en": "An **SLI** is a measured ratio of good events (for example successful requests under 300 ms). An **SLO** is the target over a window, like 99.9% over 30 days. The **error budget** is the allowed failure, 0.1%.\n\n**Burn rate** = observed error ratio / allowed error ratio. Burn rate 1 spends the budget exactly in 30 days.\n\nMulti-window, multi-burn-rate alerts (Google SRE workbook):\n- **Page** if burn rate > 14.4 over 1h **and** over 5m (2% of budget in an hour), or > 6 over 6h **and** 30m (5% in six hours).\n- **Ticket** for slower burns, like > 1 over 3 days.\nThe long window gives significance; the short window makes the alert reset quickly after recovery.\n\nImplementation: recording rules for error ratios at each window (5m, 30m, 1h, 6h, 3d), then alert rules combining them. Tools like Sloth or Pyrra generate these from a short SLO spec.",
+    "te": "**SLI** అంటే good events (ఉదా: 300 ms లోపు success అయిన requests) యొక్క measured ratio. **SLO** అంటే ఒక window మీద target, 30 రోజుల్లో 99.9% లాగా. **Error budget** అంటే allow చేసిన failure, 0.1%.\n\n**Burn rate** = observed error ratio / allowed error ratio. Burn rate 1 అంటే budget సరిగ్గా 30 రోజుల్లో ఖర్చవుతుంది.\n\nMulti-window, multi-burn-rate alerts (Google SRE workbook):\n- 1h **మరియు** 5m మీద burn rate > 14.4 అయితే (గంటలో budget లో 2%), లేదా 6h **మరియు** 30m మీద > 6 అయితే (ఆరు గంటల్లో 5%) **page**.\n- 3 రోజుల మీద > 1 లాంటి slow burns కి **ticket**.\nLong window significance ఇస్తుంది; short window recovery తర్వాత alert త్వరగా reset అయ్యేలా చేస్తుంది.\n\nImplementation: ప్రతి window (5m, 30m, 1h, 6h, 3d) కి error ratios కోసం recording rules, తర్వాత వాటిని కలిపే alert rules. Sloth, Pyrra లాంటి tools చిన్న SLO spec నుంచి ఇవి generate చేస్తాయి."
+   }
+  },
+  {
+   "id": "prometheus-iv18",
+   "level": "advanced",
+   "q": {
+    "en": "Scenario: Prometheus is running out of memory after a new release of an app. How do you investigate and fix it?",
+    "te": "Scenario: ఒక app కొత్త release తర్వాత Prometheus memory అయిపోతోంది. ఎలా investigate చేసి fix చేస్తారు?"
+   },
+   "a": {
+    "en": "1. Confirm the trend: `prometheus_tsdb_head_series` jumped at the release time.\n2. Find the culprit: **Status → TSDB Status** shows top metrics and labels by series count; or `topk(10, count by (__name__) ({job=\"new-app\"}))` scoped to the suspect job.\n3. Typical cause: a new label with unbounded values, like a raw URL path with IDs, user ID, or a per-request ID.\n4. **Immediate fix**: `metric_relabel_configs` on that job to `labeldrop` the label or `drop` the metric, and set `sample_limit` so the job is rejected instead of killing Prometheus. Reload config.\n5. **Real fix**: change the app's instrumentation (route templates, bounded labels), add a cardinality check to code review.\n6. Prevent recurrence: alert on `prometheus_tsdb_head_series` growth and on `prometheus_target_scrapes_exceeded_sample_limit_total`, and give Prometheus proper memory limits with headroom.",
+    "te": "1. Trend confirm చేయండి: release time లో `prometheus_tsdb_head_series` పెరిగింది.\n2. Culprit కనుక్కోండి: **Status → TSDB Status** series count ప్రకారం top metrics, labels చూపిస్తుంది; లేదా suspect job కి scope చేసి `topk(10, count by (__name__) ({job=\"new-app\"}))`.\n3. Typical cause: అంతులేని values ఉన్న కొత్త label, IDs ఉన్న raw URL path, user ID, లేదా per-request ID లాంటిది.\n4. **వెంటనే fix**: ఆ job మీద `metric_relabel_configs` తో ఆ label ని `labeldrop` చేయడం లేదా metric ని `drop` చేయడం, Prometheus ని చంపకుండా job reject అయ్యేలా `sample_limit` set చేయడం. Config reload చేయండి.\n5. **అసలు fix**: app instrumentation మార్చడం (route templates, bounded labels), code review లో cardinality check add చేయడం.\n6. మళ్ళీ జరగకుండా: `prometheus_tsdb_head_series` పెరుగుదల మీద, `prometheus_target_scrapes_exceeded_sample_limit_total` మీద alert, Prometheus కి headroom తో సరైన memory limits."
+   }
+  },
+  {
+   "id": "prometheus-iv19",
+   "level": "advanced",
+   "q": {
+    "en": "Histograms vs summaries: which would you use for latency SLOs across 30 pods, and why?",
+    "te": "Histograms vs summaries: 30 pods మీద latency SLOs కి ఏది వాడతారు, ఎందుకు?"
+   },
+   "a": {
+    "en": "**Histograms**. Each pod exposes bucket counters; I can `sum by (le)` across all 30 pods and calculate an accurate service-wide percentile with `histogram_quantile`. I can also calculate the SLI directly as \"fraction of requests under 300 ms\" by dividing the `le=\"0.3\"` bucket rate by the `_count` rate, which is exact if 0.3 is a bucket boundary.\n\n**Summaries** compute quantiles inside each pod. You cannot average or sum p99s from 30 pods into a correct service p99, and quantiles are fixed at instrumentation time.\n\nTrade-offs: classic histograms need well-chosen buckets near the SLO threshold and cost more series. **Native histograms**, supported in newer Prometheus versions, use automatic exponential buckets with much lower series cost, so I would evaluate them where the client libraries and storage support them.",
+    "te": "**Histograms**. ప్రతి pod bucket counters expose చేస్తుంది; 30 pods మీద `sum by (le)` చేసి `histogram_quantile` తో accurate service-wide percentile calculate చేయొచ్చు. `le=\"0.3\"` bucket rate ని `_count` rate తో divide చేసి \"300 ms లోపు requests fraction\" గా SLI ని నేరుగా calculate చేయొచ్చు, 0.3 bucket boundary అయితే అది exact.\n\n**Summaries** ప్రతి pod లోపల quantiles compute చేస్తాయి. 30 pods p99s ని average లేదా sum చేసి సరైన service p99 పొందలేం, quantiles instrumentation సమయంలోనే fix అయిపోతాయి.\n\nTrade-offs: classic histograms కి SLO threshold దగ్గర బాగా ఎంచుకున్న buckets కావాలి, ఎక్కువ series ఖర్చు. కొత్త Prometheus versions support చేసే **native histograms** automatic exponential buckets వాడతాయి, series ఖర్చు చాలా తక్కువ, అందుకే client libraries, storage support చేసే చోట వాటిని evaluate చేస్తాను."
+   }
+  },
+  {
+   "id": "prometheus-iv20",
+   "level": "advanced",
+   "q": {
+    "en": "What changed in Prometheus 3, and how would you plan an upgrade from 2.x?",
+    "te": "Prometheus 3 లో ఏం మారింది? 2.x నుంచి upgrade ఎలా plan చేస్తారు?"
+   },
+   "a": {
+    "en": "Prometheus 3.0 (released November 2024) was the first major release in about seven years. Highlights: a **new web UI** by default, **UTF-8** support for metric and label names, a native **OTLP** receiver for OpenTelemetry metrics, **Remote Write 2.0**, and continued work on native histograms. It also changed some defaults, feature flags, scrape protocol handling and PromQL edge cases.\n\nUpgrade plan:\n1. Read the official **migration guide** for the target version and list flags and config keys we use.\n2. Upgrade to the last 2.x release first, as recommended, so a rollback path exists.\n3. Run `promtool check config` and `promtool check rules`, and run rule unit tests (`promtool test rules`).\n4. Upgrade a non-production or one HA replica first and compare alerts and key dashboards against the other replica.\n5. Check integrations: Grafana data source, remote_write targets, exporters, Thanos/Mimir versions.\n6. Roll out to production replica by replica.",
+    "te": "Prometheus 3.0 (November 2024 లో release) సుమారు ఏడేళ్ళలో మొదటి major release. Highlights: default గా **కొత్త web UI**, metric, label names కి **UTF-8** support, OpenTelemetry metrics కోసం native **OTLP** receiver, **Remote Write 2.0**, native histograms మీద కొనసాగుతున్న పని. కొన్ని defaults, feature flags, scrape protocol handling, PromQL edge cases కూడా మారాయి.\n\nUpgrade plan:\n1. Target version కోసం official **migration guide** చదివి, మేము వాడే flags, config keys list చేయడం.\n2. Rollback path ఉండేలా, recommend చేసినట్టు ముందు చివరి 2.x release కి upgrade చేయడం.\n3. `promtool check config`, `promtool check rules` run చేసి, rule unit tests (`promtool test rules`) run చేయడం.\n4. ముందు non-production లేదా ఒక HA replica ని upgrade చేసి, alerts, key dashboards ని ఇంకో replica తో compare చేయడం.\n5. Integrations check చేయడం: Grafana data source, remote_write targets, exporters, Thanos/Mimir versions.\n6. Production కి replica తర్వాత replica roll out చేయడం."
+   }
+  },
+  {
+   "id": "prometheus-iv21",
+   "level": "advanced",
+   "q": {
+    "en": "How do you test alerting rules before they reach production?",
+    "te": "Alerting rules production కి చేరే ముందు ఎలా test చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Static checks** in CI: `promtool check rules` for syntax, plus linters such as **pint** to catch problems like queries on metrics that do not exist or missing `for:`.\n- **Unit tests** with `promtool test rules`: a YAML test file defines input series over time (for example a counter with errors after 10 minutes) and expected alerts at given times, including labels and annotations. This proves the alert fires and does not fire when it should not.\n- **Shadow mode**: deploy new rules with a `severity: test` label routed to a non-paging receiver, and watch how often they would fire for a week.\n- **Alertmanager config**: `amtool check-config` and `amtool config routes test` to confirm routing, plus a test notification to each receiver.\n- Keep rules in Git with code review, and include a runbook link before merging.",
+    "te": "- CI లో **static checks**: syntax కోసం `promtool check rules`, లేని metrics మీద queries, `for:` లేకపోవడం లాంటి problems పట్టుకోవడానికి **pint** లాంటి linters.\n- `promtool test rules` తో **unit tests**: ఒక YAML test file time తో పాటు input series (ఉదా: 10 నిమిషాల తర్వాత errors ఉన్న counter), ఇచ్చిన times లో expected alerts ని labels, annotations తో సహా define చేస్తుంది. Alert fire అవ్వాల్సినప్పుడు fire అవుతుందని, అవ్వకూడనప్పుడు అవ్వదని ఇది prove చేస్తుంది.\n- **Shadow mode**: కొత్త rules ని `severity: test` label తో page చేయని receiver కి route చేసి deploy చేయడం, ఒక వారం ఎంత తరచుగా fire అయ్యేవో చూడటం.\n- **Alertmanager config**: routing confirm చేయడానికి `amtool check-config`, `amtool config routes test`, ప్రతి receiver కి ఒక test notification.\n- Rules ని code review తో Git లో ఉంచి, merge ముందు runbook link include చేయడం."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "docker run -d -p 9090:9090 -v \"$PWD/prometheus.yml:/etc/prometheus/prometheus.yml\" prom/prometheus",
+   "desc": {
+    "en": "Run Prometheus with your own config",
+    "te": "మీ సొంత config తో Prometheus run చేయండి"
+   }
+  },
+  {
+   "cmd": "promtool check config prometheus.yml",
+   "desc": {
+    "en": "Validate the main config file",
+    "te": "Main config file validate చేయండి"
+   }
+  },
+  {
+   "cmd": "promtool check rules rules.yml",
+   "desc": {
+    "en": "Validate recording and alerting rules",
+    "te": "Recording, alerting rules validate చేయండి"
+   }
+  },
+  {
+   "cmd": "promtool test rules tests.yml",
+   "desc": {
+    "en": "Unit-test alert rules with fake input series",
+    "te": "Fake input series తో alert rules ని unit-test చేయండి"
+   }
+  },
+  {
+   "cmd": "up == 0",
+   "desc": {
+    "en": "Targets whose last scrape failed",
+    "te": "చివరి scrape fail అయిన targets"
+   }
+  },
+  {
+   "cmd": "rate(http_requests_total[5m])",
+   "desc": {
+    "en": "Per-second rate of a counter",
+    "te": "ఒక counter యొక్క per-second rate"
+   }
+  },
+  {
+   "cmd": "increase(http_requests_total[1h])",
+   "desc": {
+    "en": "Total increase of a counter over 1 hour",
+    "te": "1 గంటలో counter మొత్తం పెరుగుదల"
+   }
+  },
+  {
+   "cmd": "sum by (status) (rate(http_requests_total[5m]))",
+   "desc": {
+    "en": "Rate grouped by a label",
+    "te": "ఒక label ప్రకారం group చేసిన rate"
+   }
+  },
+  {
+   "cmd": "topk(5, sum by (path) (rate(http_requests_total[5m])))",
+   "desc": {
+    "en": "Top 5 busiest paths",
+    "te": "అతి busy 5 paths"
+   }
+  },
+  {
+   "cmd": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
+   "desc": {
+    "en": "p95 latency from a histogram",
+    "te": "Histogram నుంచి p95 latency"
+   }
+  },
+  {
+   "cmd": "100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))",
+   "desc": {
+    "en": "CPU busy % per host (node_exporter)",
+    "te": "ప్రతి host CPU busy % (node_exporter)"
+   }
+  },
+  {
+   "cmd": "100 * node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes",
+   "desc": {
+    "en": "Memory available %",
+    "te": "అందుబాటులో ఉన్న memory %"
+   }
+  },
+  {
+   "cmd": "avg_over_time(node_load1[10m])",
+   "desc": {
+    "en": "Average of a gauge over a window",
+    "te": "ఒక window మీద gauge average"
+   }
+  },
+  {
+   "cmd": "probe_ssl_earliest_cert_expiry - time() < 14 * 86400",
+   "desc": {
+    "en": "TLS certificates expiring within 14 days (blackbox_exporter)",
+    "te": "14 రోజుల్లో expire అయ్యే TLS certificates (blackbox_exporter)"
+   }
+  },
+  {
+   "cmd": "curl -sG localhost:9090/api/v1/query --data-urlencode 'query=up'",
+   "desc": {
+    "en": "Run a PromQL query through the HTTP API",
+    "te": "HTTP API ద్వారా PromQL query run చేయండి"
+   }
+  },
+  {
+   "cmd": "amtool silence add alertname=InstanceDown --comment=\"maintenance\" --duration=2h",
+   "desc": {
+    "en": "Silence an alert for 2 hours",
+    "te": "ఒక alert ని 2 గంటలు silence చేయండి"
+   }
+  },
+  {
+   "cmd": "amtool config routes test --config.file=alertmanager.yml severity=critical",
+   "desc": {
+    "en": "Show which receiver an alert with these labels would go to",
+    "te": "ఈ labels ఉన్న alert ఏ receiver కి వెళ్తుందో చూపిస్తుంది"
+   }
+  },
+  {
+   "cmd": "helm install kps prometheus-community/kube-prometheus-stack -n monitoring --create-namespace",
+   "desc": {
+    "en": "Install the full Prometheus stack on Kubernetes",
+    "te": "Kubernetes మీద full Prometheus stack install చేయండి"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "Prometheus overview (official docs)",
+   "url": "https://prometheus.io/docs/introduction/overview/",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "What Prometheus is, its components and architecture, from the source.",
+    "te": "Prometheus అంటే ఏమిటి, దాని components, architecture, అసలు source నుంచి."
+   }
+  },
+  {
+   "title": "Prometheus – Getting started",
+   "url": "https://prometheus.io/docs/prometheus/latest/getting_started/",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official first steps: config, scraping itself, first queries.",
+    "te": "Official మొదటి steps: config, తనని తానే scrape చేయడం, మొదటి queries."
+   }
+  },
+  {
+   "title": "Monitoring Linux host metrics with the Node Exporter",
+   "url": "https://prometheus.io/docs/guides/node-exporter/",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official guide to node_exporter, the first exporter everyone installs.",
+    "te": "అందరూ మొదట install చేసే exporter, node_exporter కి official guide."
+   }
+  },
+  {
+   "title": "Querying basics (PromQL)",
+   "url": "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Selectors, vectors, operators and functions. Read with the Prometheus UI open and try each example.",
+    "te": "Selectors, vectors, operators, functions. Prometheus UI open చేసి ప్రతి example try చేస్తూ చదవండి."
+   }
+  },
+  {
+   "title": "Alerting overview (Alertmanager)",
+   "url": "https://prometheus.io/docs/alerting/latest/overview/",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Entry point to alerting rules, Alertmanager config, routing and notification templates.",
+    "te": "Alerting rules, Alertmanager config, routing, notification templates కి entry point."
+   }
+  },
+  {
+   "title": "PromQL Cheat Sheet (PromLabs)",
+   "url": "https://promlabs.com/promql-cheat-sheet",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "One page of common PromQL patterns with explanations, by a Prometheus co-creator's company. Free to read.",
+    "te": "Common PromQL patterns ఒకే page లో explanations తో. చదవడం free."
+   }
+  },
+  {
+   "title": "Google SRE book – Monitoring Distributed Systems",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "kind": "book",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free chapter that defines the four golden signals and good alerting philosophy.",
+    "te": "Four golden signals, మంచి alerting philosophy ని define చేసే free chapter."
+   }
+  },
+  {
+   "title": "Prometheus Operator – Getting started",
+   "url": "https://prometheus-operator.dev/docs/developer/getting-started/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "How ServiceMonitors select Services and how the Operator config works.",
+    "te": "ServiceMonitors Services ని ఎలా select చేస్తాయి, Operator config ఎలా పని చేస్తుంది."
+   }
+  },
+  {
+   "title": "prometheus-community/helm-charts (kube-prometheus-stack)",
+   "url": "https://github.com/prometheus-community/helm-charts",
+   "kind": "repo",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Source of the kube-prometheus-stack chart. Read its values file to see what you can configure.",
+    "te": "kube-prometheus-stack chart source. ఏం configure చేయొచ్చో చూడటానికి దాని values file చదవండి."
+   }
+  },
+  {
+   "title": "Awesome Prometheus Alerts",
+   "url": "https://samber.github.io/awesome-prometheus-alerts/",
+   "kind": "repo",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Ready alert rules for many services (CC BY 4.0). Adapt thresholds to your system before using.",
+    "te": "చాలా services కి ready alert rules (CC BY 4.0). వాడే ముందు thresholds ని మీ system కి తగ్గట్టు మార్చండి."
+   }
+  },
+  {
+   "title": "Announcing Prometheus 3.0 (official blog)",
+   "url": "https://prometheus.io/blog/2024/11/14/prometheus-3-0/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "What changed in 3.x: new UI, UTF-8, OTLP, Remote Write 2.0, upgrade notes.",
+    "te": "3.x లో ఏం మారింది: కొత్త UI, UTF-8, OTLP, Remote Write 2.0, upgrade notes."
+   }
+  },
+  {
+   "title": "Killercoda Kubernetes playground",
+   "url": "https://killercoda.com/playgrounds/scenario/kubernetes",
+   "kind": "playground",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free Kubernetes cluster in the browser for the kube-prometheus-stack lab.",
+    "te": "kube-prometheus-stack lab కోసం browser లో free Kubernetes cluster."
+   }
+  },
+  {
+   "title": "bregman-arie/devops-exercises (Prometheus questions)",
+   "url": "https://github.com/bregman-arie/devops-exercises",
+   "kind": "repo",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Big free list of interview questions, including a Prometheus section. Use for self-testing only.",
+    "te": "Prometheus section తో సహా పెద్ద free interview questions list. Self-testing కి మాత్రమే వాడండి."
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "Prometheus Operator getting-started guide",
+   "url": "https://prometheus-operator.dev/docs/developer/getting-started/",
+   "license": "Apache-2.0",
+   "how": "Lab 5 uses the same public sample app image and ServiceMonitor layout"
+  }
+ ]
+}

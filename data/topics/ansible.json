@@ -1,0 +1,1731 @@
+{
+ "id": "ansible",
+ "name": "Ansible",
+ "icon": "🅰️",
+ "group": "iac",
+ "summary": {
+  "en": "Ansible is a free automation tool that sets up and updates many servers at once from simple YAML files, using plain SSH and no agents.",
+  "te": "Ansible ఒక free automation tool. Simple YAML files నుంచి, మామూలు SSH వాడి, agents లేకుండా, చాలా servers ని ఒకేసారి setup చేసి update చేస్తుంది."
+ },
+ "whyJobs": {
+  "en": "Almost every DevOps, cloud and Linux admin job post lists Ansible or 'configuration management'. Companies use it to build servers the same way every time, patch hundreds of machines, deploy apps and automate routine admin work. Being able to write a clean, idempotent playbook and a reusable role is a day-one skill for a junior DevOps engineer.",
+  "te": "దాదాపు ప్రతి DevOps, cloud, Linux admin job post లో Ansible లేదా 'configuration management' అని ఉంటుంది. ప్రతిసారీ servers ని ఒకే విధంగా build చేయడానికి, వందల machines ని patch చేయడానికి, apps deploy చేయడానికి, routine admin పనులు automate చేయడానికి companies దీన్ని వాడతాయి. Clean, idempotent playbook, reusable role రాయగలగడం junior DevOps engineer కి మొదటి రోజు నుంచే కావాల్సిన skill."
+ },
+ "prereqs": [
+  "linux"
+ ],
+ "lessons": [
+  {
+   "id": "ansible-b1",
+   "level": "beginner",
+   "minutes": 6,
+   "title": {
+    "en": "What is Ansible and why do companies use it?",
+    "te": "Ansible అంటే ఏమిటి? Companies ఎందుకు వాడతాయి?"
+   },
+   "body": {
+    "en": "Imagine you manage 50 servers. Every server needs the same things: install nginx, create a user called `deploy`, copy a config file, and restart a service. Doing this by hand means logging in 50 times and typing the same commands again and again. You will get tired, you will make small mistakes, and one server will end up different from the others.\n\n**Ansible** solves this. You write the steps **once** in a simple text file (YAML), and Ansible does those steps on all 50 servers for you.\n\n### An everyday picture\nThink of a supervisor at a construction site. Instead of telling each worker the same thing again and again, the supervisor writes **one to-do list** and hands a copy to every worker. Everyone does the same work, the same way. In Ansible, that to-do list is called a **playbook**.\n\n### This idea is called configuration management\nConfiguration management means: keep every server in a known, correct state, written down as code. If someone changes a server by hand, you can run Ansible again and bring it back to the correct state.\n\n### Why companies like Ansible\n- **Agentless**: nothing extra to install on the servers. Ansible uses normal SSH (and WinRM for Windows).\n- **Easy to read**: playbooks are YAML, so even a new team member can understand them.\n- **Huge library**: thousands of ready modules for Linux, Windows, cloud (AWS, Azure, GCP), network devices and more.\n- **Free and open source**, with a paid enterprise version from Red Hat for big companies.\n\n> Job tip: in DevOps job posts you will often see \"Ansible or any configuration management tool\". Ansible is the most common one to learn first.",
+    "te": "మీరు 50 servers manage చేస్తున్నారు అనుకోండి. ప్రతి server లో అదే పని కావాలి: nginx install చేయాలి, `deploy` అనే user create చేయాలి, ఒక config file copy చేయాలి, service restart చేయాలి. ఇవన్నీ చేతితో చేస్తే 50 సార్లు login అయి, అవే commands మళ్ళీ మళ్ళీ type చేయాలి. అలసిపోతారు, చిన్న చిన్న mistakes అవుతాయి, ఒక server మిగతా వాటి కంటే వేరేగా తయారవుతుంది.\n\n**Ansible** ఈ problem ని solve చేస్తుంది. మీరు steps ని **ఒక్కసారి** ఒక simple text file (YAML) లో రాస్తారు. Ansible ఆ steps ని 50 servers మీద మీ కోసం చేస్తుంది.\n\n### రోజువారీ ఉదాహరణ\nఒక construction site లో supervisor ని ఊహించుకోండి. ప్రతి worker కి అదే విషయం మళ్ళీ మళ్ళీ చెప్పకుండా, supervisor **ఒక to-do list** రాసి, ప్రతి worker కి ఒక copy ఇస్తాడు. అందరూ ఒకే పని, ఒకే విధంగా చేస్తారు. Ansible లో ఆ to-do list పేరు **playbook**.\n\n### దీన్నే configuration management అంటారు\nConfiguration management అంటే: ప్రతి server ని ఒక తెలిసిన, సరైన state లో ఉంచడం, అది కూడా code గా రాసి పెట్టడం. ఎవరైనా server ని చేతితో మార్చేస్తే, Ansible మళ్ళీ run చేసి దాన్ని సరైన state కి తీసుకురావచ్చు.\n\n### Companies కి Ansible ఎందుకు నచ్చుతుంది\n- **Agentless**: servers మీద extra software ఏమీ install చేయక్కర్లేదు. Ansible మామూలు SSH వాడుతుంది (Windows కి WinRM).\n- **చదవడానికి సులభం**: playbooks YAML లో ఉంటాయి, కొత్తగా team లో చేరినవాళ్ళకి కూడా అర్థమవుతాయి.\n- **పెద్ద library**: Linux, Windows, cloud (AWS, Azure, GCP), network devices కోసం వేల ready modules ఉన్నాయి.\n- **Free, open source**. పెద్ద companies కోసం Red Hat నుంచి paid enterprise version కూడా ఉంది.\n\n> Job tip: DevOps job posts లో \"Ansible or any configuration management tool\" అని తరచుగా కనిపిస్తుంది. మొదట నేర్చుకోవడానికి Ansible నే best."
+   }
+  },
+  {
+   "id": "ansible-b2",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "How Ansible works, and how to install it",
+    "te": "Ansible ఎలా పని చేస్తుంది, ఎలా install చేయాలి"
+   },
+   "body": {
+    "en": "### Two kinds of machines\n- **Control node**: the machine where Ansible is installed and where you run commands. Usually your laptop (Linux, macOS, or Windows with WSL) or a jump server.\n- **Managed nodes**: the servers Ansible changes. They need only **SSH access** and **Python** (most Linux servers already have Python 3).\n\n### What happens when you run Ansible\n1. Ansible reads your **inventory** (the list of servers).\n2. It connects to each server over **SSH**.\n3. It copies a small piece of Python code (a **module**) to the server, runs it, reads the result, and deletes it.\n4. It shows you the result: `ok` (nothing needed to change), `changed`, `failed` or `unreachable`.\n\nBecause nothing stays running on the servers, Ansible is called **agentless**. Tools like Puppet and Chef need an agent program on every server.\n\n### ansible-core vs ansible\n- `ansible-core`: the engine, command-line tools and the built-in modules (`ansible.builtin.*`).\n- `ansible`: the \"batteries included\" package. It contains `ansible-core` **plus** many community collections (for example `amazon.aws`, `community.docker`, `community.general`).\nBeginners should install the full `ansible` package.\n\n### Install (Linux, macOS or WSL2)\n```\nsudo apt update && sudo apt install -y pipx\npipx ensurepath\npipx install --include-deps ansible\nansible --version\n```\nWindows cannot be a control node directly. Use **WSL2** (Ubuntu) on Windows.\n\n> Newer ansible-core versions need a recent Python on the control node, so use an up-to-date Linux distro or install through pipx.",
+    "te": "### రెండు రకాల machines\n- **Control node**: Ansible install అయ్యి ఉండే, మీరు commands run చేసే machine. సాధారణంగా మీ laptop (Linux, macOS, లేదా Windows లో WSL) లేదా ఒక jump server.\n- **Managed nodes**: Ansible మార్చే servers. వీటికి కావాల్సింది **SSH access** మరియు **Python** మాత్రమే (చాలా Linux servers లో Python 3 ముందే ఉంటుంది).\n\n### Ansible run చేసినప్పుడు ఏం జరుగుతుంది\n1. Ansible మీ **inventory** (servers list) చదువుతుంది.\n2. ప్రతి server కి **SSH** ద్వారా connect అవుతుంది.\n3. ఒక చిన్న Python code (**module**) ని server కి copy చేసి, run చేసి, result చదివి, తర్వాత delete చేస్తుంది.\n4. Result చూపిస్తుంది: `ok` (ఏమీ మార్చాల్సిన అవసరం లేదు), `changed`, `failed` లేదా `unreachable`.\n\nServers మీద ఏదీ నిరంతరం run అవ్వదు కాబట్టి Ansible ని **agentless** అంటారు. Puppet, Chef లాంటి tools కి ప్రతి server మీద ఒక agent program కావాలి.\n\n### ansible-core vs ansible\n- `ansible-core`: engine, command-line tools, built-in modules (`ansible.builtin.*`).\n- `ansible`: \"అన్నీ కలిపిన\" package. ఇందులో `ansible-core` **తో పాటు** చాలా community collections ఉంటాయి (ఉదా: `amazon.aws`, `community.docker`, `community.general`).\nBeginners full `ansible` package install చేసుకోవడం మంచిది.\n\n### Install (Linux, macOS లేదా WSL2)\n```\nsudo apt update && sudo apt install -y pipx\npipx ensurepath\npipx install --include-deps ansible\nansible --version\n```\nWindows ని నేరుగా control node గా వాడలేం. Windows లో **WSL2** (Ubuntu) వాడండి.\n\n> కొత్త ansible-core versions కి control node మీద recent Python కావాలి. అందుకే updated Linux distro వాడండి, లేదా pipx ద్వారా install చేయండి."
+   }
+  },
+  {
+   "id": "ansible-b3",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Inventory: telling Ansible which servers to manage",
+    "te": "Inventory: ఏ servers manage చేయాలో Ansible కి చెప్పడం"
+   },
+   "body": {
+    "en": "The **inventory** is a file with the list of your servers, arranged into **groups**. Think of it as the phone book Ansible uses.\n\n### INI format (simple and common)\n```\n[web]\nweb1.example.com\nweb2.example.com ansible_user=ubuntu\n\n[db]\n10.0.1.20\n\n[prod:children]\nweb\ndb\n```\n- `[web]` and `[db]` are groups.\n- `[prod:children]` makes a **group of groups**.\n- `ansible_user` is a special variable: which SSH user to log in as.\n\n### YAML format (same thing)\n```\nall:\n  children:\n    web:\n      hosts:\n        web1.example.com:\n        web2.example.com:\n          ansible_user: ubuntu\n    db:\n      hosts:\n        10.0.1.20:\n```\n\n### Two groups always exist\n- `all`: every host.\n- `ungrouped`: hosts that are not in any other group.\n\n### Keep variables in folders, not in the inventory line\nNext to your inventory, create:\n- `group_vars/web.yml` — variables for every host in the `web` group.\n- `host_vars/web1.example.com.yml` — variables for just one host.\n\n### Useful special variables\n`ansible_host` (real IP or DNS name), `ansible_user`, `ansible_port`, `ansible_ssh_private_key_file`, `ansible_connection` (for example `local` or `ssh`).\n\n### Check your inventory\n```\nansible-inventory -i inventory.ini --graph\nansible-inventory -i inventory.ini --list\n```\nYou can set a default inventory in `ansible.cfg` so you do not need `-i` every time.",
+    "te": "**Inventory** అంటే మీ servers list ఉండే file. అందులో servers ని **groups** గా అమర్చుతాం. Ansible వాడే phone book లాంటిది అనుకోండి.\n\n### INI format (simple, ఎక్కువగా వాడేది)\n```\n[web]\nweb1.example.com\nweb2.example.com ansible_user=ubuntu\n\n[db]\n10.0.1.20\n\n[prod:children]\nweb\ndb\n```\n- `[web]`, `[db]` అనేవి groups.\n- `[prod:children]` అంటే **groups తో చేసిన group**.\n- `ansible_user` ఒక special variable: ఏ SSH user తో login అవ్వాలో చెప్తుంది.\n\n### YAML format (ఇదే విషయం)\n```\nall:\n  children:\n    web:\n      hosts:\n        web1.example.com:\n        web2.example.com:\n          ansible_user: ubuntu\n    db:\n      hosts:\n        10.0.1.20:\n```\n\n### రెండు groups ఎప్పుడూ ఉంటాయి\n- `all`: అన్ని hosts.\n- `ungrouped`: ఏ group లోనూ లేని hosts.\n\n### Variables ని inventory line లో కాకుండా folders లో పెట్టండి\nInventory పక్కనే ఇవి create చేయండి:\n- `group_vars/web.yml` — `web` group లోని ప్రతి host కోసం variables.\n- `host_vars/web1.example.com.yml` — ఒక్క host కోసం మాత్రమే variables.\n\n### ఉపయోగపడే special variables\n`ansible_host` (అసలు IP లేదా DNS name), `ansible_user`, `ansible_port`, `ansible_ssh_private_key_file`, `ansible_connection` (ఉదా: `local` లేదా `ssh`).\n\n### మీ inventory ని check చేయండి\n```\nansible-inventory -i inventory.ini --graph\nansible-inventory -i inventory.ini --list\n```\n`ansible.cfg` లో default inventory set చేస్తే, ప్రతిసారీ `-i` ఇవ్వాల్సిన అవసరం లేదు."
+   }
+  },
+  {
+   "id": "ansible-b4",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Ad-hoc commands and modules",
+    "te": "Ad-hoc commands మరియు modules"
+   },
+   "body": {
+    "en": "An **ad-hoc command** is a one-line Ansible command for a quick job. You do not write a file. It is like sending one SMS to all workers instead of giving them a full to-do list.\n\n### The shape of an ad-hoc command\n```\nansible <hosts or group> -i <inventory> -m <module> -a \"<arguments>\"\n```\n\n### Examples\n```\nansible all -i inventory.ini -m ping\nansible web -i inventory.ini -m command -a \"uptime\"\nansible web -i inventory.ini -m ansible.builtin.apt -a \"name=nginx state=present\" --become\nansible all -i inventory.ini -m setup -a \"filter=ansible_distribution*\"\n```\n- `ping` here is not network ping. It checks that Ansible can log in and run Python.\n- `--become` means \"run as root\" (like `sudo`).\n- `setup` collects **facts** about the server (OS, IP, memory...).\n\n### What is a module?\nA **module** is a small program that does one job: install a package, copy a file, create a user, start a service. Ansible has thousands. Their full names look like `ansible.builtin.copy` or `amazon.aws.ec2_instance`. This full name is called the **FQCN** (fully qualified collection name). Using FQCNs is a best practice.\n\n### Find help without the internet\n```\nansible-doc -l | grep apt\nansible-doc ansible.builtin.copy\n```\n`ansible-doc` shows every option of a module with examples at the bottom.\n\n### When to use ad-hoc vs playbook\n- Ad-hoc: quick checks, one-time fixes (\"restart nginx on all web servers now\").\n- Playbook: anything you will repeat, review or share with your team.",
+    "te": "**Ad-hoc command** అంటే చిన్న పని కోసం ఒక్క line Ansible command. File ఏమీ రాయక్కర్లేదు. Workers కి full to-do list ఇవ్వకుండా, అందరికీ ఒక్క SMS పంపినట్టు.\n\n### Ad-hoc command ఆకారం\n```\nansible <hosts or group> -i <inventory> -m <module> -a \"<arguments>\"\n```\n\n### Examples\n```\nansible all -i inventory.ini -m ping\nansible web -i inventory.ini -m command -a \"uptime\"\nansible web -i inventory.ini -m ansible.builtin.apt -a \"name=nginx state=present\" --become\nansible all -i inventory.ini -m setup -a \"filter=ansible_distribution*\"\n```\n- ఇక్కడ `ping` అంటే network ping కాదు. Ansible login అయి Python run చేయగలదా అని check చేస్తుంది.\n- `--become` అంటే \"root గా run చేయి\" (`sudo` లాగా).\n- `setup` server గురించి **facts** collect చేస్తుంది (OS, IP, memory...).\n\n### Module అంటే ఏమిటి?\n**Module** అంటే ఒకే పని చేసే చిన్న program: package install చేయడం, file copy చేయడం, user create చేయడం, service start చేయడం. Ansible లో వేల modules ఉన్నాయి. వాటి full names `ansible.builtin.copy` లేదా `amazon.aws.ec2_instance` లాగా ఉంటాయి. ఈ full name ని **FQCN** (fully qualified collection name) అంటారు. FQCN వాడటం best practice.\n\n### Internet లేకుండా help చూడండి\n```\nansible-doc -l | grep apt\nansible-doc ansible.builtin.copy\n```\n`ansible-doc` ఒక module లోని ప్రతి option ని చూపిస్తుంది, కింద examples కూడా ఉంటాయి.\n\n### Ad-hoc ఎప్పుడు, playbook ఎప్పుడు\n- Ad-hoc: quick checks, ఒక్కసారి చేసే fixes (\"అన్ని web servers లో nginx ఇప్పుడే restart చేయి\").\n- Playbook: మళ్ళీ మళ్ళీ చేసే, review చేసే, team తో share చేసే ఏ పనికైనా."
+   }
+  },
+  {
+   "id": "ansible-i1",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Playbooks, common modules and idempotence",
+    "te": "Playbooks, common modules మరియు idempotence"
+   },
+   "body": {
+    "en": "A **playbook** is a YAML file with one or more **plays**. Each play says *which hosts* and *which tasks*.\n\n```\n- name: Set up web servers\n  hosts: web\n  become: true\n  tasks:\n    - name: Install nginx\n      ansible.builtin.apt:\n        name: nginx\n        state: present\n        update_cache: true\n\n    - name: Create deploy user\n      ansible.builtin.user:\n        name: deploy\n        shell: /bin/bash\n\n    - name: Copy site config\n      ansible.builtin.copy:\n        src: files/site.conf\n        dest: /etc/nginx/conf.d/site.conf\n        mode: \"0644\"\n\n    - name: Make sure nginx is running\n      ansible.builtin.service:\n        name: nginx\n        state: started\n        enabled: true\n```\nRun it with `ansible-playbook -i inventory.ini site.yml`.\n\n### Modules you will use every day\n- `apt` / `dnf` / `package`: install software (`package` picks the right one).\n- `copy`: copy a file as-is. `template`: copy a file and fill in variables.\n- `file`: create folders, links, set owner and permissions.\n- `lineinfile`: make sure one line exists in a file (for example in `sshd_config`).\n- `service` / `systemd`: start, stop, enable services.\n- `user`, `group`: manage accounts.\n- `command` vs `shell`: both run commands. `command` is safer (no pipes, no `>`). Use `shell` only when you really need shell features.\n\n### Idempotence: the most important word\n**Idempotent** means: running the same playbook 1 time or 10 times gives the same end result. If nginx is already installed, the `apt` task reports `ok`, not `changed`. Good modules check first, then act only if needed.\n\n`command` and `shell` are **not** idempotent by default. Add `creates:`, `removes:` or `changed_when:` to make them behave well.\n\n> Interview favourite: \"Run your playbook twice. The second run should show `changed=0`.\"",
+    "te": "**Playbook** అంటే ఒకటి లేదా ఎక్కువ **plays** ఉండే YAML file. ప్రతి play *ఏ hosts మీద*, *ఏ tasks* చేయాలో చెప్తుంది.\n\n```\n- name: Set up web servers\n  hosts: web\n  become: true\n  tasks:\n    - name: Install nginx\n      ansible.builtin.apt:\n        name: nginx\n        state: present\n        update_cache: true\n\n    - name: Create deploy user\n      ansible.builtin.user:\n        name: deploy\n        shell: /bin/bash\n\n    - name: Copy site config\n      ansible.builtin.copy:\n        src: files/site.conf\n        dest: /etc/nginx/conf.d/site.conf\n        mode: \"0644\"\n\n    - name: Make sure nginx is running\n      ansible.builtin.service:\n        name: nginx\n        state: started\n        enabled: true\n```\nదీన్ని `ansible-playbook -i inventory.ini site.yml` తో run చేయండి.\n\n### రోజూ వాడే modules\n- `apt` / `dnf` / `package`: software install చేయడానికి (`package` సరైనదాన్ని తనే ఎంచుకుంటుంది).\n- `copy`: file ని ఉన్నది ఉన్నట్టు copy చేస్తుంది. `template`: file copy చేసి, అందులో variables నింపుతుంది.\n- `file`: folders, links create చేయడం, owner, permissions set చేయడం.\n- `lineinfile`: ఒక file లో ఒక line ఖచ్చితంగా ఉండేలా చూస్తుంది (ఉదా: `sshd_config` లో).\n- `service` / `systemd`: services start, stop, enable చేయడం.\n- `user`, `group`: accounts manage చేయడం.\n- `command` vs `shell`: రెండూ commands run చేస్తాయి. `command` safer (pipes, `>` పని చేయవు). Shell features నిజంగా అవసరమైతేనే `shell` వాడండి.\n\n### Idempotence: అతి ముఖ్యమైన పదం\n**Idempotent** అంటే: అదే playbook 1 సారి run చేసినా, 10 సార్లు run చేసినా చివరి result ఒకటే. nginx ముందే install అయి ఉంటే, `apt` task `changed` కాకుండా `ok` అని చూపిస్తుంది. మంచి modules ముందు check చేసి, అవసరమైతేనే మారుస్తాయి.\n\n`command`, `shell` default గా idempotent **కావు**. అవి సరిగ్గా behave అవ్వాలంటే `creates:`, `removes:` లేదా `changed_when:` add చేయండి.\n\n> Interview లో ఇష్టమైన ప్రశ్న: \"మీ playbook ని రెండు సార్లు run చేయండి. రెండో run లో `changed=0` రావాలి.\""
+   }
+  },
+  {
+   "id": "ansible-i2",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Variables, facts and variable precedence",
+    "te": "Variables, facts మరియు variable precedence"
+   },
+   "body": {
+    "en": "Variables let one playbook work for many environments (dev, test, prod) without copying it.\n\n### Where variables come from (common places)\n- In the play: `vars:` block.\n- In files: `group_vars/<group>.yml`, `host_vars/<host>.yml`.\n- In a role: `defaults/main.yml` (easy to override) and `vars/main.yml` (hard to override).\n- On the command line: `-e \"app_version=2.1\"` (extra vars).\n- From a task: `register:` saves a task's result; `set_fact:` creates a new variable.\n\n### Using variables\n```\n- hosts: web\n  vars:\n    app_port: 8080\n  tasks:\n    - name: Show the port\n      ansible.builtin.debug:\n        msg: \"App runs on port {{ app_port }}\"\n```\nAlways put quotes around a value that **starts** with `{{ }}`, otherwise YAML gets confused.\n\n### Facts\nWhen a play starts, Ansible runs the `setup` module and collects **facts**: OS name, IP addresses, CPU count, memory and more. Use them like `ansible_facts['distribution']` or `ansible_facts['default_ipv4']['address']`. If you do not need facts, set `gather_facts: false` to make the play faster.\n\n### Precedence: who wins when the same variable is set twice?\nThe full list has more than 20 levels. Remember the practical order (lowest to highest):\n1. Role `defaults/`\n2. Inventory and `group_vars` (`all` is lower than a specific group)\n3. `host_vars`\n4. Play `vars:`\n5. Role `vars/`, `set_fact` and registered vars\n6. Extra vars `-e` — **always win**.\n\n> Rule of thumb: put safe defaults in role `defaults/`, environment differences in `group_vars/`, and use `-e` only for one-off overrides.\n\n### Debugging variables\n```\nansible -i inventory.ini web1 -m debug -a \"var=hostvars[inventory_hostname]\"\nansible-inventory -i inventory.ini --host web1\n```",
+    "te": "Variables వల్ల ఒకే playbook ని copy చేయకుండా చాలా environments (dev, test, prod) కి వాడొచ్చు.\n\n### Variables ఎక్కడ నుంచి వస్తాయి (ముఖ్యమైన places)\n- Play లో: `vars:` block.\n- Files లో: `group_vars/<group>.yml`, `host_vars/<host>.yml`.\n- Role లో: `defaults/main.yml` (సులభంగా override చేయొచ్చు), `vars/main.yml` (override చేయడం కష్టం).\n- Command line మీద: `-e \"app_version=2.1\"` (extra vars).\n- Task నుంచి: `register:` ఒక task result ని save చేస్తుంది; `set_fact:` కొత్త variable create చేస్తుంది.\n\n### Variables వాడటం\n```\n- hosts: web\n  vars:\n    app_port: 8080\n  tasks:\n    - name: Show the port\n      ansible.builtin.debug:\n        msg: \"App runs on port {{ app_port }}\"\n```\nఒక value `{{ }}` తో **మొదలైతే** దాని చుట్టూ quotes తప్పకుండా పెట్టండి, లేకపోతే YAML confuse అవుతుంది.\n\n### Facts\nPlay start అయినప్పుడు Ansible `setup` module run చేసి **facts** collect చేస్తుంది: OS name, IP addresses, CPU count, memory ఇంకా చాలా. వాటిని `ansible_facts['distribution']` లేదా `ansible_facts['default_ipv4']['address']` లాగా వాడండి. Facts అవసరం లేకపోతే `gather_facts: false` పెట్టండి, play fast అవుతుంది.\n\n### Precedence: ఒకే variable రెండు చోట్ల set చేస్తే ఏది గెలుస్తుంది?\nFull list లో 20 కంటే ఎక్కువ levels ఉన్నాయి. Practical order (తక్కువ నుంచి ఎక్కువ) గుర్తుంచుకోండి:\n1. Role `defaults/`\n2. Inventory, `group_vars` (`all` కంటే specific group ఎక్కువ)\n3. `host_vars`\n4. Play `vars:`\n5. Role `vars/`, `set_fact`, registered vars\n6. Extra vars `-e` — **ఎప్పుడూ గెలుస్తాయి**.\n\n> Simple rule: safe defaults ని role `defaults/` లో, environment తేడాలను `group_vars/` లో పెట్టండి. `-e` ని ఒక్కసారి override కోసం మాత్రమే వాడండి.\n\n### Variables ని debug చేయడం\n```\nansible -i inventory.ini web1 -m debug -a \"var=hostvars[inventory_hostname]\"\nansible-inventory -i inventory.ini --host web1\n```"
+   }
+  },
+  {
+   "id": "ansible-i3",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Conditionals, loops, handlers and tags",
+    "te": "Conditionals, loops, handlers మరియు tags"
+   },
+   "body": {
+    "en": "### Conditionals with `when`\nRun a task only if something is true:\n```\n- name: Install on Debian/Ubuntu\n  ansible.builtin.apt:\n    name: nginx\n  when: ansible_facts['os_family'] == \"Debian\"\n\n- name: Install on RHEL family\n  ansible.builtin.dnf:\n    name: nginx\n  when: ansible_facts['os_family'] == \"RedHat\"\n```\nNo `{{ }}` inside `when`. It is already treated as an expression. Newer ansible-core versions are strict: a condition must give a real true/false value.\n\n### Loops with `loop`\n```\n- name: Create team users\n  ansible.builtin.user:\n    name: \"{{ item }}\"\n    state: present\n  loop:\n    - ravi\n    - sita\n    - kiran\n```\nFor lists of dictionaries use `item.name`, `item.uid` and so on. Older playbooks use `with_items`; it still works, but `loop` is the modern style.\n\n### Handlers: do something only when a change happened\nRestarting nginx every run is wasteful. A **handler** runs only if a task **notifies** it and that task reported `changed`.\n```\n  tasks:\n    - name: Update nginx config\n      ansible.builtin.template:\n        src: nginx.conf.j2\n        dest: /etc/nginx/nginx.conf\n      notify: Restart nginx\n\n  handlers:\n    - name: Restart nginx\n      ansible.builtin.service:\n        name: nginx\n        state: restarted\n```\nHandlers run **once**, at the end of the play, even if notified many times. Use `meta: flush_handlers` to run them earlier.\n\n### Tags: run only part of a playbook\n```\n    - name: Install packages\n      ansible.builtin.apt:\n        name: [git, curl]\n      tags: [packages]\n```\n```\nansible-playbook site.yml --tags packages\nansible-playbook site.yml --skip-tags packages\nansible-playbook site.yml --list-tags\n```\nSpecial tags: `always` (runs unless skipped by name) and `never` (runs only when asked).",
+    "te": "### `when` తో conditionals\nఏదైనా true అయితేనే task run చేయండి:\n```\n- name: Install on Debian/Ubuntu\n  ansible.builtin.apt:\n    name: nginx\n  when: ansible_facts['os_family'] == \"Debian\"\n\n- name: Install on RHEL family\n  ansible.builtin.dnf:\n    name: nginx\n  when: ansible_facts['os_family'] == \"RedHat\"\n```\n`when` లోపల `{{ }}` పెట్టకూడదు. అది ముందే expression గా treat అవుతుంది. కొత్త ansible-core versions strict గా ఉంటాయి: condition నిజమైన true/false value ఇవ్వాలి.\n\n### `loop` తో loops\n```\n- name: Create team users\n  ansible.builtin.user:\n    name: \"{{ item }}\"\n    state: present\n  loop:\n    - ravi\n    - sita\n    - kiran\n```\nDictionaries list అయితే `item.name`, `item.uid` ఇలా వాడండి. పాత playbooks లో `with_items` ఉంటుంది; అది ఇంకా పని చేస్తుంది, కానీ modern style `loop`.\n\n### Handlers: change జరిగినప్పుడే ఏదైనా చేయడం\nప్రతి run లో nginx restart చేయడం waste. **Handler** ని ఒక task **notify** చేసి, ఆ task `changed` అని report చేస్తేనే అది run అవుతుంది.\n```\n  tasks:\n    - name: Update nginx config\n      ansible.builtin.template:\n        src: nginx.conf.j2\n        dest: /etc/nginx/nginx.conf\n      notify: Restart nginx\n\n  handlers:\n    - name: Restart nginx\n      ansible.builtin.service:\n        name: nginx\n        state: restarted\n```\nచాలా సార్లు notify చేసినా handlers play చివర్లో **ఒక్కసారే** run అవుతాయి. ముందే run చేయాలంటే `meta: flush_handlers` వాడండి.\n\n### Tags: playbook లో కొంత భాగం మాత్రమే run చేయడం\n```\n    - name: Install packages\n      ansible.builtin.apt:\n        name: [git, curl]\n      tags: [packages]\n```\n```\nansible-playbook site.yml --tags packages\nansible-playbook site.yml --skip-tags packages\nansible-playbook site.yml --list-tags\n```\nSpecial tags: `always` (పేరుతో skip చేయకపోతే ఎప్పుడూ run అవుతుంది), `never` (అడిగితేనే run అవుతుంది)."
+   }
+  },
+  {
+   "id": "ansible-i4",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Jinja2 templates, roles, Galaxy and collections",
+    "te": "Jinja2 templates, roles, Galaxy మరియు collections"
+   },
+   "body": {
+    "en": "### Jinja2 templates\nA **template** is a config file with blanks. Ansible fills the blanks with variables using **Jinja2** syntax, then copies the file to the server.\n\n`templates/index.html.j2`:\n```\n<h1>Welcome to {{ inventory_hostname }}</h1>\n{% if env == \"prod\" %}\n<h2>Production server - be careful!</h2>\n{% endif %}\n{% for u in admins %}\n<li>{{ u | upper }}</li>\n{% endfor %}\n```\n- `{{ }}` prints a value. `{% %}` is logic (if, for).\n- `|` applies a **filter**: `upper`, `default('x')`, `join(',')`, `to_nice_yaml` and many more.\n\n### Roles: a standard folder layout for reusable work\nWhen playbooks grow, split them into **roles**. Create one with:\n```\nmkdir -p roles && cd roles\nansible-galaxy role init nginx\n```\nMain folders inside a role:\n- `tasks/main.yml` — the steps\n- `handlers/main.yml` — handlers\n- `templates/`, `files/` — files to send\n- `defaults/main.yml` — default variables (easy to override)\n- `vars/main.yml` — fixed variables\n- `meta/main.yml` — role info and dependencies\n\nUse it in a playbook:\n```\n- hosts: web\n  become: true\n  roles:\n    - nginx\n```\n\n### Ansible Galaxy and collections\n**Ansible Galaxy** (galaxy.ansible.com) is a public hub where people share roles and **collections**. A collection is a bundle of modules, plugins and roles, for example `amazon.aws` or `community.docker`.\n```\nansible-galaxy collection install community.general\nansible-galaxy collection list\n```\nIn real projects, list what you need in `requirements.yml` and install all at once:\n```\ncollections:\n  - name: amazon.aws\n  - name: community.docker\nroles:\n  - name: geerlingguy.docker\n```\n```\nansible-galaxy install -r requirements.yml\n```\n> Read a community role's code before using it in production, and pin versions so builds are repeatable.",
+    "te": "### Jinja2 templates\n**Template** అంటే ఖాళీలు ఉన్న config file. Ansible **Jinja2** syntax తో ఆ ఖాళీలను variables తో నింపి, file ని server కి copy చేస్తుంది.\n\n`templates/index.html.j2`:\n```\n<h1>Welcome to {{ inventory_hostname }}</h1>\n{% if env == \"prod\" %}\n<h2>Production server - be careful!</h2>\n{% endif %}\n{% for u in admins %}\n<li>{{ u | upper }}</li>\n{% endfor %}\n```\n- `{{ }}` value ని print చేస్తుంది. `{% %}` logic (if, for).\n- `|` ఒక **filter** apply చేస్తుంది: `upper`, `default('x')`, `join(',')`, `to_nice_yaml` ఇంకా చాలా.\n\n### Roles: reuse చేసే పనికి standard folder layout\nPlaybooks పెద్దవి అయినప్పుడు వాటిని **roles** గా విడగొట్టండి. ఇలా create చేయండి:\n```\nmkdir -p roles && cd roles\nansible-galaxy role init nginx\n```\nRole లోపల ముఖ్యమైన folders:\n- `tasks/main.yml` — steps\n- `handlers/main.yml` — handlers\n- `templates/`, `files/` — పంపాల్సిన files\n- `defaults/main.yml` — default variables (సులభంగా override చేయొచ్చు)\n- `vars/main.yml` — fixed variables\n- `meta/main.yml` — role info, dependencies\n\nPlaybook లో ఇలా వాడండి:\n```\n- hosts: web\n  become: true\n  roles:\n    - nginx\n```\n\n### Ansible Galaxy మరియు collections\n**Ansible Galaxy** (galaxy.ansible.com) ఒక public hub. అక్కడ అందరూ roles, **collections** share చేస్తారు. Collection అంటే modules, plugins, roles కలిపిన ఒక bundle, ఉదా: `amazon.aws` లేదా `community.docker`.\n```\nansible-galaxy collection install community.general\nansible-galaxy collection list\n```\nReal projects లో అవసరమైనవన్నీ `requirements.yml` లో రాసి, ఒకేసారి install చేయండి:\n```\ncollections:\n  - name: amazon.aws\n  - name: community.docker\nroles:\n  - name: geerlingguy.docker\n```\n```\nansible-galaxy install -r requirements.yml\n```\n> Community role ని production లో వాడే ముందు దాని code చదవండి. Builds మళ్ళీ అదే విధంగా రావాలంటే versions pin చేయండి."
+   }
+  },
+  {
+   "id": "ansible-a1",
+   "level": "advanced",
+   "minutes": 11,
+   "title": {
+    "en": "Secrets with Vault, safe changes with check/diff, and error handling",
+    "te": "Vault తో secrets, check/diff తో safe changes, error handling"
+   },
+   "body": {
+    "en": "### Ansible Vault\nNever commit passwords or API keys in plain text. **Ansible Vault** encrypts files or single values with AES-256.\n```\nansible-vault create group_vars/prod/vault.yml\nansible-vault encrypt group_vars/prod/vault.yml\nansible-vault edit group_vars/prod/vault.yml\nansible-vault view group_vars/prod/vault.yml\nansible-vault encrypt_string 'S3cret!' --name 'db_password'\nansible-playbook site.yml --ask-vault-pass\nansible-playbook site.yml --vault-password-file ~/.vault_pass\n```\nGood pattern: keep `vault_db_password` in an encrypted `vault.yml`, and in a plain `vars.yml` write `db_password: \"{{ vault_db_password }}\"`. Then `grep` still finds the variable name. Use `--vault-id` labels (for example `dev@prompt`, `prod@file`) when you have several passwords. In CI, the vault password comes from the CI secret store. Add `no_log: true` to tasks that would print secrets.\n\n### Check mode and diff mode\n```\nansible-playbook site.yml --check --diff --limit web1\n```\n`--check` is a dry run: modules report what *would* change. `--diff` shows the line-by-line change for files and templates. Some tasks cannot predict (for example `command`), so they are skipped in check mode unless you set `check_mode: false` on them. Always use `--limit` to try a change on one host first.\n\n### Error handling\n```\n- name: Deploy with rollback\n  block:\n    - name: Install new version\n      ansible.builtin.unarchive:\n        src: \"app-{{ version }}.tar.gz\"\n        dest: /opt/app\n  rescue:\n    - name: Roll back\n      ansible.builtin.command: /opt/app/rollback.sh\n  always:\n    - name: Report\n      ansible.builtin.debug:\n        msg: \"Deploy finished on {{ inventory_hostname }}\"\n```\n- `block/rescue/always` works like try/catch/finally.\n- `ignore_errors: true` continues after a failure (use rarely; it hides problems).\n- `failed_when:` decides what counts as failure, for example `failed_when: \"'ERROR' in result.stdout\"`.\n- `changed_when: false` for read-only commands.\n- `any_errors_fatal: true` stops all hosts if one fails; `max_fail_percentage` allows a few failures during rolling updates.\n\n### Debugging\nUse `-v` up to `-vvvv` for more detail, `ansible.builtin.debug` to print variables, `--start-at-task` and `--step` to move through a long playbook.",
+    "te": "### Ansible Vault\nPasswords, API keys ని ఎప్పుడూ plain text లో commit చేయకండి. **Ansible Vault** files ని లేదా ఒక్కో value ని AES-256 తో encrypt చేస్తుంది.\n```\nansible-vault create group_vars/prod/vault.yml\nansible-vault encrypt group_vars/prod/vault.yml\nansible-vault edit group_vars/prod/vault.yml\nansible-vault view group_vars/prod/vault.yml\nansible-vault encrypt_string 'S3cret!' --name 'db_password'\nansible-playbook site.yml --ask-vault-pass\nansible-playbook site.yml --vault-password-file ~/.vault_pass\n```\nమంచి pattern: `vault_db_password` ని encrypted `vault.yml` లో ఉంచండి, plain `vars.yml` లో `db_password: \"{{ vault_db_password }}\"` అని రాయండి. అప్పుడు `grep` చేసినా variable name దొరుకుతుంది. చాలా passwords ఉంటే `--vault-id` labels (ఉదా: `dev@prompt`, `prod@file`) వాడండి. CI లో vault password CI secret store నుంచి వస్తుంది. Secrets print చేసే tasks కి `no_log: true` పెట్టండి.\n\n### Check mode మరియు diff mode\n```\nansible-playbook site.yml --check --diff --limit web1\n```\n`--check` ఒక dry run: modules ఏం *మారుతుందో* చెప్తాయి, కానీ నిజంగా మార్చవు. `--diff` files, templates లో line-by-line మార్పు చూపిస్తుంది. కొన్ని tasks (ఉదా: `command`) ముందే చెప్పలేవు, అందుకే వాటి మీద `check_mode: false` పెట్టకపోతే check mode లో skip అవుతాయి. ఏ change అయినా ముందు `--limit` తో ఒక్క host మీద try చేయండి.\n\n### Error handling\n```\n- name: Deploy with rollback\n  block:\n    - name: Install new version\n      ansible.builtin.unarchive:\n        src: \"app-{{ version }}.tar.gz\"\n        dest: /opt/app\n  rescue:\n    - name: Roll back\n      ansible.builtin.command: /opt/app/rollback.sh\n  always:\n    - name: Report\n      ansible.builtin.debug:\n        msg: \"Deploy finished on {{ inventory_hostname }}\"\n```\n- `block/rescue/always` అనేది try/catch/finally లాగా పని చేస్తుంది.\n- `ignore_errors: true` failure వచ్చినా ముందుకు వెళ్తుంది (చాలా తక్కువగా వాడండి; problems ని దాచేస్తుంది).\n- `failed_when:` ఏది failure అనేది మీరే decide చేయొచ్చు, ఉదా: `failed_when: \"'ERROR' in result.stdout\"`.\n- Read-only commands కి `changed_when: false`.\n- `any_errors_fatal: true` ఒక host fail అయితే అన్ని hosts ఆపేస్తుంది; rolling updates లో కొన్ని failures allow చేయడానికి `max_fail_percentage`.\n\n### Debugging\nఎక్కువ details కోసం `-v` నుంచి `-vvvv` వరకు, variables print చేయడానికి `ansible.builtin.debug`, పెద్ద playbook లో step by step వెళ్ళడానికి `--start-at-task`, `--step` వాడండి."
+   }
+  },
+  {
+   "id": "ansible-a2",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Dynamic inventory (AWS) and performance at scale",
+    "te": "Dynamic inventory (AWS) మరియు పెద్ద scale లో performance"
+   },
+   "body": {
+    "en": "### Why dynamic inventory?\nIn the cloud, servers come and go every hour (auto scaling). A hand-written host list is always out of date. A **dynamic inventory plugin** asks the cloud API for the current list each time you run Ansible.\n\n### AWS example (`amazon.aws.aws_ec2` plugin)\nFile name must end in `aws_ec2.yml`, for example `inventory/aws_ec2.yml`:\n```\nplugin: amazon.aws.aws_ec2\nregions:\n  - ap-south-1\nfilters:\n  instance-state-name: running\n  tag:Env: prod\nkeyed_groups:\n  - key: tags.Role\n    prefix: role\nhostnames:\n  - private-ip-address\ncompose:\n  ansible_host: private_ip_address\n```\nNeeds `boto3` and `botocore` in the same Python as Ansible, and AWS credentials (an IAM role on the control node is best). Test with `ansible-inventory -i inventory/aws_ec2.yml --graph`. You will see groups like `role_web` built from the `Role` tag. Similar plugins exist for Azure, GCP, VMware and others.\n\n### Performance: making 500 servers fast\n- **forks**: how many hosts Ansible works on in parallel. Default is 5. Raise it in `ansible.cfg` (`forks = 50`) if the control node has enough CPU and memory.\n- **pipelining**: `pipelining = True` under `[ssh_connection]` cuts SSH round-trips. It needs `requiretty` disabled in sudoers on the targets.\n- **SSH multiplexing**: ControlPersist keeps SSH connections open between tasks (on by default with OpenSSH).\n- **Facts**: `gather_facts: false` when not needed, or `gather_subset`, or a **fact cache** (jsonfile, redis).\n- **strategy**: default `linear` waits for all hosts to finish a task before the next. `free` lets each host run ahead.\n- **serial**: rolling updates, for example `serial: \"25%\"` updates a quarter of the servers at a time, so the service stays up.\n- **async/poll**: start long tasks in the background on many hosts.\n- Use package modules with a **list** of names in one task, instead of a loop of many tasks.\n\n> Measure before tuning: the `ansible.posix.profile_tasks` callback shows how long each task takes.",
+    "te": "### Dynamic inventory ఎందుకు?\nCloud లో servers ప్రతి గంటకి వస్తూ పోతూ ఉంటాయి (auto scaling). చేతితో రాసిన host list ఎప్పుడూ పాతదిగా ఉంటుంది. **Dynamic inventory plugin** ప్రతిసారి Ansible run చేసినప్పుడు cloud API ని అడిగి ప్రస్తుత list తెచ్చుకుంటుంది.\n\n### AWS example (`amazon.aws.aws_ec2` plugin)\nFile name `aws_ec2.yml` తో end అవ్వాలి, ఉదా: `inventory/aws_ec2.yml`:\n```\nplugin: amazon.aws.aws_ec2\nregions:\n  - ap-south-1\nfilters:\n  instance-state-name: running\n  tag:Env: prod\nkeyed_groups:\n  - key: tags.Role\n    prefix: role\nhostnames:\n  - private-ip-address\ncompose:\n  ansible_host: private_ip_address\n```\nAnsible ఉన్న Python లోనే `boto3`, `botocore` ఉండాలి, AWS credentials కూడా కావాలి (control node మీద IAM role best). `ansible-inventory -i inventory/aws_ec2.yml --graph` తో test చేయండి. `Role` tag నుంచి తయారైన `role_web` లాంటి groups కనిపిస్తాయి. Azure, GCP, VMware కి కూడా ఇలాంటి plugins ఉన్నాయి.\n\n### Performance: 500 servers ని fast గా చేయడం\n- **forks**: Ansible ఒకేసారి ఎన్ని hosts మీద పని చేస్తుందో. Default 5. Control node కి సరిపడా CPU, memory ఉంటే `ansible.cfg` లో పెంచండి (`forks = 50`).\n- **pipelining**: `[ssh_connection]` కింద `pipelining = True` పెడితే SSH round-trips తగ్గుతాయి. Targets మీద sudoers లో `requiretty` disable అయి ఉండాలి.\n- **SSH multiplexing**: ControlPersist tasks మధ్య SSH connections open గా ఉంచుతుంది (OpenSSH తో default గా on).\n- **Facts**: అవసరం లేకపోతే `gather_facts: false`, లేదా `gather_subset`, లేదా **fact cache** (jsonfile, redis).\n- **strategy**: default `linear` అన్ని hosts ఒక task finish చేసే వరకు ఆగుతుంది. `free` ప్రతి host ని ముందుకు వెళ్ళనిస్తుంది.\n- **serial**: rolling updates, ఉదా: `serial: \"25%\"` ఒకేసారి నాలుగో వంతు servers ని update చేస్తుంది, service down అవ్వదు.\n- **async/poll**: చాలా hosts మీద పెద్ద tasks ని background లో start చేయడం.\n- Package modules కి loop లో చాలా tasks కాకుండా, ఒకే task లో names **list** ఇవ్వండి.\n\n> Tune చేసే ముందు measure చేయండి: `ansible.posix.profile_tasks` callback ప్రతి task కి ఎంత time పట్టిందో చూపిస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-a3",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Testing, CI, AWX/AAP and Ansible vs other tools",
+    "te": "Testing, CI, AWX/AAP మరియు Ansible vs ఇతర tools"
+   },
+   "body": {
+    "en": "### Treat playbooks like application code\n1. **Lint**: `ansible-lint` checks style and common mistakes (missing FQCN, `command` used where a module exists, missing `name:` on tasks, risky file permissions).\n2. **Syntax check**: `ansible-playbook site.yml --syntax-check`.\n3. **Test in throwaway machines**: **Molecule** creates test instances (often containers), runs your role, runs it again to prove idempotence, verifies the result, then destroys everything.\n4. **Dry run on real targets**: `--check --diff --limit` on one host.\n5. **CI**: run lint + Molecule on every pull request (GitHub Actions, Jenkins, GitLab CI). Merge only when green.\n\n### AWX and Red Hat Ansible Automation Platform (AAP)\nRunning playbooks from a laptop does not scale for a team. **AAP** (Red Hat's paid product) gives a web UI and API with:\n- **Role-based access**: who can run which job on which inventory.\n- **Credentials store**: people run jobs without ever seeing the SSH key or cloud secret.\n- **Job templates, schedules, workflows** and a full **audit log** of who ran what.\n- **Execution environments**: container images with a fixed Ansible version and collections, so every run uses the same tools.\n**AWX** is the open-source upstream project of AAP's automation controller. Its release schedule has changed in recent years, so check the AWX project page before choosing it for production.\n\n### Ansible vs Terraform vs Chef/Puppet\n- **Terraform** is best for **provisioning**: creating cloud resources (VPCs, VMs, databases) and tracking them in a **state** file. It is declarative.\n- **Ansible** is best for **configuration** and orchestration: what goes *inside* the servers, app deployments, ordered steps. It does not keep a state file; it checks the live system each run.\n- **Chef/Puppet**: also configuration management, but they use **agents** that pull config from a central server on a schedule. Strong at continuous enforcement, but more setup; Chef uses a Ruby-based DSL, Puppet its own language.\nCommon real-world combo: **Terraform creates the servers, Ansible configures them.**\n\n> Interview line: \"I would not use Ansible to manage the full lifecycle of cloud infrastructure when Terraform's state and plan give safer changes, but I would use Ansible to configure what Terraform creates.\"",
+    "te": "### Playbooks ని application code లాగా treat చేయండి\n1. **Lint**: `ansible-lint` style, common mistakes check చేస్తుంది (FQCN లేకపోవడం, module ఉన్న చోట `command` వాడటం, tasks కి `name:` లేకపోవడం, risky file permissions).\n2. **Syntax check**: `ansible-playbook site.yml --syntax-check`.\n3. **పారేసే machines లో test**: **Molecule** test instances (చాలా సార్లు containers) create చేసి, మీ role run చేసి, idempotence prove చేయడానికి మళ్ళీ run చేసి, result verify చేసి, తర్వాత అన్నీ destroy చేస్తుంది.\n4. **Real targets మీద dry run**: ఒక్క host మీద `--check --diff --limit`.\n5. **CI**: ప్రతి pull request మీద lint + Molecule run చేయండి (GitHub Actions, Jenkins, GitLab CI). Green అయితేనే merge చేయండి.\n\n### AWX మరియు Red Hat Ansible Automation Platform (AAP)\nLaptop నుంచి playbooks run చేయడం team కి సరిపోదు. **AAP** (Red Hat paid product) web UI, API ఇస్తుంది. అందులో:\n- **Role-based access**: ఎవరు, ఏ inventory మీద, ఏ job run చేయొచ్చో.\n- **Credentials store**: SSH key లేదా cloud secret చూడకుండానే జనాలు jobs run చేయొచ్చు.\n- **Job templates, schedules, workflows**, ఎవరు ఏం run చేశారో full **audit log**.\n- **Execution environments**: fixed Ansible version, collections ఉన్న container images, అందుకే ప్రతి run ఒకే tools వాడుతుంది.\n**AWX** అనేది AAP automation controller కి open-source upstream project. గత కొన్నేళ్ళలో దాని release schedule మారింది, అందుకే production కోసం ఎంచుకునే ముందు AWX project page check చేయండి.\n\n### Ansible vs Terraform vs Chef/Puppet\n- **Terraform** **provisioning** కి best: cloud resources (VPCs, VMs, databases) create చేసి, వాటిని **state** file లో track చేస్తుంది. Declarative.\n- **Ansible** **configuration**, orchestration కి best: servers *లోపల* ఏం ఉండాలి, app deployments, order లో steps. State file ఉండదు; ప్రతి run లో live system ని check చేస్తుంది.\n- **Chef/Puppet**: ఇవి కూడా configuration management, కానీ **agents** వాడతాయి, అవి central server నుంచి schedule ప్రకారం config pull చేస్తాయి. నిరంతరం enforce చేయడంలో strong, కానీ setup ఎక్కువ; Chef Ruby-based DSL వాడుతుంది, Puppet దాని సొంత language.\nReal world లో common combo: **Terraform servers create చేస్తుంది, Ansible వాటిని configure చేస్తుంది.**\n\n> Interview line: \"Cloud infrastructure full lifecycle ని Terraform state, plan తో safe గా మార్చగలిగినప్పుడు నేను Ansible వాడను. కానీ Terraform create చేసిన వాటిని configure చేయడానికి Ansible వాడతాను.\""
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "ansible-lab1",
+   "level": "beginner",
+   "minutes": 20,
+   "title": {
+    "en": "Install Ansible and run your first ad-hoc commands",
+    "te": "Ansible install చేసి, మొదటి ad-hoc commands run చేయండి"
+   },
+   "goal": {
+    "en": "Install Ansible, create a tiny inventory with your own machine, and run ping, facts and file commands. See idempotence with your own eyes.",
+    "te": "Ansible install చేసి, మీ machine తో ఒక చిన్న inventory తయారు చేసి, ping, facts, file commands run చేయండి. Idempotence ని మీ కళ్ళతో చూడండి."
+   },
+   "where": {
+    "en": "Your own laptop: Linux, macOS, or Windows with WSL2 (Ubuntu). No laptop? Use the free Killercoda Ubuntu playground in your browser (killercoda.com/playgrounds/scenario/ubuntu).",
+    "te": "మీ సొంత laptop: Linux, macOS, లేదా Windows లో WSL2 (Ubuntu). Laptop లేదా? Browser లో free Killercoda Ubuntu playground వాడండి (killercoda.com/playgrounds/scenario/ubuntu)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Install pipx, then install the full Ansible package with pipx. Close and reopen the terminal after `pipx ensurepath`.",
+      "te": "ముందు pipx install చేసి, తర్వాత pipx తో full Ansible package install చేయండి. `pipx ensurepath` తర్వాత terminal close చేసి మళ్ళీ open చేయండి."
+     },
+     "cmd": "sudo apt update && sudo apt install -y pipx\npipx ensurepath\npipx install --include-deps ansible"
+    },
+    {
+     "text": {
+      "en": "Check the version. You should see ansible [core 2.x] and the Python version it uses.",
+      "te": "Version check చేయండి. ansible [core 2.x], అది వాడే Python version కనిపించాలి."
+     },
+     "cmd": "ansible --version"
+    },
+    {
+     "text": {
+      "en": "Make a project folder and an inventory with one host: your own machine, using a local connection (no SSH needed).",
+      "te": "ఒక project folder, అందులో ఒక host (మీ machine) తో inventory create చేయండి. Local connection వాడుతున్నాం, SSH అవసరం లేదు."
+     },
+     "cmd": "mkdir -p ~/ansible-lab && cd ~/ansible-lab\ncat > inventory.ini <<'EOF'\n[local]\nlocalhost ansible_connection=local\nEOF\nansible-inventory -i inventory.ini --graph"
+    },
+    {
+     "text": {
+      "en": "Ping the host. This checks that Ansible can connect and run Python.",
+      "te": "Host ని ping చేయండి. Ansible connect అయి Python run చేయగలదా అని check చేస్తుంది."
+     },
+     "cmd": "ansible all -i inventory.ini -m ping"
+    },
+    {
+     "text": {
+      "en": "Look at some facts Ansible collects about your machine.",
+      "te": "Ansible మీ machine గురించి collect చేసే కొన్ని facts చూడండి."
+     },
+     "cmd": "ansible all -i inventory.ini -m setup -a \"filter=ansible_distribution*\""
+    },
+    {
+     "text": {
+      "en": "Run a normal Linux command through Ansible.",
+      "te": "Ansible ద్వారా ఒక మామూలు Linux command run చేయండి."
+     },
+     "cmd": "ansible all -i inventory.ini -m command -a \"df -h /\""
+    },
+    {
+     "text": {
+      "en": "Create a folder with the file module. Run the SAME command twice. First time it says CHANGED (yellow). Second time it says SUCCESS (green) because the folder already exists. That is idempotence.",
+      "te": "file module తో ఒక folder create చేయండి. అదే command రెండు సార్లు run చేయండి. మొదటిసారి CHANGED (yellow) అని వస్తుంది. రెండోసారి folder ముందే ఉంది కాబట్టి SUCCESS (green) అని వస్తుంది. ఇదే idempotence."
+     },
+     "cmd": "ansible all -i inventory.ini -m file -a \"path=/tmp/dari state=directory\"\nansible all -i inventory.ini -m file -a \"path=/tmp/dari state=directory\""
+    },
+    {
+     "text": {
+      "en": "Read the help page of the file module (press q to quit).",
+      "te": "file module help page చదవండి (బయటకు రావడానికి q నొక్కండి)."
+     },
+     "cmd": "ansible-doc ansible.builtin.file"
+    }
+   ],
+   "check": {
+    "en": "The ping command prints \"ping\": \"pong\" with SUCCESS. The second file command shows \"changed\": false. `ls -d /tmp/dari` shows the folder.",
+    "te": "ping command SUCCESS తో \"ping\": \"pong\" print చేస్తుంది. రెండో file command లో \"changed\": false వస్తుంది. `ls -d /tmp/dari` folder ని చూపిస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-lab2",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Write your first playbook and fix drift",
+    "te": "మీ మొదటి playbook రాసి, drift ని fix చేయండి"
+   },
+   "goal": {
+    "en": "Write a playbook with variables, facts, file, copy, lineinfile and register. Run it twice to prove idempotence, then break a file by hand and let Ansible repair it.",
+    "te": "Variables, facts, file, copy, lineinfile, register తో ఒక playbook రాయండి. Idempotence prove చేయడానికి రెండు సార్లు run చేయండి, తర్వాత ఒక file ని చేతితో పాడు చేసి Ansible తో repair చేయించండి."
+   },
+   "where": {
+    "en": "Your own laptop: Linux, macOS, or Windows with WSL2 (Ubuntu). No laptop? Use the free Killercoda Ubuntu playground in your browser (killercoda.com/playgrounds/scenario/ubuntu).",
+    "te": "మీ సొంత laptop: Linux, macOS, లేదా Windows లో WSL2 (Ubuntu). Laptop లేదా? Browser లో free Killercoda Ubuntu playground వాడండి (killercoda.com/playgrounds/scenario/ubuntu)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Go to the lab folder from Lab 1 (it has inventory.ini) and create first.yml.",
+      "te": "Lab 1 లోని folder (అందులో inventory.ini ఉంది) కి వెళ్ళి first.yml create చేయండి."
+     },
+     "cmd": "cd ~/ansible-lab\ncat > first.yml <<'EOF'\n- name: My first playbook\n  hosts: local\n  gather_facts: true\n  vars:\n    project_dir: /tmp/dari-app\n  tasks:\n    - name: Create project folder\n      ansible.builtin.file:\n        path: \"{{ project_dir }}\"\n        state: directory\n        mode: \"0755\"\n\n    - name: Write a welcome file\n      ansible.builtin.copy:\n        dest: \"{{ project_dir }}/welcome.txt\"\n        content: \"Hello from Ansible on {{ ansible_facts['hostname'] }}\"\n        mode: \"0644\"\n\n    - name: Make sure the port setting is correct\n      ansible.builtin.lineinfile:\n        path: \"{{ project_dir }}/app.conf\"\n        regexp: \"^port=\"\n        line: \"port=8080\"\n        create: true\n        mode: \"0644\"\n\n    - name: Read the welcome file\n      ansible.builtin.command: \"cat {{ project_dir }}/welcome.txt\"\n      register: welcome\n      changed_when: false\n\n    - name: Print it\n      ansible.builtin.debug:\n        var: welcome.stdout\nEOF"
+    },
+    {
+     "text": {
+      "en": "Check the syntax first, then run it. The PLAY RECAP should show changed=3.",
+      "te": "ముందు syntax check చేసి, తర్వాత run చేయండి. PLAY RECAP లో changed=3 రావాలి."
+     },
+     "cmd": "ansible-playbook -i inventory.ini first.yml --syntax-check\nansible-playbook -i inventory.ini first.yml"
+    },
+    {
+     "text": {
+      "en": "Run it again. Now the recap must show changed=0. Nothing needed to change.",
+      "te": "మళ్ళీ run చేయండి. ఇప్పుడు recap లో changed=0 రావాలి. ఏమీ మార్చాల్సిన అవసరం లేదు."
+     },
+     "cmd": "ansible-playbook -i inventory.ini first.yml"
+    },
+    {
+     "text": {
+      "en": "Create drift: someone changes the port by hand. Then do a dry run with --check --diff to SEE what Ansible would fix, without changing anything.",
+      "te": "Drift create చేయండి: ఎవరో port ని చేతితో మార్చారు అనుకోండి. తర్వాత --check --diff తో dry run చేసి, ఏమీ మార్చకుండానే Ansible ఏం fix చేస్తుందో చూడండి."
+     },
+     "cmd": "echo \"port=9999\" > /tmp/dari-app/app.conf\nansible-playbook -i inventory.ini first.yml --check --diff"
+    },
+    {
+     "text": {
+      "en": "Now run for real. Ansible puts port=8080 back.",
+      "te": "ఇప్పుడు నిజంగా run చేయండి. Ansible port=8080 ని తిరిగి పెడుతుంది."
+     },
+     "cmd": "ansible-playbook -i inventory.ini first.yml\ncat /tmp/dari-app/app.conf"
+    }
+   ],
+   "check": {
+    "en": "Second run shows changed=0. After your manual change, --diff shows -port=9999 / +port=8080, and the final `cat` prints port=8080.",
+    "te": "రెండో run లో changed=0 వస్తుంది. మీ manual change తర్వాత --diff లో -port=9999 / +port=8080 కనిపిస్తుంది, చివరి `cat` port=8080 print చేస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-lab3",
+   "level": "intermediate",
+   "minutes": 40,
+   "title": {
+    "en": "Configure 3 'servers' (Docker containers) with groups, templates and handlers",
+    "te": "3 'servers' (Docker containers) ని groups, templates, handlers తో configure చేయండి"
+   },
+   "goal": {
+    "en": "Use Docker containers as practice servers. Build an inventory with web and db groups, bootstrap Python with the raw module, install nginx on the web group, deploy a Jinja2 template and reload nginx through a handler.",
+    "te": "Docker containers ని practice servers గా వాడండి. web, db groups తో inventory తయారు చేసి, raw module తో Python bootstrap చేసి, web group మీద nginx install చేసి, Jinja2 template deploy చేసి, handler ద్వారా nginx reload చేయండి."
+   },
+   "where": {
+    "en": "Your own laptop with Docker installed (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground, which already has Docker.",
+    "te": "Docker install అయిన మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా Docker ముందే ఉన్న free Killercoda Ubuntu playground."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Start three Ubuntu containers that keep running. They act as your servers.",
+      "te": "Run అవుతూ ఉండే మూడు Ubuntu containers start చేయండి. ఇవే మీ servers."
+     },
+     "cmd": "for h in web1 web2 db1; do docker run -d --name $h --hostname $h ubuntu:24.04 sleep infinity; done\ndocker ps"
+    },
+    {
+     "text": {
+      "en": "Make a new folder and an inventory. Instead of SSH we use the Docker connection plugin from the community.docker collection (it comes with the full ansible package).",
+      "te": "కొత్త folder, inventory create చేయండి. SSH బదులు community.docker collection లోని Docker connection plugin వాడుతున్నాం (full ansible package తో వస్తుంది)."
+     },
+     "cmd": "mkdir -p ~/ansible-docker && cd ~/ansible-docker\ncat > containers.ini <<'EOF'\n[web]\nweb1\nweb2\n\n[db]\ndb1\n\n[all:vars]\nansible_connection=community.docker.docker\nansible_python_interpreter=/usr/bin/python3\nEOF\nansible-galaxy collection list community.docker"
+    },
+    {
+     "text": {
+      "en": "Fresh containers have no Python, so normal modules cannot run yet. The raw module sends a plain command without Python. Use it once to install Python.",
+      "te": "కొత్త containers లో Python ఉండదు, అందుకే మామూలు modules ఇంకా run అవ్వవు. raw module Python లేకుండా plain command పంపుతుంది. Python install చేయడానికి దాన్ని ఒక్కసారి వాడండి."
+     },
+     "cmd": "ansible all -i containers.ini -m raw -a \"apt-get update && apt-get install -y python3 python3-apt\"\nansible all -i containers.ini -m ping"
+    },
+    {
+     "text": {
+      "en": "Create a group variable for the web group and a Jinja2 template for the home page.",
+      "te": "web group కోసం ఒక group variable, home page కోసం ఒక Jinja2 template create చేయండి."
+     },
+     "cmd": "mkdir -p group_vars templates\ncat > group_vars/web.yml <<'EOF'\nenv_name: training\nEOF\ncat > templates/index.html.j2 <<'EOF'\n<h1>Hello from {{ inventory_hostname }}</h1>\n<h2>{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }} - {{ env_name }}</h2>\nEOF"
+    },
+    {
+     "text": {
+      "en": "Write the playbook. Containers have no systemd, so we start nginx with a command that is skipped when nginx is already running (creates:), and reload it in a handler.",
+      "te": "Playbook రాయండి. Containers లో systemd ఉండదు, అందుకే nginx ని ఒక command తో start చేస్తున్నాం. nginx ముందే run అవుతుంటే creates: వల్ల అది skip అవుతుంది. Reload ని handler లో చేస్తున్నాం."
+     },
+     "cmd": "cat > web.yml <<'EOF'\n- name: Configure web servers\n  hosts: web\n  tasks:\n    - name: Install nginx\n      ansible.builtin.apt:\n        name: nginx\n        state: present\n        update_cache: true\n        cache_valid_time: 3600\n\n    - name: Deploy home page\n      ansible.builtin.template:\n        src: templates/index.html.j2\n        dest: /var/www/html/index.html\n        mode: \"0644\"\n      notify: Reload nginx\n\n    - name: Start nginx if it is not running\n      ansible.builtin.command: nginx\n      args:\n        creates: /run/nginx.pid\n\n  handlers:\n    - name: Reload nginx\n      ansible.builtin.command: nginx -s reload\nEOF\nansible-playbook -i containers.ini web.yml"
+    },
+    {
+     "text": {
+      "en": "Run it a second time. Expect changed=0 and the handler does NOT run, because the template did not change.",
+      "te": "రెండోసారి run చేయండి. changed=0 రావాలి, template మారలేదు కాబట్టి handler run అవ్వదు."
+     },
+     "cmd": "ansible-playbook -i containers.ini web.yml"
+    },
+    {
+     "text": {
+      "en": "Change env_name to staging and run again. Now only the template changes and the handler runs once per host.",
+      "te": "env_name ని staging గా మార్చి మళ్ళీ run చేయండి. ఇప్పుడు template మాత్రమే మారుతుంది, handler ప్రతి host కి ఒక్కసారి run అవుతుంది."
+     },
+     "cmd": "sed -i 's/training/staging/' group_vars/web.yml\nansible-playbook -i containers.ini web.yml"
+    },
+    {
+     "text": {
+      "en": "Test the web page from inside each web server with the uri module. db1 was not touched because it is not in the web group.",
+      "te": "uri module తో ప్రతి web server లోపల నుంచి web page test చేయండి. db1 web group లో లేదు కాబట్టి దాన్ని ముట్టుకోలేదు."
+     },
+     "cmd": "ansible web -i containers.ini -m uri -a \"url=http://localhost return_content=true\"\nansible db -i containers.ini -m command -a \"which nginx\""
+    }
+   ],
+   "check": {
+    "en": "The uri output for web1 and web2 contains 'Hello from web1' / 'Hello from web2' and 'staging'. The second run had changed=0. The db1 command fails with a non-zero return code because nginx is not installed there. Keep the containers for Lab 5, or remove them with `docker rm -f web1 web2 db1`.",
+    "te": "web1, web2 కోసం uri output లో 'Hello from web1' / 'Hello from web2', 'staging' ఉంటాయి. రెండో run లో changed=0 వచ్చింది. db1 లో nginx install కాలేదు కాబట్టి db1 command non-zero return code తో fail అవుతుంది. Lab 5 కోసం containers ఉంచుకోండి, లేదా `docker rm -f web1 web2 db1` తో తీసేయండి."
+   }
+  },
+  {
+   "id": "ansible-lab4",
+   "level": "intermediate",
+   "minutes": 35,
+   "title": {
+    "en": "Build a role and protect a secret with Ansible Vault",
+    "te": "ఒక role build చేసి, Ansible Vault తో secret ని protect చేయండి"
+   },
+   "goal": {
+    "en": "Create a reusable role with ansible-galaxy, override its defaults with group_vars, keep an API token encrypted with Vault, and see which variable wins.",
+    "te": "ansible-galaxy తో reusable role create చేసి, దాని defaults ని group_vars తో override చేసి, API token ని Vault తో encrypt చేసి ఉంచి, ఏ variable గెలుస్తుందో చూడండి."
+   },
+   "where": {
+    "en": "Your own laptop: Linux, macOS, or Windows with WSL2 (Ubuntu). No laptop? Use the free Killercoda Ubuntu playground in your browser (killercoda.com/playgrounds/scenario/ubuntu).",
+    "te": "మీ సొంత laptop: Linux, macOS, లేదా Windows లో WSL2 (Ubuntu). Laptop లేదా? Browser లో free Killercoda Ubuntu playground వాడండి (killercoda.com/playgrounds/scenario/ubuntu)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Go to the Lab 1 folder and create a role skeleton called motd.",
+      "te": "Lab 1 folder కి వెళ్ళి motd అనే role skeleton create చేయండి."
+     },
+     "cmd": "cd ~/ansible-lab\nmkdir -p roles && cd roles && ansible-galaxy role init motd && cd ..\nls roles/motd"
+    },
+    {
+     "text": {
+      "en": "Fill the role: default variables, a template and tasks.",
+      "te": "Role ని నింపండి: default variables, ఒక template, tasks."
+     },
+     "cmd": "cat > roles/motd/defaults/main.yml <<'EOF'\nteam_name: DevOps Dari\nwelcome_note: Have a good day\nEOF\ncat > roles/motd/templates/motd.txt.j2 <<'EOF'\nWelcome to {{ inventory_hostname }}\nTeam: {{ team_name }}\nNote: {{ welcome_note }}\nAPI token length: {{ api_token | length }}\nEOF\ncat > roles/motd/tasks/main.yml <<'EOF'\n- name: Create output folder\n  ansible.builtin.file:\n    path: /tmp/dari-motd\n    state: directory\n    mode: \"0755\"\n\n- name: Render message of the day\n  ansible.builtin.template:\n    src: motd.txt.j2\n    dest: /tmp/dari-motd/motd.txt\n    mode: \"0644\"\nEOF"
+    },
+    {
+     "text": {
+      "en": "Add group variables for the local group. The real secret goes in vault.yml; vars.yml only points to it.",
+      "te": "local group కోసం group variables add చేయండి. అసలు secret vault.yml లో ఉంటుంది; vars.yml దాన్ని point చేస్తుంది అంతే."
+     },
+     "cmd": "mkdir -p group_vars/local\ncat > group_vars/local/vars.yml <<'EOF'\nteam_name: Hyderabad Ops\napi_token: \"{{ vault_api_token }}\"\nEOF\ncat > group_vars/local/vault.yml <<'EOF'\nvault_api_token: abc123-secret\nEOF"
+    },
+    {
+     "text": {
+      "en": "Encrypt the secret file. Choose a vault password and remember it. Then look at the file: it is now unreadable.",
+      "te": "Secret file ని encrypt చేయండి. ఒక vault password ఎంచుకుని గుర్తుంచుకోండి. తర్వాత file చూడండి: ఇప్పుడు అది చదవలేని విధంగా ఉంటుంది."
+     },
+     "cmd": "ansible-vault encrypt group_vars/local/vault.yml\ncat group_vars/local/vault.yml\nansible-vault view group_vars/local/vault.yml"
+    },
+    {
+     "text": {
+      "en": "Write a playbook that uses the role and run it with the vault password.",
+      "te": "Role వాడే playbook రాసి, vault password తో run చేయండి."
+     },
+     "cmd": "cat > motd.yml <<'EOF'\n- name: Apply the motd role\n  hosts: local\n  roles:\n    - motd\nEOF\nansible-playbook -i inventory.ini motd.yml --ask-vault-pass\ncat /tmp/dari-motd/motd.txt"
+    },
+    {
+     "text": {
+      "en": "Now override a variable from the command line. Extra vars beat group_vars, which beat role defaults.",
+      "te": "ఇప్పుడు command line నుంచి ఒక variable override చేయండి. Extra vars, group_vars ని గెలుస్తాయి; group_vars, role defaults ని గెలుస్తాయి."
+     },
+     "cmd": "ansible-playbook -i inventory.ini motd.yml --ask-vault-pass -e \"team_name=Night Shift\"\ncat /tmp/dari-motd/motd.txt"
+    },
+    {
+     "text": {
+      "en": "Try running without the vault password and read the error.",
+      "te": "Vault password లేకుండా run చేసి error చదవండి."
+     },
+     "cmd": "ansible-playbook -i inventory.ini motd.yml"
+    }
+   ],
+   "check": {
+    "en": "vault.yml starts with $ANSIBLE_VAULT;1.1;AES256. After the first run, motd.txt shows 'Team: Hyderabad Ops' (group_vars beat role defaults) and 'API token length: 13'. After the -e run it shows 'Team: Night Shift'. Without the password Ansible stops with a vault decryption error.",
+    "te": "vault.yml $ANSIBLE_VAULT;1.1;AES256 తో మొదలవుతుంది. మొదటి run తర్వాత motd.txt లో 'Team: Hyderabad Ops' (group_vars, role defaults ని గెలిచాయి), 'API token length: 13' కనిపిస్తాయి. -e run తర్వాత 'Team: Night Shift' కనిపిస్తుంది. Password లేకుండా run చేస్తే Ansible vault decryption error తో ఆగిపోతుంది."
+   }
+  },
+  {
+   "id": "ansible-lab5",
+   "level": "advanced",
+   "minutes": 45,
+   "title": {
+    "en": "Safe rolling release: serial, block/rescue, check mode, tags and ansible-lint",
+    "te": "సురక్షితమైన rolling release: serial, block/rescue, check mode, tags, ansible-lint"
+   },
+   "goal": {
+    "en": "Release a change one server at a time, smoke-test each server, roll back automatically when the test fails, and stop the rollout before it reaches the next server. Then lint the playbook like a CI pipeline would.",
+    "te": "ఒక change ని ఒక్కో server కి release చేసి, ప్రతి server ని smoke-test చేసి, test fail అయితే automatic గా roll back చేసి, తర్వాతి server కి వెళ్ళకముందే rollout ని ఆపండి. తర్వాత CI pipeline లాగా playbook ని lint చేయండి."
+   },
+   "where": {
+    "en": "Your own laptop with Docker installed (Linux, macOS, or Windows with WSL2 + Docker Desktop), or the free Killercoda Ubuntu playground, which already has Docker.",
+    "te": "Docker install అయిన మీ laptop (Linux, macOS, లేదా Windows లో WSL2 + Docker Desktop), లేదా Docker ముందే ఉన్న free Killercoda Ubuntu playground."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "You need the web1 and web2 containers with nginx from Lab 3. Check that they are running.",
+      "te": "Lab 3 లోని nginx ఉన్న web1, web2 containers కావాలి. అవి run అవుతున్నాయో check చేయండి."
+     },
+     "cmd": "cd ~/ansible-docker\nansible web -i containers.ini -m uri -a \"url=http://localhost\""
+    },
+    {
+     "text": {
+      "en": "Write the release playbook. serial: 1 means one host at a time. The smoke-test URL can be changed with a variable so we can simulate a failure.",
+      "te": "Release playbook రాయండి. serial: 1 అంటే ఒకేసారి ఒక్క host. Failure ని simulate చేయడానికి smoke-test URL ని variable తో మార్చొచ్చు."
+     },
+     "cmd": "cat > deploy.yml <<'EOF'\n- name: Rolling release of the web page\n  hosts: web\n  serial: 1\n  vars:\n    release: v2\n    smoke_url: http://localhost/release.txt\n  tasks:\n    - name: Release steps\n      tags: [deploy]\n      block:\n        - name: Write release file\n          ansible.builtin.copy:\n            dest: /var/www/html/release.txt\n            content: \"{{ release }}\"\n            mode: \"0644\"\n\n        - name: Smoke test the page\n          ansible.builtin.uri:\n            url: \"{{ smoke_url }}\"\n            return_content: true\n          register: page\n          failed_when: page.status != 200 or release not in page.content\n\n      rescue:\n        - name: Put back the known good release\n          ansible.builtin.copy:\n            dest: /var/www/html/release.txt\n            content: v1\n            mode: \"0644\"\n\n        - name: Stop the rollout\n          ansible.builtin.fail:\n            msg: \"Release {{ release }} failed on {{ inventory_hostname }}, rolled back to v1\"\n\n      always:\n        - name: Log the attempt\n          ansible.builtin.debug:\n            msg: \"Tried {{ release }} on {{ inventory_hostname }}\"\nEOF"
+    },
+    {
+     "text": {
+      "en": "List tasks and tags, then do a dry run with diff. Tasks that cannot be predicted may show as skipped in check mode.",
+      "te": "Tasks, tags list చేసి, diff తో dry run చేయండి. ముందే చెప్పలేని tasks check mode లో skipped గా కనిపించొచ్చు."
+     },
+     "cmd": "ansible-playbook -i containers.ini deploy.yml --list-tasks --list-tags\nansible-playbook -i containers.ini deploy.yml --check --diff"
+    },
+    {
+     "text": {
+      "en": "Do the real release. Watch the output: web1 finishes completely before web2 starts.",
+      "te": "అసలు release చేయండి. Output గమనించండి: web2 start అయ్యేలోపు web1 పూర్తిగా finish అవుతుంది."
+     },
+     "cmd": "ansible-playbook -i containers.ini deploy.yml --tags deploy\nansible web -i containers.ini -m command -a \"cat /var/www/html/release.txt\""
+    },
+    {
+     "text": {
+      "en": "Simulate a bad release: v3 with a smoke test that returns 404. The rescue section rolls web1 back and stops the play, so web2 is never touched.",
+      "te": "Bad release ని simulate చేయండి: 404 ఇచ్చే smoke test తో v3. rescue section web1 ని roll back చేసి play ని ఆపేస్తుంది, అందుకే web2 ని అసలు ముట్టుకోదు."
+     },
+     "cmd": "ansible-playbook -i containers.ini deploy.yml -e \"release=v3 smoke_url=http://localhost/missing.txt\"\nansible web -i containers.ini -m command -a \"cat /var/www/html/release.txt\""
+    },
+    {
+     "text": {
+      "en": "Lint the playbook like a CI job would. Read each rule name in the output, fix what it reports, and run again until it passes.",
+      "te": "CI job లాగా playbook ని lint చేయండి. Output లో ప్రతి rule name చదివి, అది చెప్పినది fix చేసి, pass అయ్యే వరకు మళ్ళీ run చేయండి."
+     },
+     "cmd": "pipx install ansible-lint\nansible-lint deploy.yml web.yml"
+    },
+    {
+     "text": {
+      "en": "Clean up when you are done.",
+      "te": "పని అయిపోయాక clean up చేయండి."
+     },
+     "cmd": "docker rm -f web1 web2 db1"
+    }
+   ],
+   "check": {
+    "en": "After the good release both hosts print v2. After the bad release the recap shows web1 failed, the debug 'Tried v3' still ran (always), web1 prints v1 and web2 still prints v2 because the rollout stopped. ansible-lint finishes with no violations after your fixes.",
+    "te": "మంచి release తర్వాత రెండు hosts v2 print చేస్తాయి. Bad release తర్వాత recap లో web1 failed అని ఉంటుంది, 'Tried v3' debug అయినా run అయింది (always), web1 v1 print చేస్తుంది, rollout ఆగిపోయింది కాబట్టి web2 ఇంకా v2 నే print చేస్తుంది. మీ fixes తర్వాత ansible-lint ఏ violations లేకుండా finish అవుతుంది."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "ansible-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Ansible is called 'agentless'. What does that mean?",
+    "te": "Ansible ని 'agentless' అంటారు. దాని అర్థం ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "It works only on your laptop",
+     "te": "ఇది మీ laptop మీద మాత్రమే పని చేస్తుంది"
+    },
+    {
+     "en": "No special Ansible program has to run on the managed servers; it connects over SSH",
+     "te": "Managed servers మీద ప్రత్యేకమైన Ansible program run అవ్వాల్సిన అవసరం లేదు; SSH ద్వారా connect అవుతుంది"
+    },
+    {
+     "en": "It does not need any login",
+     "te": "దానికి ఏ login అవసరం లేదు"
+    },
+    {
+     "en": "It needs no inventory",
+     "te": "దానికి inventory అవసరం లేదు"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Ansible connects over SSH (WinRM for Windows), pushes a small module, runs it and removes it. Puppet and Chef, by contrast, need an agent installed on every server.",
+    "te": "Ansible SSH (Windows కి WinRM) ద్వారా connect అయి, చిన్న module పంపి, run చేసి, తీసేస్తుంది. Puppet, Chef కి మాత్రం ప్రతి server మీద agent install చేయాలి."
+   }
+  },
+  {
+   "id": "ansible-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which file tells Ansible which servers exist and how they are grouped?",
+    "te": "ఏ servers ఉన్నాయి, అవి ఎలా groups గా ఉన్నాయి అని Ansible కి ఏ file చెప్తుంది?"
+   },
+   "options": [
+    {
+     "en": "playbook",
+     "te": "playbook"
+    },
+    {
+     "en": "ansible.cfg",
+     "te": "ansible.cfg"
+    },
+    {
+     "en": "inventory",
+     "te": "inventory"
+    },
+    {
+     "en": "role",
+     "te": "role"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "The inventory lists hosts and groups. ansible.cfg holds settings, a playbook holds the steps, and a role is a reusable bundle of tasks.",
+    "te": "Inventory లో hosts, groups ఉంటాయి. ansible.cfg లో settings, playbook లో steps ఉంటాయి, role అంటే reuse చేసే tasks bundle."
+   }
+  },
+  {
+   "id": "ansible-q3",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "In which format are Ansible playbooks written?",
+    "te": "Ansible playbooks ఏ format లో రాస్తారు?"
+   },
+   "options": [
+    {
+     "en": "YAML",
+     "te": "YAML"
+    },
+    {
+     "en": "JSON only",
+     "te": "JSON మాత్రమే"
+    },
+    {
+     "en": "XML",
+     "te": "XML"
+    },
+    {
+     "en": "Bash script",
+     "te": "Bash script"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Playbooks are YAML. Indentation matters: use spaces, never tabs.",
+    "te": "Playbooks YAML లో ఉంటాయి. Indentation చాలా ముఖ్యం: spaces వాడండి, tabs ఎప్పుడూ వాడకండి."
+   }
+  },
+  {
+   "id": "ansible-q4",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the ad-hoc command that checks Ansible can reach ALL hosts in inventory.ini (use the ping module).",
+    "te": "inventory.ini లోని అన్ని hosts ని Ansible reach అవ్వగలదా అని check చేసే ad-hoc command type చేయండి (ping module వాడండి)."
+   },
+   "accept": [
+    "ansible all -i inventory.ini -m ping",
+    "ansible -i inventory.ini all -m ping",
+    "ansible all -m ping -i inventory.ini",
+    "ansible all -i inventory.ini -m ansible.builtin.ping"
+   ],
+   "explain": {
+    "en": "Pattern: ansible <hosts> -i <inventory> -m <module>. A good reply is \"ping\": \"pong\".",
+    "te": "Pattern: ansible <hosts> -i <inventory> -m <module>. సరైన reply \"ping\": \"pong\"."
+   }
+  },
+  {
+   "id": "ansible-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which of these can NOT be used directly as an Ansible control node?",
+    "te": "వీటిలో దేన్ని నేరుగా Ansible control node గా వాడలేం?"
+   },
+   "options": [
+    {
+     "en": "Ubuntu laptop",
+     "te": "Ubuntu laptop"
+    },
+    {
+     "en": "macOS laptop",
+     "te": "macOS laptop"
+    },
+    {
+     "en": "Ubuntu inside WSL2 on Windows",
+     "te": "Windows లో WSL2 లోని Ubuntu"
+    },
+    {
+     "en": "Windows without WSL",
+     "te": "WSL లేని Windows"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Windows is not supported natively as a control node. Use WSL2. Windows machines CAN be managed nodes (over WinRM or SSH).",
+    "te": "Windows ని నేరుగా control node గా support చేయరు. WSL2 వాడండి. Windows machines ని managed nodes గా మాత్రం వాడొచ్చు (WinRM లేదా SSH ద్వారా)."
+   }
+  },
+  {
+   "id": "ansible-q6",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command to run the playbook site.yml using the inventory file inventory.ini.",
+    "te": "inventory.ini inventory file వాడి site.yml playbook ని run చేసే command type చేయండి."
+   },
+   "accept": [
+    "ansible-playbook -i inventory.ini site.yml",
+    "ansible-playbook site.yml -i inventory.ini",
+    "ansible-playbook --inventory inventory.ini site.yml"
+   ],
+   "explain": {
+    "en": "ansible-playbook runs playbooks; plain ansible runs ad-hoc commands.",
+    "te": "ansible-playbook playbooks ని run చేస్తుంది; plain ansible ad-hoc commands run చేస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-q7",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does --become (or become: true) do?",
+    "te": "--become (లేదా become: true) ఏం చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Runs the task faster",
+     "te": "Task ని fast గా run చేస్తుంది"
+    },
+    {
+     "en": "Runs the task with higher privileges, usually root via sudo",
+     "te": "Task ని ఎక్కువ privileges తో run చేస్తుంది, సాధారణంగా sudo ద్వారా root గా"
+    },
+    {
+     "en": "Turns the task into a handler",
+     "te": "Task ని handler గా మారుస్తుంది"
+    },
+    {
+     "en": "Skips the task in check mode",
+     "te": "Check mode లో task ని skip చేస్తుంది"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Installing packages or editing /etc needs root. become uses sudo by default; become_user can switch to another user.",
+    "te": "Packages install చేయడానికి, /etc edit చేయడానికి root కావాలి. become default గా sudo వాడుతుంది; become_user తో వేరే user కి మారొచ్చు."
+   }
+  },
+  {
+   "id": "ansible-q8",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that shows the documentation of the ansible.builtin.copy module in your terminal.",
+    "te": "ansible.builtin.copy module documentation ని terminal లో చూపించే command type చేయండి."
+   },
+   "accept": [
+    "ansible-doc ansible.builtin.copy",
+    "ansible-doc copy"
+   ],
+   "explain": {
+    "en": "ansible-doc works offline and shows every option with examples. ansible-doc -l lists all modules.",
+    "te": "ansible-doc internet లేకుండా పని చేసి, ప్రతి option ని examples తో చూపిస్తుంది. ansible-doc -l అన్ని modules list చేస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-q9",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "You run the same playbook twice with no other changes. What should the second run show if the playbook is idempotent?",
+    "te": "వేరే మార్పులు లేకుండా అదే playbook రెండు సార్లు run చేశారు. Playbook idempotent అయితే రెండో run లో ఏం రావాలి?"
+   },
+   "options": [
+    {
+     "en": "changed=0",
+     "te": "changed=0"
+    },
+    {
+     "en": "failed=1",
+     "te": "failed=1"
+    },
+    {
+     "en": "The same changed count as the first run",
+     "te": "మొదటి run లో వచ్చిన changed count నే"
+    },
+    {
+     "en": "unreachable=1",
+     "te": "unreachable=1"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Idempotent tasks check the current state first. Nothing is different, so nothing changes.",
+    "te": "Idempotent tasks ముందు ప్రస్తుత state check చేస్తాయి. ఏమీ తేడా లేదు, అందుకే ఏమీ మారదు."
+   }
+  },
+  {
+   "id": "ansible-q10",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "When does a handler run?",
+    "te": "Handler ఎప్పుడు run అవుతుంది?"
+   },
+   "options": [
+    {
+     "en": "Before every task",
+     "te": "ప్రతి task కి ముందు"
+    },
+    {
+     "en": "Only when the playbook fails",
+     "te": "Playbook fail అయినప్పుడు మాత్రమే"
+    },
+    {
+     "en": "Every time the play runs",
+     "te": "Play run అయిన ప్రతిసారీ"
+    },
+    {
+     "en": "Once at the end of the play, only if a task that notifies it reported changed",
+     "te": "Play చివర్లో ఒక్కసారి, దాన్ని notify చేసిన task changed అని report చేస్తేనే"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Handlers are for actions like 'restart nginx after its config changed'. Many notifications still mean one run. meta: flush_handlers runs them earlier.",
+    "te": "'Config మారిన తర్వాత nginx restart' లాంటి పనులకు handlers. ఎన్నిసార్లు notify చేసినా ఒక్కసారే run అవుతుంది. meta: flush_handlers ముందే run చేస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-q11",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "You need `cat /var/log/app.log | grep ERROR > /tmp/errors.txt`. Which module supports the pipe and redirect?",
+    "te": "మీకు `cat /var/log/app.log | grep ERROR > /tmp/errors.txt` కావాలి. Pipe, redirect ని ఏ module support చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "ansible.builtin.command",
+     "te": "ansible.builtin.command"
+    },
+    {
+     "en": "ansible.builtin.shell",
+     "te": "ansible.builtin.shell"
+    },
+    {
+     "en": "ansible.builtin.copy",
+     "te": "ansible.builtin.copy"
+    },
+    {
+     "en": "ansible.builtin.ping",
+     "te": "ansible.builtin.ping"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "command runs the program directly without a shell, so |, > and $VARS do not work. shell runs through /bin/sh. Prefer command (or a proper module) when you can, because it is safer.",
+    "te": "command program ని shell లేకుండా నేరుగా run చేస్తుంది, అందుకే |, >, $VARS పని చేయవు. shell /bin/sh ద్వారా run చేస్తుంది. వీలైతే command (లేదా సరైన module) వాడండి, అది safer."
+   }
+  },
+  {
+   "id": "ansible-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "The variable app_port is set in role defaults (80), group_vars (8080) and with -e app_port=9090. Which value is used?",
+    "te": "app_port variable role defaults (80), group_vars (8080) లో ఉంది, -e app_port=9090 తో కూడా ఇచ్చారు. ఏ value వాడుతుంది?"
+   },
+   "options": [
+    {
+     "en": "80",
+     "te": "80"
+    },
+    {
+     "en": "8080",
+     "te": "8080"
+    },
+    {
+     "en": "9090",
+     "te": "9090"
+    },
+    {
+     "en": "Ansible fails with a conflict error",
+     "te": "Conflict error తో Ansible fail అవుతుంది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Extra vars (-e) have the highest precedence. Role defaults have the lowest.",
+    "te": "Extra vars (-e) కి అత్యధిక precedence ఉంది. Role defaults కి అతి తక్కువ."
+   }
+  },
+  {
+   "id": "ansible-q13",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that creates a new role skeleton called nginx in the current folder.",
+    "te": "Current folder లో nginx అనే కొత్త role skeleton create చేసే command type చేయండి."
+   },
+   "accept": [
+    "ansible-galaxy role init nginx",
+    "ansible-galaxy init nginx"
+   ],
+   "explain": {
+    "en": "It creates tasks/, handlers/, templates/, files/, defaults/, vars/, meta/ and more with the standard layout.",
+    "te": "ఇది standard layout తో tasks/, handlers/, templates/, files/, defaults/, vars/, meta/ ఇంకా కొన్ని folders create చేస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-q14",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command to run site.yml (inventory.ini) but ONLY the tasks tagged packages.",
+    "te": "site.yml (inventory.ini) ని run చేయాలి, కానీ packages tag ఉన్న tasks మాత్రమే. Command type చేయండి."
+   },
+   "accept": [
+    "ansible-playbook -i inventory.ini site.yml --tags packages",
+    "ansible-playbook site.yml -i inventory.ini --tags packages",
+    "ansible-playbook -i inventory.ini site.yml -t packages",
+    "ansible-playbook -i inventory.ini --tags packages site.yml"
+   ],
+   "explain": {
+    "en": "--tags runs only matching tasks; --skip-tags does the opposite; --list-tags shows what exists.",
+    "te": "--tags match అయిన tasks మాత్రమే run చేస్తుంది; --skip-tags దానికి opposite; --list-tags ఏ tags ఉన్నాయో చూపిస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-q15",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Which `when` line is written correctly?",
+    "te": "ఏ `when` line సరిగ్గా రాశారు?"
+   },
+   "options": [
+    {
+     "en": "when: \"{{ ansible_facts['os_family'] }} == Debian\"",
+     "te": "when: \"{{ ansible_facts['os_family'] }} == Debian\""
+    },
+    {
+     "en": "when: {{ os_family }} is Debian",
+     "te": "when: {{ os_family }} is Debian"
+    },
+    {
+     "en": "when: ansible_facts['os_family'] == \"Debian\"",
+     "te": "when: ansible_facts['os_family'] == \"Debian\""
+    },
+    {
+     "en": "when = Debian",
+     "te": "when = Debian"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "`when` is already a Jinja2 expression, so do not wrap it in {{ }}. Compare with == and quote the string.",
+    "te": "`when` ముందే Jinja2 expression, అందుకే {{ }} లో పెట్టకూడదు. == తో compare చేసి, string కి quotes పెట్టండి."
+   }
+  },
+  {
+   "id": "ansible-q16",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What is the difference between the copy and template modules?",
+    "te": "copy, template modules మధ్య తేడా ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "template fills in Jinja2 variables before sending the file; copy sends it as-is",
+     "te": "template file పంపే ముందు Jinja2 variables నింపుతుంది; copy ఉన్నది ఉన్నట్టు పంపుతుంది"
+    },
+    {
+     "en": "copy is only for Windows",
+     "te": "copy Windows కి మాత్రమే"
+    },
+    {
+     "en": "template can only create empty files",
+     "te": "template ఖాళీ files మాత్రమే create చేయగలదు"
+    },
+    {
+     "en": "There is no difference",
+     "te": "ఏ తేడా లేదు"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Use template (.j2 files) when content depends on host or environment, like ports, hostnames or IPs.",
+    "te": "Content host లేదా environment మీద ఆధారపడితే (ports, hostnames, IPs లాంటివి) template (.j2 files) వాడండి."
+   }
+  },
+  {
+   "id": "ansible-q17",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that encrypts the existing file secrets.yml with Ansible Vault.",
+    "te": "ఇప్పటికే ఉన్న secrets.yml file ని Ansible Vault తో encrypt చేసే command type చేయండి."
+   },
+   "accept": [
+    "ansible-vault encrypt secrets.yml"
+   ],
+   "explain": {
+    "en": "Other useful sub-commands: create, edit, view, decrypt, rekey and encrypt_string.",
+    "te": "ఇతర useful sub-commands: create, edit, view, decrypt, rekey, encrypt_string."
+   }
+  },
+  {
+   "id": "ansible-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What does `ansible-playbook site.yml --check --diff` do?",
+    "te": "`ansible-playbook site.yml --check --diff` ఏం చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Checks only the YAML syntax",
+     "te": "YAML syntax మాత్రమే check చేస్తుంది"
+    },
+    {
+     "en": "Applies changes and then shows them",
+     "te": "Changes apply చేసి తర్వాత చూపిస్తుంది"
+    },
+    {
+     "en": "Runs only failed tasks again",
+     "te": "Fail అయిన tasks మాత్రమే మళ్ళీ run చేస్తుంది"
+    },
+    {
+     "en": "Shows what would change, with file differences, without changing anything",
+     "te": "ఏమీ మార్చకుండా, ఏం మారుతుందో file తేడాలతో సహా చూపిస్తుంది"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "It is a dry run. For syntax only, use --syntax-check. Modules that cannot predict changes may be skipped in check mode.",
+    "te": "ఇది dry run. Syntax మాత్రమే కావాలంటే --syntax-check వాడండి. మార్పులను ముందే చెప్పలేని modules check mode లో skip అవ్వొచ్చు."
+   }
+  },
+  {
+   "id": "ansible-q19",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "In a deployment play you want: try the upgrade, and if any step fails, run a rollback. Which feature fits best?",
+    "te": "Deployment play లో: upgrade try చేయాలి, ఏ step fail అయినా rollback run చేయాలి. ఏ feature బాగా సరిపోతుంది?"
+   },
+   "options": [
+    {
+     "en": "ignore_errors: true on every task",
+     "te": "ప్రతి task మీద ignore_errors: true"
+    },
+    {
+     "en": "block with rescue (and always)",
+     "te": "rescue (మరియు always) తో block"
+    },
+    {
+     "en": "tags: [rollback]",
+     "te": "tags: [rollback]"
+    },
+    {
+     "en": "gather_facts: false",
+     "te": "gather_facts: false"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "block/rescue/always works like try/catch/finally. ignore_errors would hide the failure and keep going with a broken server.",
+    "te": "block/rescue/always అనేది try/catch/finally లాగా. ignore_errors failure ని దాచేసి, పాడైన server తో ముందుకు వెళ్ళిపోతుంది."
+   }
+  },
+  {
+   "id": "ansible-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A play has `serial: \"25%\"` and 40 web servers. What happens?",
+    "te": "ఒక play లో `serial: \"25%\"` ఉంది, 40 web servers ఉన్నాయి. ఏం జరుగుతుంది?"
+   },
+   "options": [
+    {
+     "en": "Only 25% of tasks run",
+     "te": "25% tasks మాత్రమే run అవుతాయి"
+    },
+    {
+     "en": "The play runs 25% faster",
+     "te": "Play 25% fast గా run అవుతుంది"
+    },
+    {
+     "en": "The play runs on 10 servers at a time, batch after batch",
+     "te": "Play ఒకేసారి 10 servers మీద, batch తర్వాత batch run అవుతుంది"
+    },
+    {
+     "en": "Ansible uses 25 forks",
+     "te": "Ansible 25 forks వాడుతుంది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "serial makes rolling updates: the whole play finishes on one batch before the next batch starts, so most servers keep serving traffic.",
+    "te": "serial rolling updates చేస్తుంది: ఒక batch మీద play మొత్తం finish అయ్యాకే తర్వాతి batch start అవుతుంది, అందుకే చాలా servers traffic serve చేస్తూనే ఉంటాయి."
+   }
+  },
+  {
+   "id": "ansible-q21",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You use the amazon.aws.aws_ec2 inventory plugin. What must the inventory file name end with?",
+    "te": "మీరు amazon.aws.aws_ec2 inventory plugin వాడుతున్నారు. Inventory file name దేనితో end అవ్వాలి?"
+   },
+   "options": [
+    {
+     "en": "aws_ec2.yml (or aws_ec2.yaml)",
+     "te": "aws_ec2.yml (లేదా aws_ec2.yaml)"
+    },
+    {
+     "en": ".ini",
+     "te": ".ini"
+    },
+    {
+     "en": "hosts.json",
+     "te": "hosts.json"
+    },
+    {
+     "en": "Any name is fine",
+     "te": "ఏ name అయినా పర్వాలేదు"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "The plugin only accepts files ending in aws_ec2.yml or aws_ec2.yaml, for example prod.aws_ec2.yml. It also needs boto3 and botocore installed.",
+    "te": "Plugin aws_ec2.yml లేదా aws_ec2.yaml తో end అయ్యే files మాత్రమే తీసుకుంటుంది, ఉదా: prod.aws_ec2.yml. boto3, botocore కూడా install అయి ఉండాలి."
+   }
+  },
+  {
+   "id": "ansible-q22",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A playbook takes 40 minutes on 600 servers. Which change is MOST likely to help first?",
+    "te": "600 servers మీద ఒక playbook కి 40 నిమిషాలు పడుతోంది. ముందుగా ఏ మార్పు ఎక్కువగా help అవుతుంది?"
+   },
+   "options": [
+    {
+     "en": "Add more debug tasks",
+     "te": "ఇంకా debug tasks add చేయడం"
+    },
+    {
+     "en": "Use -vvvv",
+     "te": "-vvvv వాడటం"
+    },
+    {
+     "en": "Switch every module to shell",
+     "te": "ప్రతి module ని shell కి మార్చడం"
+    },
+    {
+     "en": "Raise forks from the default 5, enable pipelining, and skip fact gathering where facts are not used",
+     "te": "Forks ని default 5 నుంచి పెంచడం, pipelining enable చేయడం, facts వాడని చోట fact gathering skip చేయడం"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "With 5 forks Ansible works on only 5 hosts at a time. More forks, pipelining (fewer SSH round-trips) and fewer fact runs give big wins. Measure with the profile_tasks callback.",
+    "te": "5 forks తో Ansible ఒకేసారి 5 hosts మీద మాత్రమే పని చేస్తుంది. ఎక్కువ forks, pipelining (తక్కువ SSH round-trips), తక్కువ fact runs పెద్ద తేడా తెస్తాయి. profile_tasks callback తో measure చేయండి."
+   }
+  },
+  {
+   "id": "ansible-q23",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Your team must create a VPC, subnets and 5 EC2 instances, then install Java and deploy an app on them. What is the common, clean split?",
+    "te": "మీ team ఒక VPC, subnets, 5 EC2 instances create చేసి, వాటి మీద Java install చేసి app deploy చేయాలి. Common గా, clean గా పని ఎలా విభజిస్తారు?"
+   },
+   "options": [
+    {
+     "en": "Ansible for everything, no state needed",
+     "te": "అన్నిటికీ Ansible, state అవసరం లేదు"
+    },
+    {
+     "en": "Terraform creates the infrastructure; Ansible configures the servers and deploys the app",
+     "te": "Terraform infrastructure create చేస్తుంది; Ansible servers configure చేసి app deploy చేస్తుంది"
+    },
+    {
+     "en": "Puppet creates the VPC; Terraform installs Java",
+     "te": "Puppet VPC create చేస్తుంది; Terraform Java install చేస్తుంది"
+    },
+    {
+     "en": "Do it by hand in the console, then write Ansible later",
+     "te": "Console లో చేతితో చేసి, తర్వాత Ansible రాయడం"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Terraform tracks cloud resources in state and shows a plan before changes. Ansible is strong at configuring what runs inside the servers.",
+    "te": "Terraform cloud resources ని state లో track చేసి, మార్పుల ముందు plan చూపిస్తుంది. Servers లోపల ఏం run అవ్వాలో configure చేయడంలో Ansible strong."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "ansible-iv1",
+   "level": "beginner",
+   "q": {
+    "en": "What is Ansible and why would a company use it?",
+    "te": "Ansible అంటే ఏమిటి? ఒక company దాన్ని ఎందుకు వాడుతుంది?"
+   },
+   "a": {
+    "en": "Ansible is an open-source automation tool for **configuration management**, application deployment and orchestration. You describe the desired state of servers in YAML playbooks, and Ansible makes the servers match.\n\nCompanies use it because:\n- It is **agentless**: it uses SSH (or WinRM), so there is nothing extra to install or patch on servers.\n- Playbooks are **readable**, so they double as documentation and can be reviewed in Git like code.\n- Changes are **repeatable and idempotent**, so every server is built the same way and drift can be fixed by running again.\n- It has a huge module and collection library for Linux, Windows, cloud and network devices.\n\nIn my lab I used it to install nginx on several machines, deploy a templated config and reload the service only when the config changed.",
+    "te": "Ansible ఒక open-source automation tool. **Configuration management**, application deployment, orchestration కోసం వాడతారు. Servers ఎలా ఉండాలో YAML playbooks లో రాస్తాం, Ansible servers ని అలా తయారు చేస్తుంది.\n\nCompanies దీన్ని ఎందుకు వాడతాయంటే:\n- ఇది **agentless**: SSH (లేదా WinRM) వాడుతుంది, అందుకే servers మీద extra గా install చేయాల్సినది, patch చేయాల్సినది ఏమీ లేదు.\n- Playbooks **చదవడానికి సులభం**, అవే documentation లాగా పని చేస్తాయి, Git లో code లాగా review చేయొచ్చు.\n- మార్పులు **repeatable, idempotent**, అందుకే ప్రతి server ఒకే విధంగా build అవుతుంది, మళ్ళీ run చేస్తే drift fix అవుతుంది.\n- Linux, Windows, cloud, network devices కోసం చాలా పెద్ద modules, collections library ఉంది.\n\nనా lab లో దీన్ని వాడి చాలా machines మీద nginx install చేశాను, templated config deploy చేశాను, config మారినప్పుడు మాత్రమే service reload అయ్యేలా చేశాను."
+   }
+  },
+  {
+   "id": "ansible-iv2",
+   "level": "beginner",
+   "q": {
+    "en": "What do managed nodes need for Ansible to work?",
+    "te": "Ansible పని చేయడానికి managed nodes కి ఏం కావాలి?"
+   },
+   "a": {
+    "en": "Very little, because Ansible is agentless:\n- **Network access and a login method**: usually SSH with a key for Linux, WinRM or SSH for Windows.\n- **Python** on Linux targets, because most modules are Python programs that run on the target. If Python is missing, you can bootstrap it with the `raw` module, which sends a plain command.\n- A user with the right permissions, and **sudo** rights if tasks need `become`.\n\nThe **control node** needs Ansible installed (Linux, macOS or WSL on Windows) and the SSH keys. A common first-day issue is \"UNREACHABLE\": I check that I can `ssh user@host` manually, that the right key and user are set in the inventory, and that a firewall or security group allows port 22.",
+    "te": "Ansible agentless కాబట్టి చాలా తక్కువ కావాలి:\n- **Network access, login method**: Linux కి సాధారణంగా key తో SSH, Windows కి WinRM లేదా SSH.\n- Linux targets మీద **Python**, ఎందుకంటే చాలా modules target మీద run అయ్యే Python programs. Python లేకపోతే plain command పంపే `raw` module తో bootstrap చేయొచ్చు.\n- సరైన permissions ఉన్న user, tasks కి `become` కావాలంటే **sudo** rights.\n\n**Control node** మీద Ansible install అయి ఉండాలి (Linux, macOS లేదా Windows లో WSL), SSH keys ఉండాలి. మొదటి రోజు common issue \"UNREACHABLE\": నేను manually `ssh user@host` అవుతుందో, inventory లో సరైన key, user set అయ్యాయో, firewall లేదా security group port 22 allow చేస్తుందో check చేస్తాను."
+   }
+  },
+  {
+   "id": "ansible-iv3",
+   "level": "beginner",
+   "q": {
+    "en": "What is an inventory? What is the difference between static and dynamic inventory?",
+    "te": "Inventory అంటే ఏమిటి? Static, dynamic inventory మధ్య తేడా ఏమిటి?"
+   },
+   "a": {
+    "en": "The inventory is the list of hosts Ansible manages, organised into **groups** like `web`, `db`, `prod`. It can also hold connection variables such as `ansible_user` and `ansible_host`, though I prefer keeping variables in `group_vars/` and `host_vars/` folders.\n\n- **Static inventory**: a file I write by hand, in INI or YAML. Good for a small, stable set of servers.\n- **Dynamic inventory**: a plugin queries a source of truth at run time, for example `amazon.aws.aws_ec2` asks the AWS API for running instances and builds groups from tags. This is needed in the cloud, where auto scaling adds and removes servers all the time.\n\nI verify an inventory with `ansible-inventory -i <file> --graph`.",
+    "te": "Inventory అంటే Ansible manage చేసే hosts list. వాటిని `web`, `db`, `prod` లాంటి **groups** గా అమర్చుతాం. అందులో `ansible_user`, `ansible_host` లాంటి connection variables కూడా పెట్టొచ్చు, కానీ నేను variables ని `group_vars/`, `host_vars/` folders లో ఉంచడానికి ఇష్టపడతాను.\n\n- **Static inventory**: నేను చేతితో రాసే file, INI లేదా YAML లో. చిన్న, మారని servers set కి బాగుంటుంది.\n- **Dynamic inventory**: run time లో ఒక plugin source of truth ని అడుగుతుంది, ఉదా: `amazon.aws.aws_ec2` AWS API ని అడిగి running instances తెచ్చి, tags నుంచి groups తయారు చేస్తుంది. Auto scaling వల్ల servers వస్తూ పోతూ ఉండే cloud లో ఇది అవసరం.\n\nనేను `ansible-inventory -i <file> --graph` తో inventory ని verify చేస్తాను."
+   }
+  },
+  {
+   "id": "ansible-iv4",
+   "level": "beginner",
+   "q": {
+    "en": "Explain playbook, play, task and module.",
+    "te": "Playbook, play, task, module ని explain చేయండి."
+   },
+   "a": {
+    "en": "- A **module** is the unit of work, like `apt`, `copy` or `service`. It does one job.\n- A **task** calls one module with arguments, and has a `name` that describes it.\n- A **play** maps a group of hosts to a list of tasks, plus settings like `become`, `vars` and `handlers`.\n- A **playbook** is a YAML file containing one or more plays, run with `ansible-playbook`.\n\nExample: a playbook `site.yml` might have one play for `web` hosts (install nginx, deploy config) and another play for `db` hosts (install PostgreSQL). Each task inside uses a module.",
+    "te": "- **Module** అంటే పని చేసే unit, `apt`, `copy`, `service` లాంటివి. ఒకే పని చేస్తుంది.\n- **Task** ఒక module ని arguments తో call చేస్తుంది, దాన్ని describe చేసే `name` ఉంటుంది.\n- **Play** ఒక hosts group ని tasks list తో కలుపుతుంది, `become`, `vars`, `handlers` లాంటి settings కూడా ఉంటాయి.\n- **Playbook** అంటే ఒకటి లేదా ఎక్కువ plays ఉన్న YAML file, `ansible-playbook` తో run చేస్తాం.\n\nExample: `site.yml` playbook లో `web` hosts కోసం ఒక play (nginx install, config deploy), `db` hosts కోసం ఇంకో play (PostgreSQL install) ఉండొచ్చు. లోపల ప్రతి task ఒక module వాడుతుంది."
+   }
+  },
+  {
+   "id": "ansible-iv5",
+   "level": "beginner",
+   "q": {
+    "en": "When would you use an ad-hoc command instead of a playbook?",
+    "te": "Playbook బదులు ad-hoc command ఎప్పుడు వాడతారు?"
+   },
+   "a": {
+    "en": "Ad-hoc commands are for **quick, one-time** actions where writing a file is overkill:\n- Checking connectivity: `ansible all -m ping`.\n- Gathering information: uptime, disk space, a package version across all servers.\n- An urgent one-time action, like restarting a service on a group during an incident.\n\nAnything I will repeat, need reviewed, or want recorded goes into a **playbook** in Git. Playbooks are documented, testable and idempotent by design, while ad-hoc commands leave no record except shell history.",
+    "te": "File రాయడం అవసరం లేని **quick, ఒక్కసారి** చేసే పనులకు ad-hoc commands:\n- Connectivity check: `ansible all -m ping`.\n- Information collect చేయడం: అన్ని servers లో uptime, disk space, ఒక package version.\n- అత్యవసరంగా ఒక్కసారి చేసే పని, incident సమయంలో ఒక group మీద service restart చేయడం లాంటిది.\n\nమళ్ళీ చేసే, review కావాల్సిన, record గా ఉండాల్సిన ఏ పనైనా Git లో **playbook** గా పెడతాను. Playbooks document అయి ఉంటాయి, test చేయొచ్చు, design ప్రకారమే idempotent. Ad-hoc commands కి shell history తప్ప ఏ record ఉండదు."
+   }
+  },
+  {
+   "id": "ansible-iv6",
+   "level": "beginner",
+   "q": {
+    "en": "What is idempotence and why does it matter?",
+    "te": "Idempotence అంటే ఏమిటి? అది ఎందుకు ముఖ్యం?"
+   },
+   "a": {
+    "en": "An operation is **idempotent** if running it many times gives the same result as running it once. In Ansible, a good task first checks the current state and only acts if something differs. For example, `apt: name=nginx state=present` installs nginx once; on later runs it reports `ok`.\n\nIt matters because:\n- You can **safely re-run** a playbook after a partial failure.\n- Running it on a schedule **fixes drift** without side effects.\n- The `changed` count becomes meaningful: if a second run shows changes, something is wrong.\n\n`command` and `shell` are not idempotent by themselves, so I add `creates:`, `removes:` or `changed_when:`, or better, use a real module.",
+    "te": "ఒక operation ని చాలా సార్లు run చేసినా ఒక్కసారి run చేసినప్పుడు వచ్చిన result నే వస్తే అది **idempotent**. Ansible లో మంచి task ముందు ప్రస్తుత state check చేసి, ఏదైనా తేడా ఉంటేనే పని చేస్తుంది. ఉదా: `apt: name=nginx state=present` nginx ని ఒక్కసారి install చేస్తుంది; తర్వాతి runs లో `ok` అని చూపిస్తుంది.\n\nఎందుకు ముఖ్యమంటే:\n- మధ్యలో fail అయిన తర్వాత playbook ని **safe గా మళ్ళీ run** చేయొచ్చు.\n- Schedule ప్రకారం run చేస్తే side effects లేకుండా **drift fix** అవుతుంది.\n- `changed` count కి అర్థం ఉంటుంది: రెండో run లో changes వస్తే ఏదో తప్పు ఉంది.\n\n`command`, `shell` తమంతట తాము idempotent కావు, అందుకే `creates:`, `removes:` లేదా `changed_when:` add చేస్తాను, ఇంకా మంచిది అసలు module వాడటం."
+   }
+  },
+  {
+   "id": "ansible-iv7",
+   "level": "beginner",
+   "q": {
+    "en": "What is a fact in Ansible? How do you see facts for a host?",
+    "te": "Ansible లో fact అంటే ఏమిటి? ఒక host facts ఎలా చూస్తారు?"
+   },
+   "a": {
+    "en": "Facts are details Ansible discovers about a host at the start of a play by running the `setup` module: OS family and version, hostname, IP addresses, CPU, memory, disks, mounts and more. They live in `ansible_facts`, for example `ansible_facts['os_family']`.\n\nI see them with `ansible <host> -m setup`, or filtered: `ansible <host> -m setup -a \"filter=ansible_distribution*\"`.\n\nI use facts in conditions (install with `apt` on Debian, `dnf` on RHEL) and in templates (put the server's IP in a config). If a play does not need them, `gather_facts: false` saves time.",
+    "te": "Play start అయినప్పుడు `setup` module run చేసి Ansible ఒక host గురించి కనుక్కునే details ని facts అంటారు: OS family, version, hostname, IP addresses, CPU, memory, disks, mounts ఇంకా చాలా. ఇవి `ansible_facts` లో ఉంటాయి, ఉదా: `ansible_facts['os_family']`.\n\nనేను వాటిని `ansible <host> -m setup` తో చూస్తాను, లేదా filter చేసి: `ansible <host> -m setup -a \"filter=ansible_distribution*\"`.\n\nFacts ని conditions లో (Debian మీద `apt`, RHEL మీద `dnf` తో install) మరియు templates లో (config లో server IP పెట్టడం) వాడతాను. Play కి అవి అవసరం లేకపోతే `gather_facts: false` time save చేస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-iv8",
+   "level": "intermediate",
+   "q": {
+    "en": "Compare the command, shell and raw modules.",
+    "te": "command, shell, raw modules ని compare చేయండి."
+   },
+   "a": {
+    "en": "- **command**: runs a program directly, not through a shell. Pipes, redirects, `&&` and environment variable expansion do not work. It is the safer default because user input cannot inject shell syntax.\n- **shell**: runs the command through `/bin/sh`, so pipes and redirects work. Use it only when you need shell features, and be careful with variables in the command.\n- **raw**: sends the command over SSH without needing Python on the target. Used for bootstrapping, like installing Python, or for devices that cannot run Python, like some network gear.\n\nNone of them is idempotent by default, so I add `creates`/`removes`, or `changed_when: false` for read-only checks. If a dedicated module exists (for example `apt`, `user`, `lineinfile`), I use that instead.",
+    "te": "- **command**: program ని shell ద్వారా కాకుండా నేరుగా run చేస్తుంది. Pipes, redirects, `&&`, environment variable expansion పని చేయవు. User input shell syntax inject చేయలేదు కాబట్టి ఇదే safer default.\n- **shell**: command ని `/bin/sh` ద్వారా run చేస్తుంది, అందుకే pipes, redirects పని చేస్తాయి. Shell features అవసరమైనప్పుడు మాత్రమే వాడండి, command లో variables విషయంలో జాగ్రత్తగా ఉండండి.\n- **raw**: target మీద Python అవసరం లేకుండా SSH ద్వారా command పంపుతుంది. Bootstrapping కి (Python install చేయడం లాంటిది), లేదా Python run చేయలేని devices కి (కొన్ని network devices) వాడతారు.\n\nఇవేవీ default గా idempotent కావు, అందుకే `creates`/`removes`, లేదా read-only checks కి `changed_when: false` add చేస్తాను. ప్రత్యేక module ఉంటే (ఉదా: `apt`, `user`, `lineinfile`) దాన్నే వాడతాను."
+   }
+  },
+  {
+   "id": "ansible-iv9",
+   "level": "intermediate",
+   "q": {
+    "en": "What are handlers? Give a real example.",
+    "te": "Handlers అంటే ఏమిటి? ఒక real example ఇవ్వండి."
+   },
+   "a": {
+    "en": "Handlers are tasks that run **only when notified** by another task that reported `changed`, and they run **once at the end of the play** no matter how many tasks notified them.\n\nReal example: a play updates `nginx.conf` with a template and also adds a site file. Both tasks `notify: Reload nginx`. If neither file changed, nginx is not touched. If one or both changed, nginx reloads exactly once at the end. This avoids needless restarts that could drop user connections.\n\nUseful details: handlers run in the order they are defined, not the order notified; `meta: flush_handlers` runs pending handlers immediately; if a task fails later, notified handlers do not run unless you use `--force-handlers`. I often add a config validation step (like `nginx -t` through the template module's `validate` option) before reloading.",
+    "te": "Handlers అంటే `changed` అని report చేసిన ఇంకో task **notify చేసినప్పుడు మాత్రమే** run అయ్యే tasks. ఎన్ని tasks notify చేసినా **play చివర్లో ఒక్కసారే** run అవుతాయి.\n\nReal example: ఒక play template తో `nginx.conf` update చేసి, ఒక site file కూడా add చేస్తుంది. రెండు tasks `notify: Reload nginx` చేస్తాయి. ఏ file మారకపోతే nginx ని ముట్టుకోదు. ఒకటి లేదా రెండూ మారితే, చివర్లో nginx సరిగ్గా ఒక్కసారి reload అవుతుంది. దీని వల్ల users connections drop చేసే అనవసరమైన restarts తప్పుతాయి.\n\nUseful details: handlers notify అయిన order లో కాదు, define చేసిన order లో run అవుతాయి; `meta: flush_handlers` pending handlers ని వెంటనే run చేస్తుంది; తర్వాత ఏదైనా task fail అయితే `--force-handlers` వాడకపోతే notify అయిన handlers run అవ్వవు. Reload ముందు నేను తరచుగా config validation step add చేస్తాను (template module `validate` option ద్వారా `nginx -t` లాంటిది)."
+   }
+  },
+  {
+   "id": "ansible-iv10",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you manage different values for dev, test and prod with the same playbook?",
+    "te": "ఒకే playbook తో dev, test, prod కి వేరే వేరే values ఎలా manage చేస్తారు?"
+   },
+   "a": {
+    "en": "I keep **one playbook and one set of roles**, and separate the data:\n- One inventory per environment, for example `inventories/dev/hosts.yml` and `inventories/prod/hosts.yml`.\n- Next to each inventory, `group_vars/all.yml` and group files with that environment's values (URLs, sizes, ports, feature flags).\n- Role `defaults/main.yml` holds safe defaults, which group_vars can override.\n- Secrets in a Vault-encrypted `vault.yml` per environment, ideally with different vault IDs.\n\nThen I run `ansible-playbook -i inventories/prod site.yml`. Precedence makes this work: role defaults < inventory group_vars < host_vars < play vars < extra vars. I avoid `-e` for normal runs, because values passed on the command line are not recorded in Git.",
+    "te": "నేను **ఒకే playbook, ఒకే roles set** ఉంచి, data ని వేరు చేస్తాను:\n- ప్రతి environment కి ఒక inventory, ఉదా: `inventories/dev/hosts.yml`, `inventories/prod/hosts.yml`.\n- ప్రతి inventory పక్కన, ఆ environment values (URLs, sizes, ports, feature flags) తో `group_vars/all.yml`, group files.\n- Role `defaults/main.yml` లో safe defaults, వాటిని group_vars override చేయొచ్చు.\n- Secrets ప్రతి environment కి Vault-encrypted `vault.yml` లో, వీలైతే వేరే వేరే vault IDs తో.\n\nతర్వాత `ansible-playbook -i inventories/prod site.yml` run చేస్తాను. Precedence వల్ల ఇది పని చేస్తుంది: role defaults < inventory group_vars < host_vars < play vars < extra vars. Normal runs కి `-e` వాడను, ఎందుకంటే command line మీద ఇచ్చిన values Git లో record అవ్వవు."
+   }
+  },
+  {
+   "id": "ansible-iv11",
+   "level": "intermediate",
+   "q": {
+    "en": "What is a role? What is the difference between defaults/ and vars/ in a role?",
+    "te": "Role అంటే ఏమిటి? Role లో defaults/, vars/ మధ్య తేడా ఏమిటి?"
+   },
+   "a": {
+    "en": "A role is a **reusable, standard folder structure** that packages tasks, handlers, templates, files, variables and metadata for one purpose, like \"nginx\" or \"java\". Roles make big automation readable and shareable; a playbook just lists which roles apply to which hosts. I create them with `ansible-galaxy role init <name>`.\n\n- `defaults/main.yml`: the **lowest precedence** variables. These are the knobs users of the role are expected to change, like `nginx_port: 80`.\n- `vars/main.yml`: **high precedence** variables that the role needs internally and should not normally be overridden, like OS-specific package names.\n\nOther folders: `tasks/`, `handlers/`, `templates/`, `files/`, `meta/` (dependencies, supported platforms). Roles can be shared on Ansible Galaxy or inside collections.",
+    "te": "Role అంటే ఒక పనికి (ఉదా: \"nginx\" లేదా \"java\") కావాల్సిన tasks, handlers, templates, files, variables, metadata ని pack చేసే **reusable, standard folder structure**. Roles వల్ల పెద్ద automation కూడా చదవడానికి, share చేయడానికి సులభం అవుతుంది; playbook లో ఏ hosts కి ఏ roles అని list చేస్తే చాలు. నేను `ansible-galaxy role init <name>` తో create చేస్తాను.\n\n- `defaults/main.yml`: **అతి తక్కువ precedence** variables. Role వాడేవాళ్ళు మార్చుకోవాల్సిన knobs, `nginx_port: 80` లాంటివి.\n- `vars/main.yml`: role లోపల అవసరమైన **ఎక్కువ precedence** variables, సాధారణంగా override చేయకూడనివి, OS-specific package names లాంటివి.\n\nఇతర folders: `tasks/`, `handlers/`, `templates/`, `files/`, `meta/` (dependencies, supported platforms). Roles ని Ansible Galaxy లో లేదా collections లోపల share చేయొచ్చు."
+   }
+  },
+  {
+   "id": "ansible-iv12",
+   "level": "intermediate",
+   "q": {
+    "en": "Scenario: a playbook works on one server but fails on another. How do you troubleshoot?",
+    "te": "Scenario: ఒక playbook ఒక server మీద పని చేస్తుంది, ఇంకో server మీద fail అవుతుంది. ఎలా troubleshoot చేస్తారు?"
+   },
+   "a": {
+    "en": "I compare the two hosts step by step:\n1. **Read the exact error** and the failing task. Re-run on just that host with more detail: `ansible-playbook site.yml --limit badhost -vvv`.\n2. **Connection and privileges**: UNREACHABLE means SSH/user/key/firewall; \"Missing sudo password\" or permission denied means become settings.\n3. **OS differences**: compare facts (`ansible badhost -m setup -a \"filter=ansible_distribution*\"`). Maybe one is Ubuntu and the other RHEL, so `apt` fails, or the package name differs.\n4. **Variables**: `ansible-inventory --host badhost` shows the variables that host really gets. A host_vars file or group membership may differ.\n5. **State on the server**: disk full, a port already in use, a manual change, an old package version, missing Python modules (like python3-apt).\n6. Use `--start-at-task` to jump to the failing task, and `debug` tasks to print values.\n\nThen I fix the playbook (add a `when` for the OS, or a variable) rather than fixing the server by hand.",
+    "te": "రెండు hosts ని step by step compare చేస్తాను:\n1. **అసలు error**, fail అయిన task చదువుతాను. ఆ host మీద మాత్రమే ఎక్కువ details తో మళ్ళీ run చేస్తాను: `ansible-playbook site.yml --limit badhost -vvv`.\n2. **Connection, privileges**: UNREACHABLE అంటే SSH/user/key/firewall సమస్య; \"Missing sudo password\" లేదా permission denied అంటే become settings సమస్య.\n3. **OS తేడాలు**: facts compare చేస్తాను (`ansible badhost -m setup -a \"filter=ansible_distribution*\"`). ఒకటి Ubuntu, ఇంకోటి RHEL అయ్యుండొచ్చు, అందుకే `apt` fail అవుతుంది, లేదా package name వేరుగా ఉంటుంది.\n4. **Variables**: `ansible-inventory --host badhost` ఆ host కి నిజంగా వచ్చే variables చూపిస్తుంది. ఒక host_vars file లేదా group membership వేరుగా ఉండొచ్చు.\n5. **Server మీద state**: disk full, port ముందే వాడుతున్నారు, manual change, పాత package version, Python modules లేకపోవడం (python3-apt లాంటివి).\n6. Fail అయిన task కి నేరుగా వెళ్ళడానికి `--start-at-task`, values print చేయడానికి `debug` tasks వాడతాను.\n\nతర్వాత server ని చేతితో fix చేయకుండా playbook ని fix చేస్తాను (OS కోసం `when`, లేదా ఒక variable add చేయడం)."
+   }
+  },
+  {
+   "id": "ansible-iv13",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you run a playbook on only one host, or only part of a playbook?",
+    "te": "Playbook ని ఒక్క host మీద మాత్రమే, లేదా playbook లో కొంత భాగం మాత్రమే ఎలా run చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Limit hosts**: `--limit web1` or a pattern like `--limit 'web:!web3'`. I always test risky changes on one host first.\n- **Tags**: `--tags nginx` runs only tagged tasks, `--skip-tags` excludes them, `--list-tags` shows what exists.\n- **Start point**: `--start-at-task \"Deploy config\"` skips earlier tasks; `--step` asks before each task.\n- **Dry run**: `--check --diff` to preview.\n- **List first**: `--list-hosts` and `--list-tasks` show exactly what would run.\n\nFor example: `ansible-playbook -i prod site.yml --limit web1 --tags config --check --diff`, then the same without `--check`.",
+    "te": "- **Hosts limit చేయడం**: `--limit web1` లేదా `--limit 'web:!web3'` లాంటి pattern. Risky changes ని ఎప్పుడూ ముందు ఒక్క host మీద test చేస్తాను.\n- **Tags**: `--tags nginx` tag ఉన్న tasks మాత్రమే run చేస్తుంది, `--skip-tags` వాటిని వదిలేస్తుంది, `--list-tags` ఏ tags ఉన్నాయో చూపిస్తుంది.\n- **Start point**: `--start-at-task \"Deploy config\"` ముందున్న tasks skip చేస్తుంది; `--step` ప్రతి task ముందు అడుగుతుంది.\n- **Dry run**: preview కోసం `--check --diff`.\n- **ముందు list చేయండి**: `--list-hosts`, `--list-tasks` ఏం run అవుతుందో ఖచ్చితంగా చూపిస్తాయి.\n\nఉదా: `ansible-playbook -i prod site.yml --limit web1 --tags config --check --diff`, తర్వాత అదే `--check` లేకుండా."
+   }
+  },
+  {
+   "id": "ansible-iv14",
+   "level": "intermediate",
+   "q": {
+    "en": "What are collections and Ansible Galaxy? How do you manage dependencies?",
+    "te": "Collections, Ansible Galaxy అంటే ఏమిటి? Dependencies ఎలా manage చేస్తారు?"
+   },
+   "a": {
+    "en": "A **collection** is the distribution format for Ansible content: modules, plugins, roles and playbooks bundled under a namespace, like `amazon.aws`, `community.general` or `kubernetes.core`. That is why modules have FQCNs like `amazon.aws.ec2_instance`.\n\n**Ansible Galaxy** is the public hub where collections and roles are published. Companies often also run a private hub.\n\nFor dependencies I keep a `requirements.yml` in the repo with collections and roles **pinned to versions**, and install them with `ansible-galaxy install -r requirements.yml` locally and in CI. For bigger teams, an **execution environment** (a container image with Ansible, collections and Python libraries) gives everyone and every pipeline exactly the same toolset.",
+    "te": "**Collection** అంటే Ansible content ని పంచే format: modules, plugins, roles, playbooks ని ఒక namespace కింద bundle చేస్తారు, `amazon.aws`, `community.general`, `kubernetes.core` లాంటివి. అందుకే modules కి `amazon.aws.ec2_instance` లాంటి FQCNs ఉంటాయి.\n\n**Ansible Galaxy** అనేది collections, roles publish చేసే public hub. Companies తరచుగా private hub కూడా నడుపుతాయి.\n\nDependencies కోసం repo లో collections, roles ని **versions pin చేసి** `requirements.yml` లో ఉంచుతాను, local గా, CI లో `ansible-galaxy install -r requirements.yml` తో install చేస్తాను. పెద్ద teams కి **execution environment** (Ansible, collections, Python libraries ఉన్న container image) అందరికీ, ప్రతి pipeline కి ఖచ్చితంగా ఒకే toolset ఇస్తుంది."
+   }
+  },
+  {
+   "id": "ansible-iv15",
+   "level": "intermediate",
+   "q": {
+    "en": "What is the difference between delegate_to, run_once and local_action?",
+    "te": "delegate_to, run_once, local_action మధ్య తేడా ఏమిటి?"
+   },
+   "a": {
+    "en": "- **delegate_to: <host>** runs a task on a different host than the one being processed, but in the context of the current host. Classic use: while updating `web1`, run a task on the load balancer to remove `web1` from the pool, then add it back after.\n- **run_once: true** runs the task for only the first host in the batch, for example a database migration that must happen once, not once per web server. Often combined with `delegate_to`.\n- **local_action** (or `delegate_to: localhost`) runs the task on the control node, for example calling an API, sending a Slack message or waiting for a URL from outside.\n\nThese are key for orchestrating ordered, multi-tier deployments.",
+    "te": "- **delegate_to: <host>** ఒక task ని process అవుతున్న host మీద కాకుండా వేరే host మీద run చేస్తుంది, కానీ current host context లో. Classic use: `web1` ని update చేస్తున్నప్పుడు, load balancer మీద task run చేసి `web1` ని pool నుంచి తీసేయడం, తర్వాత మళ్ళీ add చేయడం.\n- **run_once: true** batch లో మొదటి host కి మాత్రమే task run చేస్తుంది, ఉదా: ప్రతి web server కి కాకుండా ఒక్కసారే జరగాల్సిన database migration. తరచుగా `delegate_to` తో కలిపి వాడతారు.\n- **local_action** (లేదా `delegate_to: localhost`) task ని control node మీద run చేస్తుంది, ఉదా: ఒక API call, Slack message పంపడం, బయట నుంచి ఒక URL కోసం wait చేయడం.\n\nOrder లో జరిగే multi-tier deployments ని orchestrate చేయడానికి ఇవి చాలా ముఖ్యం."
+   }
+  },
+  {
+   "id": "ansible-iv16",
+   "level": "advanced",
+   "q": {
+    "en": "How do you handle secrets in Ansible, locally and in CI/CD?",
+    "te": "Ansible లో secrets ని local గా, CI/CD లో ఎలా handle చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Ansible Vault** for secrets stored in Git: encrypted `vault.yml` files per environment, with the `vault_` prefix pattern so variable names stay searchable. I use `--vault-id dev@prompt` and `--vault-id prod@<file or script>` so each environment has its own key.\n- **Never** commit the vault password. In CI (Jenkins, GitHub Actions) it comes from the CI secret store into a temporary file or a password script.\n- `no_log: true` on tasks that handle secrets, so they do not appear in logs or AAP job output.\n- For larger setups, I prefer an **external secrets manager**, such as HashiCorp Vault or AWS Secrets Manager, read at run time with lookup plugins, so secrets are rotated centrally and are not in Git at all.\n- In AAP/AWX, use **credentials** so operators run jobs without ever seeing the secret.\n- Rotate with `ansible-vault rekey`, and limit who can read which vault.",
+    "te": "- Git లో ఉంచే secrets కి **Ansible Vault**: ప్రతి environment కి encrypted `vault.yml` files, variable names search చేయగలిగేలా `vault_` prefix pattern. ప్రతి environment కి వేరే key ఉండేలా `--vault-id dev@prompt`, `--vault-id prod@<file or script>` వాడతాను.\n- Vault password ని **ఎప్పుడూ** commit చేయను. CI (Jenkins, GitHub Actions) లో అది CI secret store నుంచి temporary file లోకి లేదా password script ద్వారా వస్తుంది.\n- Secrets handle చేసే tasks మీద `no_log: true`, అప్పుడు logs లో, AAP job output లో కనిపించవు.\n- పెద్ద setups కి **external secrets manager** ఇష్టం, HashiCorp Vault లేదా AWS Secrets Manager లాంటివి, lookup plugins తో run time లో చదువుతాను. అప్పుడు secrets central గా rotate అవుతాయి, Git లో అసలు ఉండవు.\n- AAP/AWX లో **credentials** వాడండి, operators secret చూడకుండానే jobs run చేస్తారు.\n- `ansible-vault rekey` తో rotate చేసి, ఏ vault ని ఎవరు చదవొచ్చో limit చేయండి."
+   }
+  },
+  {
+   "id": "ansible-iv17",
+   "level": "advanced",
+   "q": {
+    "en": "Design a zero-downtime rolling deployment for 20 web servers behind a load balancer using Ansible.",
+    "te": "Load balancer వెనుక ఉన్న 20 web servers కి Ansible తో zero-downtime rolling deployment design చేయండి."
+   },
+   "a": {
+    "en": "1. Play on the `web` group with `serial: 2` (or a percentage) and `max_fail_percentage: 0` so one bad batch stops the rollout.\n2. **pre_tasks**: remove the host from the load balancer with a task that has `delegate_to` set to the LB (or call the cloud LB API from localhost), then wait for connections to drain.\n3. **tasks/roles**: deploy the new version, render config with templates, restart the service through a handler with `meta: flush_handlers` so it happens inside the batch.\n4. **Health check**: `uri` against the app's health endpoint with `retries`/`until`, failing the host if it does not become healthy.\n5. **post_tasks**: add the host back to the LB.\n6. Wrap the deploy in `block/rescue` to roll back to the previous release on failure.\n7. One-time steps like DB migrations use `run_once: true`.\n\nI would first run with `--check --diff --limit` on one host, and run the whole thing from CI or AAP so it is logged and repeatable.",
+    "te": "1. `web` group మీద `serial: 2` (లేదా percentage), `max_fail_percentage: 0` తో play, ఒక bad batch వస్తే rollout ఆగిపోతుంది.\n2. **pre_tasks**: `delegate_to` LB కి set చేసిన task తో (లేదా localhost నుంచి cloud LB API call చేసి) host ని load balancer నుంచి తీసేసి, connections drain అయ్యే వరకు wait చేయడం.\n3. **tasks/roles**: కొత్త version deploy చేయడం, templates తో config render చేయడం, `meta: flush_handlers` తో handler ద్వారా service restart, అది batch లోపలే జరిగేలా.\n4. **Health check**: app health endpoint మీద `retries`/`until` తో `uri`, healthy అవ్వకపోతే host ని fail చేయడం.\n5. **post_tasks**: host ని మళ్ళీ LB లో add చేయడం.\n6. Failure వస్తే పాత release కి roll back చేయడానికి deploy ని `block/rescue` లో పెట్టడం.\n7. DB migrations లాంటి ఒక్కసారి చేసే steps కి `run_once: true`.\n\nముందు ఒక్క host మీద `--check --diff --limit` తో run చేస్తాను, మొత్తం process ని CI లేదా AAP నుంచి run చేస్తాను, అప్పుడు log అయి ఉంటుంది, repeat చేయొచ్చు."
+   }
+  },
+  {
+   "id": "ansible-iv18",
+   "level": "advanced",
+   "q": {
+    "en": "A playbook against 1,000 hosts is too slow. How do you speed it up?",
+    "te": "1,000 hosts మీద ఒక playbook చాలా slow గా ఉంది. Fast ఎలా చేస్తారు?"
+   },
+   "a": {
+    "en": "First I **measure** with the `ansible.posix.profile_tasks` (and `timer`) callback to find the slow tasks. Then:\n- **forks**: raise from 5 to a value the control node can handle (50-200), watching CPU and memory.\n- **pipelining = True** and SSH ControlPersist to cut SSH round-trips.\n- **Facts**: `gather_facts: false` where unused, `gather_subset` for only what is needed, or **fact caching** (jsonfile/redis) with a timeout.\n- **Fewer tasks**: pass lists to package modules instead of looping; avoid `shell` loops; combine file operations.\n- **strategy: free** when hosts do not need to stay in step.\n- **async** for long tasks so they run in parallel.\n- Split huge plays by tags, and run independent groups in parallel jobs (AAP can use multiple execution nodes).\n- Check that a slow task is not waiting on network: local package mirrors and `cache_valid_time` for apt help.",
+    "te": "ముందు slow tasks కనుక్కోవడానికి `ansible.posix.profile_tasks` (మరియు `timer`) callback తో **measure** చేస్తాను. తర్వాత:\n- **forks**: CPU, memory గమనిస్తూ, 5 నుంచి control node తట్టుకోగల value కి (50-200) పెంచడం.\n- SSH round-trips తగ్గించడానికి **pipelining = True**, SSH ControlPersist.\n- **Facts**: వాడని చోట `gather_facts: false`, అవసరమైనవి మాత్రమే `gather_subset`, లేదా timeout తో **fact caching** (jsonfile/redis).\n- **తక్కువ tasks**: loop కాకుండా package modules కి list ఇవ్వడం; `shell` loops తగ్గించడం; file operations కలపడం.\n- Hosts కలిసి నడవాల్సిన అవసరం లేనప్పుడు **strategy: free**.\n- పెద్ద tasks parallel గా run అవ్వడానికి **async**.\n- పెద్ద plays ని tags తో విడగొట్టడం, independent groups ని parallel jobs గా run చేయడం (AAP చాలా execution nodes వాడగలదు).\n- Slow task network కోసం wait చేస్తోందేమో check చేయడం: local package mirrors, apt కి `cache_valid_time` help అవుతాయి."
+   }
+  },
+  {
+   "id": "ansible-iv19",
+   "level": "advanced",
+   "q": {
+    "en": "How do you test Ansible code and put it in a CI pipeline?",
+    "te": "Ansible code ని ఎలా test చేస్తారు, CI pipeline లో ఎలా పెడతారు?"
+   },
+   "a": {
+    "en": "On every pull request the pipeline runs:\n1. **yamllint** and **ansible-lint** with a shared config (FQCN, names on tasks, no bare `command` where a module exists, safe permissions).\n2. `ansible-playbook --syntax-check`.\n3. **Molecule** for each role: create test instances (often containers), converge the role, **converge again and fail if anything changes** (idempotence test), run verify tests (Ansible asserts or testinfra), then destroy.\n4. Optionally a `--check --diff` against a staging inventory, with the diff posted to the PR.\n\nAfter merge, CD runs the playbook against staging, then production with approval, usually through AAP/AWX job templates or a Jenkins/GitHub Actions job. Collections and Ansible versions are pinned (requirements.yml or an execution environment) so CI and production behave the same.",
+    "te": "ప్రతి pull request మీద pipeline ఇవి run చేస్తుంది:\n1. Shared config తో **yamllint**, **ansible-lint** (FQCN, tasks కి names, module ఉన్న చోట bare `command` లేకపోవడం, safe permissions).\n2. `ansible-playbook --syntax-check`.\n3. ప్రతి role కి **Molecule**: test instances (తరచుగా containers) create చేయడం, role converge చేయడం, **మళ్ళీ converge చేసి ఏదైనా మారితే fail చేయడం** (idempotence test), verify tests (Ansible asserts లేదా testinfra) run చేయడం, తర్వాత destroy.\n4. కావాలంటే staging inventory మీద `--check --diff`, ఆ diff ని PR లో post చేయడం.\n\nMerge తర్వాత CD playbook ని staging మీద, తర్వాత approval తో production మీద run చేస్తుంది, సాధారణంగా AAP/AWX job templates లేదా Jenkins/GitHub Actions job ద్వారా. CI, production ఒకేలా behave అవ్వడానికి collections, Ansible versions pin చేస్తాం (requirements.yml లేదా execution environment)."
+   }
+  },
+  {
+   "id": "ansible-iv20",
+   "level": "advanced",
+   "q": {
+    "en": "Ansible vs Terraform vs Puppet: when would you choose each?",
+    "te": "Ansible vs Terraform vs Puppet: ఒక్కోటి ఎప్పుడు ఎంచుకుంటారు?"
+   },
+   "a": {
+    "en": "- **Terraform**: provisioning cloud and platform resources (VPCs, IAM, load balancers, databases, Kubernetes clusters). It keeps **state**, shows a **plan** before applying, and understands dependencies and deletions. Best for infrastructure lifecycle.\n- **Ansible**: configuring operating systems and middleware, deploying applications, and **ordered orchestration** (drain node, upgrade, health-check, re-add). Agentless and procedural-friendly, no state file; it checks live state each run.\n- **Puppet (or Chef)**: agent-based, pull model where each node regularly enforces its catalogue. Good for very large, long-lived fleets that need continuous enforcement and reporting, at the cost of running servers and agents.\n\nCommon pattern: Terraform creates servers and outputs their IPs or tags; Ansible picks them up through dynamic inventory and configures them. In Kubernetes-heavy shops, much config moves into container images and Helm/GitOps, and Ansible remains for VMs, network devices and day-2 operations.",
+    "te": "- **Terraform**: cloud, platform resources provisioning (VPCs, IAM, load balancers, databases, Kubernetes clusters). **State** ఉంచుతుంది, apply ముందు **plan** చూపిస్తుంది, dependencies, deletions అర్థం చేసుకుంటుంది. Infrastructure lifecycle కి best.\n- **Ansible**: operating systems, middleware configure చేయడం, applications deploy చేయడం, **order లో orchestration** (node drain, upgrade, health-check, మళ్ళీ add). Agentless, procedural steps కి అనుకూలం, state file ఉండదు; ప్రతి run లో live state check చేస్తుంది.\n- **Puppet (లేదా Chef)**: agent-based, pull model, ప్రతి node regular గా తన catalogue ని enforce చేస్తుంది. నిరంతర enforcement, reporting కావాల్సిన చాలా పెద్ద, ఎక్కువ కాలం ఉండే fleets కి బాగుంటుంది, కానీ servers, agents నడపాల్సి వస్తుంది.\n\nCommon pattern: Terraform servers create చేసి వాటి IPs లేదా tags output చేస్తుంది; Ansible dynamic inventory ద్వారా వాటిని తీసుకుని configure చేస్తుంది. Kubernetes ఎక్కువగా వాడే companies లో చాలా config container images, Helm/GitOps లోకి వెళ్తుంది, Ansible VMs, network devices, day-2 operations కోసం ఉంటుంది."
+   }
+  },
+  {
+   "id": "ansible-iv21",
+   "level": "advanced",
+   "q": {
+    "en": "Scenario: people keep changing servers by hand and they drift from the playbooks. What do you do?",
+    "te": "Scenario: జనాలు servers ని చేతితో మారుస్తూ ఉన్నారు, అవి playbooks నుంచి drift అవుతున్నాయి. మీరు ఏం చేస్తారు?"
+   },
+   "a": {
+    "en": "Technical side:\n- Schedule a **drift-detection job** (AAP schedule or a CI cron) that runs `--check --diff` against production and reports any task that would change. Non-empty diffs open a ticket or alert.\n- Optionally run the playbook in **enforce mode** on a schedule for low-risk settings, so drift is corrected automatically.\n- Use `ansible.builtin.template` and `lineinfile` with a managed-by header (\"This file is managed by Ansible\") so people know not to edit.\n- Reduce SSH access to production; give people AAP job templates for common tasks instead.\n\nProcess side:\n- Agree that **Git is the source of truth**: any change goes through a pull request.\n- For emergencies, allow a hand fix but require a follow-up PR to bring the playbook in line.\n\nThis turns drift from a surprise into a visible, measurable item.",
+    "te": "Technical side:\n- Production మీద `--check --diff` run చేసి, మారబోయే ఏ task నైనా report చేసే **drift-detection job** ని schedule చేయడం (AAP schedule లేదా CI cron). Diff ఖాళీగా లేకపోతే ticket లేదా alert open అవుతుంది.\n- Low-risk settings కి schedule ప్రకారం playbook ని **enforce mode** లో run చేయొచ్చు, drift దానంతట అదే correct అవుతుంది.\n- `ansible.builtin.template`, `lineinfile` తో managed-by header (\"This file is managed by Ansible\") పెట్టడం, అప్పుడు edit చేయకూడదని జనాలకు తెలుస్తుంది.\n- Production కి SSH access తగ్గించి, common పనులకు AAP job templates ఇవ్వడం.\n\nProcess side:\n- **Git నే source of truth** అని agree అవ్వడం: ఏ change అయినా pull request ద్వారా వెళ్ళాలి.\n- Emergencies లో చేతితో fix చేయొచ్చు, కానీ playbook ని దానికి తగ్గట్టు మార్చే follow-up PR తప్పనిసరి.\n\nదీనివల్ల drift ఒక surprise కాకుండా, కనిపించే, measure చేయగల item అవుతుంది."
+   }
+  },
+  {
+   "id": "ansible-iv22",
+   "level": "advanced",
+   "q": {
+    "en": "What is AWX / Ansible Automation Platform and what problems does it solve for a team?",
+    "te": "AWX / Ansible Automation Platform అంటే ఏమిటి? Team కి ఏ problems solve చేస్తుంది?"
+   },
+   "a": {
+    "en": "Red Hat **Ansible Automation Platform (AAP)** is the enterprise product around Ansible. Its **automation controller** (upstream open-source project: **AWX**) provides a web UI and REST API to run Ansible centrally.\n\nProblems it solves:\n- **Access control (RBAC)**: who can run which job template against which inventory.\n- **Credential management**: SSH keys, cloud keys and vault passwords stored encrypted; users run jobs without seeing them.\n- **Audit and history**: every job's who/when/what and full output.\n- **Self-service and scheduling**: job templates with surveys, schedules, and **workflows** chaining jobs with success/failure branches.\n- **Consistent runtime**: **execution environments** (container images) pin Ansible and collections.\n- **Integration**: webhooks from Git, API calls from Jenkins or ServiceNow, and in newer versions event-driven automation that reacts to alerts.\n\nIn interviews I also mention that AWX's release cadence changed after 2024, so teams evaluate support needs before choosing AWX over AAP.",
+    "te": "Red Hat **Ansible Automation Platform (AAP)** అనేది Ansible చుట్టూ ఉన్న enterprise product. దాని **automation controller** (upstream open-source project: **AWX**) Ansible ని central గా run చేయడానికి web UI, REST API ఇస్తుంది.\n\nఅది solve చేసే problems:\n- **Access control (RBAC)**: ఏ inventory మీద, ఏ job template ని ఎవరు run చేయొచ్చు.\n- **Credential management**: SSH keys, cloud keys, vault passwords encrypted గా store అవుతాయి; users వాటిని చూడకుండానే jobs run చేస్తారు.\n- **Audit, history**: ప్రతి job కి ఎవరు/ఎప్పుడు/ఏం, full output.\n- **Self-service, scheduling**: surveys తో job templates, schedules, success/failure branches తో jobs ని కలిపే **workflows**.\n- **Consistent runtime**: **execution environments** (container images) Ansible, collections ని pin చేస్తాయి.\n- **Integration**: Git నుంచి webhooks, Jenkins లేదా ServiceNow నుంచి API calls, కొత్త versions లో alerts కి react అయ్యే event-driven automation.\n\nInterviews లో AWX release cadence 2024 తర్వాత మారిందని కూడా చెప్తాను, అందుకే AAP బదులు AWX ఎంచుకునే ముందు teams support అవసరాలు evaluate చేస్తాయి."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "ansible all -i inventory.ini -m ping",
+   "desc": {
+    "en": "Check Ansible can log in and run Python on every host",
+    "te": "ప్రతి host లో Ansible login అయి Python run చేయగలదా check చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-inventory -i inventory.ini --graph",
+   "desc": {
+    "en": "Show hosts and groups as a tree",
+    "te": "Hosts, groups ని tree లాగా చూపిస్తుంది"
+   }
+  },
+  {
+   "cmd": "ansible web -i inventory.ini -m command -a \"uptime\"",
+   "desc": {
+    "en": "Run a quick command on the web group",
+    "te": "web group మీద quick command run చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible web -i inventory.ini -m ansible.builtin.apt -a \"name=nginx state=present\" --become",
+   "desc": {
+    "en": "Install a package as root with an ad-hoc command",
+    "te": "Ad-hoc command తో root గా package install చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible host1 -m setup -a \"filter=ansible_distribution*\"",
+   "desc": {
+    "en": "See selected facts of a host",
+    "te": "ఒక host లోని కొన్ని facts చూడండి"
+   }
+  },
+  {
+   "cmd": "ansible-playbook -i inventory.ini site.yml",
+   "desc": {
+    "en": "Run a playbook",
+    "te": "Playbook run చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-playbook site.yml --syntax-check",
+   "desc": {
+    "en": "Check YAML and playbook syntax only",
+    "te": "YAML, playbook syntax మాత్రమే check చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-playbook site.yml --check --diff --limit web1",
+   "desc": {
+    "en": "Dry run on one host and show file differences",
+    "te": "ఒక్క host మీద dry run, file తేడాలు చూపిస్తుంది"
+   }
+  },
+  {
+   "cmd": "ansible-playbook site.yml --tags config / --skip-tags slow",
+   "desc": {
+    "en": "Run or skip tagged tasks",
+    "te": "Tag ఉన్న tasks run లేదా skip చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-playbook site.yml --list-hosts --list-tasks",
+   "desc": {
+    "en": "Preview which hosts and tasks would run",
+    "te": "ఏ hosts, tasks run అవుతాయో preview"
+   }
+  },
+  {
+   "cmd": "ansible-playbook site.yml --start-at-task \"Deploy config\" -vvv",
+   "desc": {
+    "en": "Start from a task with detailed output for debugging",
+    "te": "Debugging కోసం ఒక task నుంచి detailed output తో start చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-doc ansible.builtin.template",
+   "desc": {
+    "en": "Read module docs and examples offline",
+    "te": "Module docs, examples ని offline లో చదవండి"
+   }
+  },
+  {
+   "cmd": "ansible-galaxy role init nginx",
+   "desc": {
+    "en": "Create a new role skeleton",
+    "te": "కొత్త role skeleton create చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-galaxy install -r requirements.yml",
+   "desc": {
+    "en": "Install pinned roles and collections",
+    "te": "Pin చేసిన roles, collections install చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-vault encrypt|edit|view|decrypt vault.yml",
+   "desc": {
+    "en": "Manage an encrypted secrets file",
+    "te": "Encrypted secrets file manage చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-vault encrypt_string 'S3cret' --name db_password",
+   "desc": {
+    "en": "Encrypt one value to paste into a vars file",
+    "te": "Vars file లో paste చేయడానికి ఒక value encrypt చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-playbook site.yml --ask-vault-pass",
+   "desc": {
+    "en": "Run a playbook that uses vaulted variables",
+    "te": "Vault variables వాడే playbook run చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-lint site.yml",
+   "desc": {
+    "en": "Lint playbooks and roles for best practices",
+    "te": "Best practices కోసం playbooks, roles ని lint చేయండి"
+   }
+  },
+  {
+   "cmd": "ansible-config dump --only-changed",
+   "desc": {
+    "en": "Show settings you changed from the defaults (ansible.cfg, env vars)",
+    "te": "Defaults నుంచి మీరు మార్చిన settings చూపిస్తుంది (ansible.cfg, env vars)"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "Getting started with Ansible (official docs)",
+   "url": "https://docs.ansible.com/projects/ansible/latest/getting_started/index.html",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official first steps: control node, inventory, first playbook. Read this first.",
+    "te": "Official మొదటి steps: control node, inventory, మొదటి playbook. ముందు ఇది చదవండి."
+   }
+  },
+  {
+   "title": "Installing Ansible (official docs)",
+   "url": "https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Exact pipx/pip commands and the ansible vs ansible-core choice.",
+    "te": "ఖచ్చితమైన pipx/pip commands, ansible vs ansible-core ఎంపిక."
+   }
+  },
+  {
+   "title": "Using Ansible playbooks (official guide)",
+   "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/index.html",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Reference for variables, conditionals, loops, handlers, blocks and more. Keep it open while you write playbooks.",
+    "te": "Variables, conditionals, loops, handlers, blocks కోసం reference. Playbooks రాసేటప్పుడు open చేసి ఉంచండి."
+   }
+  },
+  {
+   "title": "Ansible 101 by Jeff Geerling (free video series)",
+   "url": "https://www.jeffgeerling.com/blog/2020/ansible-101-jeff-geerling-youtube-streaming-series/",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "15 free episodes from basics to roles and testing, by a well-known Ansible author. Watch one episode per day.",
+    "te": "Basics నుంచి roles, testing వరకు 15 free episodes, పేరున్న Ansible author నుంచి. రోజుకి ఒక episode చూడండి."
+   }
+  },
+  {
+   "title": "geerlingguy/ansible-for-devops (example code)",
+   "url": "https://github.com/geerlingguy/ansible-for-devops",
+   "kind": "repo",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Real example projects (MIT licence) you can read, run and change.",
+    "te": "చదివి, run చేసి, మార్చుకోగల real example projects (MIT licence)."
+   }
+  },
+  {
+   "title": "Killercoda Ubuntu playground",
+   "url": "https://killercoda.com/playgrounds/scenario/ubuntu",
+   "kind": "playground",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free Ubuntu machine in your browser with Docker. Good for the labs if you have no Linux laptop.",
+    "te": "Browser లో Docker తో free Ubuntu machine. Linux laptop లేకపోతే labs కి బాగుంటుంది."
+   }
+  },
+  {
+   "title": "Ansible Lint documentation",
+   "url": "https://docs.ansible.com/projects/lint/",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "What each lint rule means and how to configure it for CI.",
+    "te": "ప్రతి lint rule అర్థం, CI కోసం ఎలా configure చేయాలి."
+   }
+  },
+  {
+   "title": "Ansible Molecule documentation",
+   "url": "https://docs.ansible.com/projects/molecule/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Testing framework for roles and collections. Learn it once you write your own roles.",
+    "te": "Roles, collections కోసం testing framework. మీ సొంత roles రాయడం మొదలుపెట్టాక నేర్చుకోండి."
+   }
+  },
+  {
+   "title": "Ansible Galaxy",
+   "url": "https://galaxy.ansible.com/",
+   "kind": "repo",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Search community roles and collections. Read the code and pin versions before use.",
+    "te": "Community roles, collections search చేయండి. వాడే ముందు code చదివి versions pin చేయండి."
+   }
+  },
+  {
+   "title": "Ansible tutorial for beginners in Telugu (YouTube)",
+   "url": "https://www.youtube.com/watch?v=6aO9HnRKGb0",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "Telugu explanation of Ansible basics. Watch it alongside the beginner lessons here.",
+    "te": "Ansible basics ని తెలుగులో explain చేసే video. ఇక్కడి beginner lessons తో పాటు చూడండి."
+   }
+  },
+  {
+   "title": "Ansible Introduction in Telugu (YouTube)",
+   "url": "https://www.youtube.com/watch?v=A_GlVSTNurU",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "Short Telugu introduction to what Ansible is and why it is used.",
+    "te": "Ansible అంటే ఏమిటి, ఎందుకు వాడతారు అని తెలుగులో చిన్న introduction."
+   }
+  },
+  {
+   "title": "bregman-arie/devops-exercises (Ansible questions)",
+   "url": "https://github.com/bregman-arie/devops-exercises",
+   "kind": "repo",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Large free list of DevOps interview questions. Use it to test yourself (read only; licence does not allow reuse).",
+    "te": "DevOps interview questions పెద్ద free list. మిమ్మల్ని మీరు test చేసుకోవడానికి వాడండి."
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "geerlingguy/ansible-for-devops",
+   "url": "https://github.com/geerlingguy/ansible-for-devops",
+   "license": "MIT",
+   "how": "General inspiration for lab flow (roles, rolling deploys); all text and code written fresh"
+  }
+ ]
+}

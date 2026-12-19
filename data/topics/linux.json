@@ -1,0 +1,1889 @@
+{
+  "id": "linux",
+  "name": "Linux",
+  "icon": "🐧",
+  "group": "foundations",
+  "summary": {
+    "en": "Linux is the operating system that runs almost every server, container and cloud machine. Here you learn to work in the terminal: files, permissions, users, processes, services, scripts and real troubleshooting.",
+    "te": "దాదాపు ప్రతి server, container, cloud machine run అయ్యే operating system Linux. ఇక్కడ terminal లో పని చేయడం నేర్చుకుంటారు: files, permissions, users, processes, services, scripts, real troubleshooting."
+  },
+  "whyJobs": {
+    "en": "Linux is the first skill checked in almost every DevOps, cloud, SRE and support interview, because Docker, Kubernetes, Jenkins agents and cloud VMs all run on it. On day one you may be asked to read logs, restart a service, free disk space or fix permissions. Strong Linux and bash skills make every other tool easier to learn.",
+    "te": "దాదాపు ప్రతి DevOps, cloud, SRE, support interview లో ముందు check చేసే skill Linux, ఎందుకంటే Docker, Kubernetes, Jenkins agents, cloud VMs అన్నీ దాని మీదే run అవుతాయి. మొదటి రోజే logs చదవమని, service restart చేయమని, disk space free చేయమని, permissions fix చేయమని అడగొచ్చు. Linux, bash skills strong గా ఉంటే మిగతా ప్రతి tool నేర్చుకోవడం easy అవుతుంది."
+  },
+  "prereqs": [
+    "devops-basics"
+  ],
+  "lessons": [
+    {
+      "id": "linux-b1",
+      "level": "beginner",
+      "minutes": 7,
+      "title": {
+        "en": "What is Linux? Kernel, distributions and the shell",
+        "te": "Linux అంటే ఏమిటి? Kernel, distributions, shell"
+      },
+      "body": {
+        "en": "Your phone and laptop have an **operating system** (OS): the software that manages the hardware and lets apps run. **Linux** is a free, open-source OS. Android is built on it, and so are most web servers, all major clouds, Docker containers and supercomputers.\n\n### Three words to know\n- **Kernel**: the core of the OS. It talks to the CPU, memory, disks and network, and shares them between programs. Linus Torvalds started the Linux kernel in 1991.\n- **Distribution (distro)**: the kernel plus tools, a package manager and settings, packaged together. Common in jobs:\n  - **Ubuntu** and **Debian** (use `apt` and `.deb` packages)\n  - **Red Hat Enterprise Linux (RHEL)**, **Rocky Linux**, **AlmaLinux**, **Fedora** (use `dnf` and `.rpm` packages)\n  - **Amazon Linux** on AWS (dnf in recent versions)\n  - **Alpine** – tiny, popular for Docker images\n- **Shell**: the program that reads the commands you type and runs them. The usual one is **bash**. The window you type in is the **terminal**.\n\n### Why DevOps engineers live in the terminal\nServers usually have no screen or mouse. You connect over SSH and type commands. Commands can also be saved in scripts and automated, which is the heart of DevOps.\n\n### Your first commands\n```\nwhoami            # which user am I?\nhostname          # name of this machine\npwd               # which folder am I in?\nls                # list files here\ndate              # current date and time\nuname -r          # kernel version\ncat /etc/os-release   # which distro and version\nman ls            # manual page for a command (q to quit)\n```\n\n### Reading the prompt\n`ravi@web01:~$` means user **ravi** on machine **web01**, in the home folder (`~`). A `$` means normal user; `#` means you are **root**, the all-powerful admin, so be careful.\n\n> Tips: press **Tab** to auto-complete names, **Up arrow** for previous commands, **Ctrl+C** to stop a running command, and `history` to see what you typed before.",
+        "te": "మీ phone, laptop లో ఒక **operating system** (OS) ఉంటుంది: hardware ని manage చేసి apps run అయ్యేలా చేసే software. **Linux** ఒక free, open-source OS. Android దాని మీదే build అయింది, చాలా web servers, అన్ని పెద్ద clouds, Docker containers, supercomputers కూడా.\n\n### తెలుసుకోవాల్సిన మూడు పదాలు\n- **Kernel**: OS యొక్క core. CPU, memory, disks, network తో మాట్లాడి, వాటిని programs మధ్య పంచుతుంది. Linus Torvalds 1991 లో Linux kernel మొదలుపెట్టారు.\n- **Distribution (distro)**: kernel తో పాటు tools, package manager, settings కలిపి pack చేసినది. Jobs లో common:\n  - **Ubuntu**, **Debian** (`apt`, `.deb` packages వాడతాయి)\n  - **Red Hat Enterprise Linux (RHEL)**, **Rocky Linux**, **AlmaLinux**, **Fedora** (`dnf`, `.rpm` packages వాడతాయి)\n  - AWS మీద **Amazon Linux** (recent versions లో dnf)\n  - **Alpine** – చాలా చిన్నది, Docker images కి popular\n- **Shell**: మీరు type చేసే commands ని చదివి run చేసే program. సాధారణంగా **bash**. మీరు type చేసే window ని **terminal** అంటారు.\n\n### DevOps engineers terminal లోనే ఎందుకు ఉంటారు\nServers కి సాధారణంగా screen, mouse ఉండవు. SSH తో connect అయ్యి commands type చేస్తారు. Commands ని scripts లో save చేసి automate కూడా చేయొచ్చు, DevOps కి ఇదే గుండె.\n\n### మీ first commands\n```\nwhoami            # which user am I?\nhostname          # name of this machine\npwd               # which folder am I in?\nls                # list files here\ndate              # current date and time\nuname -r          # kernel version\ncat /etc/os-release   # which distro and version\nman ls            # manual page for a command (q to quit)\n```\n\n### Prompt ని చదవడం\n`ravi@web01:~$` అంటే **web01** machine మీద user **ravi**, home folder (`~`) లో ఉన్నారు. `$` అంటే normal user; `#` అంటే మీరు **root**, అన్ని powers ఉన్న admin, జాగ్రత్తగా ఉండండి.\n\n> Tips: names auto-complete కి **Tab** నొక్కండి, ముందు commands కి **Up arrow**, run అవుతున్న command ఆపడానికి **Ctrl+C**, ముందు type చేసినవి చూడటానికి `history`."
+      }
+    },
+    {
+      "id": "linux-b2",
+      "level": "beginner",
+      "minutes": 9,
+      "title": {
+        "en": "Files and directories: finding your way around",
+        "te": "Files, directories: Linux లో దారి తెలుసుకోవడం"
+      },
+      "body": {
+        "en": "In Linux **everything starts from one root folder: `/`**. There are no C: or D: drives. Think of it as a big apartment complex where every flat has a full address.\n\n### Important directories\n- `/home/ravi` – your personal files (`~` is a shortcut for it). Root's home is `/root`.\n- `/etc` – **configuration files** (e.g. `/etc/ssh/sshd_config`, `/etc/nginx/`).\n- `/var/log` – **log files**. `/var` holds data that changes (logs, caches, databases).\n- `/tmp` – temporary files, often cleaned on reboot.\n- `/usr/bin`, `/bin` – programs; `/usr/local` and `/opt` – software you install yourself.\n- `/proc` and `/sys` – virtual files that show live kernel and process information.\n- `/dev` – devices (disks like `/dev/sda`); `/mnt`, `/media` – places to attach disks.\n\n### Paths\n- **Absolute** path starts from `/`: `/var/log/syslog`. Works from anywhere.\n- **Relative** path starts from where you are: `logs/app.log`.\n- `.` = this folder, `..` = parent folder, `~` = home, `cd -` = go back to the previous folder.\n\n### Everyday commands\n```\ncd /var/log          # change directory\nls -lah              # long list, all (hidden too), human sizes\nmkdir -p a/b/c       # make folders, with parents\ntouch notes.txt      # create an empty file / update its time\ncp file1 file2       # copy (cp -r for folders)\nmv old new           # move or rename\nrm file              # delete (no recycle bin!)\nrm -r folder         # delete a folder and everything inside\ncat file             # print a whole file\nless file            # scroll a big file (q to quit, / to search)\nhead -n 20 file      # first 20 lines; tail -n 20 = last 20\ntail -f app.log      # keep showing new lines (great for logs)\n```\n\nFiles whose names start with a dot (`.bashrc`, `.ssh`) are **hidden**; `ls -a` shows them. Names are **case-sensitive**: `App.log` and `app.log` are different files.\n\n### Wildcards\n`*` matches anything, `?` matches one character: `ls *.log`, `rm report-202?.csv`.\n\n> Danger: `rm -rf` deletes without asking and there is no undo. Run `pwd` and `ls` first, and never run `rm -rf` with a variable that might be empty.",
+        "te": "Linux లో **అంతా ఒకే root folder `/` నుంచి start అవుతుంది**. C:, D: drives ఉండవు. ప్రతి flat కి full address ఉండే పెద్ద apartment complex లా ఊహించుకోండి.\n\n### ముఖ్యమైన directories\n- `/home/ravi` – మీ personal files (`~` దానికి shortcut). Root home `/root`.\n- `/etc` – **configuration files** (ఉదా: `/etc/ssh/sshd_config`, `/etc/nginx/`).\n- `/var/log` – **log files**. `/var` లో మారే data ఉంటుంది (logs, caches, databases).\n- `/tmp` – temporary files, తరచూ reboot అప్పుడు clean అవుతాయి.\n- `/usr/bin`, `/bin` – programs; `/usr/local`, `/opt` – మీరే install చేసే software.\n- `/proc`, `/sys` – live kernel, process information చూపించే virtual files.\n- `/dev` – devices (`/dev/sda` లాంటి disks); `/mnt`, `/media` – disks attach చేసే places.\n\n### Paths\n- **Absolute** path `/` నుంచి start అవుతుంది: `/var/log/syslog`. ఎక్కడి నుంచైనా పని చేస్తుంది.\n- **Relative** path మీరు ఉన్న చోటు నుంచి start అవుతుంది: `logs/app.log`.\n- `.` = ఈ folder, `..` = parent folder, `~` = home, `cd -` = ముందు ఉన్న folder కి వెనక్కి.\n\n### రోజూ వాడే commands\n```\ncd /var/log          # change directory\nls -lah              # long list, all (hidden too), human sizes\nmkdir -p a/b/c       # make folders, with parents\ntouch notes.txt      # create an empty file / update its time\ncp file1 file2       # copy (cp -r for folders)\nmv old new           # move or rename\nrm file              # delete (no recycle bin!)\nrm -r folder         # delete a folder and everything inside\ncat file             # print a whole file\nless file            # scroll a big file (q to quit, / to search)\nhead -n 20 file      # first 20 lines; tail -n 20 = last 20\ntail -f app.log      # keep showing new lines (great for logs)\n```\n\nపేరు dot తో start అయ్యే files (`.bashrc`, `.ssh`) **hidden**; `ls -a` వాటిని చూపిస్తుంది. Names **case-sensitive**: `App.log`, `app.log` రెండు వేరు files.\n\n### Wildcards\n`*` ఏదైనా match చేస్తుంది, `?` ఒక character match చేస్తుంది: `ls *.log`, `rm report-202?.csv`.\n\n> Danger: `rm -rf` అడగకుండా delete చేస్తుంది, undo లేదు. ముందు `pwd`, `ls` run చేయండి, empty అయ్యే అవకాశం ఉన్న variable తో `rm -rf` ఎప్పుడూ run చేయకండి."
+      }
+    },
+    {
+      "id": "linux-b3",
+      "level": "beginner",
+      "minutes": 9,
+      "title": {
+        "en": "File permissions: chmod, chown and numeric modes",
+        "te": "File permissions: chmod, chown, numeric modes – ఎవరు ఏం చేయొచ్చు"
+      },
+      "body": {
+        "en": "Linux is multi-user, so every file says **who** may do **what**. \"Permission denied\" is one of the most common errors you will fix at work.\n\n### Reading `ls -l`\n```\n-rwxr-x--- 1 ravi devops 1200 Dec 19 10:00 deploy.sh\n```\n- First character: `-` file, `d` directory, `l` symbolic link.\n- Then three groups of three: **owner** (`rwx`), **group** (`r-x`), **others** (`---`).\n- Owner is `ravi`, group is `devops`.\n\n### What r, w, x mean\n- On a **file**: `r` read it, `w` change it, `x` run it as a program.\n- On a **directory**: `r` list names, `w` create/delete files inside, `x` enter it (`cd`) and reach files inside.\n\n### Numeric (octal) modes\nr = 4, w = 2, x = 1. Add them for each group:\n```\n7 = rwx   6 = rw-   5 = r-x   4 = r--   0 = ---\nchmod 755 script.sh   # rwxr-xr-x  owner all, others read+run\nchmod 644 notes.txt   # rw-r--r--  normal file\nchmod 600 id_ed25519  # rw-------  private key: owner only\nchmod 700 ~/.ssh      # rwx------  private folder\n```\n\n### Symbolic modes\n```\nchmod u+x deploy.sh     # add execute for the user (owner)\nchmod g-w report.txt    # remove write for the group\nchmod o= secret.txt     # others get nothing\nchmod -R g+rX shared/   # recursive; X = execute only on folders\n```\n\n### Changing owner and group\n```\nsudo chown ravi file             # new owner\nsudo chown ravi:devops file      # owner and group\nsudo chown -R www-data:www-data /var/www/site\n```\n\n### Good habits\n- Never \"fix\" problems with `chmod 777` (everyone can change everything). Find who needs access and give only that.\n- SSH refuses keys that are too open: private keys `600`, `~/.ssh` `700`.\n- **umask** decides default permissions for new files (typically 022 → files 644, folders 755).\n- Special bits you will meet: **setuid** (e.g. `passwd` runs as root), **setgid on a folder** (new files inherit the folder's group, handy for team folders), **sticky bit** on `/tmp` (people can delete only their own files).\n\n> Interview favourite: \"What does chmod 640 mean?\" → owner read+write, group read, others nothing.",
+        "te": "Linux multi-user, అందుకే ప్రతి file **ఎవరు** **ఏం** చేయొచ్చో చెబుతుంది. Work లో మీరు fix చేసే చాలా common errors లో \"Permission denied\" ఒకటి.\n\n### `ls -l` చదవడం\n```\n-rwxr-x--- 1 ravi devops 1200 Dec 19 10:00 deploy.sh\n```\n- మొదటి character: `-` file, `d` directory, `l` symbolic link.\n- తర్వాత మూడేసి మూడు groups: **owner** (`rwx`), **group** (`r-x`), **others** (`---`).\n- Owner `ravi`, group `devops`.\n\n### r, w, x అంటే\n- **File** మీద: `r` చదవడం, `w` మార్చడం, `x` program గా run చేయడం.\n- **Directory** మీద: `r` names list చేయడం, `w` లోపల files create/delete చేయడం, `x` లోపలికి వెళ్ళడం (`cd`), లోపలి files reach అవ్వడం.\n\n### Numeric (octal) modes\nr = 4, w = 2, x = 1. ప్రతి group కి కలపండి:\n```\n7 = rwx   6 = rw-   5 = r-x   4 = r--   0 = ---\nchmod 755 script.sh   # rwxr-xr-x  owner all, others read+run\nchmod 644 notes.txt   # rw-r--r--  normal file\nchmod 600 id_ed25519  # rw-------  private key: owner only\nchmod 700 ~/.ssh      # rwx------  private folder\n```\n\n### Symbolic modes\n```\nchmod u+x deploy.sh     # add execute for the user (owner)\nchmod g-w report.txt    # remove write for the group\nchmod o= secret.txt     # others get nothing\nchmod -R g+rX shared/   # recursive; X = execute only on folders\n```\n\n### Owner, group మార్చడం\n```\nsudo chown ravi file             # new owner\nsudo chown ravi:devops file      # owner and group\nsudo chown -R www-data:www-data /var/www/site\n```\n\n### మంచి అలవాట్లు\n- Problems ని `chmod 777` తో ఎప్పుడూ \"fix\" చేయకండి (అందరూ అన్నీ మార్చగలరు). ఎవరికి access కావాలో కనిపెట్టి, అంతే ఇవ్వండి.\n- మరీ open గా ఉన్న keys ని SSH refuse చేస్తుంది: private keys `600`, `~/.ssh` `700`.\n- కొత్త files కి default permissions ని **umask** decide చేస్తుంది (సాధారణంగా 022 → files 644, folders 755).\n- మీకు ఎదురయ్యే special bits: **setuid** (ఉదా: `passwd` root గా run అవుతుంది), **folder మీద setgid** (కొత్త files folder group ని తీసుకుంటాయి, team folders కి ఉపయోగం), `/tmp` మీద **sticky bit** (ఎవరి files వాళ్ళు మాత్రమే delete చేయగలరు).\n\n> Interview favourite: \"chmod 640 అంటే ఏమిటి?\" → owner read+write, group read, others ఏమీ లేదు."
+      }
+    },
+    {
+      "id": "linux-b4",
+      "level": "beginner",
+      "minutes": 8,
+      "title": {
+        "en": "Users, groups and sudo",
+        "te": "Users, groups, sudo – ఎవరికి ఏ power"
+      },
+      "body": {
+        "en": "Every process and file belongs to a **user**. Users are collected into **groups** so you can give a whole team the same access.\n\n### Where the information lives\n- `/etc/passwd` – one line per user: name, UID (user number), home folder, login shell. (No passwords here despite the name.)\n- `/etc/shadow` – the hashed passwords, readable only by root.\n- `/etc/group` – groups and their members.\n- **root** has UID 0 and can do anything. System services run as their own users (`www-data`, `nginx`, `postgres`) so a hacked service cannot touch everything.\n\n### Managing users and groups\n```\nid                          # my UID, GID and groups\nid ravi                     # someone else's\nsudo useradd -m -s /bin/bash ravi   # create user with home and bash\nsudo passwd ravi            # set a password\nsudo groupadd devops        # create a group\nsudo usermod -aG devops ravi   # ADD ravi to devops (-a is important!)\nsudo userdel -r olduser     # remove user and home folder\ngroups ravi                 # list groups\n```\nOn Ubuntu, `adduser` is a friendlier interactive wrapper. Group changes take effect at the **next login** (or run `newgrp devops`).\n\n> Common mistake: `usermod -G devops ravi` without `-a` **replaces** all of ravi's groups and can remove admin rights.\n\n### sudo vs su\n- `sudo command` runs **one command** as root (or another user with `-u`), asking for **your own** password. Every use is logged, and access can be limited per command.\n- `su - username` switches to another user completely and needs **their** password. `sudo -i` opens a root shell.\n\nTeams prefer sudo: no shared root password, and an audit trail.\n\n### Giving sudo rights\n- Ubuntu/Debian: add the user to the `sudo` group: `sudo usermod -aG sudo ravi`.\n- RHEL/Rocky/Alma: the `wheel` group.\n- Fine-grained rules go in `/etc/sudoers.d/` and must be edited with `sudo visudo` (it checks syntax; a broken sudoers file can lock everyone out). Example: let the deploy user restart only one service:\n```\ndeploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart myapp\n```\n\n> Security habits: disable direct root SSH login, give each person their own account, remove accounts when people leave.",
+        "te": "ప్రతి process, file ఒక **user** కి చెందుతాయి. ఒక whole team కి ఒకే access ఇవ్వడానికి users ని **groups** గా కలుపుతారు.\n\n### Information ఎక్కడ ఉంటుంది\n- `/etc/passwd` – ప్రతి user కి ఒక line: name, UID (user number), home folder, login shell. (పేరులో passwd ఉన్నా ఇక్కడ passwords ఉండవు.)\n- `/etc/shadow` – hashed passwords, root మాత్రమే చదవగలడు.\n- `/etc/group` – groups, వాటి members.\n- **root** UID 0, ఏదైనా చేయగలడు. System services వాటి సొంత users గా run అవుతాయి (`www-data`, `nginx`, `postgres`), hack అయిన service అన్నిటినీ touch చేయలేదు.\n\n### Users, groups manage చేయడం\n```\nid                          # my UID, GID and groups\nid ravi                     # someone else's\nsudo useradd -m -s /bin/bash ravi   # create user with home and bash\nsudo passwd ravi            # set a password\nsudo groupadd devops        # create a group\nsudo usermod -aG devops ravi   # ADD ravi to devops (-a is important!)\nsudo userdel -r olduser     # remove user and home folder\ngroups ravi                 # list groups\n```\nUbuntu లో `adduser` friendly గా అడుగుతూ వెళ్ళే wrapper. Group changes **next login** నుంచి పని చేస్తాయి (లేదా `newgrp devops` run చేయండి).\n\n> Common mistake: `-a` లేకుండా `usermod -G devops ravi` ravi యొక్క అన్ని groups ని **replace** చేసేస్తుంది, admin rights పోవచ్చు.\n\n### sudo vs su\n- `sudo command` **ఒక command** ని root గా (లేదా `-u` తో వేరే user గా) run చేస్తుంది, **మీ సొంత** password అడుగుతుంది. ప్రతి వాడకం log అవుతుంది, ప్రతి command కి access limit చేయొచ్చు.\n- `su - username` పూర్తిగా వేరే user కి switch అవుతుంది, **వాళ్ళ** password కావాలి. `sudo -i` root shell open చేస్తుంది.\n\nTeams sudo నే ఇష్టపడతాయి: shared root password ఉండదు, audit trail ఉంటుంది.\n\n### sudo rights ఇవ్వడం\n- Ubuntu/Debian: user ని `sudo` group లో add చేయండి: `sudo usermod -aG sudo ravi`.\n- RHEL/Rocky/Alma: `wheel` group.\n- Fine-grained rules `/etc/sudoers.d/` లో పెడతారు, `sudo visudo` తోనే edit చేయాలి (అది syntax check చేస్తుంది; sudoers file break అయితే అందరూ lock out అవ్వొచ్చు). Example: deploy user కి ఒక service మాత్రమే restart చేసే permission:\n```\ndeploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart myapp\n```\n\n> Security అలవాట్లు: direct root SSH login disable చేయండి, ప్రతి వ్యక్తికి సొంత account ఇవ్వండి, జనాలు వెళ్ళిపోయినప్పుడు accounts తీసేయండి."
+      }
+    },
+    {
+      "id": "linux-b5",
+      "level": "beginner",
+      "minutes": 7,
+      "title": {
+        "en": "Installing software with package managers (apt and dnf)",
+        "te": "Package managers తో software install చేయడం (apt, dnf)"
+      },
+      "body": {
+        "en": "On Linux you rarely download installers from websites. You use a **package manager**, like an app store for the terminal. It downloads software from trusted **repositories**, installs dependencies, and updates everything together.\n\n### Debian / Ubuntu: apt\n```\nsudo apt update              # refresh the list of available packages\nsudo apt upgrade             # install newer versions of installed packages\nsudo apt install -y nginx    # install (-y = don't ask)\nsudo apt remove nginx        # remove (purge also removes config files)\napt search redis             # search\napt show nginx               # details and version\napt list --installed | grep nginx\nsudo apt autoremove          # remove unused dependencies\n```\n`apt update` only refreshes the **list**; `apt upgrade` actually **installs** updates. Repositories are configured under `/etc/apt/sources.list.d/`.\n\n### RHEL / Rocky / Alma / Fedora / Amazon Linux: dnf\n```\nsudo dnf check-update\nsudo dnf upgrade\nsudo dnf install -y nginx\nsudo dnf remove nginx\ndnf search redis\ndnf info nginx\ndnf list installed | grep nginx\n```\nOlder systems use `yum`, which takes the same commands. Repos live in `/etc/yum.repos.d/`. Extra software often comes from **EPEL**.\n\n### Low-level tools\n`dpkg -l` / `dpkg -i file.deb` and `rpm -qa` / `rpm -ivh file.rpm` work on single package files without resolving dependencies.\n\n### Other ways software arrives\n- **Snap** and **Flatpak**: self-contained packages.\n- Language managers: `pip` (Python), `npm` (Node.js).\n- A single binary downloaded from a project's release page (common for tools like Terraform or kubectl), placed in `/usr/local/bin`.\n- In DevOps, more and more apps arrive as **Docker images** instead.\n\n### Finding programs\n`which nginx`, `command -v git` (where is it?), and `nginx -v` or `git --version` (which version?).\n\n> At work, don't run `apt upgrade` on a production server without a plan: updates can restart services. Teams patch on a schedule, test first, and often rebuild images instead of patching by hand.",
+        "te": "Linux లో websites నుంచి installers download చేయడం అరుదు. **Package manager** వాడతారు, terminal కి app store లాంటిది. Trusted **repositories** నుంచి software download చేసి, dependencies install చేసి, అన్నిటినీ కలిపి update చేస్తుంది.\n\n### Debian / Ubuntu: apt\n```\nsudo apt update              # refresh the list of available packages\nsudo apt upgrade             # install newer versions of installed packages\nsudo apt install -y nginx    # install (-y = don't ask)\nsudo apt remove nginx        # remove (purge also removes config files)\napt search redis             # search\napt show nginx               # details and version\napt list --installed | grep nginx\nsudo apt autoremove          # remove unused dependencies\n```\n`apt update` **list** ని మాత్రమే refresh చేస్తుంది; `apt upgrade` నిజంగా updates **install** చేస్తుంది. Repositories `/etc/apt/sources.list.d/` కింద configure అయి ఉంటాయి.\n\n### RHEL / Rocky / Alma / Fedora / Amazon Linux: dnf\n```\nsudo dnf check-update\nsudo dnf upgrade\nsudo dnf install -y nginx\nsudo dnf remove nginx\ndnf search redis\ndnf info nginx\ndnf list installed | grep nginx\n```\nపాత systems `yum` వాడతాయి, అదే commands పని చేస్తాయి. Repos `/etc/yum.repos.d/` లో ఉంటాయి. Extra software తరచూ **EPEL** నుంచి వస్తుంది.\n\n### Low-level tools\n`dpkg -l` / `dpkg -i file.deb`, `rpm -qa` / `rpm -ivh file.rpm` dependencies resolve చేయకుండా single package files మీద పని చేస్తాయి.\n\n### Software వచ్చే ఇతర మార్గాలు\n- **Snap**, **Flatpak**: self-contained packages.\n- Language managers: `pip` (Python), `npm` (Node.js).\n- Project release page నుంచి download చేసిన single binary (Terraform, kubectl లాంటి tools కి common), `/usr/local/bin` లో పెడతారు.\n- DevOps లో ఎక్కువ apps ఇప్పుడు **Docker images** గా వస్తున్నాయి.\n\n### Programs కనిపెట్టడం\n`which nginx`, `command -v git` (ఎక్కడ ఉంది?), `nginx -v` లేదా `git --version` (ఏ version?).\n\n> Work లో, plan లేకుండా production server మీద `apt upgrade` run చేయకండి: updates services ని restart చేయొచ్చు. Teams schedule ప్రకారం patch చేస్తాయి, ముందు test చేస్తాయి, తరచూ చేత్తో patch చేయకుండా images rebuild చేస్తాయి."
+      }
+    },
+    {
+      "id": "linux-i1",
+      "level": "intermediate",
+      "minutes": 9,
+      "title": {
+        "en": "Processes and signals: ps, top, kill",
+        "te": "Processes, signals: ps, top, kill – run అవుతున్న programs"
+      },
+      "body": {
+        "en": "A **process** is a running program. Each has a **PID** (process ID), a parent (PPID), an owner, and uses CPU and memory.\n\n### Seeing processes\n```\nps aux                    # every process, with user, CPU%, MEM%, command\nps aux --sort=-%mem | head    # top memory users\nps -ef --forest           # tree view: who started whom\npgrep -a nginx            # find PIDs by name\ntop                       # live view (press P = sort by CPU, M = memory, q = quit)\nhtop                      # friendlier live view (install it)\n```\nIn `top`, the first lines show **load average**, total CPU split (us = user, sy = system, **wa = waiting for disk**, id = idle) and memory.\n\n### Process states (the STAT column)\nR running, S sleeping (waiting for something, normal), D uninterruptible sleep (usually waiting for disk or network storage), T stopped, Z **zombie** (finished, but the parent has not collected its exit status; it uses no CPU, fix the parent).\n\n### Signals: messages to a process\n```\nkill PID          # sends SIGTERM (15): \"please stop\", app can clean up\nkill -9 PID       # SIGKILL (9): kernel kills it at once, no clean-up\nkill -HUP PID     # SIGHUP (1): many daemons reload their config\nkill -l           # list all signals\npkill -f \"python app.py\"   # by matching command line\n```\n**Ctrl+C** sends SIGINT; **Ctrl+Z** sends SIGTSTP (pause). Always try SIGTERM first and wait a few seconds; use SIGKILL only if it is stuck, because the app cannot save data or remove lock files. SIGKILL and SIGSTOP **cannot be caught or ignored**.\n\n### Foreground, background and staying alive\n```\nlong_task &          # run in background\njobs                 # list background jobs; fg %1 / bg %1\nnohup ./script.sh > out.log 2>&1 &   # keep running after you log out\n```\nFor real services, don't rely on `nohup`; use **systemd** (next lesson), which restarts them if they crash. `tmux` or `screen` keep a terminal session alive across disconnects.\n\n### Priority\n`nice -n 10 ./backup.sh` starts with lower priority; `renice` changes it later. Higher nice value = nicer to others = less CPU.\n\n> Interview: \"kill -9 vs kill -15?\" → 15 asks politely and lets the process clean up; 9 forces it and can leave corrupted files or locks.",
+        "te": "**Process** అంటే run అవుతున్న program. ప్రతి దానికి **PID** (process ID), parent (PPID), owner ఉంటాయి, CPU, memory వాడుతుంది.\n\n### Processes చూడటం\n```\nps aux                    # every process, with user, CPU%, MEM%, command\nps aux --sort=-%mem | head    # top memory users\nps -ef --forest           # tree view: who started whom\npgrep -a nginx            # find PIDs by name\ntop                       # live view (press P = sort by CPU, M = memory, q = quit)\nhtop                      # friendlier live view (install it)\n```\n`top` లో మొదటి lines **load average**, total CPU split (us = user, sy = system, **wa = disk కోసం wait**, id = idle), memory చూపిస్తాయి.\n\n### Process states (STAT column)\nR running, S sleeping (దేని కోసమో wait చేస్తోంది, normal), D uninterruptible sleep (సాధారణంగా disk లేదా network storage కోసం wait), T stopped, Z **zombie** (అయిపోయింది, కానీ parent దాని exit status తీసుకోలేదు; CPU వాడదు, parent ని fix చేయాలి).\n\n### Signals: process కి messages\n```\nkill PID          # sends SIGTERM (15): \"please stop\", app can clean up\nkill -9 PID       # SIGKILL (9): kernel kills it at once, no clean-up\nkill -HUP PID     # SIGHUP (1): many daemons reload their config\nkill -l           # list all signals\npkill -f \"python app.py\"   # by matching command line\n```\n**Ctrl+C** SIGINT పంపుతుంది; **Ctrl+Z** SIGTSTP (pause) పంపుతుంది. ఎప్పుడూ ముందు SIGTERM try చేసి కొన్ని seconds wait చేయండి; stuck అయితేనే SIGKILL వాడండి, ఎందుకంటే app data save చేయలేదు, lock files తీసేయలేదు. SIGKILL, SIGSTOP ని **catch లేదా ignore చేయలేరు**.\n\n### Foreground, background, బతికి ఉండటం\n```\nlong_task &          # run in background\njobs                 # list background jobs; fg %1 / bg %1\nnohup ./script.sh > out.log 2>&1 &   # keep running after you log out\n```\nReal services కి `nohup` మీద ఆధారపడకండి; **systemd** వాడండి (next lesson), crash అయితే అది restart చేస్తుంది. Disconnect అయినా terminal session ని `tmux` లేదా `screen` బతికించి ఉంచుతాయి.\n\n### Priority\n`nice -n 10 ./backup.sh` తక్కువ priority తో start చేస్తుంది; `renice` తర్వాత మారుస్తుంది. Nice value ఎక్కువ = వేరే వాళ్ళ పట్ల nice = తక్కువ CPU.\n\n> Interview: \"kill -9 vs kill -15?\" → 15 మర్యాదగా అడిగి process ని clean up చేసుకోనిస్తుంది; 9 బలవంతంగా ఆపుతుంది, corrupted files లేదా locks మిగిలిపోవచ్చు."
+      }
+    },
+    {
+      "id": "linux-i2",
+      "level": "intermediate",
+      "minutes": 9,
+      "title": {
+        "en": "systemd services and logs: systemctl and journalctl",
+        "te": "systemd services, logs: systemctl, journalctl తో పని"
+      },
+      "body": {
+        "en": "On almost all modern distros, **systemd** is the first process (PID 1). It starts services at boot, restarts them if they crash, and collects their logs in the **journal**.\n\n### Controlling services with systemctl\n```\nsystemctl status nginx          # running? since when? last log lines\nsudo systemctl start nginx      # start now\nsudo systemctl stop nginx\nsudo systemctl restart nginx    # stop + start\nsudo systemctl reload nginx     # re-read config without dropping connections (if supported)\nsudo systemctl enable nginx     # start automatically at boot\nsudo systemctl enable --now nginx   # enable and start in one go\nsudo systemctl disable nginx\nsystemctl is-active nginx; systemctl is-enabled nginx\nsystemctl list-units --type=service --state=failed   # what is broken?\n```\n**start ≠ enable**: start = now; enable = at every boot. Interviewers ask this a lot.\n\n### Writing your own service (unit file)\nSave as `/etc/systemd/system/myapp.service`:\n```\n[Unit]\nDescription=My Python app\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nUser=myapp\nWorkingDirectory=/opt/myapp\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nRestartSec=5\nEnvironment=PORT=8080\n\n[Install]\nWantedBy=multi-user.target\n```\nThen:\n```\nsudo systemctl daemon-reload    # tell systemd the file changed\nsudo systemctl enable --now myapp\n```\n\n### Reading logs with journalctl\n```\njournalctl -u nginx               # logs of one service\njournalctl -u nginx -f            # follow live (like tail -f)\njournalctl -u nginx --since \"1 hour ago\"\njournalctl -p err -b              # errors since this boot\njournalctl -k                     # kernel messages (like dmesg)\njournalctl --disk-usage           # how much space logs use\nsudo journalctl --vacuum-time=7d  # delete journal entries older than 7 days\n```\n\n### Classic log files in /var/log\n`/var/log/syslog` (Ubuntu) or `/var/log/messages` (RHEL) for general messages, `/var/log/auth.log` or `/var/log/secure` for logins and sudo, and app folders like `/var/log/nginx/`. **logrotate** rotates and compresses them so they do not fill the disk.\n\n### Timers\nsystemd **timers** (`*.timer` units) are a modern alternative to cron, with logs in the journal: `systemctl list-timers`.\n\n> When a service fails: `systemctl status name` → `journalctl -u name -n 50 --no-pager` → check the config file and the port → fix → `daemon-reload` if you edited the unit → restart.",
+        "te": "దాదాపు అన్ని modern distros లో **systemd** first process (PID 1). Boot అప్పుడు services start చేస్తుంది, crash అయితే restart చేస్తుంది, వాటి logs ని **journal** లో collect చేస్తుంది.\n\n### systemctl తో services control చేయడం\n```\nsystemctl status nginx          # running? since when? last log lines\nsudo systemctl start nginx      # start now\nsudo systemctl stop nginx\nsudo systemctl restart nginx    # stop + start\nsudo systemctl reload nginx     # re-read config without dropping connections (if supported)\nsudo systemctl enable nginx     # start automatically at boot\nsudo systemctl enable --now nginx   # enable and start in one go\nsudo systemctl disable nginx\nsystemctl is-active nginx; systemctl is-enabled nginx\nsystemctl list-units --type=service --state=failed   # what is broken?\n```\n**start ≠ enable**: start = ఇప్పుడు; enable = ప్రతి boot లో. Interviewers ఇది చాలా అడుగుతారు.\n\n### మీ సొంత service రాయడం (unit file)\n`/etc/systemd/system/myapp.service` గా save చేయండి:\n```\n[Unit]\nDescription=My Python app\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nUser=myapp\nWorkingDirectory=/opt/myapp\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nRestartSec=5\nEnvironment=PORT=8080\n\n[Install]\nWantedBy=multi-user.target\n```\nతర్వాత:\n```\nsudo systemctl daemon-reload    # tell systemd the file changed\nsudo systemctl enable --now myapp\n```\n\n### journalctl తో logs చదవడం\n```\njournalctl -u nginx               # logs of one service\njournalctl -u nginx -f            # follow live (like tail -f)\njournalctl -u nginx --since \"1 hour ago\"\njournalctl -p err -b              # errors since this boot\njournalctl -k                     # kernel messages (like dmesg)\njournalctl --disk-usage           # how much space logs use\nsudo journalctl --vacuum-time=7d  # delete journal entries older than 7 days\n```\n\n### /var/log లో classic log files\nGeneral messages కి `/var/log/syslog` (Ubuntu) లేదా `/var/log/messages` (RHEL), logins, sudo కి `/var/log/auth.log` లేదా `/var/log/secure`, `/var/log/nginx/` లాంటి app folders. **logrotate** వాటిని rotate చేసి compress చేస్తుంది, disk నిండదు.\n\n### Timers\nsystemd **timers** (`*.timer` units) cron కి modern alternative, logs journal లో ఉంటాయి: `systemctl list-timers`.\n\n> Service fail అయినప్పుడు: `systemctl status name` → `journalctl -u name -n 50 --no-pager` → config file, port check చేయండి → fix చేయండి → unit edit చేస్తే `daemon-reload` → restart."
+      }
+    },
+    {
+      "id": "linux-i3",
+      "level": "intermediate",
+      "minutes": 10,
+      "title": {
+        "en": "Text power tools: grep, sed, awk, cut, sort, uniq, find, xargs",
+        "te": "Text power tools: grep, sed, awk, cut, sort, uniq, find, xargs – logs నుంచి answers"
+      },
+      "body": {
+        "en": "Linux tools do one small job each, and you join them with **pipes** (`|`): the output of one becomes the input of the next. This is how engineers answer questions from logs in seconds.\n\n### Redirection\n```\ncmd > file      # write output to file (overwrite)\ncmd >> file     # append\ncmd 2> err.log  # errors only (stream 2 = stderr)\ncmd > all.log 2>&1   # output and errors together\ncmd < input.txt      # read input from a file\n```\n\n### grep – find lines\n```\ngrep \"ERROR\" app.log          # lines containing ERROR\ngrep -i error app.log         # ignore case\ngrep -c ERROR app.log         # count matching lines\ngrep -v DEBUG app.log         # lines NOT matching\ngrep -rn \"db_host\" /etc/myapp # recursive, with line numbers\ngrep -E \"500|502|503\" access.log   # extended regex: any of these\n```\n\n### cut, sort, uniq, wc\n```\ncut -d: -f1 /etc/passwd       # field 1, \":\" separated (user names)\nsort file | uniq -c | sort -nr   # count duplicates, biggest first\nwc -l file                    # count lines\n```\n\n### awk – columns and small calculations\n```\nawk '{print $1}' access.log            # first column (often the client IP)\nawk '$9 >= 500 {print $7}' access.log  # paths of 5xx responses (column 9 = status)\nawk '{sum += $10} END {print sum}' access.log   # total bytes\n```\n\n### sed – edit text in a stream\n```\nsed 's/old/new/g' file          # replace (prints result)\nsed -i 's/8080/9090/' app.conf  # edit the file in place\nsed -n '10,20p' file            # print lines 10-20\nsed '/^#/d' file                # drop comment lines\n```\n\n### find and xargs\n```\nfind /var/log -name \"*.log\" -mtime +7         # .log files older than 7 days\nfind / -type f -size +500M 2>/dev/null        # files bigger than 500 MB\nfind /tmp -user ravi -delete                  # delete files owned by ravi\nfind . -name \"*.sh\" -print0 | xargs -0 chmod +x   # run a command on many files\n```\nUse `-print0 | xargs -0` so file names with spaces do not break.\n\n### The classic interview one-liner\nTop 10 client IPs in a web server log:\n```\nawk '{print $1}' access.log | sort | uniq -c | sort -nr | head -10\n```\nRead it left to right: take column 1 → sort so equal IPs sit together → count each → sort by count, biggest first → show 10.\n\n> `uniq` only merges **adjacent** duplicate lines, which is why you always `sort` before it.",
+        "te": "Linux tools ఒక్కొక్కటి ఒక చిన్న పని చేస్తాయి, వాటిని **pipes** (`|`) తో కలుపుతారు: ఒక దాని output తర్వాతి దానికి input అవుతుంది. Engineers logs నుంచి seconds లో answers ఇలాగే తెస్తారు.\n\n### Redirection\n```\ncmd > file      # write output to file (overwrite)\ncmd >> file     # append\ncmd 2> err.log  # errors only (stream 2 = stderr)\ncmd > all.log 2>&1   # output and errors together\ncmd < input.txt      # read input from a file\n```\n\n### grep – lines వెతకడం\n```\ngrep \"ERROR\" app.log          # lines containing ERROR\ngrep -i error app.log         # ignore case\ngrep -c ERROR app.log         # count matching lines\ngrep -v DEBUG app.log         # lines NOT matching\ngrep -rn \"db_host\" /etc/myapp # recursive, with line numbers\ngrep -E \"500|502|503\" access.log   # extended regex: any of these\n```\n\n### cut, sort, uniq, wc\n```\ncut -d: -f1 /etc/passwd       # field 1, \":\" separated (user names)\nsort file | uniq -c | sort -nr   # count duplicates, biggest first\nwc -l file                    # count lines\n```\n\n### awk – columns, చిన్న calculations\n```\nawk '{print $1}' access.log            # first column (often the client IP)\nawk '$9 >= 500 {print $7}' access.log  # paths of 5xx responses (column 9 = status)\nawk '{sum += $10} END {print sum}' access.log   # total bytes\n```\n\n### sed – stream లో text edit చేయడం\n```\nsed 's/old/new/g' file          # replace (prints result)\nsed -i 's/8080/9090/' app.conf  # edit the file in place\nsed -n '10,20p' file            # print lines 10-20\nsed '/^#/d' file                # drop comment lines\n```\n\n### find, xargs\n```\nfind /var/log -name \"*.log\" -mtime +7         # .log files older than 7 days\nfind / -type f -size +500M 2>/dev/null        # files bigger than 500 MB\nfind /tmp -user ravi -delete                  # delete files owned by ravi\nfind . -name \"*.sh\" -print0 | xargs -0 chmod +x   # run a command on many files\n```\nFile names లో spaces ఉన్నా break అవ్వకుండా `-print0 | xargs -0` వాడండి.\n\n### Classic interview one-liner\nWeb server log లో top 10 client IPs:\n```\nawk '{print $1}' access.log | sort | uniq -c | sort -nr | head -10\n```\nఎడమ నుంచి కుడికి చదవండి: column 1 తీసుకో → ఒకే IPs పక్కపక్కనే ఉండేలా sort → ఒక్కొక్కటి count → count బట్టి sort, పెద్దది ముందు → 10 చూపించు.\n\n> `uniq` **పక్కపక్కనే ఉన్న** duplicate lines ని మాత్రమే కలుపుతుంది, అందుకే ఎప్పుడూ దాని ముందు `sort` చేస్తాం."
+      }
+    },
+    {
+      "id": "linux-i4",
+      "level": "intermediate",
+      "minutes": 11,
+      "title": {
+        "en": "Bash scripting: variables, conditions, loops, functions, exit codes and cron",
+        "te": "Bash scripting: variables, conditions, loops, functions, exit codes, cron – automation మొదలు"
+      },
+      "body": {
+        "en": "A **bash script** is a text file of commands that runs top to bottom. It is the first automation every DevOps engineer writes.\n\n### A safe starting template\n```\n#!/usr/bin/env bash\nset -euo pipefail          # stop on errors, unset variables, failed pipes\n\nLOG_DIR=\"/var/log/myapp\"   # variable: no spaces around =\nTHRESHOLD=${1:-80}         # first argument, default 80\n\necho \"Checking ${LOG_DIR} with threshold ${THRESHOLD}%\"\n```\nSave it, then `chmod +x check.sh` and run `./check.sh 90`.\n- `$1`, `$2` = arguments, `$#` = how many, `\"$@\"` = all of them.\n- **Always quote variables**: `\"$file\"` keeps names with spaces safe.\n- Command output into a variable: `today=$(date +%F)`.\n\n### Exit codes\nEvery command returns a number: **0 = success**, anything else = failure. `$?` holds the last one. Your script should `exit 1` (or another non-zero) on failure so Jenkins, cron or systemd know it failed.\n\n### if\n```\nif [[ -f /etc/nginx/nginx.conf ]]; then\n  echo \"config exists\"\nelif [[ \"$USER\" == \"root\" ]]; then\n  echo \"running as root\"\nelse\n  echo \"missing\" >&2\n  exit 1\nfi\n```\nUseful tests: `-f` file exists, `-d` directory, `-z` empty string, `-eq -ne -gt -lt` for numbers, `==` `!=` for strings. You can also test a command directly: `if grep -q ERROR app.log; then ...`.\n\n### Loops\n```\nfor host in web01 web02 web03; do\n  ping -c1 -W1 \"$host\" >/dev/null && echo \"$host up\" || echo \"$host DOWN\"\ndone\n\nwhile read -r line; do\n  echo \"user: ${line%%:*}\"\ndone < /etc/passwd\n```\n\n### Functions\n```\nlog() { echo \"$(date '+%F %T') $*\"; }\ncheck_disk() {\n  local used\n  used=$(df --output=pcent / | tail -1 | tr -dc '0-9')\n  if (( used > THRESHOLD )); then log \"Disk at ${used}%\"; return 1; fi\n}\ncheck_disk || exit 2\n```\n\n### Scheduling with cron\n`crontab -e` edits your schedule. Five fields: **minute hour day-of-month month day-of-week**, then the command.\n```\n*/5 * * * *  /opt/scripts/check.sh >> /var/log/check.log 2>&1   # every 5 minutes\n0 2 * * *    /opt/scripts/backup.sh                              # 02:00 daily\n30 9 * * 1-5 /opt/scripts/report.sh                              # 09:30 Mon-Fri\n```\nCron runs with a minimal environment: use **full paths** and redirect output to a log. Check your script with **shellcheck** before trusting it.",
+        "te": "**Bash script** అంటే పై నుంచి కిందకి run అయ్యే commands ఉన్న text file. ప్రతి DevOps engineer రాసే first automation ఇదే.\n\n### Safe starting template\n```\n#!/usr/bin/env bash\nset -euo pipefail          # stop on errors, unset variables, failed pipes\n\nLOG_DIR=\"/var/log/myapp\"   # variable: no spaces around =\nTHRESHOLD=${1:-80}         # first argument, default 80\n\necho \"Checking ${LOG_DIR} with threshold ${THRESHOLD}%\"\n```\nSave చేసి, `chmod +x check.sh` చేసి `./check.sh 90` run చేయండి.\n- `$1`, `$2` = arguments, `$#` = ఎన్ని, `\"$@\"` = అన్నీ.\n- **Variables ని ఎప్పుడూ quote చేయండి**: `\"$file\"` spaces ఉన్న names ని safe గా ఉంచుతుంది.\n- Command output ని variable లోకి: `today=$(date +%F)`.\n\n### Exit codes\nప్రతి command ఒక number return చేస్తుంది: **0 = success**, మిగతా ఏదైనా = failure. `$?` లో last ది ఉంటుంది. Failure అయితే మీ script `exit 1` (లేదా వేరే non-zero) చేయాలి, అప్పుడు Jenkins, cron, systemd కి fail అయిందని తెలుస్తుంది.\n\n### if\n```\nif [[ -f /etc/nginx/nginx.conf ]]; then\n  echo \"config exists\"\nelif [[ \"$USER\" == \"root\" ]]; then\n  echo \"running as root\"\nelse\n  echo \"missing\" >&2\n  exit 1\nfi\n```\nఉపయోగపడే tests: `-f` file ఉంది, `-d` directory, `-z` empty string, numbers కి `-eq -ne -gt -lt`, strings కి `==` `!=`. Command ని కూడా direct గా test చేయొచ్చు: `if grep -q ERROR app.log; then ...`.\n\n### Loops\n```\nfor host in web01 web02 web03; do\n  ping -c1 -W1 \"$host\" >/dev/null && echo \"$host up\" || echo \"$host DOWN\"\ndone\n\nwhile read -r line; do\n  echo \"user: ${line%%:*}\"\ndone < /etc/passwd\n```\n\n### Functions\n```\nlog() { echo \"$(date '+%F %T') $*\"; }\ncheck_disk() {\n  local used\n  used=$(df --output=pcent / | tail -1 | tr -dc '0-9')\n  if (( used > THRESHOLD )); then log \"Disk at ${used}%\"; return 1; fi\n}\ncheck_disk || exit 2\n```\n\n### cron తో schedule చేయడం\n`crontab -e` మీ schedule ని edit చేస్తుంది. ఐదు fields: **minute hour day-of-month month day-of-week**, తర్వాత command.\n```\n*/5 * * * *  /opt/scripts/check.sh >> /var/log/check.log 2>&1   # every 5 minutes\n0 2 * * *    /opt/scripts/backup.sh                              # 02:00 daily\n30 9 * * 1-5 /opt/scripts/report.sh                              # 09:30 Mon-Fri\n```\nCron minimal environment తో run అవుతుంది: **full paths** వాడండి, output ని log కి redirect చేయండి. Script ని నమ్మే ముందు **shellcheck** తో check చేయండి."
+      }
+    },
+    {
+      "id": "linux-i5",
+      "level": "intermediate",
+      "minutes": 9,
+      "title": {
+        "en": "Disks and storage: df, du, lsblk, mount and LVM basics",
+        "te": "Disks, storage: df, du, lsblk, mount, LVM basics – disk ఎలా పని చేస్తుంది"
+      },
+      "body": {
+        "en": "\"The disk is full\" is one of the most common alerts. You need to know how disks, partitions and file systems fit together.\n\n### Look before you touch\n```\ndf -h                 # space used/free per mounted file system\ndf -i                 # inodes used/free (number of files)\ndu -sh /var/log       # total size of one folder\ndu -h --max-depth=1 /var | sort -h   # which sub-folder is big?\nlsblk                 # disks, partitions, sizes, mount points\nblkid                 # file system type and UUID of each partition\nmount | grep ' / '    # how the root file system is mounted\n```\n`df` answers \"how full is this file system?\"; `du` answers \"which files use the space?\".\n\n### From a new disk to a usable folder\nA new cloud disk (e.g. an EBS volume or Persistent Disk) arrives as a raw device like `/dev/xvdf` or `/dev/nvme1n1`.\n```\nlsblk                                  # find the new device\nsudo mkfs.ext4 /dev/nvme1n1            # create a file system (erases it!)\nsudo mkdir -p /data\nsudo mount /dev/nvme1n1 /data          # attach it to a folder\ndf -h /data\n```\nTo mount it again after reboot, add a line to **/etc/fstab**, using the UUID (device names can change):\n```\nUUID=1234-abcd  /data  ext4  defaults,nofail  0  2\n```\nTest with `sudo mount -a` **before** rebooting: a broken fstab line can stop the server from booting (`nofail` helps).\n\nCommon file systems: **ext4** (Ubuntu default), **xfs** (RHEL default), and network ones like NFS.\n\n### LVM in one minute\n**LVM (Logical Volume Manager)** puts a flexible layer between disks and file systems:\n- **PV** (physical volume): a disk or partition given to LVM (`pvcreate`).\n- **VG** (volume group): a pool made of PVs (`vgcreate`).\n- **LV** (logical volume): a \"virtual partition\" cut from the pool, which you format and mount (`lvcreate`).\n\nThe big win: grow storage **without downtime**. Add a disk to the VG, then:\n```\nsudo lvextend -r -L +20G /dev/vg_data/lv_app   # -r also grows the file system\n```\n(Without `-r`, grow the file system yourself with `resize2fs` for ext4 or `xfs_growfs` for xfs.) Check with `pvs`, `vgs`, `lvs`.\n\n> In the cloud you can usually also enlarge a disk in the console, then grow the partition (`growpart`) and the file system on the server.",
+        "te": "\"Disk full అయింది\" చాలా common alerts లో ఒకటి. Disks, partitions, file systems ఎలా కలిసి ఉంటాయో తెలియాలి.\n\n### Touch చేసే ముందు చూడండి\n```\ndf -h                 # space used/free per mounted file system\ndf -i                 # inodes used/free (number of files)\ndu -sh /var/log       # total size of one folder\ndu -h --max-depth=1 /var | sort -h   # which sub-folder is big?\nlsblk                 # disks, partitions, sizes, mount points\nblkid                 # file system type and UUID of each partition\nmount | grep ' / '    # how the root file system is mounted\n```\n`df` \"ఈ file system ఎంత నిండింది?\" అని answer ఇస్తుంది; `du` \"space ఏ files వాడుతున్నాయి?\" అని answer ఇస్తుంది.\n\n### కొత్త disk నుంచి వాడగలిగే folder వరకు\nకొత్త cloud disk (ఉదా: EBS volume లేదా Persistent Disk) `/dev/xvdf` లేదా `/dev/nvme1n1` లాంటి raw device గా వస్తుంది.\n```\nlsblk                                  # find the new device\nsudo mkfs.ext4 /dev/nvme1n1            # create a file system (erases it!)\nsudo mkdir -p /data\nsudo mount /dev/nvme1n1 /data          # attach it to a folder\ndf -h /data\n```\nReboot తర్వాత మళ్ళీ mount అవ్వాలంటే **/etc/fstab** లో ఒక line add చేయండి, UUID వాడి (device names మారొచ్చు):\n```\nUUID=1234-abcd  /data  ext4  defaults,nofail  0  2\n```\nReboot చేసే **ముందు** `sudo mount -a` తో test చేయండి: fstab line తప్పైతే server boot అవ్వకపోవచ్చు (`nofail` help చేస్తుంది).\n\nCommon file systems: **ext4** (Ubuntu default), **xfs** (RHEL default), NFS లాంటి network ones.\n\n### ఒక్క నిమిషంలో LVM\n**LVM (Logical Volume Manager)** disks కి, file systems కి మధ్య flexible layer పెడుతుంది:\n- **PV** (physical volume): LVM కి ఇచ్చిన disk లేదా partition (`pvcreate`).\n- **VG** (volume group): PVs తో చేసిన pool (`vgcreate`).\n- **LV** (logical volume): pool నుంచి కత్తిరించిన \"virtual partition\", దాన్ని format చేసి mount చేస్తారు (`lvcreate`).\n\nపెద్ద లాభం: **downtime లేకుండా** storage పెంచొచ్చు. VG కి disk add చేసి, తర్వాత:\n```\nsudo lvextend -r -L +20G /dev/vg_data/lv_app   # -r also grows the file system\n```\n(`-r` లేకపోతే file system ని మీరే పెంచాలి: ext4 కి `resize2fs`, xfs కి `xfs_growfs`.) `pvs`, `vgs`, `lvs` తో check చేయండి.\n\n> Cloud లో సాధారణంగా console లో disk ని పెద్దది చేసి, తర్వాత server మీద partition (`growpart`), file system ని పెంచొచ్చు."
+      }
+    },
+    {
+      "id": "linux-i6",
+      "level": "intermediate",
+      "minutes": 9,
+      "title": {
+        "en": "Networking commands and SSH keys on Linux",
+        "te": "Linux లో networking commands, SSH keys"
+      },
+      "body": {
+        "en": "### Who am I on the network?\n```\nip a                  # interfaces and IP addresses (ifconfig is the old tool)\nip route              # routing table; \"default via\" = gateway\ncat /etc/resolv.conf  # which DNS servers are used\ncat /etc/hosts        # local name overrides, checked before DNS\nhostname -I           # just the IPs\n```\n\n### Is it listening? Can I reach it?\n```\nsudo ss -tulpn             # listening TCP/UDP ports + process (netstat -tulpn is older)\nss -tn state established   # current connections\ncurl -v http://localhost:8080/health    # test HTTP, see every step\ncurl -I https://example.com             # just headers and status\ndig example.com +short     # DNS lookup (nslookup works too)\nping -c 3 10.0.1.5         # basic reachability (may be blocked)\nnc -zv db01 5432           # is TCP port 5432 open? (netcat)\ntraceroute example.com     # path hop by hop (or tracepath, mtr)\n```\nFirewalls on the server: **ufw** (Ubuntu: `sudo ufw status`), **firewalld** (RHEL: `sudo firewall-cmd --list-all`), or raw **nftables/iptables**. In the cloud, also check the security group or firewall rule.\n\n### SSH keys properly\n```\nssh-keygen -t ed25519 -C \"ravi@laptop\"     # creates ~/.ssh/id_ed25519 and .pub\nssh-copy-id ravi@10.0.1.5                  # appends the public key to the server's\n                                           # ~/.ssh/authorized_keys\nssh ravi@10.0.1.5                          # now logs in with the key\nssh -i ~/keys/aws.pem ubuntu@1.2.3.4       # use a specific key file\n```\nPermissions must be strict or SSH ignores the key: `~/.ssh` 700, private key 600, `authorized_keys` 600, and the home folder must not be writable by others.\n\n### ~/.ssh/config saves typing\n```\nHost web01\n    HostName 10.0.1.5\n    User ubuntu\n    IdentityFile ~/.ssh/id_ed25519\n```\nNow `ssh web01` is enough. `ProxyJump bastion` lets you hop through a bastion host.\n\n### Copying files\n```\nscp app.tar.gz web01:/tmp/              # simple copy over SSH\nrsync -avz --progress ./site/ web01:/var/www/site/   # sync only changes\n```\n\n### Hardening the SSH server (/etc/ssh/sshd_config)\n`PasswordAuthentication no`, `PermitRootLogin no`, then `sudo sshd -t` to test the config and `sudo systemctl reload ssh` (the unit is `sshd` on RHEL). Keep your current session open while testing, so a mistake does not lock you out.",
+        "te": "### Network లో నేను ఎవరు?\n```\nip a                  # interfaces and IP addresses (ifconfig is the old tool)\nip route              # routing table; \"default via\" = gateway\ncat /etc/resolv.conf  # which DNS servers are used\ncat /etc/hosts        # local name overrides, checked before DNS\nhostname -I           # just the IPs\n```\n\n### Listen చేస్తోందా? Reach అవ్వగలనా?\n```\nsudo ss -tulpn             # listening TCP/UDP ports + process (netstat -tulpn is older)\nss -tn state established   # current connections\ncurl -v http://localhost:8080/health    # test HTTP, see every step\ncurl -I https://example.com             # just headers and status\ndig example.com +short     # DNS lookup (nslookup works too)\nping -c 3 10.0.1.5         # basic reachability (may be blocked)\nnc -zv db01 5432           # is TCP port 5432 open? (netcat)\ntraceroute example.com     # path hop by hop (or tracepath, mtr)\n```\nServer మీద firewalls: **ufw** (Ubuntu: `sudo ufw status`), **firewalld** (RHEL: `sudo firewall-cmd --list-all`), లేదా raw **nftables/iptables**. Cloud లో security group లేదా firewall rule కూడా check చేయండి.\n\n### SSH keys సరిగ్గా\n```\nssh-keygen -t ed25519 -C \"ravi@laptop\"     # creates ~/.ssh/id_ed25519 and .pub\nssh-copy-id ravi@10.0.1.5                  # appends the public key to the server's\n                                           # ~/.ssh/authorized_keys\nssh ravi@10.0.1.5                          # now logs in with the key\nssh -i ~/keys/aws.pem ubuntu@1.2.3.4       # use a specific key file\n```\nPermissions strict గా ఉండాలి, లేకపోతే SSH key ని ignore చేస్తుంది: `~/.ssh` 700, private key 600, `authorized_keys` 600, home folder వేరే వాళ్ళు write చేయగలిగేలా ఉండకూడదు.\n\n### ~/.ssh/config typing తగ్గిస్తుంది\n```\nHost web01\n    HostName 10.0.1.5\n    User ubuntu\n    IdentityFile ~/.ssh/id_ed25519\n```\nఇప్పుడు `ssh web01` చాలు. `ProxyJump bastion` తో bastion host ద్వారా hop అవ్వొచ్చు.\n\n### Files copy చేయడం\n```\nscp app.tar.gz web01:/tmp/              # simple copy over SSH\nrsync -avz --progress ./site/ web01:/var/www/site/   # sync only changes\n```\n\n### SSH server hardening (/etc/ssh/sshd_config)\n`PasswordAuthentication no`, `PermitRootLogin no`, తర్వాత config test చేయడానికి `sudo sshd -t`, `sudo systemctl reload ssh` (RHEL లో unit `sshd`). Test చేస్తున్నప్పుడు current session ని open గానే ఉంచండి, పొరపాటు జరిగినా lock out అవ్వరు."
+      }
+    },
+    {
+      "id": "linux-a1",
+      "level": "advanced",
+      "minutes": 8,
+      "title": {
+        "en": "The Linux boot process and systemd targets",
+        "te": "Linux boot process, systemd targets – server ఎలా start అవుతుంది"
+      },
+      "body": {
+        "en": "\"Explain the Linux boot process\" is a classic interview question, and knowing it helps you rescue servers that will not start.\n\n### Step by step\n1. **Firmware (BIOS or UEFI)**: power-on self test, finds a bootable disk. Modern systems use UEFI, which reads an EFI system partition.\n2. **Boot loader (GRUB2)**: shows the menu, loads the chosen **kernel** and the **initramfs** into memory, passing kernel parameters (from `/etc/default/grub`, applied with `update-grub` or `grub2-mkconfig`).\n3. **Kernel**: initialises CPU, memory and devices, then mounts the **initramfs**, a small temporary root file system with the drivers needed to reach the real disk (storage drivers, LVM, encryption).\n4. **Real root file system**: the initramfs finds and mounts the real `/`, then hands over.\n5. **systemd (PID 1)**: reads unit files and starts services in parallel, respecting dependencies, until it reaches the default **target**.\n6. **Login**: a text login (getty), SSH, or a graphical login manager.\n\n### Targets (the old \"runlevels\")\n```\nmulti-user.target   # normal server mode, no GUI (old runlevel 3)\ngraphical.target    # with desktop (old runlevel 5)\nrescue.target       # single-user maintenance (old runlevel 1)\nemergency.target    # minimal shell, root mounted read-only\nsystemctl get-default\nsudo systemctl set-default multi-user.target\n```\n\n### Useful tools\n```\nsystemd-analyze                 # how long did boot take?\nsystemd-analyze blame           # which units were slow\njournalctl -b                   # logs from this boot; -b -1 = previous boot\njournalctl -b -p err            # only errors\ndmesg -T | less                 # kernel ring buffer with readable times\nuptime; who -b                  # when did we last boot?\n```\n\n### When a server will not boot\n- **Bad /etc/fstab entry** (very common): boot drops to emergency mode. Fix the line (use `nofail`, check UUIDs), then reboot.\n- **Full root disk**: services fail to start; free space from rescue mode.\n- **Kernel update problem**: choose the previous kernel in the GRUB menu.\n- In the cloud you have no keyboard: use the **serial console**, or detach the disk, attach it to a helper VM, fix files and reattach.",
+        "te": "\"Linux boot process explain చేయండి\" classic interview question, దాన్ని తెలుసుకుంటే start అవ్వని servers ని rescue చేయడానికి help అవుతుంది.\n\n### Step by step\n1. **Firmware (BIOS లేదా UEFI)**: power-on self test, bootable disk కనిపెడుతుంది. Modern systems UEFI వాడతాయి, అది EFI system partition చదువుతుంది.\n2. **Boot loader (GRUB2)**: menu చూపించి, ఎంచుకున్న **kernel**, **initramfs** ని memory లోకి load చేస్తుంది, kernel parameters పంపుతుంది (`/etc/default/grub` నుంచి, `update-grub` లేదా `grub2-mkconfig` తో apply చేస్తారు).\n3. **Kernel**: CPU, memory, devices ని initialise చేసి, తర్వాత **initramfs** ని mount చేస్తుంది, real disk ని reach అవ్వడానికి కావాల్సిన drivers (storage drivers, LVM, encryption) ఉన్న చిన్న temporary root file system.\n4. **Real root file system**: initramfs real `/` ని కనిపెట్టి mount చేసి, control ఇచ్చేస్తుంది.\n5. **systemd (PID 1)**: unit files చదివి, dependencies గౌరవిస్తూ services ని parallel గా start చేస్తుంది, default **target** చేరే వరకు.\n6. **Login**: text login (getty), SSH, లేదా graphical login manager.\n\n### Targets (పాత \"runlevels\")\n```\nmulti-user.target   # normal server mode, no GUI (old runlevel 3)\ngraphical.target    # with desktop (old runlevel 5)\nrescue.target       # single-user maintenance (old runlevel 1)\nemergency.target    # minimal shell, root mounted read-only\nsystemctl get-default\nsudo systemctl set-default multi-user.target\n```\n\n### ఉపయోగపడే tools\n```\nsystemd-analyze                 # how long did boot take?\nsystemd-analyze blame           # which units were slow\njournalctl -b                   # logs from this boot; -b -1 = previous boot\njournalctl -b -p err            # only errors\ndmesg -T | less                 # kernel ring buffer with readable times\nuptime; who -b                  # when did we last boot?\n```\n\n### Server boot అవ్వనప్పుడు\n- **/etc/fstab entry తప్పు** (చాలా common): boot emergency mode లోకి పడిపోతుంది. Line fix చేయండి (`nofail` వాడండి, UUIDs check చేయండి), తర్వాత reboot.\n- **Root disk full**: services start అవ్వవు; rescue mode నుంచి space free చేయండి.\n- **Kernel update problem**: GRUB menu లో ముందు kernel ఎంచుకోండి.\n- Cloud లో keyboard ఉండదు: **serial console** వాడండి, లేదా disk ని detach చేసి helper VM కి attach చేసి, files fix చేసి, మళ్ళీ attach చేయండి."
+      }
+    },
+    {
+      "id": "linux-a2",
+      "level": "advanced",
+      "minutes": 9,
+      "title": {
+        "en": "Inodes, links and file descriptors",
+        "te": "Inodes, links, file descriptors – లోపల ఏం జరుగుతుంది"
+      },
+      "body": {
+        "en": "These three ideas explain many puzzling disk and file problems.\n\n### Inodes\nA file system keeps two things: the **data blocks** and, for every file, an **inode**: a record with the owner, permissions, size, timestamps and where the data blocks are. The **file name is not in the inode**; a directory is just a list of \"name → inode number\".\n```\nls -i file.txt     # show the inode number\nstat file.txt      # show everything in the inode\ndf -i              # inodes used/free per file system\n```\nFile systems like ext4 have a fixed number of inodes. Millions of tiny files (cache files, mail queues, session files) can use **all inodes** while space is still free: you get \"No space left on device\" although `df -h` shows free GB. Find the folder with too many files:\n```\nsudo find / -xdev -type f | cut -d/ -f2-3 | sort | uniq -c | sort -nr | head\n```\n\n### Hard links and symbolic links\n```\nln original.txt hard.txt       # hard link: another name for the SAME inode\nln -s /opt/app-2.1 /opt/app    # symlink: a small file that points to a path\n```\n- A **hard link** shares the inode; the data lives until the **last** name is removed. Cannot cross file systems or point to directories.\n- A **symbolic (soft) link** stores a path. It can point anywhere, including directories and other file systems, but **breaks** if the target is deleted or moved. Great for \"current version\" pointers and zero-downtime releases (`ln -sfn`).\n\n### File descriptors\nWhen a process opens a file, socket or pipe, the kernel gives it a small number called a **file descriptor (FD)**. 0 = stdin, 1 = stdout, 2 = stderr (that is why `2>&1` means \"send errors where output goes\").\n```\nls -l /proc/<PID>/fd          # what a process has open\nlsof -p <PID>                 # same, with more detail\nlsof -i :8080                 # who uses port 8080\nulimit -n                     # max open files for this shell\n```\n**\"Too many open files\"** means a process hit its FD limit: often a leak (connections not closed) or a limit too low for a busy server. Raise it with `LimitNOFILE=` in the systemd unit (or `/etc/security/limits.conf` for login sessions) and fix leaks.\n\n### The deleted-but-open file trap\nIf you `rm` a 20 GB log that a running process still has open, the **name** disappears but the inode and space stay until the process closes it. `du` no longer counts it, `df` still does. Find it and fix it:\n```\nsudo lsof +L1            # open files with link count 0 (deleted)\n```\nThen restart or reload that service, or truncate safely in future with `: > app.log` instead of `rm`.",
+        "te": "ఈ మూడు ideas చాలా అర్థం కాని disk, file problems ని explain చేస్తాయి.\n\n### Inodes\nFile system రెండు విషయాలు ఉంచుతుంది: **data blocks**, ప్రతి file కి ఒక **inode**: owner, permissions, size, timestamps, data blocks ఎక్కడ ఉన్నాయో ఉన్న record. **File name inode లో ఉండదు**; directory అంటే \"name → inode number\" list మాత్రమే.\n```\nls -i file.txt     # show the inode number\nstat file.txt      # show everything in the inode\ndf -i              # inodes used/free per file system\n```\next4 లాంటి file systems కి fixed number of inodes ఉంటాయి. లక్షల కొద్దీ చిన్న files (cache files, mail queues, session files) space free గా ఉన్నా **అన్ని inodes** వాడేయొచ్చు: `df -h` free GB చూపిస్తున్నా \"No space left on device\" వస్తుంది. ఎక్కువ files ఉన్న folder కనిపెట్టండి:\n```\nsudo find / -xdev -type f | cut -d/ -f2-3 | sort | uniq -c | sort -nr | head\n```\n\n### Hard links, symbolic links\n```\nln original.txt hard.txt       # hard link: another name for the SAME inode\nln -s /opt/app-2.1 /opt/app    # symlink: a small file that points to a path\n```\n- **Hard link** inode ని share చేస్తుంది; **చివరి** name remove అయ్యే వరకు data ఉంటుంది. File systems దాటలేదు, directories కి point చేయలేదు.\n- **Symbolic (soft) link** ఒక path ని store చేస్తుంది. ఎక్కడికైనా point చేయొచ్చు, directories, వేరే file systems తో సహా, కానీ target delete లేదా move అయితే **break** అవుతుంది. \"Current version\" pointers కి, zero-downtime releases కి (`ln -sfn`) చాలా బాగుంటుంది.\n\n### File descriptors\nProcess ఒక file, socket లేదా pipe open చేసినప్పుడు, kernel దానికి **file descriptor (FD)** అనే చిన్న number ఇస్తుంది. 0 = stdin, 1 = stdout, 2 = stderr (అందుకే `2>&1` అంటే \"errors ని output వెళ్ళే చోటుకే పంపు\").\n```\nls -l /proc/<PID>/fd          # what a process has open\nlsof -p <PID>                 # same, with more detail\nlsof -i :8080                 # who uses port 8080\nulimit -n                     # max open files for this shell\n```\n**\"Too many open files\"** అంటే ఒక process తన FD limit కి చేరింది: తరచూ leak (connections close చేయకపోవడం) లేదా busy server కి limit మరీ తక్కువ. systemd unit లో `LimitNOFILE=` తో (login sessions కి `/etc/security/limits.conf`) పెంచండి, leaks fix చేయండి.\n\n### Delete చేసినా open గా ఉన్న file trap\nRun అవుతున్న process ఇంకా open గా ఉంచిన 20 GB log ని `rm` చేస్తే, **name** మాయమవుతుంది కానీ process close చేసే వరకు inode, space అలాగే ఉంటాయి. `du` దాన్ని ఇక count చేయదు, `df` ఇంకా count చేస్తుంది. కనిపెట్టి fix చేయండి:\n```\nsudo lsof +L1            # open files with link count 0 (deleted)\n```\nతర్వాత ఆ service ని restart లేదా reload చేయండి, భవిష్యత్తులో `rm` బదులు `: > app.log` తో safe గా truncate చేయండి."
+      }
+    },
+    {
+      "id": "linux-a3",
+      "level": "advanced",
+      "minutes": 10,
+      "title": {
+        "en": "Performance: load average, CPU, memory and I/O",
+        "te": "Performance: load average, CPU, memory, I/O – slow server కి కారణం"
+      },
+      "body": {
+        "en": "\"The server is slow\" is vague. A good engineer turns it into numbers quickly. A useful way to think is the **USE method**: for each resource (CPU, memory, disk, network) check **U**tilisation, **S**aturation (queueing) and **E**rrors.\n\n### The 60-second first look\n```\nuptime                 # load averages for 1, 5, 15 minutes\ndmesg -T | tail        # kernel errors: OOM kills, disk errors\nvmstat 1 5             # r = runnable queue, si/so = swapping, wa = IO wait\nmpstat -P ALL 1 3      # per-CPU usage (sysstat package)\npidstat 1 3            # which processes use CPU\niostat -xz 1 3         # per-disk utilisation and wait times (sysstat)\nfree -h                # memory\nsar -n DEV 1 3         # network throughput (sysstat)\ntop / htop             # overall picture\n```\n\n### Load average\nThe number of processes **running or waiting** to run, **including** those in uninterruptible sleep (usually waiting for disk). Compare it with the number of CPUs (`nproc`): on 4 CPUs, a load of 4 is fully busy; 8 means work is queueing. High load with **low CPU usage** and high **wa** points to **I/O** problems (slow disk, NFS hanging), not CPU.\n\n### CPU\n- High **us** (user): application code is busy → profile the app, scale out.\n- High **sy** (system): kernel work, e.g. many syscalls or context switches.\n- High **st** (steal) on a VM: the hypervisor is giving your CPU to others → a burstable instance ran out of credits, or a noisy neighbour.\n\n### Memory\n`free -h`: look at **available**, not \"free\". Linux uses spare RAM as **page cache** and gives it back when needed, so low \"free\" is normal. Real trouble signs: low available, growing **swap** use with constant si/so activity, and the **OOM killer** in `dmesg` or `journalctl -k` (\"Out of memory: Killed process ...\"). Fix memory leaks, add RAM, set container/cgroup limits correctly.\n\n### Disk I/O\n`iostat -x`: high **%util** and high **await** (ms per request) mean the disk is saturated. `iotop` shows which process. Common causes: heavy logging, backups during peak hours, databases without enough memory, or a cloud volume at its IOPS/throughput limit.\n\n### Network\nErrors and drops (`ip -s link`), connection counts (`ss -s`), retransmits, DNS delays. Also check outside the server: load balancer metrics, dependencies.\n\n### After the first look\nUse **monitoring history** (Prometheus/Grafana, cloud metrics) to see when it started and what changed. Deeper tools: `strace -p PID` (what a process is doing), `perf top` (where CPU time goes), and eBPF tools for advanced cases.",
+        "te": "\"Server slow గా ఉంది\" అనేది vague. మంచి engineer దాన్ని త్వరగా numbers గా మారుస్తారు. ఆలోచించడానికి ఉపయోగపడే విధానం **USE method**: ప్రతి resource (CPU, memory, disk, network) కి **U**tilisation, **S**aturation (queueing), **E**rrors check చేయడం.\n\n### 60 seconds first look\n```\nuptime                 # load averages for 1, 5, 15 minutes\ndmesg -T | tail        # kernel errors: OOM kills, disk errors\nvmstat 1 5             # r = runnable queue, si/so = swapping, wa = IO wait\nmpstat -P ALL 1 3      # per-CPU usage (sysstat package)\npidstat 1 3            # which processes use CPU\niostat -xz 1 3         # per-disk utilisation and wait times (sysstat)\nfree -h                # memory\nsar -n DEV 1 3         # network throughput (sysstat)\ntop / htop             # overall picture\n```\n\n### Load average\n**Run అవుతున్న లేదా run అవ్వడానికి wait చేస్తున్న** processes సంఖ్య, uninterruptible sleep లో ఉన్నవి (సాధారణంగా disk కోసం wait) **కూడా కలిపి**. దాన్ని CPUs సంఖ్యతో (`nproc`) compare చేయండి: 4 CPUs మీద load 4 అంటే fully busy; 8 అంటే పని queue అవుతోంది. **CPU usage తక్కువ** ఉండి load ఎక్కువ, **wa** ఎక్కువ ఉంటే అది CPU కాదు, **I/O** problem (slow disk, NFS hang).\n\n### CPU\n- **us** (user) ఎక్కువ: application code busy → app ని profile చేయండి, scale out చేయండి.\n- **sy** (system) ఎక్కువ: kernel పని, ఉదా: చాలా syscalls లేదా context switches.\n- VM మీద **st** (steal) ఎక్కువ: hypervisor మీ CPU ని వేరే వాళ్ళకి ఇస్తోంది → burstable instance credits అయిపోయాయి, లేదా noisy neighbour.\n\n### Memory\n`free -h`: \"free\" కాదు, **available** చూడండి. Linux ఖాళీ RAM ని **page cache** గా వాడి, అవసరమైనప్పుడు తిరిగి ఇస్తుంది, అందుకే \"free\" తక్కువగా ఉండటం normal. నిజమైన problem signs: available తక్కువ, constant si/so activity తో పెరుగుతున్న **swap** వాడకం, `dmesg` లేదా `journalctl -k` లో **OOM killer** (\"Out of memory: Killed process ...\"). Memory leaks fix చేయండి, RAM పెంచండి, container/cgroup limits సరిగ్గా set చేయండి.\n\n### Disk I/O\n`iostat -x`: **%util** ఎక్కువ, **await** (ఒక request కి ms) ఎక్కువ అంటే disk saturate అయింది. ఏ process అని `iotop` చూపిస్తుంది. Common causes: heavy logging, peak hours లో backups, సరిపడా memory లేని databases, లేదా IOPS/throughput limit చేరిన cloud volume.\n\n### Network\nErrors, drops (`ip -s link`), connection counts (`ss -s`), retransmits, DNS delays. Server బయట కూడా check చేయండి: load balancer metrics, dependencies.\n\n### First look తర్వాత\nఎప్పుడు start అయిందో, ఏం మారిందో చూడటానికి **monitoring history** (Prometheus/Grafana, cloud metrics) వాడండి. ఇంకా లోతైన tools: `strace -p PID` (process ఏం చేస్తోంది), `perf top` (CPU time ఎక్కడ పోతోంది), advanced cases కి eBPF tools."
+      }
+    },
+    {
+      "id": "linux-a4",
+      "level": "advanced",
+      "minutes": 12,
+      "title": {
+        "en": "Troubleshooting playbook: disk full, high CPU, service down, SSH, port in use",
+        "te": "Troubleshooting playbook: disk full, high CPU, service down, SSH, port in use – అసలు problems"
+      },
+      "body": {
+        "en": "Answer scenarios with a calm, ordered method: **gather facts → find the cause → fix safely → prevent it**.\n\n### 1. \"Disk is 100% full\"\n```\ndf -h; df -i                                   # which file system? space or inodes?\nsudo du -xh --max-depth=1 / | sort -h | tail   # biggest top-level folders (-x: stay on this FS)\nsudo du -xh --max-depth=1 /var | sort -h | tail  # drill down\nsudo find / -xdev -type f -size +1G -exec ls -lh {} \\;\nsudo lsof +L1                                  # deleted files still held open\n```\nUsual culprits: logs (`/var/log`, app logs), old journal, Docker images and volumes (`docker system df`), core dumps, backups, package caches. Free space **safely**: truncate active logs with `sudo truncate -s 0 file` (don't `rm` an open file), `sudo journalctl --vacuum-size=500M`, `docker system prune`, `sudo apt clean`. Prevent: logrotate, alerts at 80%, separate volumes for data, bigger disk or LVM.\n\n### 2. \"CPU is at 100%\" / \"load is high\"\n`top` (press P), `pidstat 1`: is it one process or many? If load is high but CPU is low, look at `wa` and `iostat` (disk), or processes in D state. Check what changed (deploy, cron job, traffic). Short-term: scale out, restart a runaway process, or `renice` a batch job. Long-term: fix the code, add capacity, set alerts.\n\n### 3. \"The service won't start\"\n```\nsystemctl status myapp\njournalctl -u myapp -n 100 --no-pager\n```\nRead the actual error. Common causes: config syntax error (test with the app's own checker: `nginx -t`, `sshd -t`), **port already in use**, wrong permissions or owner on files, missing environment variable or secret, dependency not running (database), disk full, unit file edited without `daemon-reload`, SELinux denial (RHEL: `sudo ausearch -m avc -ts recent`).\n\n### 4. \"I can't SSH to the server\"\nRead the error: **timeout** → network path, firewall, security group, wrong IP, server down; **connection refused** → sshd not running or on another port; **permission denied (publickey)** → wrong user, wrong key, bad permissions on `~/.ssh`, key not in `authorized_keys`. Test with `ssh -v`. Get in another way (cloud serial console, Session Manager, IAP) and check `systemctl status ssh`, `/var/log/auth.log` or `/var/log/secure`, and disk space.\n\n### 5. \"Address already in use\"\n```\nsudo ss -ltnp | grep ':8080'     # or: sudo lsof -i :8080\n```\nFind the PID and decide: an old copy of the same app (stop it properly with systemctl), another service that owns the port (change one of the ports), or a socket in TIME_WAIT after a restart (wait a moment; apps can set SO_REUSEADDR).\n\n> Always: note the time, communicate if users are affected, change one thing at a time, and turn what you learn into a runbook.",
+        "te": "Scenarios కి ప్రశాంతంగా, order లో ఉన్న method తో answer చెప్పండి: **facts collect → cause కనిపెట్టు → safe గా fix → మళ్ళీ రాకుండా prevent**.\n\n### 1. \"Disk 100% full\"\n```\ndf -h; df -i                                   # which file system? space or inodes?\nsudo du -xh --max-depth=1 / | sort -h | tail   # biggest top-level folders (-x: stay on this FS)\nsudo du -xh --max-depth=1 /var | sort -h | tail  # drill down\nsudo find / -xdev -type f -size +1G -exec ls -lh {} \\;\nsudo lsof +L1                                  # deleted files still held open\n```\nసాధారణ కారణాలు: logs (`/var/log`, app logs), పాత journal, Docker images, volumes (`docker system df`), core dumps, backups, package caches. Space ని **safe గా** free చేయండి: active logs ని `sudo truncate -s 0 file` తో truncate చేయండి (open గా ఉన్న file ని `rm` చేయకండి), `sudo journalctl --vacuum-size=500M`, `docker system prune`, `sudo apt clean`. Prevent: logrotate, 80% దగ్గర alerts, data కి వేరు volumes, పెద్ద disk లేదా LVM.\n\n### 2. \"CPU 100%\" / \"load ఎక్కువ\"\n`top` (P నొక్కండి), `pidstat 1`: ఒక process ఆ, చాలా ఆ? Load ఎక్కువ కానీ CPU తక్కువ అయితే `wa`, `iostat` (disk), లేదా D state లో ఉన్న processes చూడండి. ఏం మారిందో check చేయండి (deploy, cron job, traffic spike). Short-term: scale out, runaway process restart, batch job కి `renice`. Long-term: code fix, capacity పెంచడం, alerts set చేయడం.\n\n### 3. \"Service start అవ్వట్లేదు\"\n```\nsystemctl status myapp\njournalctl -u myapp -n 100 --no-pager\n```\nఅసలు error చదవండి. Common causes: config syntax error (app సొంత checker తో test చేయండి: `nginx -t`, `sshd -t`), **port already in use**, files మీద తప్పు permissions లేదా owner, missing environment variable లేదా secret, dependency run అవ్వట్లేదు (database), disk full, `daemon-reload` లేకుండా unit file edit చేయడం, SELinux denial (RHEL: `sudo ausearch -m avc -ts recent`).\n\n### 4. \"Server కి SSH అవ్వలేకపోతున్నాను\"\nError చదవండి: **timeout** → network path, firewall, security group, తప్పు IP, server down; **connection refused** → sshd run అవ్వట్లేదు లేదా వేరే port మీద ఉంది; **permission denied (publickey)** → తప్పు user, తప్పు key, `~/.ssh` మీద bad permissions, `authorized_keys` లో key లేదు. `ssh -v` తో test చేయండి. వేరే మార్గంలో లోపలికి వెళ్ళండి (cloud serial console, Session Manager, IAP), `systemctl status ssh`, `/var/log/auth.log` లేదా `/var/log/secure`, disk space check చేయండి.\n\n### 5. \"Address already in use\"\n```\nsudo ss -ltnp | grep ':8080'     # or: sudo lsof -i :8080\n```\nPID కనిపెట్టి decide చేయండి: అదే app పాత copy (systemctl తో సరిగ్గా stop చేయండి), ఆ port ని వాడుతున్న వేరే service (ఒక port మార్చండి), లేదా restart తర్వాత TIME_WAIT లో ఉన్న socket (కొంచెం wait చేయండి; apps SO_REUSEADDR set చేయొచ్చు).\n\n> ఎప్పుడూ: time note చేయండి, users affect అయితే communicate చేయండి, ఒకేసారి ఒకటే మార్చండి, మీరు కనిపెట్టింది రాసి పెట్టండి, అది runbook అవుతుంది."
+      }
+    }
+  ],
+  "labs": [
+    {
+      "id": "linux-lab1",
+      "level": "beginner",
+      "minutes": 25,
+      "title": {
+        "en": "Files and folders: your first terminal workout",
+        "te": "Files, folders: మీ first terminal workout"
+      },
+      "goal": {
+        "en": "Create, view, copy, move, find and delete files and folders, and look around the real system folders, without a mouse.",
+        "te": "Mouse లేకుండా files, folders create చేయడం, చూడటం, copy, move, find, delete చేయడం, real system folders లో చుట్టూ చూడటం."
+      },
+      "where": {
+        "en": "Ubuntu on WSL2 (Windows), any Linux or Mac terminal, or the free Killercoda Ubuntu playground in your browser.",
+        "te": "WSL2 (Windows) లో Ubuntu, ఏ Linux లేదా Mac terminal అయినా, లేదా browser లో free Killercoda Ubuntu playground."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Make a practice folder with three sub-folders in one command (the braces expand to three names).",
+            "te": "ఒకే command తో మూడు sub-folders ఉన్న practice folder చేయండి (braces మూడు names గా expand అవుతాయి)."
+          },
+          "cmd": "cd ~\nmkdir -p linux-lab/{docs,logs,backup}\ncd linux-lab\nls"
+        },
+        {
+          "text": {
+            "en": "Create some files: one with text, one log with three lines, and one hidden file.",
+            "te": "కొన్ని files create చేయండి: text తో ఒకటి, మూడు lines ఉన్న log ఒకటి, ఒక hidden file."
+          },
+          "cmd": "echo \"Namaste from Linux\" > docs/readme.txt\nfor i in 1 2 3; do echo \"line $i: app started\" >> logs/app.log; done\ntouch docs/.secret"
+        },
+        {
+          "text": {
+            "en": "Look at them in different ways. Notice the hidden file appears only with -a.",
+            "te": "వాటిని వేరు వేరు రకాలుగా చూడండి. Hidden file -a తో మాత్రమే కనిపిస్తుందని గమనించండి."
+          },
+          "cmd": "ls docs\nls -la docs\ncat logs/app.log\nhead -n 2 logs/app.log\nwc -l logs/app.log"
+        },
+        {
+          "text": {
+            "en": "Copy, rename and list everything recursively.",
+            "te": "Copy, rename చేసి, అన్నీ recursive గా list చేయండి."
+          },
+          "cmd": "cp docs/readme.txt backup/\nmv backup/readme.txt backup/readme-old.txt\nls -R"
+        },
+        {
+          "text": {
+            "en": "Explore real system folders: configuration, logs and disk space.",
+            "te": "Real system folders explore చేయండి: configuration, logs, disk space."
+          },
+          "cmd": "ls /etc | head\ncat /etc/hostname\nls -lh /var/log | head\ndf -h /"
+        },
+        {
+          "text": {
+            "en": "Find all .txt files under your lab folder, then delete the backup folder safely (-i asks before each delete).",
+            "te": "మీ lab folder కింద అన్ని .txt files కనిపెట్టి, తర్వాత backup folder ని safe గా delete చేయండి (-i ప్రతి delete ముందు అడుగుతుంది)."
+          },
+          "cmd": "find ~/linux-lab -name \"*.txt\"\nrm -ri backup\nls"
+        }
+      ],
+      "check": {
+        "en": "`ls -R ~/linux-lab` shows only docs and logs, `wc -l logs/app.log` says 3, and `ls -a docs` lists .secret.",
+        "te": "`ls -R ~/linux-lab` docs, logs మాత్రమే చూపిస్తుంది, `wc -l logs/app.log` 3 అని చెబుతుంది, `ls -a docs` .secret ని list చేస్తుంది."
+      }
+    },
+    {
+      "id": "linux-lab2",
+      "level": "beginner",
+      "minutes": 30,
+      "title": {
+        "en": "Users, groups and a shared team folder",
+        "te": "Users, groups, team అందరూ వాడే shared folder"
+      },
+      "goal": {
+        "en": "Create two users and a group, build a team folder only group members can use, prove it with \"Permission denied\", then fix access the right way.",
+        "te": "ఇద్దరు users, ఒక group create చేసి, group members మాత్రమే వాడగలిగే team folder build చేసి, \"Permission denied\" తో prove చేసి, తర్వాత access ని సరైన పద్ధతిలో fix చేయండి."
+      },
+      "where": {
+        "en": "Ubuntu on WSL2 or the Killercoda Ubuntu playground (you need sudo).",
+        "te": "WSL2 లో Ubuntu లేదా Killercoda Ubuntu playground (sudo కావాలి)."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create a group and two users with home folders and bash. Add only anil to the group.",
+            "te": "ఒక group, home folders, bash తో ఇద్దరు users create చేయండి. Group లో anil ని మాత్రమే add చేయండి."
+          },
+          "cmd": "sudo groupadd devteam\nsudo useradd -m -s /bin/bash anil\nsudo useradd -m -s /bin/bash sita\nsudo usermod -aG devteam anil\nid anil\nid sita"
+        },
+        {
+          "text": {
+            "en": "Create the team folder: owner root, group devteam, mode 2770 (rwx for owner and group, nothing for others, and the setgid bit so new files belong to devteam).",
+            "te": "Team folder create చేయండి: owner root, group devteam, mode 2770 (owner, group కి rwx, others కి ఏమీ లేదు, కొత్త files devteam కి చెందేలా setgid bit)."
+          },
+          "cmd": "sudo mkdir -p /srv/project\nsudo chown root:devteam /srv/project\nsudo chmod 2770 /srv/project\nls -ld /srv/project"
+        },
+        {
+          "text": {
+            "en": "Act as anil and create a file. Check its group.",
+            "te": "anil లా పని చేసి ఒక file create చేయండి. దాని group check చేయండి."
+          },
+          "cmd": "sudo -u anil touch /srv/project/plan.txt\nsudo ls -l /srv/project"
+        },
+        {
+          "text": {
+            "en": "Act as sita: access is denied because sita is not in the group.",
+            "te": "sita లా try చేయండి: sita group లో లేరు కాబట్టి access deny అవుతుంది."
+          },
+          "cmd": "sudo -u sita ls /srv/project"
+        },
+        {
+          "text": {
+            "en": "Fix it properly: add sita to the group (with -a!), then try again.",
+            "te": "సరిగ్గా fix చేయండి: sita ని group లో add చేయండి (-a తో!), తర్వాత మళ్ళీ try చేయండి."
+          },
+          "cmd": "sudo usermod -aG devteam sita\nsudo -u sita ls -l /srv/project"
+        },
+        {
+          "text": {
+            "en": "Practise numeric modes on a file and read them back in both forms.",
+            "te": "ఒక file మీద numeric modes practice చేసి, రెండు forms లో తిరిగి చదవండి."
+          },
+          "cmd": "touch ~/secret.txt\nchmod 640 ~/secret.txt\nstat -c \"%a %A %U:%G\" ~/secret.txt\nchmod u+x,g-r ~/secret.txt\nstat -c \"%a %A\" ~/secret.txt"
+        },
+        {
+          "text": {
+            "en": "Clean up.",
+            "te": "Clean up చేయండి."
+          },
+          "cmd": "sudo userdel -r anil; sudo userdel -r sita\nsudo groupdel devteam\nsudo rm -rf /srv/project ~/secret.txt"
+        }
+      ],
+      "check": {
+        "en": "`ls -ld /srv/project` showed `drwxrws---`, plan.txt belonged to group devteam, sita first got \"Permission denied\" and could list the folder after being added, and stat printed `640 -rw-r-----` then `700 -rwx------`.",
+        "te": "`ls -ld /srv/project` `drwxrws---` చూపించింది, plan.txt group devteam కి చెందింది, sita కి మొదట \"Permission denied\" వచ్చింది, add చేసిన తర్వాత folder list చేయగలిగారు, stat ముందు `640 -rw-r-----` తర్వాత `700 -rwx------` print చేసింది."
+      }
+    },
+    {
+      "id": "linux-lab3",
+      "level": "intermediate",
+      "minutes": 35,
+      "title": {
+        "en": "Log detective: answer questions from a web log with pipes",
+        "te": "Log detective: pipes తో web log నుంచి answers తెచ్చుకోవడం"
+      },
+      "goal": {
+        "en": "Generate a realistic web server access log, then use grep, awk, sort, uniq, cut and sed to find top clients, error counts and failing pages, like you would during an incident.",
+        "te": "Realistic web server access log generate చేసి, తర్వాత grep, awk, sort, uniq, cut, sed తో top clients, error counts, fail అవుతున్న pages కనిపెట్టండి, incident సమయంలో చేసినట్టే."
+      },
+      "where": {
+        "en": "Any Linux terminal (WSL2, Killercoda, Mac with bash).",
+        "te": "ఏ Linux terminal అయినా (WSL2, Killercoda, bash తో Mac)."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create a generator script and run it to make 500 log lines in the common \"combined\" style.",
+            "te": "Generator script create చేసి run చేయండి, common \"combined\" style లో 500 log lines తయారవుతాయి."
+          },
+          "cmd": "mkdir -p ~/linux-lab && cd ~/linux-lab\ncat > gen.sh <<'EOF'\n#!/usr/bin/env bash\nips=(10.0.0.5 10.0.0.5 10.0.0.5 10.0.0.7 192.168.1.20 172.16.4.9)\npaths=(/ /login /api/orders /api/orders /health /cart)\ncodes=(200 200 200 200 301 404 500 502)\nfor i in $(seq 1 500); do\n  ip=${ips[RANDOM % ${#ips[@]}]}\n  p=${paths[RANDOM % ${#paths[@]}]}\n  c=${codes[RANDOM % ${#codes[@]}]}\n  printf '%s - - [19/Dec/2026:10:%02d:%02d +0530] \"GET %s HTTP/1.1\" %s %d\\n' \\\n    \"$ip\" $((i % 60)) $((RANDOM % 60)) \"$p\" \"$c\" $((RANDOM % 5000))\ndone\nEOF\nbash gen.sh > access.log\nwc -l access.log && head -3 access.log"
+        },
+        {
+          "text": {
+            "en": "Top 5 client IPs (column 1).",
+            "te": "ఎక్కువ requests పంపిన top 5 client IPs (column 1)."
+          },
+          "cmd": "awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -5"
+        },
+        {
+          "text": {
+            "en": "How many requests per status code (column 9)? How many were server errors (5xx)?",
+            "te": "ఒక్కో status code (column 9) కి ఎన్ని requests? Server errors (5xx) ఎన్ని?"
+          },
+          "cmd": "awk '{print $9}' access.log | sort | uniq -c | sort -nr\nawk '$9 >= 500' access.log | wc -l"
+        },
+        {
+          "text": {
+            "en": "Which paths (column 7) fail with 5xx most often?",
+            "te": "ఏ paths (column 7) ఎక్కువగా 5xx తో fail అవుతున్నాయి?"
+          },
+          "cmd": "grep -E '\" 50[0-9] ' access.log | awk '{print $7}' | sort | uniq -c | sort -nr"
+        },
+        {
+          "text": {
+            "en": "Use cut with a quote as the separator to get the request part, and grep -c to count one IP.",
+            "te": "Request part తీసుకోవడానికి quote ని separator గా పెట్టి cut వాడండి, ఒక IP count చేయడానికి grep -c వాడండి."
+          },
+          "cmd": "cut -d'\"' -f2 access.log | sort | uniq -c | sort -nr | head -3\ngrep -c '^10.0.0.7 ' access.log"
+        },
+        {
+          "text": {
+            "en": "Total traffic in KB (column 10), and a masked copy of the log for sharing (sed hides the last two parts of each IP).",
+            "te": "Total traffic KB లో (column 10), share చేయడానికి log masked copy (sed ప్రతి IP చివరి రెండు parts ని దాచేస్తుంది)."
+          },
+          "cmd": "awk '{sum += $10} END {printf \"%.1f KB\\n\", sum/1024}' access.log\nsed -E 's/^([0-9]+\\.[0-9]+)\\.[0-9]+\\.[0-9]+/\\1.x.x/' access.log > masked.log\nhead -3 masked.log"
+        }
+      ],
+      "check": {
+        "en": "10.0.0.5 is the top IP (about half the lines), the 5xx count is roughly a quarter of 500, the status list shows 200, 301, 404, 500 and 502, and masked.log lines start like `10.0.x.x`.",
+        "te": "10.0.0.5 top IP (సుమారు సగం lines), 5xx count 500 లో సుమారు నాలుగో వంతు, status list లో 200, 301, 404, 500, 502 కనిపిస్తాయి, masked.log lines `10.0.x.x` లా start అవుతాయి."
+      }
+    },
+    {
+      "id": "linux-lab4",
+      "level": "intermediate",
+      "minutes": 35,
+      "title": {
+        "en": "Run your own app as a systemd service",
+        "te": "మీ సొంత app ని systemd service గా run చేయండి"
+      },
+      "goal": {
+        "en": "Turn a small Python web app into a proper service: its own user, a unit file, start on boot, automatic restart after a crash, and logs in journalctl. Then break it and fix it.",
+        "te": "ఒక చిన్న Python web app ని proper service గా మార్చండి: సొంత user, unit file, boot లో start, crash తర్వాత automatic restart, journalctl లో logs. తర్వాత break చేసి fix చేయండి."
+      },
+      "where": {
+        "en": "Killercoda Ubuntu playground, a Linux VM, or WSL2 with systemd. Check with `ps -p 1 -o comm=`: it must print \"systemd\". (On WSL, add `[boot]` and `systemd=true` to /etc/wsl.conf, then run `wsl --shutdown` in Windows and reopen Ubuntu.)",
+        "te": "Killercoda Ubuntu playground, Linux VM, లేదా systemd తో WSL2. `ps -p 1 -o comm=` తో check చేయండి: \"systemd\" అని print అవ్వాలి. (WSL లో /etc/wsl.conf కి `[boot]`, `systemd=true` add చేసి, Windows లో `wsl --shutdown` run చేసి Ubuntu మళ్ళీ open చేయండి.)"
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create the app and a locked-down system user to run it.",
+            "te": "App ని, దాన్ని run చేయడానికి lock చేసిన system user ని create చేయండి."
+          },
+          "cmd": "sudo mkdir -p /opt/hello\nsudo tee /opt/hello/app.py >/dev/null <<'EOF'\nimport http.server, os\nPORT = int(os.environ.get(\"PORT\", \"8080\"))\nclass Handler(http.server.BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200)\n        self.end_headers()\n        self.wfile.write(b\"hello from systemd\\n\")\nprint(f\"listening on {PORT}\", flush=True)\nhttp.server.HTTPServer((\"\", PORT), Handler).serve_forever()\nEOF\nsudo useradd --system --no-create-home --shell /usr/sbin/nologin hello"
+        },
+        {
+          "text": {
+            "en": "Write the unit file.",
+            "te": "Unit file రాయండి."
+          },
+          "cmd": "sudo tee /etc/systemd/system/hello.service >/dev/null <<'EOF'\n[Unit]\nDescription=Hello demo web app\nAfter=network.target\n\n[Service]\nUser=hello\nEnvironment=PORT=8080\nExecStart=/usr/bin/python3 /opt/hello/app.py\nRestart=on-failure\nRestartSec=3\n\n[Install]\nWantedBy=multi-user.target\nEOF"
+        },
+        {
+          "text": {
+            "en": "Load it, enable it at boot and start it now, then test.",
+            "te": "Load చేసి, boot కి enable చేసి, ఇప్పుడే start చేసి, test చేయండి."
+          },
+          "cmd": "sudo systemctl daemon-reload\nsudo systemctl enable --now hello\nsystemctl status hello --no-pager\ncurl -s localhost:8080\njournalctl -u hello -n 5 --no-pager"
+        },
+        {
+          "text": {
+            "en": "Simulate a crash with SIGKILL and watch systemd bring it back (note the new PID).",
+            "te": "SIGKILL తో crash simulate చేసి, systemd దాన్ని తిరిగి తేవడం గమనించండి (కొత్త PID note చేయండి)."
+          },
+          "cmd": "systemctl show -p MainPID hello\nsudo pkill -9 -f /opt/hello/app.py\nsleep 5\nsystemctl show -p MainPID hello\ncurl -s localhost:8080"
+        },
+        {
+          "text": {
+            "en": "Break it: point ExecStart at a missing file, reload, restart, and read the error the way you would at work.",
+            "te": "Break చేయండి: ExecStart ని లేని file కి point చేసి, reload, restart చేసి, work లో చదివినట్టే error చదవండి."
+          },
+          "cmd": "sudo sed -i 's#/opt/hello/app.py#/opt/hello/missing.py#' /etc/systemd/system/hello.service\nsudo systemctl daemon-reload\nsudo systemctl restart hello\nsleep 2\nsystemctl status hello --no-pager | head -8\njournalctl -u hello -n 10 --no-pager"
+        },
+        {
+          "text": {
+            "en": "Fix it, confirm it works, then clean everything up.",
+            "te": "Fix చేసి, పని చేస్తోందని confirm చేసి, తర్వాత అంతా clean up చేయండి."
+          },
+          "cmd": "sudo sed -i 's#/opt/hello/missing.py#/opt/hello/app.py#' /etc/systemd/system/hello.service\nsudo systemctl daemon-reload && sudo systemctl restart hello\ncurl -s localhost:8080\nsudo systemctl disable --now hello\nsudo rm /etc/systemd/system/hello.service && sudo systemctl daemon-reload\nsudo userdel hello; sudo rm -rf /opt/hello"
+        }
+      ],
+      "check": {
+        "en": "curl printed \"hello from systemd\", the MainPID changed after the kill and the app answered again, and the broken version showed \"can't open file ... missing.py\" in journalctl until you fixed it.",
+        "te": "curl \"hello from systemd\" print చేసింది, kill తర్వాత MainPID మారింది, app మళ్ళీ answer ఇచ్చింది, fix చేసే వరకు broken version journalctl లో \"can't open file ... missing.py\" చూపించింది."
+      }
+    },
+    {
+      "id": "linux-lab5",
+      "level": "advanced",
+      "minutes": 40,
+      "title": {
+        "en": "Write a health-check script and schedule it with cron",
+        "te": "Health-check script రాసి cron తో schedule చేయండి"
+      },
+      "goal": {
+        "en": "Write a safe bash script that checks disk, memory and services, logs results with timestamps and returns a proper exit code; lint it with shellcheck and run it every 5 minutes with cron.",
+        "te": "Disk, memory, services check చేసి, timestamps తో results log చేసి, సరైన exit code return చేసే safe bash script రాయండి; shellcheck తో lint చేసి, cron తో ప్రతి 5 నిమిషాలకి run చేయండి."
+      },
+      "where": {
+        "en": "A Linux machine with systemd and cron (Killercoda Ubuntu, a VM, or WSL2 with systemd enabled).",
+        "te": "systemd, cron ఉన్న Linux machine (Killercoda Ubuntu, VM, లేదా systemd enable చేసిన WSL2)."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Install shellcheck and create the script.",
+            "te": "shellcheck install చేసి script create చేయండి."
+          },
+          "cmd": "sudo apt update && sudo apt install -y shellcheck cron\nmkdir -p ~/bin\ncat > ~/bin/healthcheck.sh <<'EOF'\n#!/usr/bin/env bash\n# Usage: healthcheck.sh [disk_threshold_percent]\nset -euo pipefail\n\nTHRESHOLD=\"${1:-80}\"\nLOG=\"${HOME}/healthcheck.log\"\nstatus=0\n\nlog() { echo \"$(date '+%F %T') $*\" >> \"$LOG\"; }\n\ndisk=$(df --output=pcent / | tail -1 | tr -dc '0-9')\nif (( disk >= THRESHOLD )); then\n  log \"WARN disk / at ${disk}% (limit ${THRESHOLD}%)\"; status=1\nelse\n  log \"OK   disk / at ${disk}%\"\nfi\n\nmem=$(free -m | awk '/^Mem:/ {print $7}')\nif (( mem < 200 )); then\n  log \"WARN only ${mem} MB memory available\"; status=1\nelse\n  log \"OK   ${mem} MB memory available\"\nfi\n\nfor svc in cron ssh; do\n  if systemctl is-active --quiet \"$svc\"; then\n    log \"OK   service $svc is active\"\n  else\n    log \"WARN service $svc is not active\"; status=1\n  fi\ndone\n\nexit \"$status\"\nEOF\nchmod +x ~/bin/healthcheck.sh"
+        },
+        {
+          "text": {
+            "en": "Lint it. Fix anything shellcheck reports before going further.",
+            "te": "Lint చేయండి. ముందుకి వెళ్ళే ముందు shellcheck చెప్పినవన్నీ fix చేయండి."
+          },
+          "cmd": "shellcheck ~/bin/healthcheck.sh && echo \"shellcheck clean\""
+        },
+        {
+          "text": {
+            "en": "Run it normally, then with a 1% threshold to force a warning. Look at the exit code each time.",
+            "te": "Normal గా run చేసి, తర్వాత warning వచ్చేలా 1% threshold తో run చేయండి. ప్రతిసారీ exit code చూడండి."
+          },
+          "cmd": "~/bin/healthcheck.sh 80; echo \"exit code: $?\"\n~/bin/healthcheck.sh 1; echo \"exit code: $?\"\ntail -n 8 ~/healthcheck.log"
+        },
+        {
+          "text": {
+            "en": "Schedule it every 5 minutes without deleting any existing cron lines, and make sure cron is running.",
+            "te": "ఉన్న cron lines delete చేయకుండా ప్రతి 5 నిమిషాలకి schedule చేయండి, cron run అవుతోందని చూసుకోండి."
+          },
+          "cmd": "(crontab -l 2>/dev/null; echo \"*/5 * * * * $HOME/bin/healthcheck.sh 80\") | crontab -\ncrontab -l\nsudo systemctl enable --now cron\nsystemctl is-active cron"
+        },
+        {
+          "text": {
+            "en": "Wait at least 5 minutes, then confirm new lines arrived. Remove only your line afterwards.",
+            "te": "కనీసం 5 నిమిషాలు wait చేసి, కొత్త lines వచ్చాయని confirm చేయండి. తర్వాత మీ line ని మాత్రమే తీసేయండి."
+          },
+          "cmd": "tail -n 4 ~/healthcheck.log\ncrontab -l | grep -v healthcheck.sh | crontab -\ncrontab -l"
+        }
+      ],
+      "check": {
+        "en": "shellcheck prints no warnings, the first run exits 0 (or 1 if ssh is not installed: that WARN is expected), the 1% run exits 1 with a \"WARN disk\" line, and the log gets new timestamped lines every 5 minutes from cron.",
+        "te": "shellcheck ఏ warnings print చేయదు, first run 0 తో exit అవుతుంది (ssh install అవ్వకపోతే 1: ఆ WARN expected), 1% run \"WARN disk\" line తో 1 తో exit అవుతుంది, cron నుంచి ప్రతి 5 నిమిషాలకి log లో timestamps తో కొత్త lines వస్తాయి."
+      }
+    },
+    {
+      "id": "linux-lab6",
+      "level": "advanced",
+      "minutes": 40,
+      "title": {
+        "en": "Troubleshooting drills: disk full, deleted-but-open file, high CPU, port in use",
+        "te": "Troubleshooting drills: disk full, delete చేసినా open గా ఉన్న file, high CPU, port in use"
+      },
+      "goal": {
+        "en": "Safely recreate four classic production problems on a tiny practice disk and your own processes, then diagnose and fix each one with the right commands.",
+        "te": "నాలుగు classic production problems ని ఒక చిన్న practice disk మీద, మీ సొంత processes తో safe గా recreate చేసి, ప్రతి దాన్ని సరైన commands తో diagnose చేసి fix చేయండి."
+      },
+      "where": {
+        "en": "Killercoda Ubuntu playground or a Linux VM (needs sudo and loop devices; WSL2 also works). Nothing touches your real disks.",
+        "te": "Killercoda Ubuntu playground లేదా Linux VM (sudo, loop devices కావాలి; WSL2 కూడా పని చేస్తుంది). మీ real disks ని ఏదీ touch చేయదు."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Build a 50 MB practice disk from a file and mount it.",
+            "te": "ఒక file నుంచి 50 MB practice disk build చేసి mount చేయండి."
+          },
+          "cmd": "sudo apt install -y lsof\ntruncate -s 50M ~/small.img\nmkfs.ext4 -q -F ~/small.img\nsudo mkdir -p /mnt/small\nsudo mount -o loop ~/small.img /mnt/small\nsudo chown \"$USER\" /mnt/small\ndf -h /mnt/small"
+        },
+        {
+          "text": {
+            "en": "Drill 1 – disk full: write until it fails, then investigate like on a real server.",
+            "te": "Drill 1 – disk full: fail అయ్యే వరకు రాసి, real server మీద లాగే investigate చేయండి."
+          },
+          "cmd": "dd if=/dev/zero of=/mnt/small/big.log bs=1M count=100\ndf -h /mnt/small\ndu -sh /mnt/small/* | sort -h"
+        },
+        {
+          "text": {
+            "en": "Drill 2 – deleted but still open: a process keeps the file open, you delete it, and the space does NOT come back. Find it with lsof, stop the process, and watch df recover.",
+            "te": "Drill 2 – delete చేసినా open: ఒక process file ని open గా ఉంచుతుంది, మీరు delete చేస్తారు, space తిరిగి రాదు. lsof తో కనిపెట్టి, process ఆపి, df recover అవ్వడం చూడండి."
+          },
+          "cmd": "tail -f /mnt/small/big.log > /dev/null &\nrm /mnt/small/big.log\ndf -h /mnt/small; du -sh /mnt/small\nsudo lsof +L1 | grep small\nkill %1; sleep 1\ndf -h /mnt/small"
+        },
+        {
+          "text": {
+            "en": "Drill 3 – high CPU: start two busy loops, find them, and stop them.",
+            "te": "Drill 3 – high CPU: రెండు busy loops start చేసి, వాటిని కనిపెట్టి, ఆపండి."
+          },
+          "cmd": "yes > /dev/null &\nyes > /dev/null &\nsleep 2\nuptime\nps aux --sort=-%cpu | head -5\npkill yes\nps aux | grep -c \"[y]es\""
+        },
+        {
+          "text": {
+            "en": "Drill 4 – port already in use: start a server on 8080, try to start a second one, read the error, then find and stop the owner.",
+            "te": "Drill 4 – port already in use: 8080 మీద server start చేసి, రెండోది start చేయడానికి try చేసి, error చదివి, owner ని కనిపెట్టి ఆపండి."
+          },
+          "cmd": "python3 -m http.server 8080 >/dev/null 2>&1 &\nsleep 1\npython3 -m http.server 8080 2>&1 | tail -1\nsudo ss -ltnp | grep \":8080\"\npkill -f \"http.server 8080\"\nsudo ss -ltnp | grep -c \":8080\""
+        },
+        {
+          "text": {
+            "en": "Clean up the practice disk.",
+            "te": "Practice disk clean up చేయండి."
+          },
+          "cmd": "sudo umount /mnt/small\nrm ~/small.img\nsudo rmdir /mnt/small"
+        }
+      ],
+      "check": {
+        "en": "You saw \"No space left on device\" and 100% use; after rm the space stayed used until you killed tail (lsof showed \"(deleted)\"); `yes` topped the CPU list and the final count was 0; the second server failed with \"Address already in use\" and the final ss count was 0.",
+        "te": "\"No space left on device\", 100% use చూశారు; rm తర్వాత tail ని kill చేసే వరకు space used గానే ఉంది (lsof \"(deleted)\" చూపించింది); CPU list లో `yes` పైన ఉంది, final count 0; రెండో server \"Address already in use\" తో fail అయింది, final ss count 0."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "linux-q1",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which directory holds most system configuration files?",
+        "te": "చాలా system configuration files ఏ directory లో ఉంటాయి?"
+      },
+      "options": [
+        {
+          "en": "/var",
+          "te": "/var"
+        },
+        {
+          "en": "/etc",
+          "te": "/etc"
+        },
+        {
+          "en": "/home",
+          "te": "/home"
+        },
+        {
+          "en": "/tmp",
+          "te": "/tmp"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "/etc holds configuration (e.g. /etc/ssh/sshd_config). /var holds changing data such as logs.",
+        "te": "/etc లో configuration ఉంటుంది (ఉదా: /etc/ssh/sshd_config). /var లో logs లాంటి మారే data ఉంటుంది."
+      }
+    },
+    {
+      "id": "linux-q2",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that prints the directory you are currently in.",
+        "te": "మీరు ఇప్పుడు ఉన్న directory ని print చేసే command type చేయండి."
+      },
+      "accept": [
+        "pwd"
+      ],
+      "explain": {
+        "en": "pwd = print working directory.",
+        "te": "pwd = print working directory, ఇప్పుడు ఉన్న folder."
+      }
+    },
+    {
+      "id": "linux-q3",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type a command that lists ALL files (including hidden ones) in long format in the current folder.",
+        "te": "ప్రస్తుత folder లో అన్ని files (hidden తో సహా) long format లో list చేసే command type చేయండి."
+      },
+      "accept": [
+        "ls -la",
+        "ls -al",
+        "ls -l -a",
+        "ls -a -l",
+        "ls -lah",
+        "ls -alh",
+        "ls -lA",
+        "ls -Al"
+      ],
+      "explain": {
+        "en": "-l = long format (permissions, owner, size, date), -a = all, including names starting with a dot.",
+        "te": "-l = long format (permissions, owner, size, date), -a = అన్నీ, dot తో start అయ్యే names తో సహా."
+      }
+    },
+    {
+      "id": "linux-q4",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "What permissions does chmod 755 give?",
+        "te": "chmod 755 ఏ permissions ఇస్తుంది?"
+      },
+      "options": [
+        {
+          "en": "rwxr-xr-x",
+          "te": "rwxr-xr-x"
+        },
+        {
+          "en": "rw-r--r--",
+          "te": "rw-r--r--"
+        },
+        {
+          "en": "rwxrwxrwx",
+          "te": "rwxrwxrwx"
+        },
+        {
+          "en": "rwx------",
+          "te": "rwx------"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "7 = rwx for the owner, 5 = r-x for the group and for others. Common for scripts and folders.",
+        "te": "Owner కి 7 = rwx, group కి, others కి 5 = r-x. Scripts కి, folders కి common."
+      }
+    },
+    {
+      "id": "linux-q5",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type a command that makes deploy.sh executable for its owner.",
+        "te": "deploy.sh ని దాని owner కి executable చేసే command type చేయండి."
+      },
+      "accept": [
+        "chmod u+x deploy.sh",
+        "chmod +x deploy.sh",
+        "chmod 744 deploy.sh",
+        "chmod 755 deploy.sh",
+        "chmod 700 deploy.sh"
+      ],
+      "explain": {
+        "en": "`chmod u+x` adds execute for the user (owner). `chmod +x` adds it for everyone.",
+        "te": "`chmod u+x` user (owner) కి execute add చేస్తుంది. `chmod +x` అందరికీ add చేస్తుంది."
+      }
+    },
+    {
+      "id": "linux-q6",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "What does `sudo` do?",
+        "te": "`sudo` ఏం చేస్తుంది?"
+      },
+      "options": [
+        {
+          "en": "Deletes a user",
+          "te": "ఒక user ని delete చేస్తుంది"
+        },
+        {
+          "en": "Shows system information",
+          "te": "System information చూపిస్తుంది"
+        },
+        {
+          "en": "Runs one command with administrator (root) privileges, using your own password, and logs it",
+          "te": "మీ సొంత password తో ఒక command ని administrator (root) privileges తో run చేసి log చేస్తుంది"
+        },
+        {
+          "en": "Switches permanently to the root account",
+          "te": "శాశ్వతంగా root account కి switch అవుతుంది"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "sudo elevates one command and records it; su switches to another user's shell with their password.",
+        "te": "sudo ఒక command ని elevate చేసి record చేస్తుంది; su వేరే user password తో వాళ్ళ shell కి switch అవుతుంది."
+      }
+    },
+    {
+      "id": "linux-q7",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "On Ubuntu, type the command to install the nginx package.",
+        "te": "Ubuntu లో nginx package install చేసే command type చేయండి."
+      },
+      "accept": [
+        "sudo apt install nginx",
+        "sudo apt install -y nginx",
+        "sudo apt-get install nginx",
+        "sudo apt-get install -y nginx",
+        "apt install nginx",
+        "apt-get install nginx"
+      ],
+      "explain": {
+        "en": "On RHEL-family systems the same is `sudo dnf install nginx`. Run `sudo apt update` first on a fresh machine.",
+        "te": "RHEL-family systems లో ఇదే `sudo dnf install nginx`. కొత్త machine మీద ముందు `sudo apt update` run చేయండి."
+      }
+    },
+    {
+      "id": "linux-q8",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which command deletes the folder \"old\" and everything inside it?",
+        "te": "\"old\" folder ని, దాని లోపల ఉన్నదంతా delete చేసే command ఏది?"
+      },
+      "options": [
+        {
+          "en": "rmdir old",
+          "te": "rmdir old"
+        },
+        {
+          "en": "rm old",
+          "te": "rm old"
+        },
+        {
+          "en": "del old",
+          "te": "del old"
+        },
+        {
+          "en": "rm -r old",
+          "te": "rm -r old"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "rm -r removes recursively. rmdir works only on empty folders. There is no recycle bin, so check with pwd and ls first.",
+        "te": "rm -r recursive గా తీసేస్తుంది. rmdir ఖాళీ folders మీదే పని చేస్తుంది. Recycle bin లేదు, ముందు pwd, ls తో check చేయండి."
+      }
+    },
+    {
+      "id": "linux-q9",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Which of these is an absolute path?",
+        "te": "వీటిలో absolute path ఏది?"
+      },
+      "options": [
+        {
+          "en": "/var/log/syslog",
+          "te": "/var/log/syslog"
+        },
+        {
+          "en": "logs/app.log",
+          "te": "logs/app.log"
+        },
+        {
+          "en": "../config",
+          "te": "../config"
+        },
+        {
+          "en": "./run.sh",
+          "te": "./run.sh"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Absolute paths start with / and work from any folder. The others are relative to where you are.",
+        "te": "Absolute paths / తో start అవుతాయి, ఏ folder నుంచైనా పని చేస్తాయి. మిగతావి మీరు ఉన్న చోటు నుంచి relative."
+      }
+    },
+    {
+      "id": "linux-q10",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that keeps showing new lines of /var/log/nginx/error.log as they are written.",
+        "te": "/var/log/nginx/error.log లో కొత్త lines రాస్తున్నప్పుడే చూపించే command type చేయండి."
+      },
+      "accept": [
+        "tail -f /var/log/nginx/error.log",
+        "tail -F /var/log/nginx/error.log",
+        "sudo tail -f /var/log/nginx/error.log",
+        "sudo tail -F /var/log/nginx/error.log",
+        "less +F /var/log/nginx/error.log"
+      ],
+      "explain": {
+        "en": "tail -f follows the file; -F also re-opens it if logrotate replaces it. Ctrl+C stops.",
+        "te": "tail -f file ని follow చేస్తుంది; logrotate replace చేసినా -F మళ్ళీ open చేస్తుంది. Ctrl+C తో ఆపండి."
+      }
+    },
+    {
+      "id": "linux-q11",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "Which signal ends a process immediately and cannot be caught or ignored?",
+        "te": "ఏ signal process ని వెంటనే ఆపుతుంది, catch లేదా ignore చేయలేరు?"
+      },
+      "options": [
+        {
+          "en": "SIGTERM (15)",
+          "te": "SIGTERM (15)"
+        },
+        {
+          "en": "SIGHUP (1)",
+          "te": "SIGHUP (1)"
+        },
+        {
+          "en": "SIGINT (2)",
+          "te": "SIGINT (2)"
+        },
+        {
+          "en": "SIGKILL (9)",
+          "te": "SIGKILL (9)"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "SIGKILL is handled by the kernel, so the app gets no chance to clean up. Try SIGTERM first.",
+        "te": "SIGKILL ని kernel handle చేస్తుంది, app కి clean up చేసే chance రాదు. ముందు SIGTERM try చేయండి."
+      }
+    },
+    {
+      "id": "linux-q12",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that shows whether the nginx service is running, with its recent log lines.",
+        "te": "nginx service run అవుతోందా, దాని recent log lines తో చూపించే command type చేయండి."
+      },
+      "accept": [
+        "systemctl status nginx",
+        "sudo systemctl status nginx",
+        "systemctl status nginx.service",
+        "sudo systemctl status nginx.service"
+      ],
+      "explain": {
+        "en": "`systemctl status` shows active state, PID, memory and the last journal lines.",
+        "te": "`systemctl status` active state, PID, memory, last journal lines చూపిస్తుంది."
+      }
+    },
+    {
+      "id": "linux-q13",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that shows the journal logs of the nginx service only.",
+        "te": "nginx service journal logs మాత్రమే చూపించే command type చేయండి."
+      },
+      "accept": [
+        "journalctl -u nginx",
+        "sudo journalctl -u nginx",
+        "journalctl -u nginx.service",
+        "sudo journalctl -u nginx.service",
+        "journalctl -u nginx -f",
+        "sudo journalctl -u nginx -f",
+        "journalctl -fu nginx",
+        "sudo journalctl -fu nginx"
+      ],
+      "explain": {
+        "en": "-u selects the unit; add -f to follow live, -n 50 for the last 50 lines, --since \"1 hour ago\" for a time window.",
+        "te": "-u unit ని select చేస్తుంది; live follow కి -f, last 50 lines కి -n 50, time window కి --since \"1 hour ago\" add చేయండి."
+      }
+    },
+    {
+      "id": "linux-q14",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "What does `systemctl enable nginx` do?",
+        "te": "`systemctl enable nginx` ఏం చేస్తుంది?"
+      },
+      "options": [
+        {
+          "en": "Starts nginx immediately and only now",
+          "te": "nginx ని ఇప్పుడు మాత్రమే start చేస్తుంది"
+        },
+        {
+          "en": "Makes nginx start automatically at boot",
+          "te": "Boot అప్పుడు nginx automatic గా start అయ్యేలా చేస్తుంది"
+        },
+        {
+          "en": "Installs nginx",
+          "te": "nginx install చేస్తుంది"
+        },
+        {
+          "en": "Reloads nginx configuration",
+          "te": "nginx configuration reload చేస్తుంది"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "enable = at boot; start = now. `enable --now` does both.",
+        "te": "enable = boot అప్పుడు; start = ఇప్పుడు. `enable --now` రెండూ చేస్తుంది."
+      }
+    },
+    {
+      "id": "linux-q15",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type a command that counts how many lines in app.log contain the word ERROR.",
+        "te": "app.log లో ERROR అనే పదం ఉన్న lines ఎన్నో count చేసే command type చేయండి."
+      },
+      "accept": [
+        "grep -c ERROR app.log",
+        "grep -c \"ERROR\" app.log",
+        "grep -c 'ERROR' app.log",
+        "grep ERROR app.log | wc -l",
+        "grep \"ERROR\" app.log | wc -l",
+        "grep 'ERROR' app.log | wc -l"
+      ],
+      "explain": {
+        "en": "grep -c prints the number of matching lines; piping to wc -l gives the same answer.",
+        "te": "grep -c match అయిన lines సంఖ్య print చేస్తుంది; wc -l కి pipe చేసినా అదే answer."
+      }
+    },
+    {
+      "id": "linux-q16",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "In bash, what does `$?` contain?",
+        "te": "Bash లో `$?` లో ఏం ఉంటుంది?"
+      },
+      "options": [
+        {
+          "en": "The current process ID",
+          "te": "Current process ID"
+        },
+        {
+          "en": "The number of arguments",
+          "te": "Arguments సంఖ్య"
+        },
+        {
+          "en": "The exit code of the last command (0 = success)",
+          "te": "Last command exit code (0 = success)"
+        },
+        {
+          "en": "The home directory",
+          "te": "Home directory"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "$$ is the PID, $# the argument count, $? the last exit status. Scripts should exit non-zero on failure.",
+        "te": "$$ PID, $# arguments count, $? last exit status. Failure అయితే scripts non-zero తో exit అవ్వాలి."
+      }
+    },
+    {
+      "id": "linux-q17",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that shows free and used disk space for all mounted file systems in human-readable units.",
+        "te": "Mount అయిన అన్ని file systems కి free, used disk space ని human-readable units లో చూపించే command type చేయండి."
+      },
+      "accept": [
+        "df -h",
+        "df -hT",
+        "df -Th"
+      ],
+      "explain": {
+        "en": "df -h = disk free, human sizes (G, M). Use du to find which folders use the space.",
+        "te": "df -h = disk free, human sizes (G, M). Space ఏ folders వాడుతున్నాయో కనిపెట్టడానికి du వాడండి."
+      }
+    },
+    {
+      "id": "linux-q18",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "What does the cron schedule `*/5 * * * *` mean?",
+        "te": "`*/5 * * * *` cron schedule అంటే ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "Every 5 minutes",
+          "te": "ప్రతి 5 నిమిషాలకి"
+        },
+        {
+          "en": "At 5 a.m. every day",
+          "te": "ప్రతి రోజు ఉదయం 5 గంటలకి"
+        },
+        {
+          "en": "Every 5 hours",
+          "te": "ప్రతి 5 గంటలకి"
+        },
+        {
+          "en": "On the 5th of every month",
+          "te": "ప్రతి నెల 5వ తేదీన"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Fields: minute hour day-of-month month day-of-week. */5 in the minute field = every 5 minutes.",
+        "te": "Fields: minute hour day-of-month month day-of-week. Minute field లో */5 = ప్రతి 5 నిమిషాలకి."
+      }
+    },
+    {
+      "id": "linux-q19",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "`df -h` shows / at 100%, but `du -sh /*` adds up to much less. What is the most likely cause?",
+        "te": "`df -h` / ని 100% చూపిస్తోంది, కానీ `du -sh /*` కలిపితే చాలా తక్కువ. ఎక్కువగా కారణం ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "The disk is broken",
+          "te": "Disk పాడైపోయింది"
+        },
+        {
+          "en": "A deleted file is still held open by a running process",
+          "te": "Delete చేసిన file ని run అవుతున్న process ఇంకా open గా ఉంచింది"
+        },
+        {
+          "en": "du is always wrong",
+          "te": "du ఎప్పుడూ తప్పే"
+        },
+        {
+          "en": "Too many users are logged in",
+          "te": "చాలా మంది users login అయ్యారు"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Space is freed only when the last process closes the file. Find it with `lsof +L1`, then restart or reload that process.",
+        "te": "చివరి process file close చేసినప్పుడే space free అవుతుంది. `lsof +L1` తో కనిపెట్టి, ఆ process ని restart లేదా reload చేయండి."
+      }
+    },
+    {
+      "id": "linux-q20",
+      "level": "advanced",
+      "type": "cmd",
+      "q": {
+        "en": "Type a command that shows which process is listening on TCP port 8080.",
+        "te": "TCP port 8080 మీద ఏ process listen చేస్తోందో చూపించే command type చేయండి."
+      },
+      "accept": [
+        "sudo ss -ltnp | grep 8080",
+        "ss -ltnp | grep 8080",
+        "sudo ss -tlnp | grep 8080",
+        "ss -tlnp | grep 8080",
+        "sudo ss -lntp | grep 8080",
+        "sudo ss -tulpn | grep 8080",
+        "ss -tulpn | grep 8080",
+        "sudo ss -ltnp | grep :8080",
+        "sudo lsof -i :8080",
+        "lsof -i :8080",
+        "sudo lsof -i tcp:8080",
+        "sudo netstat -tulpn | grep 8080",
+        "sudo fuser 8080/tcp"
+      ],
+      "explain": {
+        "en": "ss -l listening, -t TCP, -n numeric, -p process (needs sudo to see other users' processes). lsof -i :8080 also works.",
+        "te": "ss -l listening, -t TCP, -n numeric, -p process (వేరే users processes చూడటానికి sudo కావాలి). lsof -i :8080 కూడా పని చేస్తుంది."
+      }
+    },
+    {
+      "id": "linux-q21",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "You get \"No space left on device\" but `df -h` shows 30% free. What should you check next?",
+        "te": "\"No space left on device\" వస్తోంది కానీ `df -h` 30% free చూపిస్తోంది. Next ఏం check చేయాలి?"
+      },
+      "options": [
+        {
+          "en": "The CPU temperature",
+          "te": "CPU temperature"
+        },
+        {
+          "en": "The network cable",
+          "te": "Network cable"
+        },
+        {
+          "en": "Inode usage with `df -i`",
+          "te": "`df -i` తో inode usage"
+        },
+        {
+          "en": "The system clock",
+          "te": "System clock"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Millions of tiny files can use up all inodes while bytes are still free. Find the folder with the most files and clean it.",
+        "te": "లక్షల చిన్న files bytes free గా ఉన్నా అన్ని inodes వాడేయొచ్చు. ఎక్కువ files ఉన్న folder కనిపెట్టి clean చేయండి."
+      }
+    },
+    {
+      "id": "linux-q22",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "A 4-CPU server shows load average 12 but CPU usage is only 15%, with high \"wa\". What is the likely bottleneck?",
+        "te": "4-CPU server load average 12 చూపిస్తోంది కానీ CPU usage 15% మాత్రమే, \"wa\" ఎక్కువ. Bottleneck ఏది కావచ్చు?"
+      },
+      "options": [
+        {
+          "en": "Too many CPU cores",
+          "te": "CPU cores ఎక్కువ"
+        },
+        {
+          "en": "Not enough CPU",
+          "te": "CPU సరిపోవట్లేదు"
+        },
+        {
+          "en": "DNS",
+          "te": "DNS"
+        },
+        {
+          "en": "Disk or storage I/O",
+          "te": "Disk లేదా storage I/O"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Load counts processes waiting on disk (D state). High wa with low CPU use means they are waiting for I/O; check iostat and iotop.",
+        "te": "Load disk కోసం wait చేసే processes (D state) ని కూడా count చేస్తుంది. CPU use తక్కువ, wa ఎక్కువ అంటే అవి I/O కోసం wait చేస్తున్నాయి; iostat, iotop check చేయండి."
+      }
+    },
+    {
+      "id": "linux-q23",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "You delete the original file. Which link stops working?",
+        "te": "Original file delete చేశారు. ఏ link పని చేయడం ఆగిపోతుంది?"
+      },
+      "options": [
+        {
+          "en": "The symbolic (soft) link",
+          "te": "Symbolic (soft) link"
+        },
+        {
+          "en": "The hard link",
+          "te": "Hard link"
+        },
+        {
+          "en": "Both",
+          "te": "రెండూ"
+        },
+        {
+          "en": "Neither",
+          "te": "ఏదీ కాదు"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "A symlink stores a path, which now points nowhere. A hard link is another name for the same inode, so the data survives.",
+        "te": "Symlink ఒక path store చేస్తుంది, అది ఇప్పుడు ఎక్కడికీ point చేయదు. Hard link అదే inode కి ఇంకో name, అందుకే data బతికే ఉంటుంది."
+      }
+    },
+    {
+      "id": "linux-q24",
+      "level": "advanced",
+      "type": "cmd",
+      "q": {
+        "en": "Type a command that lists files which were deleted but are still held open by processes.",
+        "te": "Delete అయినా processes ఇంకా open గా ఉంచిన files ని list చేసే command type చేయండి."
+      },
+      "accept": [
+        "lsof +L1",
+        "sudo lsof +L1",
+        "sudo lsof | grep deleted",
+        "lsof | grep deleted",
+        "sudo lsof | grep \"(deleted)\"",
+        "sudo lsof -nP +L1"
+      ],
+      "explain": {
+        "en": "+L1 selects files with a link count below 1, i.e. no name left on disk.",
+        "te": "+L1 link count 1 కంటే తక్కువ ఉన్న files ని, అంటే disk మీద name మిగలని వాటిని select చేస్తుంది."
+      }
+    },
+    {
+      "id": "linux-q25",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "On a modern distro, what is the first user-space process (PID 1) started by the kernel?",
+        "te": "Modern distro లో kernel start చేసే first user-space process (PID 1) ఏది?"
+      },
+      "options": [
+        {
+          "en": "GRUB",
+          "te": "GRUB"
+        },
+        {
+          "en": "systemd",
+          "te": "systemd"
+        },
+        {
+          "en": "bash",
+          "te": "bash"
+        },
+        {
+          "en": "sshd",
+          "te": "sshd"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "GRUB runs before the kernel; after the kernel and initramfs, systemd starts as PID 1 and brings up all services.",
+        "te": "GRUB kernel కంటే ముందు run అవుతుంది; kernel, initramfs తర్వాత systemd PID 1 గా start అయి అన్ని services ని తెస్తుంది."
+      }
+    },
+    {
+      "id": "linux-q26",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "An app keeps disappearing at random, and nothing is in its own log. Where can you confirm whether the kernel's OOM killer stopped it?",
+        "te": "ఒక app random గా మాయమవుతోంది, దాని సొంత log లో ఏమీ లేదు. Kernel OOM killer దాన్ని ఆపిందో లేదో ఎక్కడ confirm చేయొచ్చు?"
+      },
+      "options": [
+        {
+          "en": "In /etc/passwd",
+          "te": "/etc/passwd లో"
+        },
+        {
+          "en": "In crontab -l",
+          "te": "crontab -l లో"
+        },
+        {
+          "en": "In kernel messages: `dmesg -T` or `journalctl -k`",
+          "te": "Kernel messages లో: `dmesg -T` లేదా `journalctl -k`"
+        },
+        {
+          "en": "In ~/.bashrc",
+          "te": "~/.bashrc లో"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The kernel logs \"Out of memory: Killed process ...\" when it kills a process to free memory.",
+        "te": "Memory free చేయడానికి process ని kill చేసినప్పుడు kernel \"Out of memory: Killed process ...\" అని log చేస్తుంది."
+      }
+    }
+  ],
+  "interview": [
+    {
+      "id": "linux-iv1",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between the Linux kernel, a distribution and the shell?",
+        "te": "Linux kernel, distribution, shell మధ్య తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "The **kernel** is the core of the operating system: it manages CPU scheduling, memory, devices, file systems, networking and security, and gives programs a safe interface (system calls) to use the hardware. A **distribution** packages the kernel with everything needed for a usable system: GNU tools, libraries, an init system (systemd), a package manager and default configuration. Examples are Ubuntu and Debian (apt), RHEL, Rocky and AlmaLinux (dnf), and Alpine for containers. The **shell** (usually bash, sometimes zsh or sh) is a program that reads my commands, expands variables and wildcards, and starts other programs; it is also a scripting language. So when I type `ls` in bash on Ubuntu, bash starts the ls program, which asks the kernel to read the directory.",
+        "te": "**Kernel** operating system core: CPU scheduling, memory, devices, file systems, networking, security manage చేస్తుంది, programs కి hardware వాడటానికి safe interface (system calls) ఇస్తుంది. **Distribution** kernel తో పాటు usable system కి కావాల్సినవన్నీ pack చేస్తుంది: GNU tools, libraries, init system (systemd), package manager, default configuration. Examples: Ubuntu, Debian (apt), RHEL, Rocky, AlmaLinux (dnf), containers కి Alpine. **Shell** (సాధారణంగా bash, కొన్నిసార్లు zsh లేదా sh) నా commands చదివి, variables, wildcards expand చేసి, వేరే programs start చేసే program; అది scripting language కూడా. అంటే Ubuntu మీద bash లో `ls` type చేస్తే, bash ls program ని start చేస్తుంది, అది directory చదవమని kernel ని అడుగుతుంది."
+      }
+    },
+    {
+      "id": "linux-iv2",
+      "level": "beginner",
+      "q": {
+        "en": "Explain Linux file permissions. What does chmod 640 do?",
+        "te": "Linux file permissions explain చేయండి. chmod 640 ఏం చేస్తుంది?"
+      },
+      "a": {
+        "en": "Every file has an **owner**, a **group**, and three permission sets: for the owner, the group and everyone else (others). Each set has **r** (read), **w** (write) and **x** (execute; for directories, x means you can enter and access files inside). `ls -l` shows them, for example `-rw-r-----`. In numeric form r = 4, w = 2, x = 1, added per set. So **640** means owner 6 = read and write, group 4 = read only, others 0 = nothing, which suits a config file with a password that one service group must read. I change permissions with `chmod` (numeric or symbolic like `u+x`) and ownership with `chown user:group`. I avoid `chmod 777`; instead I give the minimum access needed, often by putting users in the right group.",
+        "te": "ప్రతి file కి ఒక **owner**, ఒక **group**, మూడు permission sets ఉంటాయి: owner కి, group కి, మిగతా అందరికీ (others). ప్రతి set లో **r** (read), **w** (write), **x** (execute; directories కి x అంటే లోపలికి వెళ్ళి files access చేయొచ్చు). `ls -l` వాటిని చూపిస్తుంది, ఉదా: `-rw-r-----`. Numeric form లో r = 4, w = 2, x = 1, ప్రతి set కి కలుపుతారు. అంటే **640** అంటే owner 6 = read, write, group 4 = read మాత్రమే, others 0 = ఏమీ లేదు, ఒక service group చదవాల్సిన password ఉన్న config file కి సరిపోతుంది. Permissions ని `chmod` తో (numeric లేదా `u+x` లాంటి symbolic), ownership ని `chown user:group` తో మారుస్తాను. `chmod 777` avoid చేస్తాను; బదులుగా అవసరమైనంత access మాత్రమే ఇస్తాను, తరచూ users ని సరైన group లో పెట్టి."
+      }
+    },
+    {
+      "id": "linux-iv3",
+      "level": "beginner",
+      "q": {
+        "en": "Which Linux directories should every admin know, and what is in them?",
+        "te": "ప్రతి admin కి తెలియాల్సిన Linux directories ఏవి, వాటిలో ఏం ఉంటుంది?"
+      },
+      "a": {
+        "en": "`/` is the root of the whole tree. `/etc` holds system and service configuration (`/etc/ssh/sshd_config`, `/etc/fstab`, `/etc/hosts`). `/var` holds variable data, especially `/var/log` for logs and `/var/lib` for application state such as databases and Docker data. `/home` has users' home directories and `/root` is root's home. `/tmp` is for temporary files. `/usr/bin` and `/usr/sbin` hold installed programs; `/usr/local` and `/opt` are for software installed manually. `/boot` contains the kernel and boot loader files. `/dev` exposes devices like disks, and `/proc` and `/sys` are virtual file systems with live kernel and process information (for example `/proc/cpuinfo`, `/proc/<pid>/`). `/mnt` and `/media` are mount points. Knowing these helps me find configs and logs quickly during an incident.",
+        "te": "`/` మొత్తం tree కి root. `/etc` లో system, service configuration (`/etc/ssh/sshd_config`, `/etc/fstab`, `/etc/hosts`). `/var` లో మారే data, ముఖ్యంగా logs కి `/var/log`, databases, Docker data లాంటి application state కి `/var/lib`. `/home` లో users home directories, `/root` root home. `/tmp` temporary files కి. `/usr/bin`, `/usr/sbin` లో install అయిన programs; manual గా install చేసే software కి `/usr/local`, `/opt`. `/boot` లో kernel, boot loader files. `/dev` disks లాంటి devices ని చూపిస్తుంది, `/proc`, `/sys` live kernel, process information ఉన్న virtual file systems (ఉదా: `/proc/cpuinfo`, `/proc/<pid>/`). `/mnt`, `/media` mount points. ఇవి తెలిస్తే incident సమయంలో configs, logs త్వరగా దొరుకుతాయి."
+      }
+    },
+    {
+      "id": "linux-iv4",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between su and sudo? How do you give a user sudo access?",
+        "te": "su, sudo మధ్య తేడా ఏమిటి? User కి sudo access ఎలా ఇస్తారు?"
+      },
+      "a": {
+        "en": "`su - user` switches to another account completely and needs **that** account's password; `su -` alone becomes root, so everyone would need the root password. `sudo command` runs a single command as root or another user (`-u`), asks for **my own** password, logs every command, and can be limited to specific commands through rules. That gives accountability and least privilege, so teams prefer sudo and often lock the root password. To grant full sudo I add the user to the admin group: `sudo usermod -aG sudo ravi` on Ubuntu or `wheel` on RHEL-family systems, and the change applies at the next login. For limited rights I create a file in `/etc/sudoers.d/` using `sudo visudo -f`, which validates syntax, for example allowing only `systemctl restart myapp`.",
+        "te": "`su - user` పూర్తిగా వేరే account కి switch అవుతుంది, **ఆ** account password కావాలి; `su -` ఒక్కటే root అవుతుంది, అంటే అందరికీ root password కావాలి. `sudo command` ఒక్క command ని root గా లేదా వేరే user (`-u`) గా run చేస్తుంది, **నా సొంత** password అడుగుతుంది, ప్రతి command log చేస్తుంది, rules ద్వారా specific commands కి limit చేయొచ్చు. దీని వల్ల accountability, least privilege వస్తాయి, అందుకే teams sudo నే ఇష్టపడతాయి, తరచూ root password ని lock చేస్తాయి. Full sudo ఇవ్వడానికి user ని admin group లో add చేస్తాను: Ubuntu లో `sudo usermod -aG sudo ravi`, RHEL-family లో `wheel`, change next login నుంచి apply అవుతుంది. Limited rights కి `sudo visudo -f` తో `/etc/sudoers.d/` లో file create చేస్తాను, అది syntax validate చేస్తుంది, ఉదా: `systemctl restart myapp` మాత్రమే allow చేయడం."
+      }
+    },
+    {
+      "id": "linux-iv5",
+      "level": "beginner",
+      "q": {
+        "en": "How do you install, update and remove software on Ubuntu and on RHEL-based systems?",
+        "te": "Ubuntu మీద, RHEL-based systems మీద software ఎలా install, update, remove చేస్తారు?"
+      },
+      "a": {
+        "en": "I use the distribution's package manager, which installs from trusted repositories and handles dependencies. On **Ubuntu/Debian**: `sudo apt update` refreshes the package lists, `sudo apt install nginx` installs, `sudo apt upgrade` updates installed packages, `sudo apt remove` or `purge` removes (purge also deletes config), and `apt search` or `apt show` find information. On **RHEL, Rocky, AlmaLinux, Fedora or Amazon Linux**: `sudo dnf install nginx`, `sudo dnf upgrade`, `sudo dnf remove`, `dnf info`, with `yum` on older systems; extra packages often come from EPEL. Low-level tools are `dpkg` and `rpm` for single package files. In production I avoid ad-hoc upgrades: patches are tested first and rolled out by automation (Ansible) or by rebuilding images, and I check whether a service restart or reboot is needed afterwards.",
+        "te": "Distribution package manager వాడతాను, అది trusted repositories నుంచి install చేసి dependencies handle చేస్తుంది. **Ubuntu/Debian** లో: `sudo apt update` package lists refresh చేస్తుంది, `sudo apt install nginx` install చేస్తుంది, `sudo apt upgrade` install అయిన packages update చేస్తుంది, `sudo apt remove` లేదా `purge` remove చేస్తుంది (purge config కూడా delete చేస్తుంది), `apt search` లేదా `apt show` information ఇస్తాయి. **RHEL, Rocky, AlmaLinux, Fedora, Amazon Linux** లో: `sudo dnf install nginx`, `sudo dnf upgrade`, `sudo dnf remove`, `dnf info`, పాత systems లో `yum`; extra packages తరచూ EPEL నుంచి వస్తాయి. Single package files కి low-level tools `dpkg`, `rpm`. Production లో ad-hoc upgrades avoid చేస్తాను: patches ముందు test చేసి, automation (Ansible) తో లేదా images rebuild చేసి roll out చేస్తాం, తర్వాత service restart లేదా reboot కావాలా అని check చేస్తాను."
+      }
+    },
+    {
+      "id": "linux-iv6",
+      "level": "beginner",
+      "q": {
+        "en": "How do you find a file by name, and how do you find text inside files?",
+        "te": "Name తో file ఎలా కనిపెడతారు, files లోపల text ఎలా వెతుకుతారు?"
+      },
+      "a": {
+        "en": "To find **files** I use `find`, which walks the directory tree and can filter by name, type, size, age or owner: `find /etc -name \"*.conf\"`, `find / -type f -size +500M 2>/dev/null` for big files, `find /var/log -mtime +7` for files older than a week. It can also act on results with `-delete` or `-exec`, or pass them to `xargs`. `locate` is faster because it uses a prebuilt database, but it may be out of date. To find **text inside files** I use `grep`: `grep -rn \"db_password\" /etc/myapp` searches recursively with line numbers, `-i` ignores case, `-l` lists only file names, `-v` inverts the match. Combining them is common: `find . -name \"*.log\" | xargs grep -l ERROR` lists log files containing errors.",
+        "te": "**Files** కనిపెట్టడానికి `find` వాడతాను, అది directory tree అంతా తిరిగి name, type, size, age, owner బట్టి filter చేయగలదు: `find /etc -name \"*.conf\"`, పెద్ద files కి `find / -type f -size +500M 2>/dev/null`, వారం కంటే పాత files కి `find /var/log -mtime +7`. Results మీద `-delete` లేదా `-exec` తో action తీసుకోవచ్చు, లేదా `xargs` కి పంపొచ్చు. `locate` ముందే build చేసిన database వాడుతుంది కాబట్టి fast, కానీ out of date గా ఉండొచ్చు. **Files లోపల text** వెతకడానికి `grep` వాడతాను: `grep -rn \"db_password\" /etc/myapp` line numbers తో recursive గా వెతుకుతుంది, `-i` case ignore చేస్తుంది, `-l` file names మాత్రమే list చేస్తుంది, `-v` match ని తిప్పుతుంది. రెండిటినీ కలపడం common: `find . -name \"*.log\" | xargs grep -l ERROR` errors ఉన్న log files ని list చేస్తుంది."
+      }
+    },
+    {
+      "id": "linux-iv7",
+      "level": "beginner",
+      "q": {
+        "en": "How do you read and follow log files on a Linux server?",
+        "te": "Linux server లో log files ఎలా చదువుతారు, follow చేస్తారు?"
+      },
+      "a": {
+        "en": "First I find where the logs are: classic text logs live in `/var/log` (`syslog` or `messages` for general system messages, `auth.log` or `secure` for logins and sudo, app folders like `/var/log/nginx`), and services managed by systemd also log to the journal. For files I use `less` to scroll and search (`/error`, `n` for next, `G` to jump to the end), `tail -n 100` for the latest lines, `tail -f` (or `-F`) to watch live, and `grep` to filter, for example `grep -i error app.log | tail`. For systemd services I use `journalctl -u nginx --since \"30 min ago\"`, `-f` to follow, `-p err` for errors only and `-b` for the current boot. In bigger setups logs are shipped to a central system (ELK, Loki, CloudWatch), but these commands are still the fastest first look.",
+        "te": "ముందు logs ఎక్కడ ఉన్నాయో కనిపెడతాను: classic text logs `/var/log` లో ఉంటాయి (general system messages కి `syslog` లేదా `messages`, logins, sudo కి `auth.log` లేదా `secure`, `/var/log/nginx` లాంటి app folders), systemd manage చేసే services journal కి కూడా log చేస్తాయి. Files కి scroll, search చేయడానికి `less` (`/error`, next కి `n`, చివరికి వెళ్ళడానికి `G`), latest lines కి `tail -n 100`, live గా చూడటానికి `tail -f` (లేదా `-F`), filter చేయడానికి `grep`, ఉదా: `grep -i error app.log | tail`. systemd services కి `journalctl -u nginx --since \"30 min ago\"`, follow కి `-f`, errors మాత్రమే `-p err`, current boot కి `-b`. పెద్ద setups లో logs central system కి (ELK, Loki, CloudWatch) ship అవుతాయి, కానీ first look కి ఈ commands ఇంకా fastest."
+      }
+    },
+    {
+      "id": "linux-iv8",
+      "level": "intermediate",
+      "q": {
+        "en": "Explain processes and signals. What is the difference between kill -15 and kill -9? What is a zombie?",
+        "te": "Processes, signals explain చేయండి. kill -15, kill -9 తేడా ఏమిటి? Zombie అంటే ఏమిటి?"
+      },
+      "a": {
+        "en": "A process is a running program with a PID, a parent, an owner, memory and open files; I see them with `ps aux`, `top` or `pgrep`. Signals are notifications sent to a process. **SIGTERM (15)**, the default for `kill`, asks the process to stop; it can catch it, finish requests, flush data and remove lock files. **SIGKILL (9)** is handled by the kernel and ends the process immediately; it cannot be caught, so data may be lost or locks left behind. I always send TERM first, wait, and use KILL only for a hung process. SIGHUP often tells daemons to reload config, and SIGINT is Ctrl+C. A **zombie** (state Z) is a process that has exited but whose parent has not yet read its exit status. It uses no CPU or memory, only a process-table entry; killing it does nothing. The fix is for the parent to reap it, or to restart the parent.",
+        "te": "Process అంటే PID, parent, owner, memory, open files ఉన్న run అవుతున్న program; వాటిని `ps aux`, `top`, `pgrep` తో చూస్తాను. Signals అంటే process కి పంపే notifications. **SIGTERM (15)**, `kill` default, process ని ఆగమని అడుగుతుంది; అది catch చేసి, requests పూర్తి చేసి, data flush చేసి, lock files తీసేయొచ్చు. **SIGKILL (9)** ని kernel handle చేసి process ని వెంటనే ఆపుతుంది; catch చేయలేరు, అందుకే data పోవచ్చు, locks మిగిలిపోవచ్చు. ఎప్పుడూ ముందు TERM పంపి, wait చేసి, hang అయిన process కి మాత్రమే KILL వాడతాను. SIGHUP తరచూ daemons కి config reload చేయమని చెబుతుంది, SIGINT అంటే Ctrl+C. **Zombie** (state Z) అంటే exit అయిపోయిన process, కానీ దాని parent ఇంకా exit status చదవలేదు. CPU, memory వాడదు, process-table entry మాత్రమే; దాన్ని kill చేసినా ఏమీ జరగదు. Parent దాన్ని reap చేయాలి, లేదా parent ని restart చేయాలి."
+      }
+    },
+    {
+      "id": "linux-iv9",
+      "level": "intermediate",
+      "q": {
+        "en": "How do you create and manage a systemd service? What is the difference between start, enable and reload?",
+        "te": "systemd service ఎలా create చేసి manage చేస్తారు? start, enable, reload తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "I write a unit file in `/etc/systemd/system/myapp.service` with three sections. **[Unit]**: description and ordering, such as `After=network-online.target`. **[Service]**: `ExecStart` with the full path, `User` (a dedicated non-root user), `WorkingDirectory`, `Environment` or `EnvironmentFile`, `Restart=on-failure`, and limits like `LimitNOFILE`. **[Install]**: `WantedBy=multi-user.target`. Then `sudo systemctl daemon-reload` so systemd reads the new file, and `sudo systemctl enable --now myapp`. **start** runs it now; **enable** creates the links so it starts at every boot (they are independent); **restart** stops and starts; **reload** asks the running service to re-read its configuration without stopping, if it supports that. I check with `systemctl status` and `journalctl -u myapp`, and list failures with `systemctl --failed`.",
+        "te": "`/etc/systemd/system/myapp.service` లో మూడు sections తో unit file రాస్తాను. **[Unit]**: description, ordering, ఉదా: `After=network-online.target`. **[Service]**: full path తో `ExecStart`, `User` (dedicated non-root user), `WorkingDirectory`, `Environment` లేదా `EnvironmentFile`, `Restart=on-failure`, `LimitNOFILE` లాంటి limits. **[Install]**: `WantedBy=multi-user.target`. తర్వాత systemd కొత్త file చదవడానికి `sudo systemctl daemon-reload`, `sudo systemctl enable --now myapp`. **start** ఇప్పుడు run చేస్తుంది; **enable** ప్రతి boot లో start అయ్యేలా links create చేస్తుంది (రెండూ independent); **restart** stop చేసి start చేస్తుంది; **reload** run అవుతున్న service ని ఆపకుండా configuration మళ్ళీ చదవమని అడుగుతుంది, అది support చేస్తే. `systemctl status`, `journalctl -u myapp` తో check చేస్తాను, `systemctl --failed` తో failures list చేస్తాను."
+      }
+    },
+    {
+      "id": "linux-iv10",
+      "level": "intermediate",
+      "q": {
+        "en": "How do you check which ports are open and which process is listening on a port?",
+        "te": "ఏ ports open గా ఉన్నాయో, ఒక port మీద ఏ process listen చేస్తోందో ఎలా check చేస్తారు?"
+      },
+      "a": {
+        "en": "On the server I use `sudo ss -tulpn`: t = TCP, u = UDP, l = listening, p = process name and PID, n = numeric. To focus on one port: `sudo ss -ltnp | grep ':8080'` or `sudo lsof -i :8080`; the older `netstat -tulpn` still works if installed. I also check the address it listens on: `127.0.0.1:8080` means only local connections, while `0.0.0.0:8080` or `*:8080` means all interfaces, which matters when \"it works on the server but not from outside\". From another machine I test reachability with `nc -zv host 8080` or `curl -v`. If it listens but cannot be reached, I check the host firewall (`ufw status`, `firewall-cmd --list-all`, nftables) and the cloud security group or firewall rules.",
+        "te": "Server మీద `sudo ss -tulpn` వాడతాను: t = TCP, u = UDP, l = listening, p = process name, PID, n = numeric. ఒక port మీద focus చేయడానికి: `sudo ss -ltnp | grep ':8080'` లేదా `sudo lsof -i :8080`; install అయి ఉంటే పాత `netstat -tulpn` కూడా పని చేస్తుంది. ఏ address మీద listen చేస్తోందో కూడా check చేస్తాను: `127.0.0.1:8080` అంటే local connections మాత్రమే, `0.0.0.0:8080` లేదా `*:8080` అంటే అన్ని interfaces, \"server మీద పని చేస్తోంది కానీ బయట నుంచి కాదు\" అనే సమయంలో ఇది ముఖ్యం. వేరే machine నుంచి `nc -zv host 8080` లేదా `curl -v` తో reachability test చేస్తాను. Listen చేస్తోంది కానీ reach అవ్వకపోతే, host firewall (`ufw status`, `firewall-cmd --list-all`, nftables), cloud security group లేదా firewall rules check చేస్తాను."
+      }
+    },
+    {
+      "id": "linux-iv11",
+      "level": "intermediate",
+      "q": {
+        "en": "Write a one-liner to find the top 10 IP addresses in an nginx access log, and explain it.",
+        "te": "nginx access log లో top 10 IP addresses కనిపెట్టే one-liner రాసి explain చేయండి."
+      },
+      "a": {
+        "en": "`awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -nr | head -10`. **awk** prints the first whitespace-separated field, which in the default log format is the client IP. **sort** groups identical IPs next to each other, which is required because **uniq -c** only counts adjacent duplicates; it prefixes each IP with its count. **sort -nr** sorts numerically in reverse so the busiest IPs come first, and **head -10** keeps the top ten. Variations I use: add `grep ' 500 '` or `awk '$9 >= 500'` first to see who gets errors, use `$7` for the most requested paths, or use `zcat` to include rotated `.gz` logs. If the server is behind a load balancer, the real client IP may be in the X-Forwarded-For field instead.",
+        "te": "`awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -nr | head -10`. **awk** whitespace తో వేరైన first field print చేస్తుంది, default log format లో అది client IP. **sort** ఒకే IPs ని పక్కపక్కనే చేరుస్తుంది, ఇది అవసరం ఎందుకంటే **uniq -c** పక్కపక్కనే ఉన్న duplicates ని మాత్రమే count చేస్తుంది; ప్రతి IP ముందు count పెడుతుంది. **sort -nr** numeric గా reverse లో sort చేస్తుంది, busiest IPs ముందు వస్తాయి, **head -10** top ten ఉంచుతుంది. నేను వాడే variations: errors ఎవరికి వస్తున్నాయో చూడటానికి ముందు `grep ' 500 '` లేదా `awk '$9 >= 500'` add చేయడం, ఎక్కువ request అయిన paths కి `$7`, rotate అయిన `.gz` logs కూడా కలపడానికి `zcat`. Server load balancer వెనక ఉంటే real client IP X-Forwarded-For field లో ఉండొచ్చు."
+      }
+    },
+    {
+      "id": "linux-iv12",
+      "level": "intermediate",
+      "q": {
+        "en": "What are your best practices for writing bash scripts?",
+        "te": "Bash scripts రాయడానికి మీ best practices ఏమిటి?"
+      },
+      "a": {
+        "en": "I start with `#!/usr/bin/env bash` and `set -euo pipefail`, so the script stops on errors, on unset variables and on failures inside pipes. I **quote every variable** (`\"$file\"`), use `[[ ]]` for tests and `$( )` for command substitution, and `local` variables inside functions. I validate inputs and print a usage message, give defaults like `${1:-80}`, and send errors to stderr (`>&2`). The script must return meaningful **exit codes** (0 for success, non-zero for failure) because CI tools, cron and systemd rely on them. I use `trap` to clean up temporary files, avoid parsing `ls` output, use `mktemp` for temp files, and make scripts **idempotent** so running them twice is safe. Every script goes through **shellcheck** and lives in Git. When logic grows complex (JSON, APIs, error handling), I switch to Python.",
+        "te": "`#!/usr/bin/env bash`, `set -euo pipefail` తో start చేస్తాను, అప్పుడు errors, unset variables, pipes లోపల failures వచ్చినప్పుడు script ఆగిపోతుంది. **ప్రతి variable ని quote** చేస్తాను (`\"$file\"`), tests కి `[[ ]]`, command substitution కి `$( )`, functions లోపల `local` variables వాడతాను. Inputs validate చేసి usage message print చేస్తాను, `${1:-80}` లాంటి defaults ఇస్తాను, errors ని stderr కి పంపుతాను (`>&2`). Script అర్థవంతమైన **exit codes** return చేయాలి (success కి 0, failure కి non-zero), ఎందుకంటే CI tools, cron, systemd వాటి మీద ఆధారపడతాయి. Temporary files clean up కి `trap` వాడతాను, `ls` output parse చేయను, temp files కి `mktemp` వాడతాను, scripts ని **idempotent** గా చేస్తాను, రెండుసార్లు run చేసినా safe. ప్రతి script **shellcheck** ద్వారా వెళ్తుంది, Git లో ఉంటుంది. Logic complex అయితే (JSON, APIs, error handling) Python కి మారతాను."
+      }
+    },
+    {
+      "id": "linux-iv13",
+      "level": "intermediate",
+      "q": {
+        "en": "How does cron work? Explain the crontab format and common pitfalls.",
+        "te": "Cron ఎలా పని చేస్తుంది? Crontab format, common pitfalls explain చేయండి."
+      },
+      "a": {
+        "en": "The cron daemon checks schedules every minute and runs matching commands. Users edit their schedule with `crontab -e` and list it with `crontab -l`; system jobs live in `/etc/crontab` and `/etc/cron.d/`, which have an extra **user** field. The five time fields are **minute, hour, day of month, month, day of week**, then the command. For example `0 2 * * *` runs daily at 02:00, `*/15 * * * *` every 15 minutes, and `30 9 * * 1-5` at 09:30 on weekdays. Pitfalls: cron runs with a **minimal environment** and PATH, so use full paths and set variables in the script; output is lost or mailed unless you redirect it to a log (`>> /var/log/job.log 2>&1`); the server's **time zone** applies; `%` must be escaped; and overlapping runs can be prevented with `flock`. On systemd hosts, timers are an alternative with better logging.",
+        "te": "Cron daemon ప్రతి నిమిషం schedules check చేసి, match అయిన commands run చేస్తుంది. Users `crontab -e` తో తమ schedule edit చేస్తారు, `crontab -l` తో list చేస్తారు; system jobs `/etc/crontab`, `/etc/cron.d/` లో ఉంటాయి, వాటిలో extra **user** field ఉంటుంది. ఐదు time fields: **minute, hour, day of month, month, day of week**, తర్వాత command. ఉదా: `0 2 * * *` ప్రతి రోజు 02:00 కి, `*/15 * * * *` ప్రతి 15 నిమిషాలకి, `30 9 * * 1-5` weekdays లో 09:30 కి. Pitfalls: cron **minimal environment**, PATH తో run అవుతుంది, అందుకే full paths వాడి script లోనే variables set చేయండి; log కి redirect చేయకపోతే output పోతుంది లేదా mail అవుతుంది (`>> /var/log/job.log 2>&1`); server **time zone** apply అవుతుంది; `%` ని escape చేయాలి; `flock` తో overlapping runs ఆపొచ్చు. systemd hosts లో మంచి logging తో timers alternative."
+      }
+    },
+    {
+      "id": "linux-iv14",
+      "level": "intermediate",
+      "q": {
+        "en": "How do you set up SSH key authentication, and why might it still ask for a password?",
+        "te": "SSH key authentication ఎలా set up చేస్తారు, అయినా password ఎందుకు అడగొచ్చు?"
+      },
+      "a": {
+        "en": "I generate a key pair on my machine with `ssh-keygen -t ed25519`, protect the private key with a passphrase, and copy the **public** key to the server with `ssh-copy-id user@host`, which appends it to `~/.ssh/authorized_keys`. Then I can log in with the key, and on the server I can set `PasswordAuthentication no` and `PermitRootLogin no` in `sshd_config`, test with `sshd -t` and reload. If it still asks for a password, common causes are: **permissions** too open (`~/.ssh` must be 700, `authorized_keys` 600, and the home directory not group-writable), the key added for the wrong user, the wrong key offered (use `-i` or `~/.ssh/config`), a copy-paste error in the key line, SELinux contexts on RHEL (`restorecon -R ~/.ssh`), or the server not allowing that key type. `ssh -v` on the client and `/var/log/auth.log` or `secure` on the server show the reason.",
+        "te": "నా machine మీద `ssh-keygen -t ed25519` తో key pair generate చేసి, private key ని passphrase తో protect చేసి, **public** key ని `ssh-copy-id user@host` తో server కి copy చేస్తాను, అది `~/.ssh/authorized_keys` కి add అవుతుంది. తర్వాత key తో login అవ్వొచ్చు, server మీద `sshd_config` లో `PasswordAuthentication no`, `PermitRootLogin no` set చేసి, `sshd -t` తో test చేసి reload చేయొచ్చు. ఇంకా password అడిగితే common causes: **permissions** మరీ open (`~/.ssh` 700, `authorized_keys` 600, home directory group-writable కాకూడదు), తప్పు user కి key add చేయడం, తప్పు key offer చేయడం (`-i` లేదా `~/.ssh/config` వాడండి), key line లో copy-paste error, RHEL లో SELinux contexts (`restorecon -R ~/.ssh`), లేదా server ఆ key type ని allow చేయకపోవడం. Client మీద `ssh -v`, server మీద `/var/log/auth.log` లేదా `secure` reason చూపిస్తాయి."
+      }
+    },
+    {
+      "id": "linux-iv15",
+      "level": "intermediate",
+      "q": {
+        "en": "What is the difference between a hard link and a soft (symbolic) link?",
+        "te": "Hard link, soft (symbolic) link మధ్య తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "Files are stored as **inodes**, and directory entries are names pointing to inodes. A **hard link** (`ln file link`) is simply another name for the same inode: both names are equal, share permissions and content, and the data is removed only when the last link is deleted and no process has it open. Hard links cannot span file systems and normally cannot point to directories. A **symbolic link** (`ln -s target link`) is a separate small file that stores a **path**. It can point to directories and across file systems, but if the target is moved or deleted the link breaks (dangling). `ls -l` shows symlinks with `->` and `ls -i` shows shared inode numbers for hard links. A practical use of symlinks is release switching: `/opt/app/current -> /opt/app/releases/v42`, updated atomically with `ln -sfn`.",
+        "te": "Files **inodes** గా store అవుతాయి, directory entries అంటే inodes కి point చేసే names. **Hard link** (`ln file link`) అదే inode కి ఇంకో name మాత్రమే: రెండు names సమానం, permissions, content share చేసుకుంటాయి, చివరి link delete అయ్యి, ఏ process open గా ఉంచకపోతేనే data remove అవుతుంది. Hard links file systems దాటలేవు, సాధారణంగా directories కి point చేయలేవు. **Symbolic link** (`ln -s target link`) ఒక **path** ని store చేసే వేరే చిన్న file. Directories కి, file systems దాటి point చేయగలదు, కానీ target move లేదా delete అయితే link break అవుతుంది (dangling). `ls -l` symlinks ని `->` తో చూపిస్తుంది, `ls -i` hard links కి share అయిన inode numbers చూపిస్తుంది. Symlinks practical use: release switching, `/opt/app/current -> /opt/app/releases/v42`, `ln -sfn` తో atomic గా update చేయడం."
+      }
+    },
+    {
+      "id": "linux-iv16",
+      "level": "advanced",
+      "q": {
+        "en": "Scenario: a production server's disk is 100% full. Walk me through what you do.",
+        "te": "Scenario: production server disk 100% full అయింది. మీరు ఏం చేస్తారో step by step చెప్పండి."
+      },
+      "a": {
+        "en": "I confirm and scope it: `df -h` to see which file system is full and `df -i` to rule out inode exhaustion. Then I find what grew: `sudo du -xh --max-depth=1 / | sort -h` and drill down, `find / -xdev -size +1G`, and `lsof +L1` for deleted files still held open. Typical culprits are application or web logs, the systemd journal, Docker images, containers and volumes, core dumps, old backups and package caches. I free space **safely**: truncate active logs with `truncate -s 0` rather than `rm`, vacuum the journal, prune unused Docker data after checking, clean caches, and move or compress old files; if a deleted file is held open, I reload or restart that service. I check that services recovered, since a full disk can crash databases. Then I prevent it: logrotate settings, log levels, disk alerts at 80%, separate data volumes, extend the volume (cloud resize or LVM), and a short postmortem.",
+        "te": "Confirm చేసి scope చూస్తాను: ఏ file system full అయిందో `df -h`, inode exhaustion కాదని `df -i`. తర్వాత ఏది పెరిగిందో కనిపెడతాను: `sudo du -xh --max-depth=1 / | sort -h` తో లోపలికి వెళ్తూ, `find / -xdev -size +1G`, ఇంకా open గా ఉన్న deleted files కి `lsof +L1`. సాధారణ కారణాలు: application లేదా web logs, systemd journal, Docker images, containers, volumes, core dumps, పాత backups, package caches. Space ని **safe గా** free చేస్తాను: active logs ని `rm` కాకుండా `truncate -s 0` తో, journal vacuum, check చేసిన తర్వాత వాడని Docker data prune, caches clean, పాత files move లేదా compress; deleted file open గా ఉంటే ఆ service reload లేదా restart. Full disk databases ని crash చేయొచ్చు కాబట్టి services recover అయ్యాయా check చేస్తాను. తర్వాత prevent: logrotate settings, log levels, 80% దగ్గర disk alerts, వేరు data volumes, volume extend (cloud resize లేదా LVM), చిన్న postmortem."
+      }
+    },
+    {
+      "id": "linux-iv17",
+      "level": "advanced",
+      "q": {
+        "en": "Scenario: the server is slow and load average is very high. How do you investigate?",
+        "te": "Scenario: server slow గా ఉంది, load average చాలా ఎక్కువ. ఎలా investigate చేస్తారు?"
+      },
+      "a": {
+        "en": "I compare load with the CPU count (`nproc`): load counts runnable processes **and** those in uninterruptible I/O wait, so high load does not always mean CPU. I run `top` or `vmstat 1`: if **us/sy** is high and the run queue is long, it is CPU-bound, so `pidstat 1` or `top` sorted by CPU shows the process; then I check what changed (deploy, cron job, traffic) and scale out, throttle or fix. If CPU is mostly idle but **wa** is high or many processes are in **D** state, it is I/O: `iostat -xz 1` for disk utilisation and await, `iotop` for the culprit, and I check for a saturated cloud volume, a hung NFS mount, or heavy logging or backups. I also check memory: low \"available\", swap activity (si/so) or OOM kills in `dmesg`. Steal time (**st**) points to a noisy neighbour or burst credits. I use monitoring history to see when it started.",
+        "te": "Load ని CPU count (`nproc`) తో compare చేస్తాను: load runnable processes ని, uninterruptible I/O wait లో ఉన్న వాటిని **కూడా** count చేస్తుంది, అందుకే high load అంటే ఎప్పుడూ CPU కాదు. `top` లేదా `vmstat 1` run చేస్తాను: **us/sy** ఎక్కువ, run queue పొడుగ్గా ఉంటే CPU-bound, `pidstat 1` లేదా CPU బట్టి sort చేసిన `top` process చూపిస్తుంది; తర్వాత ఏం మారిందో (deploy, cron job, traffic) check చేసి scale out, throttle లేదా fix చేస్తాను. CPU ఎక్కువ idle గా ఉండి **wa** ఎక్కువైతే లేదా చాలా processes **D** state లో ఉంటే అది I/O: disk utilisation, await కి `iostat -xz 1`, culprit కి `iotop`, saturate అయిన cloud volume, hang అయిన NFS mount, heavy logging లేదా backups check చేస్తాను. Memory కూడా check చేస్తాను: \"available\" తక్కువ, swap activity (si/so), `dmesg` లో OOM kills. Steal time (**st**) noisy neighbour లేదా burst credits ని సూచిస్తుంది. ఎప్పుడు start అయిందో చూడటానికి monitoring history వాడతాను."
+      }
+    },
+    {
+      "id": "linux-iv18",
+      "level": "advanced",
+      "q": {
+        "en": "Scenario: a service will not start after a configuration change. What do you check?",
+        "te": "Scenario: configuration change తర్వాత ఒక service start అవ్వట్లేదు. ఏం check చేస్తారు?"
+      },
+      "a": {
+        "en": "I read the real error first: `systemctl status myapp` and `journalctl -u myapp -n 100 --no-pager` (and the app's own log). Then I work through the usual causes. **Config syntax**: use the app's validator (`nginx -t`, `sshd -t`, `apachectl configtest`, `named-checkconf`). **Port conflict**: \"address already in use\", so `ss -ltnp` shows who owns the port. **Permissions and ownership** on config, data, log or socket files, especially if the service runs as a non-root user. **Missing files or environment**: wrong path in `ExecStart`, missing secret or env file. **Dependencies**: database or mount not ready. **Resources**: disk full or no inodes. **Unit changes** not loaded: forgot `daemon-reload`. **Security modules**: SELinux denials on RHEL (`ausearch -m avc`) or AppArmor. Since the problem followed a change, I compare with the previous config from Git or a backup, and roll back if users are affected while I investigate.",
+        "te": "ముందు అసలు error చదువుతాను: `systemctl status myapp`, `journalctl -u myapp -n 100 --no-pager` (app సొంత log కూడా). తర్వాత usual causes ఒక్కొక్కటి చూస్తాను. **Config syntax**: app validator వాడటం (`nginx -t`, `sshd -t`, `apachectl configtest`, `named-checkconf`). **Port conflict**: \"address already in use\", `ss -ltnp` port ఎవరిదో చూపిస్తుంది. Config, data, log, socket files మీద **permissions, ownership**, ముఖ్యంగా service non-root user గా run అయితే. **Missing files లేదా environment**: `ExecStart` లో తప్పు path, missing secret లేదా env file. **Dependencies**: database లేదా mount ready గా లేకపోవడం. **Resources**: disk full లేదా inodes లేవు. **Unit changes** load అవ్వలేదు: `daemon-reload` మర్చిపోవడం. **Security modules**: RHEL లో SELinux denials (`ausearch -m avc`) లేదా AppArmor. Problem ఒక change తర్వాత వచ్చింది కాబట్టి Git లేదా backup లోని ముందు config తో compare చేస్తాను, users affect అయితే investigate చేస్తూనే rollback చేస్తాను."
+      }
+    },
+    {
+      "id": "linux-iv19",
+      "level": "advanced",
+      "q": {
+        "en": "Describe the Linux boot process.",
+        "te": "Linux boot process describe చేయండి."
+      },
+      "a": {
+        "en": "1) **Firmware**: BIOS or, on modern machines, UEFI runs hardware checks and finds the boot device (UEFI loads a boot loader from the EFI system partition). 2) **Boot loader**: GRUB2 loads the selected kernel image and the **initramfs** into memory and passes kernel parameters, such as the root device. 3) **Kernel**: initialises CPUs, memory management and drivers, mounts the initramfs as a temporary root, and runs its init, which loads the modules needed to reach the real root file system (storage drivers, LVM, RAID, encryption). 4) The **real root** is mounted and control passes to **systemd as PID 1**. 5) systemd reads unit files and starts services in parallel based on dependencies until it reaches the default target, usually `multi-user.target` on servers. 6) Login prompts, SSH and applications are available. Tools: `systemd-analyze blame`, `journalctl -b`, `dmesg`. Common boot failures are a bad fstab entry, a full root disk or a broken kernel update.",
+        "te": "1) **Firmware**: BIOS లేదా modern machines లో UEFI hardware checks run చేసి boot device కనిపెడుతుంది (UEFI EFI system partition నుంచి boot loader load చేస్తుంది). 2) **Boot loader**: GRUB2 ఎంచుకున్న kernel image ని, **initramfs** ని memory లోకి load చేసి, root device లాంటి kernel parameters పంపుతుంది. 3) **Kernel**: CPUs, memory management, drivers initialise చేసి, initramfs ని temporary root గా mount చేసి దాని init run చేస్తుంది, అది real root file system reach అవ్వడానికి కావాల్సిన modules load చేస్తుంది (storage drivers, LVM, RAID, encryption). 4) **Real root** mount అయి control **systemd PID 1** కి వెళ్తుంది. 5) systemd unit files చదివి, dependencies ఆధారంగా services ని parallel గా start చేస్తుంది, default target చేరే వరకు, servers లో సాధారణంగా `multi-user.target`. 6) Login prompts, SSH, applications available అవుతాయి. Tools: `systemd-analyze blame`, `journalctl -b`, `dmesg`. Common boot failures: తప్పు fstab entry, full root disk, broken kernel update."
+      }
+    },
+    {
+      "id": "linux-iv20",
+      "level": "advanced",
+      "q": {
+        "en": "What is an inode? How can a disk show free space but still say \"No space left on device\"?",
+        "te": "Inode అంటే ఏమిటి? Disk free space చూపిస్తున్నా \"No space left on device\" ఎలా వస్తుంది?"
+      },
+      "a": {
+        "en": "An **inode** is the on-disk record for a file: type, owner, group, permissions, size, timestamps, link count and pointers to the data blocks. File names are not in the inode; directories map names to inode numbers, which is how hard links work. On file systems such as ext4, the number of inodes is fixed when the file system is created. If an application creates millions of tiny files (sessions, cache entries, mail queue, unrotated small logs), the inodes run out while blocks are still free, so creating any new file fails with \"No space left on device\" even though `df -h` shows free gigabytes. I confirm with `df -i`, then find the directory with the most files, for example counting with `find /var -xdev -type f | cut -d/ -f2-3 | sort | uniq -c | sort -nr | head`, clean it, and fix the application or cron job that creates them. XFS allocates inodes dynamically, so this is rarer there.",
+        "te": "**Inode** అంటే disk మీద ఒక file record: type, owner, group, permissions, size, timestamps, link count, data blocks కి pointers. File names inode లో ఉండవు; directories names ని inode numbers కి map చేస్తాయి, hard links అలాగే పని చేస్తాయి. ext4 లాంటి file systems లో inodes సంఖ్య file system create చేసినప్పుడే fixed. ఒక application లక్షల కొద్దీ చిన్న files create చేస్తే (sessions, cache entries, mail queue, rotate అవ్వని చిన్న logs), blocks ఇంకా free గా ఉన్నా inodes అయిపోతాయి, అప్పుడు `df -h` free gigabytes చూపిస్తున్నా కొత్త file create చేయడం \"No space left on device\" తో fail అవుతుంది. `df -i` తో confirm చేసి, ఎక్కువ files ఉన్న directory కనిపెడతాను, ఉదా: `find /var -xdev -type f | cut -d/ -f2-3 | sort | uniq -c | sort -nr | head` తో count చేసి, clean చేసి, వాటిని create చేసే application లేదా cron job ని fix చేస్తాను. XFS inodes ని dynamic గా allocate చేస్తుంది, అక్కడ ఇది అరుదు."
+      }
+    },
+    {
+      "id": "linux-iv21",
+      "level": "advanced",
+      "q": {
+        "en": "What are file descriptors? How do you fix \"Too many open files\"?",
+        "te": "File descriptors అంటే ఏమిటి? \"Too many open files\" ఎలా fix చేస్తారు?"
+      },
+      "a": {
+        "en": "A **file descriptor** is a small integer the kernel gives a process for each open resource: files, sockets, pipes. 0, 1 and 2 are stdin, stdout and stderr, which is why `2>&1` redirects errors to the same place as output. Each process has a limit on open descriptors (soft and hard limits, seen with `ulimit -n` or in `/proc/<pid>/limits`), plus a system-wide limit (`fs.file-max`). \"Too many open files\" means a process hit its limit. I check how many it has with `ls /proc/<pid>/fd | wc -l` or `lsof -p <pid>` and look at what they are: if the count keeps growing, it is usually a **leak**, such as connections or files never closed, which must be fixed in the code. If the load is legitimately high (a busy proxy or database), I raise the limit properly: `LimitNOFILE=` in the systemd unit (then daemon-reload and restart), or `/etc/security/limits.conf` for login sessions, and confirm in `/proc/<pid>/limits`.",
+        "te": "**File descriptor** అంటే ప్రతి open resource కి kernel ఒక process కి ఇచ్చే చిన్న integer: files, sockets, pipes. 0, 1, 2 అంటే stdin, stdout, stderr, అందుకే `2>&1` errors ని output వెళ్ళే చోటుకే redirect చేస్తుంది. ప్రతి process కి open descriptors మీద limit ఉంటుంది (soft, hard limits, `ulimit -n` లేదా `/proc/<pid>/limits` లో కనిపిస్తాయి), system-wide limit కూడా (`fs.file-max`). \"Too many open files\" అంటే process తన limit కి చేరింది. `ls /proc/<pid>/fd | wc -l` లేదా `lsof -p <pid>` తో ఎన్ని ఉన్నాయో check చేసి, అవి ఏమిటో చూస్తాను: count పెరుగుతూనే ఉంటే, సాధారణంగా అది **leak**, close చేయని connections లేదా files, code లో fix చేయాలి. Load నిజంగానే ఎక్కువైతే (busy proxy లేదా database), limit ని సరిగ్గా పెంచుతాను: systemd unit లో `LimitNOFILE=` (తర్వాత daemon-reload, restart), లేదా login sessions కి `/etc/security/limits.conf`, `/proc/<pid>/limits` లో confirm చేస్తాను."
+      }
+    },
+    {
+      "id": "linux-iv22",
+      "level": "advanced",
+      "q": {
+        "en": "Scenario: you restart an app and get \"Address already in use\". What do you do?",
+        "te": "Scenario: app restart చేస్తే \"Address already in use\" వచ్చింది. ఏం చేస్తారు?"
+      },
+      "a": {
+        "en": "It means something already holds that address and port. I find the owner with `sudo ss -ltnp | grep ':8080'` or `sudo lsof -i :8080`, which gives the process name and PID, and `ps -fp <PID>` shows its full command and parent. Then I decide based on what it is. Often it is an **old copy of the same app** that did not stop, for example started by hand with nohup while systemd starts another; I stop it cleanly (SIGTERM, then check) and make sure only systemd manages the service. It may be a **different service** configured for the same port, so one of them needs a new port. If no process owns it but sockets are in **TIME_WAIT** right after a restart, waiting briefly helps, and the app should set `SO_REUSEADDR`. In containers I also check port mappings on the host (`docker ps`). Finally I fix the root cause, for example a proper systemd unit with `Restart=` and no manual starts.",
+        "te": "అంటే ఆ address, port ని ఇప్పటికే ఏదో పట్టుకుని ఉంది. `sudo ss -ltnp | grep ':8080'` లేదా `sudo lsof -i :8080` తో owner ని కనిపెడతాను, process name, PID వస్తాయి, `ps -fp <PID>` దాని full command, parent చూపిస్తుంది. తర్వాత అది ఏమిటి అనే దాన్ని బట్టి decide చేస్తాను. తరచూ అది ఆగని **అదే app పాత copy**, ఉదా: systemd ఇంకోటి start చేస్తుంటే nohup తో చేత్తో start చేసింది; దాన్ని clean గా ఆపుతాను (SIGTERM, తర్వాత check), service ని systemd మాత్రమే manage చేసేలా చూస్తాను. అదే port కి configure అయిన **వేరే service** కావచ్చు, అప్పుడు ఒకదానికి కొత్త port కావాలి. ఏ process own చేయకుండా restart అయిన వెంటనే sockets **TIME_WAIT** లో ఉంటే, కొంచెం wait చేస్తే సరిపోతుంది, app `SO_REUSEADDR` set చేయాలి. Containers లో host మీద port mappings కూడా check చేస్తాను (`docker ps`). చివరగా root cause fix చేస్తాను, ఉదా: `Restart=` తో proper systemd unit, manual starts లేకుండా."
+      }
+    }
+  ],
+  "cheatsheet": [
+    {
+      "cmd": "ls -lah",
+      "desc": {
+        "en": "List all files (hidden too) with permissions, owner and human-readable sizes.",
+        "te": "అన్ని files (hidden తో సహా) permissions, owner, human-readable sizes తో list చేస్తుంది."
+      }
+    },
+    {
+      "cmd": "cd -  /  cd ~  /  cd ..",
+      "desc": {
+        "en": "Go to the previous folder / home / parent folder.",
+        "te": "ముందు folder కి / home కి / parent folder కి వెళ్ళడం."
+      }
+    },
+    {
+      "cmd": "find /var/log -name \"*.log\" -mtime +7",
+      "desc": {
+        "en": "Find .log files older than 7 days (add -delete to remove them).",
+        "te": "7 రోజుల కంటే పాత .log files కనిపెడుతుంది (తీసేయడానికి -delete add చేయండి)."
+      }
+    },
+    {
+      "cmd": "grep -rn \"text\" /path",
+      "desc": {
+        "en": "Search text recursively with line numbers (-i ignore case, -c count, -v invert).",
+        "te": "Line numbers తో recursive గా text వెతుకుతుంది (-i case ignore, -c count, -v invert)."
+      }
+    },
+    {
+      "cmd": "tail -f /var/log/syslog",
+      "desc": {
+        "en": "Follow a log file live (Ctrl+C to stop).",
+        "te": "Log file ని live గా follow చేస్తుంది (ఆపడానికి Ctrl+C)."
+      }
+    },
+    {
+      "cmd": "chmod 640 file  /  chmod u+x script.sh",
+      "desc": {
+        "en": "Set permissions numerically / add execute for the owner.",
+        "te": "Numeric గా permissions set చేయడం / owner కి execute add చేయడం."
+      }
+    },
+    {
+      "cmd": "sudo chown -R user:group dir",
+      "desc": {
+        "en": "Change owner and group recursively.",
+        "te": "Owner, group ని recursive గా మార్చడం."
+      }
+    },
+    {
+      "cmd": "sudo usermod -aG docker ravi",
+      "desc": {
+        "en": "Add a user to an extra group (never forget -a).",
+        "te": "User ని extra group లో add చేయడం (-a ఎప్పుడూ మర్చిపోకండి)."
+      }
+    },
+    {
+      "cmd": "ps aux --sort=-%cpu | head",
+      "desc": {
+        "en": "Processes using the most CPU (use -%mem for memory).",
+        "te": "ఎక్కువ CPU వాడే processes (memory కి -%mem వాడండి)."
+      }
+    },
+    {
+      "cmd": "kill PID  /  kill -9 PID",
+      "desc": {
+        "en": "Ask a process to stop (SIGTERM) / force kill (SIGKILL, last resort).",
+        "te": "Process ని ఆగమని అడగడం (SIGTERM) / బలవంతంగా kill (SIGKILL, చివరి option)."
+      }
+    },
+    {
+      "cmd": "systemctl status|start|stop|restart|enable nginx",
+      "desc": {
+        "en": "Manage a systemd service; enable = start at boot.",
+        "te": "systemd service manage చేయడం; enable = boot లో start."
+      }
+    },
+    {
+      "cmd": "journalctl -u nginx -f --since \"1 hour ago\"",
+      "desc": {
+        "en": "Follow a service's logs from the last hour.",
+        "te": "గత గంట నుంచి ఒక service logs ని follow చేయడం."
+      }
+    },
+    {
+      "cmd": "df -h  /  df -i",
+      "desc": {
+        "en": "Disk space per file system / inode usage.",
+        "te": "ప్రతి file system కి disk space / inode usage."
+      }
+    },
+    {
+      "cmd": "du -xh --max-depth=1 / | sort -h",
+      "desc": {
+        "en": "Which top-level folders use the most space.",
+        "te": "ఏ top-level folders ఎక్కువ space వాడుతున్నాయి."
+      }
+    },
+    {
+      "cmd": "lsblk  /  mount  /  /etc/fstab",
+      "desc": {
+        "en": "List disks and partitions / show mounts / mounts made at boot.",
+        "te": "Disks, partitions list / mounts చూపించడం / boot లో జరిగే mounts."
+      }
+    },
+    {
+      "cmd": "sudo ss -tulpn",
+      "desc": {
+        "en": "Listening ports with the owning process.",
+        "te": "Listen చేస్తున్న ports, వాటి process తో."
+      }
+    },
+    {
+      "cmd": "sudo lsof -i :8080  /  sudo lsof +L1",
+      "desc": {
+        "en": "Who uses port 8080 / deleted files still held open.",
+        "te": "Port 8080 ఎవరు వాడుతున్నారు / delete అయినా open గా ఉన్న files."
+      }
+    },
+    {
+      "cmd": "awk '{print $1}' access.log | sort | uniq -c | sort -nr | head",
+      "desc": {
+        "en": "Top values of a column (e.g. client IPs) with counts.",
+        "te": "ఒక column లో top values (ఉదా: client IPs) counts తో."
+      }
+    },
+    {
+      "cmd": "sed -i 's/old/new/g' file",
+      "desc": {
+        "en": "Replace text in a file in place.",
+        "te": "File లోనే text replace చేయడం."
+      }
+    },
+    {
+      "cmd": "ssh-keygen -t ed25519  /  ssh-copy-id user@host",
+      "desc": {
+        "en": "Create a key pair / install your public key on a server.",
+        "te": "Key pair create చేయడం / server మీద మీ public key install చేయడం."
+      }
+    },
+    {
+      "cmd": "crontab -e  /  */5 * * * * /path/script.sh",
+      "desc": {
+        "en": "Edit cron jobs / run a script every 5 minutes (min hour dom month dow).",
+        "te": "Cron jobs edit చేయడం / ప్రతి 5 నిమిషాలకి script run (min hour dom month dow)."
+      }
+    },
+    {
+      "cmd": "uptime  /  free -h  /  vmstat 1  /  iostat -xz 1",
+      "desc": {
+        "en": "Load average / memory / CPU, swap and IO wait / per-disk load.",
+        "te": "Load average / memory / CPU, swap, IO wait / ప్రతి disk load."
+      }
+    },
+    {
+      "cmd": "set -euo pipefail",
+      "desc": {
+        "en": "Bash safety line: stop on errors, unset variables and failed pipes.",
+        "te": "Bash safety line: errors, unset variables, failed pipes వస్తే ఆగిపోవడం."
+      }
+    }
+  ],
+  "resources": [
+    {
+      "title": "Killercoda – Ubuntu playground",
+      "url": "https://killercoda.com/playgrounds/scenario/ubuntu",
+      "kind": "playground",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "A free Ubuntu terminal in your browser with sudo; perfect for every lab here. Sessions are temporary.",
+        "te": "Browser లో sudo తో free Ubuntu terminal; ఇక్కడి ప్రతి lab కి perfect. Sessions temporary."
+      }
+    },
+    {
+      "title": "Linux TELUGU playlist (Aviz Academy)",
+      "url": "https://www.youtube.com/playlist?list=PLneBjIzDLECmNXJa08QJT2EvdwLoT8Z-2",
+      "kind": "video",
+      "level": "beginner",
+      "lang": "te",
+      "free": true,
+      "note": {
+        "en": "Free Telugu YouTube series on Linux basics; watch one video, then practise the matching lab here.",
+        "te": "Linux basics మీద free Telugu YouTube series; ఒక video చూసి, ఇక్కడ దానికి సరిపోయే lab practice చేయండి."
+      }
+    },
+    {
+      "title": "Microsoft Learn – Install WSL",
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/install",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Official guide to running Ubuntu on Windows with one command (wsl --install).",
+        "te": "ఒక్క command (wsl --install) తో Windows మీద Ubuntu run చేయడానికి official guide."
+      }
+    },
+    {
+      "title": "Ubuntu – The Linux command line for beginners",
+      "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+      "kind": "course",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Short official tutorial on the terminal, files and pipes from Canonical.",
+        "te": "Canonical నుంచి terminal, files, pipes మీద చిన్న official tutorial."
+      }
+    },
+    {
+      "title": "Linux Foundation – Introduction to Linux (LFS101)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
+      "kind": "course",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Free, long, self-paced course from the Linux Foundation covering desktop to command line and admin basics.",
+        "te": "Desktop నుంచి command line, admin basics వరకు cover చేసే Linux Foundation free, పెద్ద, self-paced course."
+      }
+    },
+    {
+      "title": "The Linux Command Line (free book by William Shotts)",
+      "url": "https://linuxcommand.org/tlcl.php",
+      "kind": "book",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "A complete, friendly book on the shell and scripting, free to download as a PDF.",
+        "te": "Shell, scripting మీద complete, friendly book, PDF గా free download."
+      }
+    },
+    {
+      "title": "Introduction to Bash Scripting (free eBook)",
+      "url": "https://github.com/bobbyiliev/introduction-to-bash-scripting",
+      "kind": "book",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Open-source eBook (MIT) that walks from variables to functions and real scripts.",
+        "te": "Variables నుంచి functions, real scripts వరకు తీసుకెళ్ళే open-source eBook (MIT)."
+      }
+    },
+    {
+      "title": "OverTheWire – Bandit",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "kind": "playground",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "A free game that teaches SSH, find, grep, permissions and more through levels. Very addictive practice.",
+        "te": "Levels ద్వారా SSH, find, grep, permissions మొదలైనవి నేర్పించే free game. చాలా ఆసక్తికరమైన practice."
+      }
+    },
+    {
+      "title": "Linux System Administrator interview questions",
+      "url": "https://github.com/chassing/linux-sysadmin-interview-questions",
+      "kind": "repo",
+      "level": "advanced",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "A big list of real sysadmin interview questions (Unlicense) to test yourself after these lessons.",
+        "te": "ఈ lessons తర్వాత మిమ్మల్ని మీరు test చేసుకోవడానికి real sysadmin interview questions పెద్ద list (Unlicense)."
+      }
+    },
+    {
+      "title": "Test your sysadmin skills",
+      "url": "https://github.com/trimstray/test-your-sysadmin-skills",
+      "kind": "repo",
+      "level": "advanced",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Questions from simple to \"guru\" level on Linux, networking and troubleshooting (MIT).",
+        "te": "Linux, networking, troubleshooting మీద simple నుంచి \"guru\" level వరకు questions (MIT)."
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "trimstray/test-your-sysadmin-skills",
+      "url": "https://github.com/trimstray/test-your-sysadmin-skills",
+      "license": "MIT",
+      "how": "Ideas for troubleshooting scenarios and advanced interview topics (answers written fresh)"
+    },
+    {
+      "name": "chassing/linux-sysadmin-interview-questions",
+      "url": "https://github.com/chassing/linux-sysadmin-interview-questions",
+      "license": "Unlicense",
+      "how": "Checklist of common sysadmin interview topics (answers written fresh)"
+    },
+    {
+      "name": "bobbyiliev/introduction-to-bash-scripting",
+      "url": "https://github.com/bobbyiliev/introduction-to-bash-scripting",
+      "license": "MIT",
+      "how": "Order of bash scripting topics for the scripting lesson"
+    }
+  ]
+}

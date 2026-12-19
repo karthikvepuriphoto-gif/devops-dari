@@ -1,0 +1,1667 @@
+{
+ "id": "aws",
+ "name": "AWS",
+ "icon": "🟧",
+ "group": "cloud",
+ "summary": {
+  "en": "Amazon Web Services (AWS) is the biggest public cloud. Instead of buying servers, companies rent computers, storage, databases and networks from AWS over the internet and pay only for what they use.",
+  "te": "AWS అంటే Amazon Web Services. ఇది ప్రపంచంలో అతి పెద్ద public cloud. Companies సొంతంగా servers కొనకుండా, computers, storage, databases, network ని internet ద్వారా AWS దగ్గర అద్దెకు తీసుకుంటాయి, వాడినంత వరకే bill కడతాయి."
+ },
+ "whyJobs": {
+  "en": "Most DevOps, cloud and SRE job posts in India and abroad list AWS first. Interviewers expect you to explain and build the basics yourself: IAM, EC2, S3, VPC, load balancers, Auto Scaling, RDS, CloudWatch and the AWS CLI. Knowing how to keep costs and security under control is what separates a fresher who has \"watched videos\" from one who can be trusted with a real account.",
+  "te": "India లో అయినా, abroad లో అయినా ఎక్కువ DevOps, cloud, SRE job posts లో మొదట కనిపించేది AWS నే. Interview లో IAM, EC2, S3, VPC, load balancers, Auto Scaling, RDS, CloudWatch, AWS CLI basics మీరే explain చేసి, మీరే build చేయగలగాలి అని expect చేస్తారు. Cost, security ని control లో ఎలా పెట్టాలో తెలిస్తే, \"videos మాత్రమే చూసిన\" fresher కి, నిజమైన account అప్పగించగలిగే fresher కి తేడా అక్కడే తెలుస్తుంది."
+ },
+ "prereqs": [
+  "cloud-fundamentals",
+  "linux"
+ ],
+ "lessons": [
+  {
+   "id": "aws-b1",
+   "level": "beginner",
+   "minutes": 6,
+   "title": {
+    "en": "What is AWS? Regions, Availability Zones and pay-as-you-go",
+    "te": "AWS అంటే ఏంటి? Regions, Availability Zones, pay-as-you-go"
+   },
+   "body": {
+    "en": "Think about electricity. You do not build a power plant at home. You plug in, use what you need, and pay the bill for the units on the meter. **AWS works the same way for computers.** You \"plug in\" over the internet, start a server in a few minutes, use it, switch it off, and pay only for the time and size you used.\n\nThis is called **pay-as-you-go**. Before cloud, a company had to buy servers months in advance, guess how many it needed, and pay for a data centre, cooling and staff. With AWS it can start small and grow when users grow.\n\n### Where does AWS run?\n- A **Region** is a geographic area, for example `ap-south-1` (Mumbai) or `ap-south-2` (Hyderabad) or `us-east-1` (North Virginia). Each region is separate. You choose the region closest to your users.\n- An **Availability Zone (AZ)** is one or more data centres inside a region, with its own power and network. A region has several AZs, for example `ap-south-1a`, `ap-south-1b`.\n- **Edge locations** are small sites in many cities used by CloudFront (the AWS CDN) to deliver content faster.\n\n> If you put your app in two AZs, one data centre can fail and your app keeps running. This idea is called **high availability**.\n\n### Main service families\n- **Compute**: EC2 (virtual servers), Lambda (run code without servers)\n- **Storage**: S3 (files/objects), EBS (disks for EC2)\n- **Database**: RDS, DynamoDB\n- **Networking**: VPC, Route 53 (DNS), load balancers\n- **Security**: IAM (who can do what)\n- **Monitoring**: CloudWatch\n\n### Ways to use AWS\n1. **Console**: the website, good for learning.\n2. **AWS CLI**: commands in a terminal, good for speed and scripts.\n3. **Infrastructure as Code**: CloudFormation or Terraform files, used in real companies.\n\n### Shared responsibility\nAWS secures the buildings, hardware and its own software (\"security **of** the cloud\"). You secure what you put in it: users, passwords, open ports, data (\"security **in** the cloud\"). Most cloud accidents come from the customer side, like a public bucket or a leaked key.",
+    "te": "Current (electricity) గురించి ఆలోచించండి. మనం ఇంట్లో power plant కట్టుకోం కదా. Plug లో పెట్టి, కావాల్సినంత వాడుకుని, meter లో ఎన్ని units తిరిగాయో అంతే bill కడతాం. **Computers విషయంలో AWS కూడా అంతే.** Internet ద్వారా \"plug in\" అయ్యి, కొన్ని నిమిషాల్లో server start చేసి, వాడుకుని, off చేసి, వాడిన time, size కి మాత్రమే pay చేస్తారు.\n\nదీన్నే **pay-as-you-go** అంటారు. Cloud రాక ముందు company నెలల ముందే servers కొనాలి, ఎన్ని కావాలో guess చేయాలి, data centre, cooling, staff కి డబ్బులు పెట్టాలి. AWS తో చిన్నగా start చేసి, users పెరిగినప్పుడు పెంచుకోవచ్చు.\n\n### AWS ఎక్కడ run అవుతుంది?\n- **Region** అంటే ఒక geographic area. ఉదాహరణకి `ap-south-1` (Mumbai), `ap-south-2` (Hyderabad), `us-east-1` (North Virginia). ప్రతి region వేరే వేరే. మీ users కి దగ్గరగా ఉన్న region ని ఎంచుకోవాలి.\n- **Availability Zone (AZ)** అంటే region లోపల ఉండే ఒకటి లేదా ఎక్కువ data centres. ప్రతి AZ కి సొంత power, network ఉంటాయి. ఒక region లో చాలా AZs ఉంటాయి, ఉదా: `ap-south-1a`, `ap-south-1b`.\n- **Edge locations** అంటే చాలా cities లో ఉండే చిన్న sites. CloudFront (AWS CDN) వీటి ద్వారా content ని fast గా deliver చేస్తుంది.\n\n> మీ app ని రెండు AZs లో పెడితే, ఒక data centre down అయినా app run అవుతూనే ఉంటుంది. దీన్నే **high availability** అంటారు.\n\n### ముఖ్యమైన service families\n- **Compute**: EC2 (virtual servers), Lambda (server లేకుండా code run చేయడం)\n- **Storage**: S3 (files/objects), EBS (EC2 కి disks)\n- **Database**: RDS, DynamoDB\n- **Networking**: VPC, Route 53 (DNS), load balancers\n- **Security**: IAM (ఎవరు ఏం చేయొచ్చు)\n- **Monitoring**: CloudWatch\n\n### AWS ని వాడే మార్గాలు\n1. **Console**: website. నేర్చుకోవడానికి బాగుంటుంది.\n2. **AWS CLI**: terminal లో commands. Speed కి, scripts కి బాగుంటుంది.\n3. **Infrastructure as Code**: CloudFormation లేదా Terraform files. నిజమైన companies లో ఇదే వాడతారు.\n\n### Shared responsibility\nBuildings, hardware, తన software ని AWS secure చేస్తుంది (\"security **of** the cloud\"). మీరు cloud లో పెట్టేవి — users, passwords, open ports, data — మీరే secure చేయాలి (\"security **in** the cloud\"). ఎక్కువ cloud accidents customer వైపు నుంచే వస్తాయి, ఉదా: public bucket, leak అయిన key."
+   }
+  },
+  {
+   "id": "aws-b2",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Open an account safely: free plan, MFA and a budget alert",
+    "te": "Account ని safe గా open చేయండి: free plan, MFA, budget alert"
+   },
+   "body": {
+    "en": "The scariest thing for a learner is a surprise bill. Do these steps **before** you build anything.\n\n### 1. Understand the free offer\nSince July 2025, a new AWS account gets **USD 100 in credits** at sign-up and can earn **up to USD 100 more** by finishing guided activities in the console. At sign-up you pick a plan:\n- **Free plan**: you are not charged. It lasts up to 6 months or until the credits are used up, and only some services are available. When it ends, the account is suspended and you get 90 days to upgrade before AWS deletes it.\n- **Paid plan**: all services; usage beyond your credits is charged.\n\nThere are also 30+ \"always free\" services with monthly limits (for example a set number of Lambda requests). Offers change, so always read the AWS Free Tier page before a lab.\n\n> For learning, the Free plan is the safest choice. You can upgrade later when you really need a paid-only service.\n\n### 2. Protect the root user\nThe email you signed up with is the **root user**. It can do anything, including closing the account. So:\n1. Turn on **MFA** (an authenticator app on your phone) for root.\n2. Never create access keys for root.\n3. Use root only for rare account tasks.\n\n### 3. Make a daily-use identity\nCreate a separate identity for daily work. The modern way is **IAM Identity Center** (single sign-on with short-lived credentials). A simpler way for a personal learning account is an **IAM user** with MFA in an `Admins` group. Either way, stop using root.\n\n### 4. Set a budget alert\nIn **Billing and Cost Management → Budgets**, create a **zero spend budget** or a monthly cost budget of USD 1–5 with an email alert. AWS emails you as soon as spending starts. This is the single most important habit.\n\n### 5. Clean up every time\nMost surprise bills come from something left running: an EC2 instance, a NAT gateway, an Elastic IP, a load balancer, an RDS database. After every lab, delete what you created and check the **Billing** page.",
+    "te": "నేర్చుకునే వాళ్ళకి అతి పెద్ద భయం surprise bill. ఏదైనా build చేయడానికి **ముందే** ఈ steps చేయండి.\n\n### 1. Free offer ని అర్థం చేసుకోండి\nJuly 2025 నుంచి, కొత్త AWS account కి sign-up అప్పుడే **USD 100 credits** వస్తాయి. Console లో guided activities పూర్తి చేస్తే **ఇంకో USD 100 వరకు** సంపాదించుకోవచ్చు. Sign-up అప్పుడు ఒక plan ఎంచుకోవాలి:\n- **Free plan**: మీకు charge పడదు. 6 నెలలు లేదా credits అయిపోయే వరకు (ఏది ముందు అయితే అది) ఉంటుంది, కొన్ని services మాత్రమే వాడొచ్చు. అది అయిపోతే account suspend అవుతుంది, upgrade చేసుకోడానికి 90 రోజులు ఇస్తారు, తర్వాత AWS delete చేస్తుంది.\n- **Paid plan**: అన్ని services వాడొచ్చు; credits దాటి వాడితే charge పడుతుంది.\n\nఇవి కాకుండా 30+ \"always free\" services ఉన్నాయి, వాటికి monthly limits ఉంటాయి (ఉదా: కొన్ని Lambda requests). Offers మారుతూ ఉంటాయి, అందుకే ప్రతి lab ముందు AWS Free Tier page ఒకసారి చూడండి.\n\n> నేర్చుకోడానికి Free plan అన్నిటికంటే safe. నిజంగా paid-only service అవసరం అయినప్పుడు తర్వాత upgrade చేసుకోవచ్చు.\n\n### 2. Root user ని protect చేయండి\nమీరు sign-up చేసిన email నే **root user**. అది account close చేయడం సహా ఏదైనా చేయగలదు. కాబట్టి:\n1. Root కి **MFA** (phone లో authenticator app) on చేయండి.\n2. Root కి ఎప్పుడూ access keys create చేయకండి.\n3. Root ని చాలా అరుదైన account పనులకి మాత్రమే వాడండి.\n\n### 3. రోజువారీ పనికి వేరే identity\nరోజూ పని కోసం వేరే identity create చేయండి. Modern పద్ధతి **IAM Identity Center** (single sign-on, short-lived credentials). సొంత learning account కోసం simple పద్ధతి: MFA ఉన్న **IAM user** ని `Admins` group లో పెట్టడం. ఏది చేసినా, root వాడటం ఆపేయండి.\n\n### 4. Budget alert పెట్టండి\n**Billing and Cost Management → Budgets** లో **zero spend budget** లేదా USD 1–5 monthly cost budget, email alert తో create చేయండి. ఖర్చు మొదలవగానే AWS మీకు email పంపుతుంది. ఇదే అతి ముఖ్యమైన అలవాటు.\n\n### 5. ప్రతిసారీ clean up\nఎక్కువ surprise bills ఏదో run అవుతూ వదిలేయడం వల్లే వస్తాయి: EC2 instance, NAT gateway, Elastic IP, load balancer, RDS database. ప్రతి lab తర్వాత మీరు create చేసినవన్నీ delete చేసి, **Billing** page check చేయండి."
+   }
+  },
+  {
+   "id": "aws-b3",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "IAM: users, groups, roles and policies",
+    "te": "IAM: users, groups, roles, policies అంటే ఏంటి"
+   },
+   "body": {
+    "en": "**IAM (Identity and Access Management)** decides **who** can do **what** on **which** resource. It is free and it is global (not tied to one region).\n\nThink of an office building. The security desk gives each employee an ID card. The card opens only the floors that person needs. IAM is that security desk.\n\n### The four building blocks\n- **User**: one person or one application that needs long-term credentials. It can have a console password and/or access keys.\n- **Group**: a collection of users, like `Developers` or `Admins`. You attach permissions to the group, and every user in it gets them. Easier than giving permissions one by one.\n- **Role**: an identity that is **assumed** for a short time. It has no password. EC2 instances, Lambda functions, other AWS accounts or SSO users assume roles and get **temporary credentials**. This is the safest way to give AWS access to applications.\n- **Policy**: a JSON document that lists permissions.\n\n### A small policy\n```\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::my-reports-bucket/*\"\n  }]\n}\n```\nThis allows reading files from one bucket and nothing else.\n\n### Rules interviewers love\n1. **Default is deny.** If nothing allows an action, it is denied.\n2. **An explicit Deny always wins** over any Allow.\n3. **Least privilege**: give only the permissions needed for the job, nothing more.\n4. **Use roles, not access keys**, for apps running on AWS. Never put keys in code or GitHub.\n5. Turn on **MFA** for humans.\n\n### Policy types you will hear\n- **AWS managed policies** (ready-made, like `ReadOnlyAccess`)\n- **Customer managed policies** (you write them, reusable)\n- **Inline policies** (stuck to one user/role; avoid in general)\n- **Resource-based policies** (attached to a resource, like an S3 bucket policy)\n- **Trust policy** (on a role: who is allowed to assume it)\n\n> Tip: the IAM **Access Analyzer** and **last accessed** information show permissions that are never used, so you can remove them.",
+    "te": "**IAM (Identity and Access Management)** అనేది **ఎవరు**, **ఏ** resource మీద, **ఏం** చేయొచ్చో decide చేస్తుంది. ఇది free, global (ఒక region కి కట్టుబడి ఉండదు).\n\nఒక office building ని ఊహించుకోండి. Security desk ప్రతి employee కి ID card ఇస్తుంది. ఆ card ఆ వ్యక్తికి కావాల్సిన floors మాత్రమే open చేస్తుంది. IAM అంటే ఆ security desk.\n\n### నాలుగు building blocks\n- **User**: long-term credentials కావాల్సిన ఒక వ్యక్తి లేదా ఒక application. దీనికి console password, access keys ఉండొచ్చు.\n- **Group**: users collection, ఉదా: `Developers`, `Admins`. Permissions ని group కి attach చేస్తే, అందులో ఉన్న ప్రతి user కి వస్తాయి. ఒక్కొక్కరికి ఇవ్వడం కంటే easy.\n- **Role**: కొంచెం సేపు **assume** చేసే identity. దీనికి password ఉండదు. EC2 instances, Lambda functions, వేరే AWS accounts, SSO users roles ని assume చేసి **temporary credentials** పొందుతారు. Applications కి AWS access ఇవ్వడానికి ఇదే safest పద్ధతి.\n- **Policy**: permissions list చేసే ఒక JSON document.\n\n### ఒక చిన్న policy\n```\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::my-reports-bucket/*\"\n  }]\n}\n```\nఇది ఒక bucket లో files read చేయడానికి మాత్రమే allow చేస్తుంది, ఇంకేమీ కాదు.\n\n### Interviewers కి ఇష్టమైన rules\n1. **Default deny.** ఏ policy allow చేయకపోతే, action deny అవుతుంది.\n2. **Explicit Deny ఎప్పుడూ గెలుస్తుంది**, ఏ Allow ఉన్నా సరే.\n3. **Least privilege**: పనికి కావాల్సిన permissions మాత్రమే ఇవ్వండి, ఎక్కువ వద్దు.\n4. AWS మీద run అయ్యే apps కి **access keys కాదు, roles వాడండి**. Keys ని code లో, GitHub లో ఎప్పుడూ పెట్టకండి.\n5. మనుషులకి **MFA** on చేయండి.\n\n### మీరు వినే policy types\n- **AWS managed policies** (ready-made, ఉదా: `ReadOnlyAccess`)\n- **Customer managed policies** (మీరే రాస్తారు, మళ్ళీ వాడొచ్చు)\n- **Inline policies** (ఒక user/role కి అతుక్కుని ఉంటాయి; సాధారణంగా avoid చేయండి)\n- **Resource-based policies** (resource కి attach అవుతాయి, ఉదా: S3 bucket policy)\n- **Trust policy** (role మీద ఉంటుంది: దాన్ని ఎవరు assume చేయొచ్చో చెప్తుంది)\n\n> Tip: IAM **Access Analyzer**, **last accessed** information వాడితే ఎప్పుడూ వాడని permissions కనిపిస్తాయి, వాటిని తీసేయొచ్చు."
+   }
+  },
+  {
+   "id": "aws-b4",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "EC2: your first virtual server",
+    "te": "EC2: మీ మొదటి virtual server"
+   },
+   "body": {
+    "en": "**Amazon EC2 (Elastic Compute Cloud)** gives you virtual servers called **instances**. It is like renting a flat: you choose the size, move in within minutes, and leave when you want.\n\n### What you choose when you launch\n- **AMI (Amazon Machine Image)**: the template with the operating system, like Amazon Linux 2023, Ubuntu or Windows. You can also make your own AMI from a configured server.\n- **Instance type**: the size. The name tells you a lot: in `t3.micro`, `t` is the family (burstable, general use), `3` is the generation, `micro` is the size. Families: `t`/`m` general, `c` compute-heavy, `r` memory-heavy, `g`/`p` GPU. In the console, small types marked **Free tier eligible** are the ones to use for practice.\n- **Key pair**: for SSH login. AWS keeps the public key, you download the private key (`.pem`) once. Lose it and you cannot SSH with it. Today many teams use **Session Manager** instead, so no SSH port is open at all.\n- **Network**: which VPC and subnet, and whether it gets a public IP.\n- **Security group**: a virtual firewall. For a web server you allow port 80/443 from everyone and port 22 **only from your own IP**.\n- **Storage**: an **EBS volume** is the disk. It survives a stop/start. **Instance store** disks are temporary and are wiped when the instance stops.\n- **User data**: a script that runs at first boot, for example to install a web server.\n\n### Instance life cycle\n- **Running**: you pay for compute time.\n- **Stopped**: no compute charge, but EBS disks are still charged.\n- **Terminated**: deleted. The root EBS volume is deleted by default too.\n\nPublic IPv4 addresses are charged by the hour, even on a small instance, so stop or terminate when you are done.\n\n### Pricing options (common interview question)\n- **On-Demand**: pay per second, no commitment.\n- **Savings Plans / Reserved Instances**: commit for 1 or 3 years, big discount.\n- **Spot**: spare capacity at up to 90% off, but AWS can take it back with a 2-minute warning. Good for batch jobs and CI runners.\n\n> Habit: give every instance a `Name` tag. In a busy account, untagged instances are how money gets lost.",
+    "te": "**Amazon EC2 (Elastic Compute Cloud)** మీకు **instances** అనే virtual servers ఇస్తుంది. ఇది flat అద్దెకు తీసుకోవడం లాంటిది: size ఎంచుకుంటారు, నిమిషాల్లో దిగిపోతారు, కావాలనుకున్నప్పుడు ఖాళీ చేస్తారు.\n\n### Launch చేసేటప్పుడు మీరు ఎంచుకునేవి\n- **AMI (Amazon Machine Image)**: operating system ఉన్న template, ఉదా: Amazon Linux 2023, Ubuntu, Windows. Configure చేసిన server నుంచి మీ సొంత AMI కూడా తయారు చేయొచ్చు.\n- **Instance type**: size. పేరులోనే చాలా info ఉంటుంది: `t3.micro` లో `t` family (burstable, general use), `3` generation, `micro` size. Families: `t`/`m` general, `c` compute ఎక్కువ, `r` memory ఎక్కువ, `g`/`p` GPU. Practice కి console లో **Free tier eligible** అని ఉన్న చిన్న types వాడండి.\n- **Key pair**: SSH login కోసం. Public key AWS దగ్గర ఉంటుంది, private key (`.pem`) మీరు ఒక్కసారే download చేస్తారు. పోగొట్టుకుంటే దానితో SSH అవ్వదు. ఈ రోజుల్లో చాలా teams **Session Manager** వాడుతున్నాయి, అప్పుడు SSH port open చేయాల్సిన అవసరమే లేదు.\n- **Network**: ఏ VPC, ఏ subnet, public IP కావాలా వద్దా.\n- **Security group**: virtual firewall. Web server కి port 80/443 అందరికీ, port 22 **మీ సొంత IP కి మాత్రమే** allow చేయండి.\n- **Storage**: **EBS volume** అంటే disk. Stop/start చేసినా data ఉంటుంది. **Instance store** disks temporary, instance stop అయితే తుడిచిపెట్టుకుపోతాయి.\n- **User data**: మొదటి boot లో run అయ్యే script, ఉదా: web server install చేయడానికి.\n\n### Instance life cycle\n- **Running**: compute time కి pay చేస్తారు.\n- **Stopped**: compute charge ఉండదు, కానీ EBS disks కి charge పడుతూనే ఉంటుంది.\n- **Terminated**: delete అయిపోతుంది. Default గా root EBS volume కూడా delete అవుతుంది.\n\nPublic IPv4 addresses కి గంటకి ఇంత అని charge పడుతుంది, చిన్న instance అయినా సరే. పని అయిపోగానే stop లేదా terminate చేయండి.\n\n### Pricing options (interview లో తరచూ అడుగుతారు)\n- **On-Demand**: second కి pay, ఏ commitment లేదు.\n- **Savings Plans / Reserved Instances**: 1 లేదా 3 ఏళ్ళకి commit అయితే పెద్ద discount.\n- **Spot**: AWS దగ్గర ఖాళీగా ఉన్న capacity, 90% వరకు తక్కువ ధర. కానీ 2 నిమిషాల warning తో AWS వెనక్కి తీసుకోవచ్చు. Batch jobs, CI runners కి బాగుంటుంది.\n\n> అలవాటు: ప్రతి instance కి `Name` tag పెట్టండి. Busy account లో tag లేని instances వల్లే డబ్బులు పోతాయి."
+   }
+  },
+  {
+   "id": "aws-b5",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "S3: storage for files, backups and websites",
+    "te": "S3: files, backups, websites కోసం storage"
+   },
+   "body": {
+    "en": "**Amazon S3 (Simple Storage Service)** stores files, called **objects**, inside containers called **buckets**. Think of a bank locker room: the bucket is your locker, the objects are the things inside, and each has a label (the **key**, like `reports/2026/jan.pdf`).\n\n### Key facts\n- A bucket name is **globally unique** across all AWS accounts, and lives in one region.\n- One object can be up to 50 TB (the limit was raised from 5 TB in December 2025). There is no limit on the number of objects.\n- S3 is designed for 11 nines (99.999999999%) **durability**: data is copied across several AZs.\n- S3 is **object storage**, not a disk. You do not install an OS on it. For a server disk use EBS; for a shared network file system use EFS.\n\n### Storage classes (cheaper when you access less)\n- **S3 Standard**: frequent access.\n- **S3 Intelligent-Tiering**: AWS moves objects between tiers automatically based on use.\n- **S3 Standard-IA / One Zone-IA**: infrequent access, cheaper storage, retrieval fee.\n- **S3 Glacier** classes (Instant Retrieval, Flexible Retrieval, Deep Archive): archives, very cheap, slower to get back.\n\n### Features you will use at work\n- **Versioning**: keeps old versions when a file is overwritten or deleted. Saves you from accidents.\n- **Lifecycle rules**: \"move logs to Glacier after 30 days, delete after 365 days\". Automatic cost saving.\n- **Encryption**: new objects are encrypted at rest by default (SSE-S3). You can use KMS keys for more control.\n- **Block Public Access**: on by default for new buckets. Keep it on unless you truly need a public website.\n- **Bucket policy**: a resource-based JSON policy on the bucket, for example to allow another account or a CloudFront distribution to read it.\n- **Static website hosting**: serve HTML/CSS/JS straight from a bucket. In production, put **CloudFront** in front for HTTPS and speed.\n- **Pre-signed URLs**: give someone temporary access to one private object.\n\n### Everyday CLI\n```\naws s3 ls\naws s3 mb s3://my-unique-bucket-123\naws s3 cp report.pdf s3://my-unique-bucket-123/\naws s3 sync ./site s3://my-unique-bucket-123/\n```\n\n> Many real data leaks were simply public S3 buckets. Interviewers often ask how you would stop that: Block Public Access, least-privilege bucket policies, and alerts from AWS Config or Security Hub.",
+    "te": "**Amazon S3 (Simple Storage Service)** files ని store చేస్తుంది. వాటిని **objects** అంటారు, అవి **buckets** అనే containers లో ఉంటాయి. Bank locker room లాగా ఆలోచించండి: bucket మీ locker, objects అందులో ఉన్న వస్తువులు, ప్రతి దానికి ఒక label ఉంటుంది (దాన్ని **key** అంటారు, ఉదా: `reports/2026/jan.pdf`).\n\n### ముఖ్యమైన facts\n- Bucket name అన్ని AWS accounts లో **globally unique** గా ఉండాలి. Bucket ఒక region లో ఉంటుంది.\n- ఒక object 50 TB వరకు ఉండొచ్చు (December 2025 లో limit 5 TB నుంచి పెంచారు). Objects సంఖ్యకి limit లేదు.\n- S3 ని 11 nines (99.999999999%) **durability** కోసం design చేశారు: data చాలా AZs లో copy అవుతుంది.\n- S3 అనేది **object storage**, disk కాదు. దాని మీద OS install చేయలేరు. Server disk కావాలంటే EBS, shared network file system కావాలంటే EFS.\n\n### Storage classes (తక్కువ access చేస్తే తక్కువ ధర)\n- **S3 Standard**: తరచూ access చేసే data.\n- **S3 Intelligent-Tiering**: వాడకాన్ని బట్టి AWS objects ని tiers మధ్య automatic గా move చేస్తుంది.\n- **S3 Standard-IA / One Zone-IA**: అరుదుగా access చేసేవి, storage చవక, తిరిగి తీసుకుంటే fee.\n- **S3 Glacier** classes (Instant Retrieval, Flexible Retrieval, Deep Archive): archives, చాలా చవక, తిరిగి తీసుకోడానికి time పడుతుంది.\n\n### Work లో మీరు వాడే features\n- **Versioning**: file overwrite లేదా delete అయినా పాత versions ఉంచుతుంది. Accidents నుంచి కాపాడుతుంది.\n- **Lifecycle rules**: \"30 రోజుల తర్వాత logs ని Glacier కి move చేయి, 365 రోజుల తర్వాత delete చేయి\". Automatic గా cost save అవుతుంది.\n- **Encryption**: కొత్త objects default గానే encrypt అవుతాయి (SSE-S3). ఎక్కువ control కావాలంటే KMS keys వాడొచ్చు.\n- **Block Public Access**: కొత్త buckets కి default గా on. నిజంగా public website కావాల్సి వస్తే తప్ప on లోనే ఉంచండి.\n- **Bucket policy**: bucket మీద ఉండే resource-based JSON policy. ఉదా: వేరే account కి లేదా CloudFront కి read access ఇవ్వడానికి.\n- **Static website hosting**: HTML/CSS/JS ని నేరుగా bucket నుంచి serve చేయొచ్చు. Production లో HTTPS, speed కోసం ముందు **CloudFront** పెడతారు.\n- **Pre-signed URLs**: ఒక private object కి ఎవరికైనా temporary access ఇవ్వడం.\n\n### రోజూ వాడే CLI\n```\naws s3 ls\naws s3 mb s3://my-unique-bucket-123\naws s3 cp report.pdf s3://my-unique-bucket-123/\naws s3 sync ./site s3://my-unique-bucket-123/\n```\n\n> నిజంగా జరిగిన చాలా data leaks కేవలం public S3 buckets వల్లే. దాన్ని ఎలా ఆపుతారు అని interviewers తరచూ అడుగుతారు: Block Public Access, least-privilege bucket policies, AWS Config లేదా Security Hub alerts."
+   }
+  },
+  {
+   "id": "aws-m1",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "VPC networking: subnets, route tables, gateways, firewalls",
+    "te": "VPC networking: మీ సొంత network లో subnets, route tables, gateways, firewalls"
+   },
+   "body": {
+    "en": "A **VPC (Virtual Private Cloud)** is your own private network inside AWS. Think of an apartment complex: the VPC is the compound wall, **subnets** are the blocks, **route tables** are the sign boards that tell traffic where to go, and the **internet gateway** is the main gate.\n\n### Pieces of a VPC\n- **CIDR block**: the IP range, for example `10.0.0.0/16` (65,536 addresses). Plan it so it does not overlap with office networks or other VPCs you may connect later.\n- **Subnet**: a slice of the range, like `10.0.1.0/24`, that lives in **one AZ**. AWS reserves 5 IPs in every subnet.\n- **Public subnet**: its route table has `0.0.0.0/0 → internet gateway`. Instances there can have public IPs.\n- **Private subnet**: no route to the internet gateway. Databases and app servers live here.\n- **Internet Gateway (IGW)**: lets public subnets talk to the internet, both ways.\n- **NAT Gateway**: sits in a public subnet and lets **private** instances go **out** to the internet (for updates) while nobody can come in. It is charged per hour and per GB, so it is a common source of bills in labs.\n- **VPC endpoints**: private paths to services like S3 or DynamoDB without going through NAT. Gateway endpoints for S3/DynamoDB are free and save NAT cost.\n\n### Security groups vs Network ACLs\n- **Security group**: attached to a network interface (instance); **stateful**, so return traffic is allowed automatically; allow rules only.\n- **Network ACL**: attached to a subnet; **stateless**, so you must allow both directions yourself; allow and deny rules, numbered, first match wins.\n\nSecurity groups can refer to other security groups, for example \"the DB allows port 3306 only from the app security group\". This is cleaner than IP addresses.\n\n### Classic 3-tier layout\n- Public subnets (2 AZs): load balancer, NAT gateway\n- Private app subnets (2 AZs): EC2 / containers\n- Private DB subnets (2 AZs): RDS\n\n### Connecting networks\n- **VPC peering**: one-to-one link between two VPCs (not transitive).\n- **Transit Gateway**: a hub that connects many VPCs and on-premises networks.\n- **Site-to-Site VPN / Direct Connect**: link to an office or data centre.\n\n> Debug order when \"the instance cannot reach the internet\": public IP? route `0.0.0.0/0` to IGW (or NAT for private)? security group outbound? NACL both directions? OS firewall?",
+    "te": "**VPC (Virtual Private Cloud)** అంటే AWS లోపల మీ సొంత private network. ఒక apartment complex ని ఊహించుకోండి: VPC compound wall, **subnets** blocks, **route tables** traffic ఎటు వెళ్ళాలో చెప్పే sign boards, **internet gateway** main gate.\n\n### VPC లో భాగాలు\n- **CIDR block**: IP range, ఉదా: `10.0.0.0/16` (65,536 addresses). Office networks తో లేదా తర్వాత connect చేసే వేరే VPCs తో overlap అవ్వకుండా plan చేయండి.\n- **Subnet**: range లో ఒక ముక్క, ఉదా: `10.0.1.0/24`. ఇది **ఒకే AZ** లో ఉంటుంది. ప్రతి subnet లో AWS 5 IPs reserve చేసుకుంటుంది.\n- **Public subnet**: దాని route table లో `0.0.0.0/0 → internet gateway` ఉంటుంది. అక్కడి instances కి public IPs ఉండొచ్చు.\n- **Private subnet**: internet gateway కి route ఉండదు. Databases, app servers ఇక్కడ ఉంటాయి.\n- **Internet Gateway (IGW)**: public subnets ని internet తో రెండు వైపులా మాట్లాడనిస్తుంది.\n- **NAT Gateway**: public subnet లో ఉండి, **private** instances ని internet కి **బయటకి** వెళ్ళనిస్తుంది (updates కోసం), కానీ బయట నుంచి ఎవరూ లోపలికి రాలేరు. దీనికి గంటకి, GB కి charge పడుతుంది, labs లో bills రావడానికి ఇది common కారణం.\n- **VPC endpoints**: NAT ద్వారా వెళ్ళకుండా S3, DynamoDB లాంటి services కి private దారి. S3/DynamoDB gateway endpoints free, NAT cost కూడా తగ్గుతుంది.\n\n### Security groups vs Network ACLs\n- **Security group**: network interface (instance) కి attach అవుతుంది; **stateful**, return traffic automatic గా allow; allow rules మాత్రమే.\n- **Network ACL**: subnet కి attach అవుతుంది; **stateless**, రెండు directions మీరే allow చేయాలి; allow, deny రెండూ, numbered, first match గెలుస్తుంది.\n\nSecurity groups వేరే security groups ని refer చేయొచ్చు, ఉదా: \"DB port 3306 ని app security group నుంచి మాత్రమే allow చేస్తుంది\". IP addresses కంటే ఇది clean.\n\n### Classic 3-tier layout\n- Public subnets (2 AZs): load balancer, NAT gateway\n- Private app subnets (2 AZs): EC2 / containers\n- Private DB subnets (2 AZs): RDS\n\n### Networks ని కలపడం\n- **VPC peering**: రెండు VPCs మధ్య one-to-one link (transitive కాదు).\n- **Transit Gateway**: చాలా VPCs ని, on-premises networks ని కలిపే hub.\n- **Site-to-Site VPN / Direct Connect**: office లేదా data centre కి link.\n\n> \"Instance internet కి reach అవ్వట్లేదు\" అంటే debug order: public IP ఉందా? `0.0.0.0/0` route IGW కి (private అయితే NAT కి) ఉందా? security group outbound? NACL రెండు directions? OS firewall?"
+   }
+  },
+  {
+   "id": "aws-m2",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Load balancers and Auto Scaling",
+    "te": "Load balancers, Auto Scaling తో traffic పంచడం"
+   },
+   "body": {
+    "en": "One server is a single point of failure. Real apps run on several servers behind a **load balancer**, and an **Auto Scaling group** adds or removes servers as traffic changes. Think of a bank: the token machine (load balancer) sends each customer to a free counter, and the manager opens more counters (scaling) when the queue grows.\n\n### Elastic Load Balancing (ELB) types\n- **Application Load Balancer (ALB)**: layer 7 (HTTP/HTTPS). Routes by path (`/api` → one group, `/images` → another) or host name. Supports HTTPS certificates from ACM, WebSockets, and works well with containers.\n- **Network Load Balancer (NLB)**: layer 4 (TCP/UDP/TLS). Very high performance, static IPs per AZ, keeps the client source IP.\n- **Gateway Load Balancer**: for inserting third-party firewalls/appliances.\n- The old Classic Load Balancer is legacy; do not choose it for new work.\n\n### How an ALB is built\n- **Listener**: port and protocol, like HTTPS:443.\n- **Rules**: conditions and actions (forward, redirect HTTP→HTTPS, fixed response).\n- **Target group**: the servers/containers/IPs/Lambdas that receive traffic.\n- **Health checks**: the ALB calls, for example, `/health` every few seconds. Unhealthy targets stop getting traffic.\n\n### Auto Scaling groups (ASG)\n- A **launch template** says how to create an instance (AMI, type, security groups, user data).\n- **Min / desired / max** size, for example 2 / 2 / 6.\n- Spread across **at least two AZs**.\n- **Scaling policies**:\n  - *Target tracking*: \"keep average CPU at 50%\". Simplest and most used.\n  - *Step / simple*: react to CloudWatch alarms.\n  - *Scheduled*: \"scale to 10 every weekday at 9 AM\".\n  - *Predictive*: uses history to scale ahead of time.\n- The ASG replaces unhealthy instances automatically (self-healing). Use **ELB health checks** in the ASG so app failures, not just VM failures, trigger replacement.\n\n### Things that bite in real life\n- Servers must be **stateless**: keep sessions in ElastiCache/DynamoDB and files in S3, because any instance can be removed.\n- **Connection draining (deregistration delay)** lets in-flight requests finish before an instance leaves.\n- **Instance refresh** rolls a new AMI across the group without downtime.\n\n> Interview tip: be ready to draw \"Route 53 → ALB (public subnets) → ASG (private subnets, 2 AZs) → RDS Multi-AZ\" and explain each arrow.",
+    "te": "ఒక్క server అంటే single point of failure. నిజమైన apps చాలా servers మీద, ముందు **load balancer** తో run అవుతాయి. Traffic మారినప్పుడు **Auto Scaling group** servers ని add లేదా remove చేస్తుంది. Bank ని ఆలోచించండి: token machine (load balancer) ప్రతి customer ని ఖాళీగా ఉన్న counter కి పంపుతుంది, queue పెరిగితే manager ఇంకా counters open చేస్తారు (scaling).\n\n### Elastic Load Balancing (ELB) types\n- **Application Load Balancer (ALB)**: layer 7 (HTTP/HTTPS). Path (`/api` → ఒక group, `/images` → ఇంకో group) లేదా host name బట్టి route చేస్తుంది. ACM నుంచి HTTPS certificates, WebSockets support చేస్తుంది, containers తో బాగా పని చేస్తుంది.\n- **Network Load Balancer (NLB)**: layer 4 (TCP/UDP/TLS). చాలా high performance, ప్రతి AZ కి static IP, client source IP ని అలాగే ఉంచుతుంది.\n- **Gateway Load Balancer**: third-party firewalls/appliances మధ్యలో పెట్టడానికి.\n- పాత Classic Load Balancer legacy; కొత్త పనికి దాన్ని ఎంచుకోకండి.\n\n### ALB ఎలా build అవుతుంది\n- **Listener**: port, protocol, ఉదా: HTTPS:443.\n- **Rules**: conditions, actions (forward, HTTP→HTTPS redirect, fixed response).\n- **Target group**: traffic అందుకునే servers/containers/IPs/Lambdas.\n- **Health checks**: ALB కొన్ని seconds కి ఒకసారి, ఉదా: `/health` ని call చేస్తుంది. Unhealthy targets కి traffic ఆగిపోతుంది.\n\n### Auto Scaling groups (ASG)\n- **Launch template** instance ని ఎలా create చేయాలో చెప్తుంది (AMI, type, security groups, user data).\n- **Min / desired / max** size, ఉదా: 2 / 2 / 6.\n- **కనీసం రెండు AZs** లో spread చేయండి.\n- **Scaling policies**:\n  - *Target tracking*: \"average CPU ని 50% దగ్గర ఉంచు\". చాలా simple, ఎక్కువగా వాడేది ఇదే.\n  - *Step / simple*: CloudWatch alarms కి react అవుతుంది.\n  - *Scheduled*: \"ప్రతి weekday ఉదయం 9 కి 10 instances కి పెంచు\".\n  - *Predictive*: పాత data చూసి ముందుగానే scale చేస్తుంది.\n- Unhealthy instances ని ASG automatic గా replace చేస్తుంది (self-healing). ASG లో **ELB health checks** వాడండి, అప్పుడు VM fail అయినప్పుడే కాదు, app fail అయినా replace అవుతుంది.\n\n### నిజ జీవితంలో ఇబ్బంది పెట్టేవి\n- Servers **stateless** గా ఉండాలి: sessions ని ElastiCache/DynamoDB లో, files ని S3 లో ఉంచండి, ఎందుకంటే ఏ instance అయినా remove అవ్వొచ్చు.\n- **Connection draining (deregistration delay)** వల్ల instance వెళ్ళిపోయే ముందు నడుస్తున్న requests పూర్తవుతాయి.\n- **Instance refresh** కొత్త AMI ని downtime లేకుండా group అంతా roll చేస్తుంది.\n\n> Interview tip: \"Route 53 → ALB (public subnets) → ASG (private subnets, 2 AZs) → RDS Multi-AZ\" draw చేసి, ప్రతి arrow ని explain చేయడానికి ready గా ఉండండి."
+   }
+  },
+  {
+   "id": "aws-m3",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Databases and DNS: RDS, DynamoDB and Route 53",
+    "te": "Databases, DNS: RDS, DynamoDB, Route 53 గురించి"
+   },
+   "body": {
+    "en": "### Amazon RDS\n**RDS** is a managed relational database service: MySQL, PostgreSQL, MariaDB, Oracle, SQL Server and **Aurora** (AWS's own MySQL/PostgreSQL-compatible engine). \"Managed\" means AWS handles installation, patching, backups and failover. You still own schema design, queries, users and security.\n\nKey features:\n- **Automated backups** with point-in-time restore (retention up to 35 days) and manual **snapshots**.\n- **Multi-AZ**: a standby copy in another AZ with automatic failover. This is for **availability**, not for speed. The standby does not serve reads (in the classic setup).\n- **Read replicas**: copies that serve read traffic, can be in another region. This is for **read scaling** and can help disaster recovery.\n- Put RDS in **private subnets** (a DB subnet group across 2+ AZs). Allow the DB port only from the app's security group.\n- Store the DB password in **Secrets Manager**, with rotation.\n- Storage can auto-scale; encryption at rest uses KMS and must be chosen at creation.\n\n### DynamoDB in one minute\n**DynamoDB** is a serverless NoSQL key-value/document database. You pick a partition key (and optional sort key), and it scales to huge traffic with single-digit millisecond reads. Choose it for simple access patterns at big scale (sessions, carts, IoT events). Choose RDS when you need joins and complex queries.\n\n### Route 53\n**Route 53** is AWS's DNS service (port 53, hence the name). It turns `shop.example.com` into an IP address.\n- **Hosted zone**: the set of DNS records for a domain (public or private to a VPC).\n- **Record types**: `A` (IPv4), `AAAA` (IPv6), `CNAME` (alias to another name, not allowed at the zone apex), `MX` (mail), `TXT` (verification), and the AWS **Alias** record, which can point the apex `example.com` to an ALB, CloudFront or S3 website.\n- **Routing policies**: simple, weighted (90/10 canary), latency-based (send users to the nearest region), failover (primary/secondary with health checks), geolocation, geoproximity, multivalue.\n- **Health checks** let Route 53 stop sending users to a dead endpoint.\n- **TTL** controls how long resolvers cache an answer. Lower it before a migration so changes spread fast.\n\n> Scenario: \"Users in Europe say the site is slow; servers are in Mumbai.\" Answer ideas: CloudFront for static content, a second region with latency-based routing, Aurora Global Database or read replicas for data.",
+    "te": "### Amazon RDS\n**RDS** అనేది managed relational database service: MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, **Aurora** (AWS సొంత MySQL/PostgreSQL-compatible engine). \"Managed\" అంటే installation, patching, backups, failover AWS చూసుకుంటుంది. Schema design, queries, users, security మాత్రం మీ బాధ్యతే.\n\nముఖ్యమైన features:\n- **Automated backups**, point-in-time restore తో (35 రోజుల వరకు retention), manual **snapshots**.\n- **Multi-AZ**: వేరే AZ లో standby copy, automatic failover. ఇది **availability** కోసం, speed కోసం కాదు. Classic setup లో standby reads serve చేయదు.\n- **Read replicas**: read traffic serve చేసే copies, వేరే region లో కూడా ఉండొచ్చు. ఇవి **read scaling** కోసం, disaster recovery కి కూడా help అవుతాయి.\n- RDS ని **private subnets** లో పెట్టండి (2+ AZs లో DB subnet group). DB port ని app security group నుంచి మాత్రమే allow చేయండి.\n- DB password ని rotation తో **Secrets Manager** లో ఉంచండి.\n- Storage auto-scale అవ్వొచ్చు; encryption at rest KMS తో, create చేసేటప్పుడే ఎంచుకోవాలి.\n\n### ఒక్క నిమిషంలో DynamoDB\n**DynamoDB** serverless NoSQL key-value/document database. Partition key (కావాలంటే sort key కూడా) ఎంచుకుంటారు, చాలా పెద్ద traffic కి కూడా single-digit millisecond reads తో scale అవుతుంది. Simple access patterns, పెద్ద scale (sessions, carts, IoT events) కి ఇది. Joins, complex queries కావాలంటే RDS.\n\n### Route 53\n**Route 53** AWS DNS service (port 53, అందుకే ఆ పేరు). ఇది `shop.example.com` ని IP address గా మారుస్తుంది.\n- **Hosted zone**: ఒక domain కి DNS records set (public, లేదా ఒక VPC కి private).\n- **Record types**: `A` (IPv4), `AAAA` (IPv6), `CNAME` (వేరే name కి alias, zone apex లో allow కాదు), `MX` (mail), `TXT` (verification), AWS **Alias** record — దీనితో apex `example.com` ని ALB, CloudFront, S3 website కి point చేయొచ్చు.\n- **Routing policies**: simple, weighted (90/10 canary), latency-based (users ని దగ్గర region కి పంపడం), failover (health checks తో primary/secondary), geolocation, geoproximity, multivalue.\n- **Health checks** వల్ల dead endpoint కి users ని పంపడం Route 53 ఆపేస్తుంది.\n- **TTL** అంటే resolvers answer ని ఎంత సేపు cache చేయాలో. Migration ముందు TTL తగ్గిస్తే changes fast గా spread అవుతాయి.\n\n> Scenario: \"Europe users site slow అంటున్నారు; servers Mumbai లో ఉన్నాయి.\" Answer ideas: static content కి CloudFront, latency-based routing తో రెండో region, data కి Aurora Global Database లేదా read replicas."
+   }
+  },
+  {
+   "id": "aws-m4",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Operations: CloudWatch, CloudTrail, Systems Manager and Secrets Manager",
+    "te": "రోజువారీ operations: CloudWatch, CloudTrail, Systems Manager, Secrets Manager"
+   },
+   "body": {
+    "en": "Once things run, you must **see** them, **audit** them and **manage** them. Four services do most of this work.\n\n### CloudWatch (what is happening?)\n- **Metrics**: numbers over time, like `CPUUtilization` for EC2 or `5XXError` count for an ALB. EC2 sends basic metrics every 5 minutes; detailed monitoring is every 1 minute (paid).\n- Memory and disk usage are **not** sent by default; install the **CloudWatch agent** for those.\n- **Logs**: log groups and log streams. Apps, Lambda, VPC Flow Logs and the agent send logs here. Use **Logs Insights** to query them. Set a **retention** period, otherwise logs are kept forever and cost grows.\n- **Alarms**: watch a metric and act: send an SNS email, trigger Auto Scaling, or stop/reboot an instance.\n- **Dashboards** for a team view.\n\n### EventBridge (react to events)\nSchedules (\"run every night at 1 AM\") and event rules (\"when an EC2 instance stops, call a Lambda\").\n\n### CloudTrail (who did what?)\nRecords API calls in the account: who, what, when, from which IP. When someone asks \"who deleted the security group?\", CloudTrail answers. Keep a **trail** that writes to an S3 bucket for long-term storage. CloudWatch = performance; CloudTrail = audit. Interviewers mix these up on purpose.\n\n### AWS Config\nRecords how resources were configured over time and checks rules, like \"no S3 bucket may be public\".\n\n### Systems Manager (SSM)\n- **Session Manager**: shell into instances without SSH keys or open port 22. Access is controlled by IAM and sessions can be logged.\n- **Run Command**: run a script on 100 servers at once.\n- **Patch Manager**: scheduled OS patching.\n- **Parameter Store**: store config values and simple secrets (`SecureString`).\nInstances need the SSM agent (pre-installed on Amazon Linux) and an instance role with `AmazonSSMManagedInstanceCore`.\n\n### Secrets Manager\nStores database passwords, API keys and tokens, encrypted with KMS, with **automatic rotation**. Apps fetch secrets at runtime using their IAM role, so nothing sensitive sits in code or in Git.\n\n> Parameter Store vs Secrets Manager: Parameter Store is cheaper and fine for config; Secrets Manager adds built-in rotation and cross-account sharing for real secrets.",
+    "te": "Systems run అవ్వడం మొదలైన తర్వాత, వాటిని **చూడాలి**, **audit** చేయాలి, **manage** చేయాలి. ఈ పనిలో ఎక్కువ భాగం నాలుగు services చేస్తాయి.\n\n### CloudWatch (ఏం జరుగుతోంది?)\n- **Metrics**: time తో మారే numbers, ఉదా: EC2 కి `CPUUtilization`, ALB కి `5XXError` count. EC2 basic metrics ప్రతి 5 నిమిషాలకి పంపుతుంది; detailed monitoring ప్రతి 1 నిమిషానికి (paid).\n- Memory, disk usage default గా **రావు**; వాటికి **CloudWatch agent** install చేయాలి.\n- **Logs**: log groups, log streams. Apps, Lambda, VPC Flow Logs, agent ఇక్కడికి logs పంపుతాయి. Query చేయడానికి **Logs Insights** వాడండి. **Retention** period పెట్టండి, లేకపోతే logs ఎప్పటికీ ఉండిపోయి cost పెరుగుతుంది.\n- **Alarms**: ఒక metric ని చూస్తూ action తీసుకుంటాయి: SNS email పంపడం, Auto Scaling trigger చేయడం, instance ని stop/reboot చేయడం.\n- Team view కోసం **Dashboards**.\n\n### EventBridge (events కి react అవ్వడం)\nSchedules (\"ప్రతి రాత్రి 1 AM కి run చేయి\"), event rules (\"EC2 instance stop అయితే ఒక Lambda ని call చేయి\").\n\n### CloudTrail (ఎవరు ఏం చేశారు?)\nAccount లో API calls ని record చేస్తుంది: ఎవరు, ఏం, ఎప్పుడు, ఏ IP నుంచి. \"Security group ని ఎవరు delete చేశారు?\" అని అడిగితే CloudTrail answer చెప్తుంది. Long-term కోసం S3 bucket కి రాసే **trail** ఉంచండి. CloudWatch = performance; CloudTrail = audit. Interviewers కావాలనే వీటిని కలిపి confuse చేస్తారు.\n\n### AWS Config\nResources configuration time తో ఎలా మారిందో record చేస్తుంది, rules check చేస్తుంది, ఉదా: \"ఏ S3 bucket కూడా public గా ఉండకూడదు\".\n\n### Systems Manager (SSM)\n- **Session Manager**: SSH keys, open port 22 లేకుండా instances లోకి shell. Access IAM తో control అవుతుంది, sessions ని log చేయొచ్చు.\n- **Run Command**: ఒకేసారి 100 servers మీద script run చేయడం.\n- **Patch Manager**: schedule ప్రకారం OS patching.\n- **Parameter Store**: config values, simple secrets (`SecureString`) store చేయడం.\nInstances కి SSM agent (Amazon Linux లో ముందే ఉంటుంది), `AmazonSSMManagedInstanceCore` ఉన్న instance role కావాలి.\n\n### Secrets Manager\nDatabase passwords, API keys, tokens ని KMS తో encrypt చేసి store చేస్తుంది, **automatic rotation** తో. Apps తమ IAM role తో runtime లో secrets తీసుకుంటాయి, కాబట్టి code లో, Git లో sensitive ఏదీ ఉండదు.\n\n> Parameter Store vs Secrets Manager: Parameter Store చవక, config కి సరిపోతుంది; నిజమైన secrets కి Secrets Manager built-in rotation, cross-account sharing ఇస్తుంది."
+   }
+  },
+  {
+   "id": "aws-m5",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Serverless and containers: Lambda, ECR, ECS, Fargate and EKS",
+    "te": "Serverless, containers తో apps: Lambda, ECR, ECS, Fargate, EKS"
+   },
+   "body": {
+    "en": "### Lambda: run code without managing servers\nYou upload a function (Python, Node.js, Java, Go and more), choose memory, and AWS runs it **only when an event happens**: an API call through API Gateway, a file landing in S3, a message in SQS, a schedule from EventBridge. You pay per request and per millisecond of run time. Lambda has a monthly always-free allowance, which makes it great for practice.\n\nThings to know:\n- Maximum run time is **15 minutes** per invocation. Long jobs need something else (ECS, Step Functions, Batch).\n- **Cold start**: the first call after idle time is slower while AWS prepares the environment. Provisioned concurrency or SnapStart reduce it.\n- The function's **execution role** gives it AWS permissions. Logs go to CloudWatch Logs automatically.\n- **Concurrency limits** protect downstream systems (and your bill).\n\n### Containers on AWS\n- **ECR (Elastic Container Registry)**: a private Docker image registry. You `docker push` images here. It can scan images for vulnerabilities.\n- **ECS (Elastic Container Service)**: AWS's own container orchestrator. Concepts: **cluster**, **task definition** (like a docker-compose recipe: image, CPU, memory, ports, env), **service** (keep N tasks running behind an ALB).\n- **Fargate**: a launch type where you do not manage EC2 hosts at all; you just say CPU and memory per task. With the **EC2 launch type** you run and patch the hosts yourself (cheaper at large, steady scale).\n- **EKS (Elastic Kubernetes Service)**: managed Kubernetes. AWS runs the control plane; you run worker nodes (managed node groups, Fargate, or Auto Mode). Choose EKS when the company already uses Kubernetes or needs its ecosystem (Helm, operators, multi-cloud portability).\n\n### Which one when?\n- Small event-driven code, spiky traffic → **Lambda**\n- Containerised web app, simple ops → **ECS on Fargate**\n- Team already on Kubernetes → **EKS**\n- Full OS control, legacy software → **EC2**\n\n### A typical container CI/CD flow\nGitHub/Jenkins builds the image → pushes to ECR with a version tag → updates the ECS task definition (or Kubernetes manifest) → the service does a rolling deployment behind the ALB → CloudWatch alarms watch error rates.\n\n> Interview trap: \"Is serverless free of servers?\" No. Servers exist; AWS manages them, and you pay only while your code runs.",
+    "te": "### Lambda: servers manage చేయకుండా code run చేయడం\nమీరు ఒక function (Python, Node.js, Java, Go ఇంకా) upload చేసి, memory ఎంచుకుంటారు. **ఏదైనా event జరిగినప్పుడు మాత్రమే** AWS దాన్ని run చేస్తుంది: API Gateway ద్వారా API call, S3 లో file పడటం, SQS లో message, EventBridge schedule. Request కి, run అయిన millisecond కి pay చేస్తారు. Lambda కి monthly always-free allowance ఉంది, practice కి చాలా బాగుంటుంది.\n\nతెలుసుకోవాల్సినవి:\n- ఒక invocation గరిష్ఠంగా **15 నిమిషాలు**. ఎక్కువ సేపు నడిచే jobs కి వేరే దారి కావాలి (ECS, Step Functions, Batch).\n- **Cold start**: idle తర్వాత మొదటి call కొంచెం slow, AWS environment ready చేస్తుంది కాబట్టి. Provisioned concurrency లేదా SnapStart దీన్ని తగ్గిస్తాయి.\n- Function కి AWS permissions దాని **execution role** ఇస్తుంది. Logs automatic గా CloudWatch Logs కి వెళ్తాయి.\n- **Concurrency limits** downstream systems ని (మీ bill ని కూడా) కాపాడతాయి.\n\n### AWS మీద containers\n- **ECR (Elastic Container Registry)**: private Docker image registry. Images ని ఇక్కడ `docker push` చేస్తారు. Vulnerabilities కోసం images scan చేయగలదు.\n- **ECS (Elastic Container Service)**: AWS సొంత container orchestrator. Concepts: **cluster**, **task definition** (docker-compose recipe లాంటిది: image, CPU, memory, ports, env), **service** (ALB వెనకాల N tasks ని ఎప్పుడూ run లో ఉంచడం).\n- **Fargate**: EC2 hosts ని అసలు manage చేయక్కర్లేని launch type; ప్రతి task కి CPU, memory చెప్తే చాలు. **EC2 launch type** లో hosts ని మీరే run, patch చేయాలి (పెద్ద, steady scale లో చవక).\n- **EKS (Elastic Kubernetes Service)**: managed Kubernetes. Control plane AWS run చేస్తుంది; worker nodes మీరు (managed node groups, Fargate, లేదా Auto Mode). Company ఇప్పటికే Kubernetes వాడుతుంటే లేదా దాని ecosystem (Helm, operators, multi-cloud portability) కావాలంటే EKS.\n\n### ఏది ఎప్పుడు?\n- చిన్న event-driven code, spiky traffic → **Lambda**\n- Containerised web app, simple ops → **ECS on Fargate**\n- Team ఇప్పటికే Kubernetes మీద → **EKS**\n- పూర్తి OS control, legacy software → **EC2**\n\n### Typical container CI/CD flow\nGitHub/Jenkins image build చేస్తుంది → version tag తో ECR కి push → ECS task definition (లేదా Kubernetes manifest) update → ALB వెనకాల service rolling deployment చేస్తుంది → CloudWatch alarms error rates చూస్తుంటాయి.\n\n> Interview trap: \"Serverless అంటే servers ఉండవా?\" లేదు. Servers ఉంటాయి; AWS manage చేస్తుంది, మీ code run అయినప్పుడు మాత్రమే మీరు pay చేస్తారు."
+   }
+  },
+  {
+   "id": "aws-a1",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Infrastructure as Code and multi-account AWS",
+    "te": "Infrastructure as Code, చాలా accounts తో AWS"
+   },
+   "body": {
+    "en": "Clicking in the console does not scale and cannot be reviewed. Teams describe AWS in code, review it in pull requests and deploy it from pipelines.\n\n### CloudFormation vs Terraform vs CDK\n- **CloudFormation**: YAML/JSON templates; AWS only; state is kept by AWS in the **stack**; preview with change sets; has drift detection.\n- **Terraform**: HCL; many providers (AWS, GCP, Azure, GitHub, Datadog...); you store a state file (S3 backend etc.); preview with `terraform plan`, which also shows drift.\n- **AWS CDK**: TypeScript, Python, Java and more; generates CloudFormation, so it is AWS only; preview with `cdk diff`.\n\nA good interview answer: \"CloudFormation is native and needs no state management; Terraform is the common choice when a company is multi-cloud or wants one tool for AWS plus SaaS. Both are fine; consistency inside the team matters most.\"\n\nCloudFormation words to know: **stack**, **template**, **parameters**, **outputs**, **change set**, **StackSets** (deploy to many accounts/regions), **rollback** on failure, `DeletionPolicy: Retain` for data you must never lose.\n\n### Why many accounts?\nAn account is the strongest isolation boundary in AWS. Companies separate **prod**, **staging**, **dev**, **security/logging** and **shared services** accounts so that a mistake or a breach in dev cannot touch prod, and costs are clear per team.\n\n- **AWS Organizations**: groups accounts into **OUs**, gives consolidated billing.\n- **Service Control Policies (SCPs)**: guardrails on what even admins in an account can do, for example \"deny leaving the organization\", \"deny regions other than ap-south-1 and us-east-1\", \"deny disabling CloudTrail\". SCPs never grant permissions; they only set the maximum.\n- **IAM Identity Center**: one login, then pick account + permission set.\n- **Control Tower**: sets up a best-practice landing zone with these pieces.\n- **Cross-account roles**: CI/CD in a tools account assumes a deploy role in each target account (`sts:AssumeRole`), so no long-lived keys exist.\n\n### Pipeline for infrastructure\n1. Developer opens a PR with Terraform/CloudFormation changes.\n2. CI runs format, validate, security scan (Checkov, tfsec/Trivy, cfn-lint), and a **plan** posted to the PR.\n3. A reviewer approves.\n4. CD applies using a role with OIDC federation from GitHub Actions or Jenkins credentials, never static admin keys.\n\n> Senior signal: mention tagging standards, a separate state per environment, and protecting stateful resources (databases, buckets) from accidental destroy.",
+    "te": "Console లో click చేయడం scale అవ్వదు, review చేయలేం. Teams AWS ని code లో describe చేసి, pull requests లో review చేసి, pipelines నుంచి deploy చేస్తాయి.\n\n### CloudFormation vs Terraform vs CDK\n- **CloudFormation**: YAML/JSON templates; AWS మాత్రమే; state ని AWS **stack** లో ఉంచుతుంది; change sets తో preview; drift detection ఉంది.\n- **Terraform**: HCL; చాలా providers (AWS, GCP, Azure, GitHub, Datadog...); state file మీరు store చేయాలి (S3 backend మొదలైనవి); `terraform plan` తో preview, అది drift కూడా చూపిస్తుంది.\n- **AWS CDK**: TypeScript, Python, Java ఇంకా; CloudFormation generate చేస్తుంది, కాబట్టి AWS మాత్రమే; `cdk diff` తో preview.\n\nమంచి interview answer: \"CloudFormation native, state manage చేయక్కర్లేదు; company multi-cloud అయితే లేదా AWS తో పాటు SaaS కి ఒకే tool కావాలంటే Terraform common choice. రెండూ బాగుంటాయి; team లోపల consistency ముఖ్యం.\"\n\nతెలుసుకోవాల్సిన CloudFormation పదాలు: **stack**, **template**, **parameters**, **outputs**, **change set**, **StackSets** (చాలా accounts/regions కి deploy), failure అయితే **rollback**, ఎప్పుడూ పోగొట్టుకోకూడని data కి `DeletionPolicy: Retain`.\n\n### ఎందుకు చాలా accounts?\nAWS లో అతి బలమైన isolation boundary account నే. Companies **prod**, **staging**, **dev**, **security/logging**, **shared services** accounts ని వేరు చేస్తాయి, అప్పుడు dev లో mistake లేదా breach prod ని touch చేయలేదు, team వారీగా costs కూడా clear గా తెలుస్తాయి.\n\n- **AWS Organizations**: accounts ని **OUs** గా group చేస్తుంది, consolidated billing ఇస్తుంది.\n- **Service Control Policies (SCPs)**: account లో admins కూడా ఏం చేయొచ్చో guardrails, ఉదా: \"organization వదిలి వెళ్ళడం deny\", \"ap-south-1, us-east-1 కాకుండా వేరే regions deny\", \"CloudTrail disable చేయడం deny\". SCPs ఎప్పుడూ permissions ఇవ్వవు; maximum మాత్రమే set చేస్తాయి.\n- **IAM Identity Center**: ఒకే login, తర్వాత account + permission set ఎంచుకోవడం.\n- **Control Tower**: ఈ pieces తో best-practice landing zone set up చేస్తుంది.\n- **Cross-account roles**: tools account లోని CI/CD ప్రతి target account లో deploy role ని assume చేస్తుంది (`sts:AssumeRole`), కాబట్టి long-lived keys అవసరం లేదు.\n\n### Infrastructure కోసం pipeline\n1. Developer Terraform/CloudFormation changes తో PR open చేస్తారు.\n2. CI format, validate, security scan (Checkov, tfsec/Trivy, cfn-lint) run చేసి, **plan** ని PR లో post చేస్తుంది.\n3. Reviewer approve చేస్తారు.\n4. CD apply చేస్తుంది — GitHub Actions నుంచి OIDC federation ఉన్న role లేదా Jenkins credentials తో, static admin keys తో ఎప్పుడూ కాదు.\n\n> Senior signal: tagging standards, ప్రతి environment కి వేరే state, stateful resources (databases, buckets) ని accidental destroy నుంచి కాపాడటం — ఇవి mention చేయండి."
+   }
+  },
+  {
+   "id": "aws-a2",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Cost optimisation and the Well-Architected Framework",
+    "te": "ఖర్చు తగ్గించడం (cost optimisation), Well-Architected Framework"
+   },
+   "body": {
+    "en": "### The six pillars\nAWS's **Well-Architected Framework** is a checklist for good designs. Senior interviews often use its words.\n1. **Operational excellence**: automate, use IaC, small reversible changes, learn from incidents.\n2. **Security**: strong identity, least privilege, traceability (CloudTrail), encryption, protect every layer.\n3. **Reliability**: recover automatically, scale horizontally, test recovery, multi-AZ.\n4. **Performance efficiency**: right resource types, serverless where it fits, go global with CloudFront.\n5. **Cost optimisation**: pay only for what you need, measure and attribute spend.\n6. **Sustainability**: use less energy, maximise utilisation, choose efficient instance types such as Graviton.\n\nThe **Well-Architected Tool** in the console lets a team answer questions about a workload and get a list of risks.\n\n### Where the money usually goes\n- **Idle compute**: dev instances running all weekend. Fix: schedules (Instance Scheduler, EventBridge + Lambda), Auto Scaling, turn off non-prod at night.\n- **Oversized instances**: use **Compute Optimizer** recommendations to rightsize.\n- **NAT gateway data**: S3/DynamoDB traffic through NAT. Fix: gateway VPC endpoints.\n- **Data transfer**: traffic out to the internet and across regions/AZs costs money. Fix: CloudFront, keep chatty services in the same AZ when safe.\n- **Storage**: old EBS snapshots, unattached EBS volumes, S3 without lifecycle rules, CloudWatch Logs with no retention.\n- **Public IPv4 addresses** and idle Elastic IPs: charged hourly.\n- **Commitments**: steady workloads on On-Demand. Fix: Savings Plans or Reserved Instances; Spot for fault-tolerant jobs.\n- **Graviton (ARM)** instances often give better price-performance.\n\n### Tools\n- **Cost Explorer**: see spend by service, account, tag.\n- **AWS Budgets**: alerts and even automatic actions.\n- **Cost Anomaly Detection**: ML alerts for unusual spend.\n- **Cost allocation tags** (`team`, `env`, `project`): only activated tags show in billing reports.\n- **Trusted Advisor**: checks for idle and underused resources.\n\n### FinOps mindset\nCost is a shared engineering metric. Show each team its own bill, set budgets per account, review the top 10 cost items every month, and treat a big unexplained jump like an incident.\n\n> Interview scenario: \"The AWS bill doubled this month.\" Walk through: Cost Explorer by service and by day, find the jump, check tags/accounts, look for new NAT data, logs or untagged instances, then fix and add a budget alert so it cannot happen silently again.",
+    "te": "### ఆరు pillars\nAWS **Well-Architected Framework** మంచి designs కోసం ఒక checklist. Senior interviews లో తరచూ దీని పదాలే వాడతారు.\n1. **Operational excellence**: automate చేయడం, IaC వాడటం, చిన్న వెనక్కి తీసుకోగలిగే changes, incidents నుంచి నేర్చుకోవడం.\n2. **Security**: బలమైన identity, least privilege, traceability (CloudTrail), encryption, ప్రతి layer ని protect చేయడం.\n3. **Reliability**: automatic గా recover అవ్వడం, horizontally scale చేయడం, recovery ని test చేయడం, multi-AZ.\n4. **Performance efficiency**: సరైన resource types, సరిపోయే చోట serverless, CloudFront తో global.\n5. **Cost optimisation**: కావాల్సిన దానికే pay చేయడం, spend ని measure చేసి ఎవరిదో attribute చేయడం.\n6. **Sustainability**: తక్కువ energy, utilisation ఎక్కువ, Graviton లాంటి efficient instance types.\n\nConsole లో ఉన్న **Well-Architected Tool** లో team ఒక workload గురించి questions కి answers ఇస్తే, risks list వస్తుంది.\n\n### సాధారణంగా డబ్బులు ఎక్కడ పోతాయి\n- **Idle compute**: weekend అంతా run అవుతున్న dev instances. Fix: schedules (Instance Scheduler, EventBridge + Lambda), Auto Scaling, రాత్రి non-prod off.\n- **అవసరానికి మించిన instances**: rightsize చేయడానికి **Compute Optimizer** recommendations.\n- **NAT gateway data**: S3/DynamoDB traffic NAT ద్వారా వెళ్ళడం. Fix: gateway VPC endpoints.\n- **Data transfer**: internet కి, regions/AZs మధ్య traffic కి డబ్బులు. Fix: CloudFront, safe అయితే ఎక్కువ మాట్లాడుకునే services ని ఒకే AZ లో.\n- **Storage**: పాత EBS snapshots, attach కాని EBS volumes, lifecycle rules లేని S3, retention లేని CloudWatch Logs.\n- **Public IPv4 addresses**, idle Elastic IPs: గంటకి charge.\n- **Commitments**: steady workloads On-Demand మీద. Fix: Savings Plans లేదా Reserved Instances; fault-tolerant jobs కి Spot.\n- **Graviton (ARM)** instances తరచూ మంచి price-performance ఇస్తాయి.\n\n### Tools\n- **Cost Explorer**: service, account, tag వారీగా spend చూడటం.\n- **AWS Budgets**: alerts, automatic actions కూడా.\n- **Cost Anomaly Detection**: అసాధారణ spend కి ML alerts.\n- **Cost allocation tags** (`team`, `env`, `project`): activate చేసిన tags మాత్రమే billing reports లో కనిపిస్తాయి.\n- **Trusted Advisor**: idle, తక్కువ వాడుతున్న resources ని check చేస్తుంది.\n\n### FinOps mindset\nCost అందరూ పంచుకునే engineering metric. ప్రతి team కి వాళ్ళ bill చూపించండి, ప్రతి account కి budget పెట్టండి, ప్రతి నెలా top 10 cost items review చేయండి, explain చేయలేని పెద్ద jump ని incident లాగా treat చేయండి.\n\n> Interview scenario: \"ఈ నెల AWS bill రెట్టింపు అయింది.\" ఇలా చెప్పండి: Cost Explorer లో service వారీగా, రోజు వారీగా చూసి jump కనిపెట్టడం, tags/accounts check చేయడం, కొత్త NAT data, logs, tag లేని instances వెతకడం, fix చేసి మళ్ళీ silent గా జరగకుండా budget alert పెట్టడం."
+   }
+  },
+  {
+   "id": "aws-a3",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Troubleshooting playbook: real AWS problems and how to think",
+    "te": "Troubleshooting playbook: నిజమైన AWS problems, ఎలా ఆలోచించాలి"
+   },
+   "body": {
+    "en": "Senior interviews are mostly scenarios. Use a calm, layered method: **What changed? → Where does it fail? → Prove it with data (logs, metrics, CLI) → Fix → Prevent.**\n\n### 1. \"I cannot SSH into my EC2 instance.\"\n- Instance state running and **status checks** 2/2 passed?\n- **Security group** allows port 22 from *your current* IP?\n- Public subnet route to IGW, and the instance has a public IP?\n- **NACL** allows 22 in and ephemeral ports (1024–65535) out?\n- Right user name (`ec2-user` for Amazon Linux, `ubuntu` for Ubuntu) and right key with `chmod 400`?\n- Better long-term answer: use **Session Manager** and close port 22.\n\n### 2. \"The private instance cannot download updates.\"\nPrivate subnet route table needs `0.0.0.0/0 → NAT gateway`; the NAT must be in a **public** subnet with its own route to the IGW. Check security group outbound and NACLs. For S3 only, a gateway endpoint is cheaper.\n\n### 3. \"AccessDenied when the app reads S3.\"\nCheck, in order: the instance/task **role** is attached; the role policy allows the action on the **right ARN** (bucket ARN for `ListBucket`, `bucket/*` for `GetObject`); the **bucket policy** has no explicit Deny; **SCPs** and **permission boundaries**; KMS key policy if the object uses SSE-KMS. Use the **IAM policy simulator** and CloudTrail error events.\n\n### 4. \"ALB returns 502/503/504.\"\n- 503: no healthy targets. Look at target group health and the health-check path.\n- 502: the target closed the connection or sent a bad response; check app logs and keep-alive timeouts.\n- 504: the target was too slow; check app latency, DB, and the ALB idle timeout.\n- Security group of targets must allow traffic **from the ALB's security group**.\n\n### 5. \"The site is slow for users in another region.\"\nMeasure first (CloudWatch latency, real-user data). Then CloudFront for static and cacheable content, a regional deployment with Route 53 latency routing, and read replicas/global tables for data.\n\n### 6. \"Auto Scaling keeps replacing instances in a loop.\"\nHealth check grace period too short, the app takes longer to start, user data failing (read `/var/log/cloud-init-output.log`), or the health-check path returns non-200.\n\n### 7. \"Lambda times out.\"\nIncrease timeout/memory, check if it is in a VPC without a NAT path to the service it calls, and look at downstream latency in logs and X-Ray traces.\n\n> Always finish an answer with prevention: an alarm, a runbook, a test, or an IaC change so the same issue cannot quietly return.",
+    "te": "Senior interviews ఎక్కువగా scenarios నే. ప్రశాంతంగా, layer by layer method వాడండి: **ఏం మారింది? → ఎక్కడ fail అవుతోంది? → data తో prove చేయండి (logs, metrics, CLI) → Fix → మళ్ళీ జరగకుండా prevent.**\n\n### 1. \"నా EC2 instance లోకి SSH అవ్వట్లేదు.\"\n- Instance running లో ఉందా, **status checks** 2/2 pass అయ్యాయా?\n- **Security group** *మీ ప్రస్తుత* IP నుంచి port 22 allow చేస్తుందా?\n- Public subnet కి IGW route ఉందా, instance కి public IP ఉందా?\n- **NACL** 22 inbound, ephemeral ports (1024–65535) outbound allow చేస్తుందా?\n- సరైన user name (Amazon Linux కి `ec2-user`, Ubuntu కి `ubuntu`), `chmod 400` తో సరైన key?\n- Long-term కి మంచి answer: **Session Manager** వాడి port 22 close చేయడం.\n\n### 2. \"Private instance updates download చేయలేకపోతోంది.\"\nPrivate subnet route table లో `0.0.0.0/0 → NAT gateway` ఉండాలి; NAT **public** subnet లో ఉండాలి, దానికి IGW route ఉండాలి. Security group outbound, NACLs check చేయండి. కేవలం S3 కోసం అయితే gateway endpoint చవక.\n\n### 3. \"App S3 read చేసేటప్పుడు AccessDenied.\"\nఈ order లో check చేయండి: instance/task కి **role** attach అయిందా; role policy **సరైన ARN** మీద action allow చేస్తుందా (`ListBucket` కి bucket ARN, `GetObject` కి `bucket/*`); **bucket policy** లో explicit Deny లేదా; **SCPs**, **permission boundaries**; object SSE-KMS వాడితే KMS key policy. **IAM policy simulator**, CloudTrail error events వాడండి.\n\n### 4. \"ALB 502/503/504 ఇస్తోంది.\"\n- 503: healthy targets లేవు. Target group health, health-check path చూడండి.\n- 502: target connection close చేసింది లేదా తప్పు response పంపింది; app logs, keep-alive timeouts check చేయండి.\n- 504: target చాలా slow; app latency, DB, ALB idle timeout check చేయండి.\n- Targets security group **ALB security group నుంచి** traffic allow చేయాలి.\n\n### 5. \"వేరే region users కి site slow.\"\nముందు measure చేయండి (CloudWatch latency, real-user data). తర్వాత static, cache చేయగలిగే content కి CloudFront, Route 53 latency routing తో regional deployment, data కి read replicas/global tables.\n\n### 6. \"Auto Scaling instances ని loop లో replace చేస్తూనే ఉంది.\"\nHealth check grace period చాలా తక్కువ, app start అవ్వడానికి ఎక్కువ time పడుతోంది, user data fail అవుతోంది (`/var/log/cloud-init-output.log` చదవండి), లేదా health-check path 200 కాకుండా వేరేది ఇస్తోంది.\n\n### 7. \"Lambda timeout అవుతోంది.\"\nTimeout/memory పెంచండి, అది VPC లో ఉండి call చేసే service కి NAT దారి లేకుండా ఉందేమో చూడండి, logs, X-Ray traces లో downstream latency చూడండి.\n\n> ప్రతి answer ని prevention తో ముగించండి: ఒక alarm, ఒక runbook, ఒక test, లేదా IaC change — అదే issue మళ్ళీ silent గా రాకుండా."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "aws-lab1",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Safe start: MFA, a zero-spend budget and your first CLI command",
+    "te": "Safe start: MFA, zero-spend budget, మీ మొదటి CLI command"
+   },
+   "goal": {
+    "en": "Lock down the root user, get an email the moment any money is spent, stop using root, and run your first AWS CLI command from AWS CloudShell.",
+    "te": "Root user ని lock చేయడం, ఏ కొంచెం డబ్బు ఖర్చయినా వెంటనే email వచ్చేలా చేయడం, root వాడటం ఆపడం, AWS CloudShell నుంచి మీ మొదటి AWS CLI command run చేయడం."
+   },
+   "where": {
+    "en": "A new AWS account on the Free plan (no charges). AWS CloudShell is a browser terminal inside the console with the AWS CLI already installed; it costs nothing extra.",
+    "te": "Free plan లో ఉన్న కొత్త AWS account (charges ఉండవు). AWS CloudShell అనేది console లోనే ఉన్న browser terminal, అందులో AWS CLI ముందే install అయి ఉంటుంది; దానికి extra డబ్బులు లేవు."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Sign in as the root user (your sign-up email). Click your account name (top right) → **Security credentials** → **Assign MFA device**. Choose an authenticator app, scan the QR code with your phone and enter two codes. Nothing here costs money.",
+      "te": "Root user గా (sign-up చేసిన email తో) sign in అవ్వండి. పైన కుడివైపు account name మీద click → **Security credentials** → **Assign MFA device**. Authenticator app ఎంచుకుని, phone తో QR code scan చేసి, రెండు codes enter చేయండి. ఇక్కడ ఏదీ డబ్బులు ఖర్చు కాదు."
+     }
+    },
+    {
+     "text": {
+      "en": "Create the budget alert **first**. Open **Billing and Cost Management → Budgets → Create budget**, choose **Use a template (simplified)** and pick **Zero spend budget**. Enter your email and create. AWS will email you as soon as spending goes above USD 0.01. Creating this budget is free.",
+      "te": "Budget alert ని **ముందుగా** create చేయండి. **Billing and Cost Management → Budgets → Create budget** open చేసి, **Use a template (simplified)** ఎంచుకుని, **Zero spend budget** select చేయండి. మీ email ఇచ్చి create చేయండి. ఖర్చు USD 0.01 దాటగానే AWS మీకు email పంపుతుంది. ఈ budget create చేయడం free."
+     }
+    },
+    {
+     "text": {
+      "en": "Create a daily-use admin identity. Easiest for a personal account: **IAM → User groups → Create group** named `Admins` with the `AdministratorAccess` policy; then **IAM → Users → Create user** (for example `kiran-admin`) with console access, add it to `Admins`, and turn on MFA for this user too. (Companies use IAM Identity Center for this; the idea is the same: stop using root.)",
+      "te": "రోజూ వాడే admin identity create చేయండి. Personal account కి easy దారి: **IAM → User groups → Create group**, పేరు `Admins`, `AdministratorAccess` policy తో; తర్వాత **IAM → Users → Create user** (ఉదా: `kiran-admin`) console access తో, దాన్ని `Admins` లో add చేసి, ఈ user కి కూడా MFA on చేయండి. (Companies దీని కోసం IAM Identity Center వాడతాయి; idea ఒక్కటే: root వాడటం ఆపేయడం.)"
+     }
+    },
+    {
+     "text": {
+      "en": "Sign out. Sign in again with the IAM user's sign-in URL (shown on the IAM dashboard). Choose a region near you (for example Mumbai `ap-south-1`) and click the **CloudShell** icon in the top bar. Ask AWS who you are:",
+      "te": "Sign out అవ్వండి. IAM dashboard లో కనిపించే IAM user sign-in URL తో మళ్ళీ sign in అవ్వండి. మీకు దగ్గర region ఎంచుకోండి (ఉదా: Mumbai `ap-south-1`), పై bar లో **CloudShell** icon click చేయండి. మీరు ఎవరో AWS ని అడగండి:"
+     },
+     "cmd": "aws sts get-caller-identity"
+    },
+    {
+     "text": {
+      "en": "The `Arn` must end with `user/kiran-admin` (your user), **not** `root`. Now look around with read-only commands:",
+      "te": "`Arn` చివర `user/kiran-admin` (మీ user) ఉండాలి, `root` **కాదు**. ఇప్పుడు read-only commands తో చుట్టూ చూడండి:"
+     },
+     "cmd": "aws configure list\naws ec2 describe-regions --query 'Regions[].RegionName' --output table\naws ec2 describe-availability-zones --query 'AvailabilityZones[].ZoneName' --output table"
+    },
+    {
+     "text": {
+      "en": "Confirm your budget from the CLI:",
+      "te": "CLI నుంచి మీ budget ఉందో లేదో confirm చేయండి:"
+     },
+     "cmd": "ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)\naws budgets describe-budgets --account-id $ACCOUNT_ID --query 'Budgets[].BudgetName'"
+    },
+    {
+     "text": {
+      "en": "Clean-up: nothing in this lab costs money, so keep the MFA devices, the `Admins` group, your IAM user and the budget. They protect every future lab. From now on, use root only for rare account tasks.",
+      "te": "Clean-up: ఈ lab లో ఏదీ డబ్బులు ఖర్చు కాదు, కాబట్టి MFA devices, `Admins` group, IAM user, budget అలాగే ఉంచండి. ఇవి రాబోయే ప్రతి lab ని protect చేస్తాయి. ఇక నుంచి root ని అరుదైన account పనులకి మాత్రమే వాడండి."
+     }
+    }
+   ],
+   "check": {
+    "en": "`aws sts get-caller-identity` shows your IAM user (not root), both root and the IAM user show an MFA device, and `describe-budgets` lists your zero spend budget.",
+    "te": "`aws sts get-caller-identity` మీ IAM user ని చూపించాలి (root కాదు), root కి, IAM user కి MFA device కనిపించాలి, `describe-budgets` మీ zero spend budget ని list చేయాలి."
+   }
+  },
+  {
+   "id": "aws-lab2",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Host a static website on S3 with the AWS CLI",
+    "te": "AWS CLI తో S3 మీద static website host చేయండి"
+   },
+   "goal": {
+    "en": "Create a bucket, upload a page, turn on versioning and static website hosting, open the site in a browser, then delete everything.",
+    "te": "Bucket create చేసి, ఒక page upload చేసి, versioning, static website hosting on చేసి, browser లో site open చేసి, తర్వాత అన్నీ delete చేయడం."
+   },
+   "where": {
+    "en": "AWS CloudShell in your account. Storage of one tiny file for under an hour costs a fraction of a cent and is covered by the free credits. Do lab 1 (budget alert) first.",
+    "te": "మీ account లో AWS CloudShell. ఒక చిన్న file ని ఒక గంట కంటే తక్కువ store చేస్తే cent లో చిన్న భాగం మాత్రమే, free credits లో cover అవుతుంది. ముందు lab 1 (budget alert) పూర్తి చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Pick a globally unique bucket name and create the bucket in your region.",
+      "te": "Globally unique bucket name ఎంచుకుని, మీ region లో bucket create చేయండి."
+     },
+     "cmd": "BUCKET=dari-site-$RANDOM$RANDOM\nREGION=$(aws configure get region)\necho $BUCKET $REGION\naws s3 mb s3://$BUCKET --region $REGION"
+    },
+    {
+     "text": {
+      "en": "Create a simple page and upload it.",
+      "te": "ఒక simple page create చేసి upload చేయండి."
+     },
+     "cmd": "echo '<h1>Namaste from DevOps Dari</h1>' > index.html\naws s3 cp index.html s3://$BUCKET/\naws s3 ls s3://$BUCKET/"
+    },
+    {
+     "text": {
+      "en": "Turn on versioning, upload a changed page, and see both versions.",
+      "te": "Versioning on చేసి, మార్చిన page upload చేసి, రెండు versions చూడండి."
+     },
+     "cmd": "aws s3api put-bucket-versioning --bucket $BUCKET --versioning-configuration Status=Enabled\necho '<h1>Version 2 - Namaste from DevOps Dari</h1>' > index.html\naws s3 cp index.html s3://$BUCKET/\naws s3api list-object-versions --bucket $BUCKET --query 'Versions[].[Key,VersionId,IsLatest]' --output table"
+    },
+    {
+     "text": {
+      "en": "Turn on website hosting. A website needs public read, so allow a public bucket policy **for this bucket only** (new buckets block this by default). If an account-level Block Public Access setting stops you, read the error and skip to clean-up; that block is a good security default.",
+      "te": "Website hosting on చేయండి. Website కి public read కావాలి, కాబట్టి **ఈ bucket కి మాత్రమే** public bucket policy allow చేయండి (కొత్త buckets default గా దీన్ని block చేస్తాయి). Account-level Block Public Access setting ఆపేస్తే, error చదివి clean-up కి వెళ్ళండి; ఆ block మంచి security default."
+     },
+     "cmd": "aws s3 website s3://$BUCKET --index-document index.html\naws s3api put-public-access-block --bucket $BUCKET --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=false,RestrictPublicBuckets=false\ncat > policy.json << EOF\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Sid\": \"PublicReadForWebsite\",\n    \"Effect\": \"Allow\",\n    \"Principal\": \"*\",\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::$BUCKET/*\"\n  }]\n}\nEOF\naws s3api put-bucket-policy --bucket $BUCKET --policy file://policy.json"
+    },
+    {
+     "text": {
+      "en": "Open the website endpoint. Depending on the region the address uses `s3-website-REGION` or `s3-website.REGION`; the S3 console shows the exact one under **Properties → Static website hosting**.",
+      "te": "Website endpoint open చేయండి. Region ని బట్టి address లో `s3-website-REGION` లేదా `s3-website.REGION` ఉంటుంది; exact address S3 console లో **Properties → Static website hosting** కింద కనిపిస్తుంది."
+     },
+     "cmd": "curl http://$BUCKET.s3-website-$REGION.amazonaws.com || curl http://$BUCKET.s3-website.$REGION.amazonaws.com"
+    },
+    {
+     "text": {
+      "en": "Clean-up (do not skip). A versioned bucket keeps old versions, so delete all versions, then the bucket.",
+      "te": "Clean-up (skip చేయకండి). Versioned bucket పాత versions ఉంచుతుంది, కాబట్టి అన్ని versions delete చేసి, తర్వాత bucket delete చేయండి."
+     },
+     "cmd": "aws s3api list-object-versions --bucket $BUCKET --query '{Objects: Versions[].{Key:Key,VersionId:VersionId}}' --output json > versions.json\naws s3api delete-objects --bucket $BUCKET --delete file://versions.json\naws s3 rb s3://$BUCKET --force\naws s3 ls | grep dari-site || echo \"bucket deleted\""
+    }
+   ],
+   "check": {
+    "en": "`curl` (or your browser) shows \"Version 2 - Namaste from DevOps Dari\", `list-object-versions` showed two versions, and after clean-up `aws s3 ls` no longer lists the bucket.",
+    "te": "`curl` (లేదా browser) \"Version 2 - Namaste from DevOps Dari\" చూపించాలి, `list-object-versions` రెండు versions చూపించాలి, clean-up తర్వాత `aws s3 ls` లో bucket కనిపించకూడదు."
+   }
+  },
+  {
+   "id": "aws-lab3",
+   "level": "intermediate",
+   "minutes": 35,
+   "title": {
+    "en": "Launch an EC2 web server with user data, then terminate it",
+    "te": "User data తో EC2 web server launch చేసి, తర్వాత terminate చేయండి"
+   },
+   "goal": {
+    "en": "Use only the CLI to create a security group, launch a small instance that installs nginx at boot, reach it from the internet, and clean up.",
+    "te": "CLI మాత్రమే వాడి security group create చేయడం, boot అప్పుడే nginx install చేసే చిన్న instance launch చేయడం, internet నుంచి reach అవ్వడం, clean up చేయడం."
+   },
+   "where": {
+    "en": "AWS CloudShell, default VPC. **This lab uses billable resources**: a small instance (choose a type the console marks \"Free tier eligible\", for example `t3.micro`) and a public IPv4 address, both charged per hour against your credits. Finish within an hour and run the clean-up.",
+    "te": "AWS CloudShell, default VPC. **ఈ lab billable resources వాడుతుంది**: చిన్న instance (console లో \"Free tier eligible\" అని ఉన్న type, ఉదా: `t3.micro`), public IPv4 address — రెండూ గంటకి ఇంత అని మీ credits నుంచి charge అవుతాయి. ఒక గంటలో పూర్తి చేసి clean-up run చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Find the latest Amazon Linux 2023 AMI for your region from the public SSM parameter (no hard-coded AMI IDs).",
+      "te": "మీ region కి latest Amazon Linux 2023 AMI ని public SSM parameter నుంచి తీసుకోండి (AMI IDs hard-code చేయకండి)."
+     },
+     "cmd": "AMI=$(aws ssm get-parameter --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 --query Parameter.Value --output text)\necho $AMI"
+    },
+    {
+     "text": {
+      "en": "Create a security group in the default VPC that allows HTTP (port 80) from anywhere. We do not open SSH at all.",
+      "te": "Default VPC లో HTTP (port 80) ని ఎక్కడి నుంచైనా allow చేసే security group create చేయండి. SSH అసలు open చేయం."
+     },
+     "cmd": "SG=$(aws ec2 create-security-group --group-name dari-web-sg --description \"DevOps Dari web lab\" --query GroupId --output text)\naws ec2 authorize-security-group-ingress --group-id $SG --protocol tcp --port 80 --cidr 0.0.0.0/0\necho $SG"
+    },
+    {
+     "text": {
+      "en": "Write the user data script that runs at first boot.",
+      "te": "మొదటి boot లో run అయ్యే user data script రాయండి."
+     },
+     "cmd": "cat > user-data.sh << 'EOF'\n#!/bin/bash\ndnf install -y nginx\necho \"Hello from DevOps Dari on $(hostname)\" > /usr/share/nginx/html/index.html\nsystemctl enable --now nginx\nEOF"
+    },
+    {
+     "text": {
+      "en": "Launch the instance with a Name tag and wait until it is running. Write down the instance ID in case CloudShell times out.",
+      "te": "Name tag తో instance launch చేసి, running అయ్యే వరకు wait చేయండి. CloudShell timeout అయితే కావాలి కాబట్టి instance ID రాసి పెట్టుకోండి."
+     },
+     "cmd": "IID=$(aws ec2 run-instances --image-id $AMI --instance-type t3.micro --security-group-ids $SG --user-data file://user-data.sh --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=dari-web}]' --query 'Instances[0].InstanceId' --output text)\necho $IID\naws ec2 wait instance-running --instance-ids $IID"
+    },
+    {
+     "text": {
+      "en": "Get the public IP and test. nginx needs a minute or two to install; retry if the first call fails.",
+      "te": "Public IP తీసుకుని test చేయండి. nginx install అవ్వడానికి ఒకటి రెండు నిమిషాలు పడుతుంది; మొదటి call fail అయితే మళ్ళీ try చేయండి."
+     },
+     "cmd": "IP=$(aws ec2 describe-instances --instance-ids $IID --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)\necho $IP\ncurl http://$IP"
+    },
+    {
+     "text": {
+      "en": "Look at what you built: instance type, state, AZ and the security group rules.",
+      "te": "మీరు build చేసింది చూడండి: instance type, state, AZ, security group rules."
+     },
+     "cmd": "aws ec2 describe-instances --instance-ids $IID --query 'Reservations[0].Instances[0].[InstanceType,State.Name,Placement.AvailabilityZone]' --output table\naws ec2 describe-security-groups --group-ids $SG --query 'SecurityGroups[0].IpPermissions'"
+    },
+    {
+     "text": {
+      "en": "Clean-up: terminate the instance, wait, then delete the security group. Confirm in the EC2 console that no instance named `dari-web` is running.",
+      "te": "Clean-up: instance terminate చేసి, wait చేసి, తర్వాత security group delete చేయండి. EC2 console లో `dari-web` అనే instance ఏదీ run అవ్వట్లేదని confirm చేయండి."
+     },
+     "cmd": "aws ec2 terminate-instances --instance-ids $IID\naws ec2 wait instance-terminated --instance-ids $IID\naws ec2 delete-security-group --group-id $SG"
+    }
+   ],
+   "check": {
+    "en": "`curl http://$IP` printed \"Hello from DevOps Dari on ip-...\". After clean-up, `aws ec2 describe-instances --instance-ids $IID` shows state `terminated` and the security group is gone. If `run-instances` said there is no default VPC, run `aws ec2 create-default-vpc` and try again.",
+    "te": "`curl http://$IP` \"Hello from DevOps Dari on ip-...\" print చేయాలి. Clean-up తర్వాత `aws ec2 describe-instances --instance-ids $IID` state `terminated` చూపించాలి, security group ఉండకూడదు. `run-instances` default VPC లేదు అంటే, `aws ec2 create-default-vpc` run చేసి మళ్ళీ try చేయండి."
+   }
+  },
+  {
+   "id": "aws-lab4",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "IAM least privilege: write a policy, test it, attach it to a role",
+    "te": "IAM least privilege: policy రాసి, test చేసి, role కి attach చేయండి"
+   },
+   "goal": {
+    "en": "Write a read-only S3 policy for one bucket, prove what it allows and denies with the IAM policy simulator, see an explicit Deny win, and attach the policy to a role that EC2 can assume.",
+    "te": "ఒక bucket కి read-only S3 policy రాయడం, IAM policy simulator తో అది ఏం allow, ఏం deny చేస్తుందో prove చేయడం, explicit Deny గెలవడం చూడటం, EC2 assume చేయగలిగే role కి policy attach చేయడం."
+   },
+   "where": {
+    "en": "AWS CloudShell. IAM and the policy simulator are free; no bucket is even needed, because the simulator only evaluates the policy.",
+    "te": "AWS CloudShell. IAM, policy simulator free; bucket కూడా అవసరం లేదు, ఎందుకంటే simulator policy ని మాత్రమే evaluate చేస్తుంది."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Write a least-privilege policy: list one bucket and read its objects. Note the two different ARNs.",
+      "te": "Least-privilege policy రాయండి: ఒక bucket ని list చేయడం, దాని objects read చేయడం. రెండు వేరే ARNs గమనించండి."
+     },
+     "cmd": "cat > s3-read.json << 'EOF'\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\"Effect\": \"Allow\", \"Action\": \"s3:ListBucket\", \"Resource\": \"arn:aws:s3:::dari-demo-bucket\"},\n    {\"Effect\": \"Allow\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::dari-demo-bucket/*\"}\n  ]\n}\nEOF"
+    },
+    {
+     "text": {
+      "en": "Ask the simulator about three actions on one object. Expect `allowed` for GetObject and `implicitDeny` for the rest (nothing allows them).",
+      "te": "ఒక object మీద మూడు actions గురించి simulator ని అడగండి. GetObject కి `allowed`, మిగతా వాటికి `implicitDeny` రావాలి (వాటిని ఏదీ allow చేయట్లేదు)."
+     },
+     "cmd": "aws iam simulate-custom-policy --policy-input-list file://s3-read.json --action-names s3:GetObject s3:PutObject s3:DeleteObject --resource-arns arn:aws:s3:::dari-demo-bucket/reports/jan.txt --query 'EvaluationResults[].[EvalActionName,EvalDecision]' --output table"
+    },
+    {
+     "text": {
+      "en": "Add an explicit Deny for a `secret/` folder and test an object inside it. The Deny beats the Allow: expect `explicitDeny`.",
+      "te": "`secret/` folder కి explicit Deny add చేసి, దాని లోపల object ని test చేయండి. Deny, Allow ని ఓడిస్తుంది: `explicitDeny` రావాలి."
+     },
+     "cmd": "cat > s3-read-deny.json << 'EOF'\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\"Effect\": \"Allow\", \"Action\": \"s3:ListBucket\", \"Resource\": \"arn:aws:s3:::dari-demo-bucket\"},\n    {\"Effect\": \"Allow\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::dari-demo-bucket/*\"},\n    {\"Effect\": \"Deny\", \"Action\": \"s3:*\", \"Resource\": \"arn:aws:s3:::dari-demo-bucket/secret/*\"}\n  ]\n}\nEOF\naws iam simulate-custom-policy --policy-input-list file://s3-read-deny.json --action-names s3:GetObject --resource-arns arn:aws:s3:::dari-demo-bucket/secret/pay.txt --query 'EvaluationResults[].[EvalActionName,EvalDecision]' --output table"
+    },
+    {
+     "text": {
+      "en": "Create a role that only EC2 can assume (the trust policy), create the permission policy, and attach it.",
+      "te": "EC2 మాత్రమే assume చేయగలిగే role create చేయండి (trust policy), permission policy create చేసి attach చేయండి."
+     },
+     "cmd": "cat > trust.json << 'EOF'\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}, \"Action\": \"sts:AssumeRole\"}]\n}\nEOF\naws iam create-role --role-name dari-s3-reader --assume-role-policy-document file://trust.json\nPOLICY_ARN=$(aws iam create-policy --policy-name dari-s3-read --policy-document file://s3-read-deny.json --query Policy.Arn --output text)\naws iam attach-role-policy --role-name dari-s3-reader --policy-arn $POLICY_ARN\naws iam list-attached-role-policies --role-name dari-s3-reader"
+    },
+    {
+     "text": {
+      "en": "Clean-up: detach the policy, delete it, delete the role.",
+      "te": "Clean-up: policy detach చేసి, delete చేసి, role delete చేయండి."
+     },
+     "cmd": "aws iam detach-role-policy --role-name dari-s3-reader --policy-arn $POLICY_ARN\naws iam delete-policy --policy-arn $POLICY_ARN\naws iam delete-role --role-name dari-s3-reader"
+    }
+   ],
+   "check": {
+    "en": "The first simulation shows GetObject `allowed`, PutObject and DeleteObject `implicitDeny`; the second shows `explicitDeny` for the secret folder; `list-attached-role-policies` showed `dari-s3-read` before clean-up. You can now explain implicit vs explicit deny with your own output.",
+    "te": "మొదటి simulation లో GetObject `allowed`, PutObject, DeleteObject `implicitDeny`; రెండో దాంట్లో secret folder కి `explicitDeny`; clean-up ముందు `list-attached-role-policies` లో `dari-s3-read` కనిపించాలి. ఇప్పుడు implicit vs explicit deny ని మీ సొంత output తో explain చేయగలరు."
+   }
+  },
+  {
+   "id": "aws-lab5",
+   "level": "advanced",
+   "minutes": 40,
+   "title": {
+    "en": "Build a VPC by hand: public and private subnets, IGW and routes",
+    "te": "VPC ని చేతితో build చేయండి: public, private subnets, IGW, routes"
+   },
+   "goal": {
+    "en": "Create a VPC with one public and one private subnet in two AZs, an internet gateway and a public route table, inspect the routes, then tear it down in the right order. This is the network under every real AWS app.",
+    "te": "రెండు AZs లో ఒక public, ఒక private subnet, internet gateway, public route table తో VPC create చేసి, routes చూసి, సరైన order లో tear down చేయడం. ప్రతి నిజమైన AWS app కింద ఉండే network ఇదే."
+   },
+   "where": {
+    "en": "AWS CloudShell. VPCs, subnets, route tables and internet gateways have no hourly charge. We deliberately **do not** create a NAT gateway, because it is billed per hour and per GB.",
+    "te": "AWS CloudShell. VPCs, subnets, route tables, internet gateways కి hourly charge లేదు. NAT gateway ని కావాలనే create **చేయం**, ఎందుకంటే దానికి గంటకి, GB కి bill పడుతుంది."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the VPC and name it.",
+      "te": "VPC create చేసి పేరు పెట్టండి."
+     },
+     "cmd": "VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 --query Vpc.VpcId --output text)\naws ec2 create-tags --resources $VPC_ID --tags Key=Name,Value=dari-vpc\necho $VPC_ID"
+    },
+    {
+     "text": {
+      "en": "Create a public subnet in the first AZ and a private subnet in the second AZ.",
+      "te": "మొదటి AZ లో public subnet, రెండో AZ లో private subnet create చేయండి."
+     },
+     "cmd": "AZ1=$(aws ec2 describe-availability-zones --query 'AvailabilityZones[0].ZoneName' --output text)\nAZ2=$(aws ec2 describe-availability-zones --query 'AvailabilityZones[1].ZoneName' --output text)\nPUB=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.1.0/24 --availability-zone $AZ1 --query Subnet.SubnetId --output text)\nPRIV=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.2.0/24 --availability-zone $AZ2 --query Subnet.SubnetId --output text)\naws ec2 create-tags --resources $PUB --tags Key=Name,Value=dari-public\naws ec2 create-tags --resources $PRIV --tags Key=Name,Value=dari-private"
+    },
+    {
+     "text": {
+      "en": "Create and attach an internet gateway.",
+      "te": "Internet gateway create చేసి attach చేయండి."
+     },
+     "cmd": "IGW=$(aws ec2 create-internet-gateway --query InternetGateway.InternetGatewayId --output text)\naws ec2 attach-internet-gateway --internet-gateway-id $IGW --vpc-id $VPC_ID"
+    },
+    {
+     "text": {
+      "en": "Make the public subnet public: a route table with `0.0.0.0/0 → IGW`, associated with the public subnet, and auto-assign public IPs. The private subnet keeps the VPC's main route table, which has only the local route.",
+      "te": "Public subnet ని public చేయండి: `0.0.0.0/0 → IGW` ఉన్న route table, దాన్ని public subnet కి associate చేయడం, public IPs auto-assign. Private subnet VPC main route table లోనే ఉంటుంది, అందులో local route మాత్రమే ఉంటుంది."
+     },
+     "cmd": "RT=$(aws ec2 create-route-table --vpc-id $VPC_ID --query RouteTable.RouteTableId --output text)\naws ec2 create-route --route-table-id $RT --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW\nASSOC=$(aws ec2 associate-route-table --route-table-id $RT --subnet-id $PUB --query AssociationId --output text)\naws ec2 modify-subnet-attribute --subnet-id $PUB --map-public-ip-on-launch"
+    },
+    {
+     "text": {
+      "en": "Inspect: compare the routes of both route tables. Explain to yourself why an instance in `dari-private` cannot reach the internet, and what you would add in a real setup (a NAT gateway in the public subnet plus a private route table, or VPC endpoints).",
+      "te": "Inspect చేయండి: రెండు route tables routes compare చేయండి. `dari-private` లో instance internet కి ఎందుకు reach అవ్వలేదో, నిజమైన setup లో ఏం add చేస్తారో (public subnet లో NAT gateway + private route table, లేదా VPC endpoints) మీకు మీరే explain చేసుకోండి."
+     },
+     "cmd": "aws ec2 describe-route-tables --filters Name=vpc-id,Values=$VPC_ID --query 'RouteTables[].{Id:RouteTableId,Main:Associations[0].Main,Routes:Routes[].[DestinationCidrBlock,GatewayId]}'\naws ec2 describe-subnets --filters Name=vpc-id,Values=$VPC_ID --query 'Subnets[].[Tags[0].Value,CidrBlock,AvailabilityZone,MapPublicIpOnLaunch]' --output table"
+    },
+    {
+     "text": {
+      "en": "Clean-up in dependency order: route table association → route table → detach and delete IGW → subnets → VPC. (If CloudShell timed out and you lost the variables, delete the VPC from the console: **VPC → Your VPCs → dari-vpc → Delete VPC** removes the attached pieces too.)",
+      "te": "Dependency order లో clean-up: route table association → route table → IGW detach, delete → subnets → VPC. (CloudShell timeout అయ్యి variables పోతే, console నుంచి delete చేయండి: **VPC → Your VPCs → dari-vpc → Delete VPC** దానికి attach అయిన వాటిని కూడా తీసేస్తుంది.)"
+     },
+     "cmd": "aws ec2 disassociate-route-table --association-id $ASSOC\naws ec2 delete-route-table --route-table-id $RT\naws ec2 detach-internet-gateway --internet-gateway-id $IGW --vpc-id $VPC_ID\naws ec2 delete-internet-gateway --internet-gateway-id $IGW\naws ec2 delete-subnet --subnet-id $PUB\naws ec2 delete-subnet --subnet-id $PRIV\naws ec2 delete-vpc --vpc-id $VPC_ID"
+    }
+   ],
+   "check": {
+    "en": "Before clean-up, the custom route table showed `0.0.0.0/0` → `igw-...` and the main table showed only `10.0.0.0/16 → local`; `dari-public` had `MapPublicIpOnLaunch = True`. After clean-up, `aws ec2 describe-vpcs --filters Name=tag:Name,Values=dari-vpc` returns an empty list.",
+    "te": "Clean-up ముందు custom route table లో `0.0.0.0/0` → `igw-...` ఉండాలి, main table లో `10.0.0.0/16 → local` మాత్రమే ఉండాలి; `dari-public` కి `MapPublicIpOnLaunch = True`. Clean-up తర్వాత `aws ec2 describe-vpcs --filters Name=tag:Name,Values=dari-vpc` empty list ఇవ్వాలి."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "aws-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which AWS service gives you virtual servers?",
+    "te": "Virtual servers ఇచ్చే AWS service ఏది?"
+   },
+   "options": [
+    {
+     "en": "S3",
+     "te": "S3"
+    },
+    {
+     "en": "EC2",
+     "te": "EC2"
+    },
+    {
+     "en": "IAM",
+     "te": "IAM"
+    },
+    {
+     "en": "Route 53",
+     "te": "Route 53"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "EC2 (Elastic Compute Cloud) provides virtual machines called instances. S3 is object storage, IAM is permissions, Route 53 is DNS.",
+    "te": "EC2 (Elastic Compute Cloud) instances అనే virtual machines ఇస్తుంది. S3 object storage, IAM permissions, Route 53 DNS."
+   }
+  },
+  {
+   "id": "aws-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What is an Availability Zone?",
+    "te": "Availability Zone అంటే ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "A country where AWS has an office",
+     "te": "AWS కి office ఉన్న ఒక దేశం"
+    },
+    {
+     "en": "A cache server used by CloudFront",
+     "te": "CloudFront వాడే cache server"
+    },
+    {
+     "en": "A group of AWS accounts for billing",
+     "te": "Billing కోసం AWS accounts group"
+    },
+    {
+     "en": "One or more data centres inside a region, with separate power and network",
+     "te": "Region లోపల, వేరే power, network ఉన్న ఒకటి లేదా ఎక్కువ data centres"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "A region (like ap-south-1) contains several AZs. Spreading an app over two or more AZs keeps it running if one data centre fails.",
+    "te": "ఒక region (ఉదా: ap-south-1) లో చాలా AZs ఉంటాయి. App ని రెండు లేదా ఎక్కువ AZs లో spread చేస్తే, ఒక data centre fail అయినా app run అవుతుంది."
+   }
+  },
+  {
+   "id": "aws-q3",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "You just created a new AWS account. What should you do first?",
+    "te": "మీరు ఇప్పుడే కొత్త AWS account create చేశారు. మొదట ఏం చేయాలి?"
+   },
+   "options": [
+    {
+     "en": "Turn on MFA for the root user and create a budget alert",
+     "te": "Root user కి MFA on చేసి, budget alert create చేయడం"
+    },
+    {
+     "en": "Create access keys for the root user",
+     "te": "Root user కి access keys create చేయడం"
+    },
+    {
+     "en": "Launch the biggest EC2 instance to test speed",
+     "te": "Speed test కోసం అతి పెద్ద EC2 instance launch చేయడం"
+    },
+    {
+     "en": "Make an S3 bucket public so you can share files",
+     "te": "Files share చేయడానికి S3 bucket ని public చేయడం"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Protecting root with MFA and getting an alert before money is spent are the two most important safety habits. Root should never have access keys.",
+    "te": "Root ని MFA తో protect చేయడం, డబ్బులు ఖర్చయ్యే ముందే alert పొందడం — ఇవి రెండు అతి ముఖ్యమైన safety అలవాట్లు. Root కి ఎప్పుడూ access keys ఉండకూడదు."
+   }
+  },
+  {
+   "id": "aws-q4",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the AWS CLI command that shows which account and identity your CLI is using right now.",
+    "te": "మీ CLI ఇప్పుడు ఏ account, ఏ identity వాడుతోందో చూపించే AWS CLI command type చేయండి."
+   },
+   "accept": [
+    "aws sts get-caller-identity"
+   ],
+   "explain": {
+    "en": "`aws sts get-caller-identity` returns the account ID, user/role ID and ARN. Run it first whenever something looks wrong with permissions.",
+    "te": "`aws sts get-caller-identity` account ID, user/role ID, ARN ఇస్తుంది. Permissions లో ఏదైనా తేడా అనిపిస్తే మొదట ఇదే run చేయండి."
+   }
+  },
+  {
+   "id": "aws-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "S3 bucket names must be…",
+    "te": "S3 bucket names ఎలా ఉండాలి?"
+   },
+   "options": [
+    {
+     "en": "Unique only inside your region",
+     "te": "మీ region లోపల మాత్రమే unique"
+    },
+    {
+     "en": "Unique only inside your account",
+     "te": "మీ account లోపల మాత్రమే unique"
+    },
+    {
+     "en": "Globally unique across all AWS accounts",
+     "te": "అన్ని AWS accounts లో globally unique"
+    },
+    {
+     "en": "Any name; duplicates are allowed",
+     "te": "ఏ పేరైనా; duplicates allow"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Bucket names are part of a global namespace (they appear in URLs), so nobody else in the world can have the same bucket name at the same time.",
+    "te": "Bucket names global namespace లో భాగం (URLs లో కనిపిస్తాయి), కాబట్టి అదే సమయంలో ప్రపంచంలో వేరే ఎవరికీ అదే bucket name ఉండకూడదు."
+   }
+  },
+  {
+   "id": "aws-q6",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the AWS CLI command that lists all S3 buckets in your account.",
+    "te": "మీ account లో ఉన్న అన్ని S3 buckets ని list చేసే AWS CLI command type చేయండి."
+   },
+   "accept": [
+    "aws s3 ls",
+    "aws s3api list-buckets"
+   ],
+   "explain": {
+    "en": "`aws s3 ls` with no path lists buckets. `aws s3 ls s3://bucket-name/` lists objects inside one bucket.",
+    "te": "Path లేకుండా `aws s3 ls` buckets ని list చేస్తుంది. `aws s3 ls s3://bucket-name/` ఒక bucket లోపల objects list చేస్తుంది."
+   }
+  },
+  {
+   "id": "aws-q7",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "In IAM, what happens to a request when no policy allows the action?",
+    "te": "IAM లో, ఏ policy కూడా action ని allow చేయకపోతే ఆ request కి ఏమవుతుంది?"
+   },
+   "options": [
+    {
+     "en": "It is allowed",
+     "te": "Allow అవుతుంది"
+    },
+    {
+     "en": "It is allowed for read actions only",
+     "te": "Read actions కి మాత్రమే allow అవుతుంది"
+    },
+    {
+     "en": "It is denied",
+     "te": "Deny అవుతుంది"
+    },
+    {
+     "en": "It is sent to the root user for approval",
+     "te": "Approval కోసం root user కి వెళ్తుంది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "IAM starts from an implicit deny. Something must explicitly allow an action, and any explicit Deny overrides every Allow.",
+    "te": "IAM implicit deny తో మొదలవుతుంది. ఏదో ఒకటి action ని explicit గా allow చేయాలి, ఏ explicit Deny అయినా అన్ని Allows ని override చేస్తుంది."
+   }
+  },
+  {
+   "id": "aws-q8",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Which one is stateful, so that return traffic is allowed automatically?",
+    "te": "ఏది stateful, అంటే return traffic automatic గా allow అవుతుంది?"
+   },
+   "options": [
+    {
+     "en": "Security group",
+     "te": "Security group"
+    },
+    {
+     "en": "Network ACL",
+     "te": "Network ACL"
+    },
+    {
+     "en": "Both",
+     "te": "Both"
+    },
+    {
+     "en": "Neither",
+     "te": "Neither"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Security groups are stateful and support allow rules only. NACLs are stateless (you must allow both directions, including ephemeral ports) and support allow and deny rules.",
+    "te": "Security groups stateful, allow rules మాత్రమే. NACLs stateless (రెండు directions, ephemeral ports తో సహా మీరే allow చేయాలి), allow, deny రెండూ support చేస్తాయి."
+   }
+  },
+  {
+   "id": "aws-q9",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Instances in a private subnet must download OS updates but must not accept connections from the internet. What do you add?",
+    "te": "Private subnet లో instances OS updates download చేయాలి, కానీ internet నుంచి connections accept చేయకూడదు. ఏం add చేస్తారు?"
+   },
+   "options": [
+    {
+     "en": "A route from the private subnet to the internet gateway",
+     "te": "Private subnet నుంచి internet gateway కి route"
+    },
+    {
+     "en": "A NAT gateway in a public subnet, and a private route 0.0.0.0/0 to it",
+     "te": "Public subnet లో NAT gateway, private route 0.0.0.0/0 దానికి"
+    },
+    {
+     "en": "VPC peering with another VPC",
+     "te": "వేరే VPC తో VPC peering"
+    },
+    {
+     "en": "An Elastic IP on each private instance",
+     "te": "ప్రతి private instance కి Elastic IP"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "A NAT gateway allows outbound-only internet access. It lives in a public subnet; the private route table sends 0.0.0.0/0 to it. Remember it is billed per hour and per GB.",
+    "te": "NAT gateway outbound-only internet access ఇస్తుంది. ఇది public subnet లో ఉంటుంది; private route table 0.0.0.0/0 ని దానికి పంపుతుంది. దీనికి గంటకి, GB కి bill పడుతుందని గుర్తుంచుకోండి."
+   }
+  },
+  {
+   "id": "aws-q10",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What is the main purpose of RDS Multi-AZ?",
+    "te": "RDS Multi-AZ ముఖ్య ఉద్దేశం ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "Scaling read traffic",
+     "te": "Read traffic ని scale చేయడం"
+    },
+    {
+     "en": "Lowering the database cost",
+     "te": "Database cost తగ్గించడం"
+    },
+    {
+     "en": "Sending backups to Glacier",
+     "te": "Backups ని Glacier కి పంపడం"
+    },
+    {
+     "en": "High availability with automatic failover to a standby",
+     "te": "Standby కి automatic failover తో high availability"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Multi-AZ keeps a synchronous standby in another AZ and fails over automatically. For read scaling you use read replicas.",
+    "te": "Multi-AZ వేరే AZ లో synchronous standby ఉంచి, automatic గా failover చేస్తుంది. Read scaling కోసం read replicas వాడతారు."
+   }
+  },
+  {
+   "id": "aws-q11",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that copies the local file `report.txt` into the bucket `my-bucket`.",
+    "te": "Local file `report.txt` ని `my-bucket` bucket లోకి copy చేసే command type చేయండి."
+   },
+   "accept": [
+    "aws s3 cp report.txt s3://my-bucket/",
+    "aws s3 cp report.txt s3://my-bucket",
+    "aws s3 cp report.txt s3://my-bucket/report.txt",
+    "aws s3 cp ./report.txt s3://my-bucket/"
+   ],
+   "explain": {
+    "en": "`aws s3 cp SOURCE DEST` copies files; one side is local and the other starts with `s3://`. Use `aws s3 sync` for whole folders.",
+    "te": "`aws s3 cp SOURCE DEST` files copy చేస్తుంది; ఒక వైపు local, ఇంకో వైపు `s3://` తో మొదలవుతుంది. మొత్తం folders కి `aws s3 sync` వాడండి."
+   }
+  },
+  {
+   "id": "aws-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Your manager asks: \"Who deleted the production security group yesterday?\" Which service answers this?",
+    "te": "Manager అడుగుతున్నారు: \"నిన్న production security group ని ఎవరు delete చేశారు?\" దీనికి answer చెప్పే service ఏది?"
+   },
+   "options": [
+    {
+     "en": "CloudWatch metrics",
+     "te": "CloudWatch metrics"
+    },
+    {
+     "en": "Trusted Advisor",
+     "te": "Trusted Advisor"
+    },
+    {
+     "en": "CloudTrail",
+     "te": "CloudTrail"
+    },
+    {
+     "en": "Cost Explorer",
+     "te": "Cost Explorer"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "CloudTrail records API calls: who, what, when and from where. CloudWatch is for metrics, logs and alarms about performance.",
+    "te": "CloudTrail API calls ని record చేస్తుంది: ఎవరు, ఏం, ఎప్పుడు, ఎక్కడ నుంచి. CloudWatch performance గురించి metrics, logs, alarms కోసం."
+   }
+  },
+  {
+   "id": "aws-q13",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What is the maximum run time of one AWS Lambda invocation?",
+    "te": "ఒక AWS Lambda invocation గరిష్ఠంగా ఎంత సేపు run అవ్వొచ్చు?"
+   },
+   "options": [
+    {
+     "en": "60 seconds",
+     "te": "60 seconds"
+    },
+    {
+     "en": "5 minutes",
+     "te": "5 నిమిషాలు"
+    },
+    {
+     "en": "1 hour",
+     "te": "1 గంట"
+    },
+    {
+     "en": "15 minutes",
+     "te": "15 నిమిషాలు"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Lambda functions can run for up to 15 minutes. Longer jobs belong on ECS/Fargate, AWS Batch or Step Functions.",
+    "te": "Lambda functions 15 నిమిషాల వరకు run అవ్వొచ్చు. అంతకంటే ఎక్కువ jobs కి ECS/Fargate, AWS Batch లేదా Step Functions."
+   }
+  },
+  {
+   "id": "aws-q14",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the AWS CLI command that describes (lists) your EC2 instances in the current region.",
+    "te": "Current region లో మీ EC2 instances ని describe (list) చేసే AWS CLI command type చేయండి."
+   },
+   "accept": [
+    "aws ec2 describe-instances"
+   ],
+   "explain": {
+    "en": "`aws ec2 describe-instances` returns JSON for all instances. Add `--query` and `--output table` to pick only the fields you need.",
+    "te": "`aws ec2 describe-instances` అన్ని instances JSON ఇస్తుంది. కావాల్సిన fields మాత్రమే తీసుకోవడానికి `--query`, `--output table` add చేయండి."
+   }
+  },
+  {
+   "id": "aws-q15",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What does a Service Control Policy (SCP) in AWS Organizations do?",
+    "te": "AWS Organizations లో Service Control Policy (SCP) ఏం చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Grants permissions to every user in the account",
+     "te": "Account లో ప్రతి user కి permissions ఇస్తుంది"
+    },
+    {
+     "en": "Sets the maximum permissions for accounts in an OU; it never grants anything by itself",
+     "te": "ఒక OU లో accounts కి maximum permissions set చేస్తుంది; తనంతట తాను ఏమీ grant చేయదు"
+    },
+    {
+     "en": "Replaces IAM policies completely",
+     "te": "IAM policies ని పూర్తిగా replace చేస్తుంది"
+    },
+    {
+     "en": "Controls only billing and invoices",
+     "te": "Billing, invoices మాత్రమే control చేస్తుంది"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "SCPs are guardrails. An action must be allowed by IAM **and** not blocked by the SCP. They are used for rules like \"only these regions\" or \"nobody can disable CloudTrail\".",
+    "te": "SCPs guardrails. ఒక action IAM allow చేయాలి **మరియు** SCP block చేయకూడదు. \"ఈ regions మాత్రమే\" లేదా \"CloudTrail ని ఎవరూ disable చేయకూడదు\" లాంటి rules కోసం వాడతారు."
+   }
+  },
+  {
+   "id": "aws-q16",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Your bill shows high NAT gateway data charges. Most of the traffic is private instances reading from S3 in the same region. What is the cheapest fix?",
+    "te": "మీ bill లో NAT gateway data charges ఎక్కువగా ఉన్నాయి. ఎక్కువ traffic same region లో S3 నుంచి private instances read చేయడమే. Cheapest fix ఏది?"
+   },
+   "options": [
+    {
+     "en": "Add a gateway VPC endpoint for S3",
+     "te": "S3 కి gateway VPC endpoint add చేయడం"
+    },
+    {
+     "en": "Use a bigger NAT gateway",
+     "te": "ఇంకా పెద్ద NAT gateway వాడటం"
+    },
+    {
+     "en": "Move the instances to public subnets with public IPs",
+     "te": "Instances ని public IPs తో public subnets కి move చేయడం"
+    },
+    {
+     "en": "Add a Transit Gateway",
+     "te": "Transit Gateway add చేయడం"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Gateway endpoints for S3 and DynamoDB are free and keep that traffic off the NAT gateway. Moving to public subnets weakens security.",
+    "te": "S3, DynamoDB gateway endpoints free, ఆ traffic NAT gateway మీదకి వెళ్ళకుండా ఆపుతాయి. Public subnets కి move చేస్తే security బలహీనపడుతుంది."
+   }
+  },
+  {
+   "id": "aws-q17",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Your Application Load Balancer returns HTTP 503 to every user. What is the most likely cause?",
+    "te": "మీ Application Load Balancer ప్రతి user కి HTTP 503 ఇస్తోంది. ఎక్కువ అవకాశం ఉన్న కారణం ఏది?"
+   },
+   "options": [
+    {
+     "en": "The targets are slow to answer",
+     "te": "Targets answer ఇవ్వడానికి slow గా ఉన్నాయి"
+    },
+    {
+     "en": "The SSL certificate expired",
+     "te": "SSL certificate expire అయింది"
+    },
+    {
+     "en": "There are no healthy targets in the target group",
+     "te": "Target group లో healthy targets ఏవీ లేవు"
+    },
+    {
+     "en": "The client sent a malformed request",
+     "te": "Client తప్పు request పంపారు"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "503 from an ALB usually means no registered healthy targets. Check target health, the health-check path, and that target security groups allow traffic from the ALB. Slow targets give 504.",
+    "te": "ALB నుంచి 503 అంటే సాధారణంగా registered healthy targets లేవు అని. Target health, health-check path, targets security groups ALB నుంచి traffic allow చేస్తున్నాయా check చేయండి. Slow targets అయితే 504 వస్తుంది."
+   }
+  },
+  {
+   "id": "aws-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "An app role has a policy allowing `s3:GetObject` on `arn:aws:s3:::reports`. Reading `reports/jan.csv` still gives AccessDenied. Why?",
+    "te": "ఒక app role కి `arn:aws:s3:::reports` మీద `s3:GetObject` allow చేసే policy ఉంది. `reports/jan.csv` read చేస్తే ఇంకా AccessDenied వస్తోంది. ఎందుకు?"
+   },
+   "options": [
+    {
+     "en": "S3 needs the root user to read objects",
+     "te": "Objects read చేయడానికి S3 కి root user కావాలి"
+    },
+    {
+     "en": "GetObject only works from the console",
+     "te": "GetObject console నుంచి మాత్రమే పని చేస్తుంది"
+    },
+    {
+     "en": "The bucket must be public",
+     "te": "Bucket public గా ఉండాలి"
+    },
+    {
+     "en": "GetObject applies to objects, so the resource must be arn:aws:s3:::reports/*",
+     "te": "GetObject objects మీద పని చేస్తుంది, కాబట్టి resource arn:aws:s3:::reports/* ఉండాలి"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Bucket-level actions like `ListBucket` use the bucket ARN; object-level actions like `GetObject` and `PutObject` use `bucket/*`. This mistake is extremely common.",
+    "te": "`ListBucket` లాంటి bucket-level actions bucket ARN వాడతాయి; `GetObject`, `PutObject` లాంటి object-level actions `bucket/*` వాడతాయి. ఈ mistake చాలా common."
+   }
+  },
+  {
+   "id": "aws-q19",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What is the safest way to let a GitHub Actions pipeline deploy to AWS?",
+    "te": "GitHub Actions pipeline ని AWS కి deploy చేయనివ్వడానికి safest దారి ఏది?"
+   },
+   "options": [
+    {
+     "en": "Store an admin user's access keys in repository secrets",
+     "te": "Admin user access keys ని repository secrets లో పెట్టడం"
+    },
+    {
+     "en": "Use an OIDC identity provider and an IAM role the workflow assumes for short-lived credentials",
+     "te": "OIDC identity provider, workflow assume చేసే IAM role తో short-lived credentials"
+    },
+    {
+     "en": "Use the root user's keys, because they never expire",
+     "te": "Root user keys వాడటం, ఎందుకంటే అవి ఎప్పుడూ expire అవ్వవు"
+    },
+    {
+     "en": "Create one IAM user per developer and share their keys with the pipeline",
+     "te": "ప్రతి developer కి ఒక IAM user create చేసి, వాళ్ళ keys pipeline కి ఇవ్వడం"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "With OIDC federation, GitHub proves the workflow's identity and AWS returns temporary credentials for a narrowly scoped role. No long-lived secret exists to leak.",
+    "te": "OIDC federation లో GitHub workflow identity ని prove చేస్తుంది, AWS చిన్న scope ఉన్న role కి temporary credentials ఇస్తుంది. Leak అవ్వడానికి long-lived secret అసలు ఉండదు."
+   }
+  },
+  {
+   "id": "aws-q20",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the AWS CLI command that follows (streams) new log events from the log group `/aws/lambda/dari-fn`.",
+    "te": "`/aws/lambda/dari-fn` log group నుంచి కొత్త log events ని follow (stream) చేసే AWS CLI command type చేయండి."
+   },
+   "accept": [
+    "aws logs tail /aws/lambda/dari-fn --follow",
+    "aws logs tail --follow /aws/lambda/dari-fn"
+   ],
+   "explain": {
+    "en": "`aws logs tail LOG_GROUP --follow` works like `tail -f` for CloudWatch Logs. Add `--since 1h` to see recent history first.",
+    "te": "`aws logs tail LOG_GROUP --follow` CloudWatch Logs కి `tail -f` లాగా పని చేస్తుంది. ముందు recent history చూడటానికి `--since 1h` add చేయండి."
+   }
+  },
+  {
+   "id": "aws-q21",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "\"Recover from failure automatically, scale horizontally and test your recovery procedures\" belongs to which Well-Architected pillar?",
+    "te": "\"Failure నుంచి automatic గా recover అవ్వడం, horizontally scale చేయడం, recovery procedures ని test చేయడం\" ఏ Well-Architected pillar కి చెందుతుంది?"
+   },
+   "options": [
+    {
+     "en": "Performance efficiency",
+     "te": "Performance efficiency"
+    },
+    {
+     "en": "Operational excellence",
+     "te": "Operational excellence"
+    },
+    {
+     "en": "Reliability",
+     "te": "Reliability"
+    },
+    {
+     "en": "Sustainability",
+     "te": "Sustainability"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "These are design principles of the Reliability pillar. The six pillars are operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability.",
+    "te": "ఇవి Reliability pillar design principles. ఆరు pillars: operational excellence, security, reliability, performance efficiency, cost optimisation, sustainability."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "aws-i1",
+   "level": "beginner",
+   "q": {
+    "en": "What is cloud computing, and why do companies move to AWS instead of buying their own servers?",
+    "te": "Cloud computing అంటే ఏంటి? Companies సొంత servers కొనకుండా AWS కి ఎందుకు move అవుతాయి?"
+   },
+   "a": {
+    "en": "Cloud computing means renting IT resources — servers, storage, databases, networking — over the internet, on demand, and paying only for what you use.\n\nCompanies choose AWS because:\n- **No big upfront cost**: no buying hardware months in advance; it becomes an operating expense.\n- **Elasticity**: scale up for a sale or a festival rush and scale down afterwards.\n- **Speed**: a new server or database in minutes, so teams ship faster.\n- **Global reach**: deploy in many regions close to users.\n- **Reliability**: multiple Availability Zones for high availability.\n- **Managed services**: AWS runs databases, queues and Kubernetes control planes, so the team focuses on the product.\n\nI would also mention the **shared responsibility model**: AWS secures the infrastructure, and we secure our identities, network rules and data.",
+    "te": "Cloud computing అంటే IT resources — servers, storage, databases, networking — ని internet ద్వారా, అవసరమైనప్పుడు అద్దెకు తీసుకుని, వాడినంతకే pay చేయడం.\n\nCompanies AWS ని ఎందుకు ఎంచుకుంటాయంటే:\n- **పెద్ద upfront cost లేదు**: నెలల ముందే hardware కొనక్కర్లేదు; ఇది operating expense అవుతుంది.\n- **Elasticity**: sale లేదా పండగ rush కి scale up, తర్వాత scale down.\n- **Speed**: నిమిషాల్లో కొత్త server లేదా database, కాబట్టి teams fast గా ship చేస్తాయి.\n- **Global reach**: users కి దగ్గరగా చాలా regions లో deploy చేయొచ్చు.\n- **Reliability**: high availability కోసం చాలా Availability Zones.\n- **Managed services**: databases, queues, Kubernetes control planes AWS run చేస్తుంది, team product మీద focus చేయొచ్చు.\n\n**Shared responsibility model** కూడా mention చేస్తాను: infrastructure ని AWS secure చేస్తుంది, మన identities, network rules, data ని మనం secure చేయాలి."
+   }
+  },
+  {
+   "id": "aws-i2",
+   "level": "beginner",
+   "q": {
+    "en": "Explain Region, Availability Zone and edge location.",
+    "te": "Region, Availability Zone, edge location explain చేయండి."
+   },
+   "a": {
+    "en": "- A **Region** is a separate geographic area such as `ap-south-1` (Mumbai). Data stays in the region you choose unless you copy it out, which matters for latency, cost and data-residency laws.\n- An **Availability Zone** is one or more data centres inside a region, with independent power, cooling and networking, connected to the other AZs by low-latency links. Deploying across at least two AZs protects against a data-centre failure.\n- An **edge location** is a smaller site in many cities used by CloudFront (CDN), Route 53 and some security services to serve users with low latency.\n\nSo: choose the region for users and compliance, spread across AZs for availability, and use edge locations through CloudFront for speed.",
+    "te": "- **Region** అంటే `ap-south-1` (Mumbai) లాంటి వేరే geographic area. మీరు బయటకి copy చేస్తే తప్ప, data మీరు ఎంచుకున్న region లోనే ఉంటుంది. Latency, cost, data-residency laws కి ఇది ముఖ్యం.\n- **Availability Zone** అంటే region లోపల ఒకటి లేదా ఎక్కువ data centres, independent power, cooling, networking తో, మిగతా AZs తో low-latency links ద్వారా connect అయి ఉంటాయి. కనీసం రెండు AZs లో deploy చేస్తే data-centre failure నుంచి protection.\n- **Edge location** అంటే చాలా cities లో ఉండే చిన్న site. CloudFront (CDN), Route 53, కొన్ని security services వీటి ద్వారా users కి low latency తో serve చేస్తాయి.\n\nసారాంశం: users, compliance కోసం region ఎంచుకోవాలి, availability కోసం AZs లో spread చేయాలి, speed కోసం CloudFront ద్వారా edge locations వాడాలి."
+   }
+  },
+  {
+   "id": "aws-i3",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between an IAM user and an IAM role? Why should an EC2 instance use a role?",
+    "te": "IAM user కి IAM role కి తేడా ఏంటి? EC2 instance role ఎందుకు వాడాలి?"
+   },
+   "a": {
+    "en": "An **IAM user** is a long-term identity for one person or system, with a password and/or access keys that stay valid until someone rotates or deletes them.\n\nAn **IAM role** has no permanent credentials. A trusted entity — an EC2 instance, a Lambda function, another account, or an SSO user — **assumes** it and receives **temporary credentials** from STS that expire automatically.\n\nAn EC2 instance should use a role (through an **instance profile**) because:\n- No access keys are stored on the server or in code, so nothing can leak to GitHub.\n- Credentials rotate automatically.\n- Permissions are managed centrally and can follow least privilege.\n\nRule I follow: humans sign in through SSO or users with MFA; applications always use roles.",
+    "te": "**IAM user** అంటే ఒక వ్యక్తి లేదా system కి long-term identity. దానికి password, access keys ఉంటాయి, ఎవరైనా rotate లేదా delete చేసే వరకు valid గా ఉంటాయి.\n\n**IAM role** కి permanent credentials ఉండవు. నమ్మదగిన entity — EC2 instance, Lambda function, వేరే account, SSO user — దాన్ని **assume** చేసి STS నుంచి automatic గా expire అయ్యే **temporary credentials** పొందుతుంది.\n\nEC2 instance role (**instance profile** ద్వారా) ఎందుకు వాడాలంటే:\n- Server మీద, code లో access keys store అవ్వవు, కాబట్టి GitHub కి leak అయ్యేది ఏమీ ఉండదు.\n- Credentials automatic గా rotate అవుతాయి.\n- Permissions central గా manage అవుతాయి, least privilege follow చేయొచ్చు.\n\nనేను follow అయ్యే rule: మనుషులు SSO లేదా MFA ఉన్న users తో sign in; applications ఎప్పుడూ roles వాడాలి."
+   }
+  },
+  {
+   "id": "aws-i4",
+   "level": "beginner",
+   "q": {
+    "en": "What is Amazon S3? Name some storage classes and when you would use them.",
+    "te": "Amazon S3 అంటే ఏంటి? కొన్ని storage classes పేర్లు చెప్పి, ఎప్పుడు వాడతారో చెప్పండి."
+   },
+   "a": {
+    "en": "S3 is object storage: you store files (objects) with a key inside buckets, accessed over HTTPS or the API. It is designed for 11 nines of durability and scales without limits. Common uses are backups, logs, static websites, data lakes and build artifacts.\n\nStorage classes:\n- **Standard**: frequently accessed data, like website assets.\n- **Intelligent-Tiering**: unknown or changing access patterns; AWS moves objects between tiers.\n- **Standard-IA / One Zone-IA**: data read rarely but needed quickly, like monthly reports.\n- **Glacier Instant / Flexible Retrieval / Deep Archive**: archives and compliance data kept for years.\n\nI would add lifecycle rules to move data to cheaper classes automatically, versioning for protection against deletes, and Block Public Access kept on by default.",
+    "te": "S3 అనేది object storage: files (objects) ని ఒక key తో buckets లో store చేస్తారు, HTTPS లేదా API ద్వారా access చేస్తారు. 11 nines durability కోసం design చేశారు, limit లేకుండా scale అవుతుంది. Common uses: backups, logs, static websites, data lakes, build artifacts.\n\nStorage classes:\n- **Standard**: తరచూ access చేసే data, ఉదా: website assets.\n- **Intelligent-Tiering**: access pattern తెలియకపోతే లేదా మారుతుంటే; AWS objects ని tiers మధ్య move చేస్తుంది.\n- **Standard-IA / One Zone-IA**: అరుదుగా చదివే కానీ వెంటనే కావాల్సిన data, ఉదా: monthly reports.\n- **Glacier Instant / Flexible Retrieval / Deep Archive**: ఏళ్ళ తరబడి ఉంచే archives, compliance data.\n\nదానితో పాటు, data ని automatic గా చవక classes కి move చేయడానికి lifecycle rules, delete నుంచి protection కి versioning, default గా on లో ఉంచే Block Public Access గురించి చెప్తాను."
+   }
+  },
+  {
+   "id": "aws-i5",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between stopping and terminating an EC2 instance? What are you charged for in each state?",
+    "te": "EC2 instance ని stop చేయడానికి, terminate చేయడానికి తేడా ఏంటి? ప్రతి state లో దేనికి charge పడుతుంది?"
+   },
+   "a": {
+    "en": "- **Stop**: the instance shuts down but still exists. The EBS root volume and its data are kept. You are **not** charged for compute, but you **are** charged for EBS storage (and for any Elastic IP that is no longer attached to a running instance). When you start it again it usually lands on new hardware and gets a new public IP unless it has an Elastic IP. Instance-store data is lost.\n- **Terminate**: the instance is deleted permanently. By default the root EBS volume is deleted too (the `DeleteOnTermination` flag); extra volumes may stay and keep costing money.\n\nTips: enable **termination protection** for important servers, and after terminating, check for leftover volumes, snapshots and Elastic IPs.",
+    "te": "- **Stop**: instance shut down అవుతుంది కానీ ఇంకా ఉంటుంది. EBS root volume, దాని data అలాగే ఉంటాయి. Compute కి charge **పడదు**, కానీ EBS storage కి charge **పడుతుంది** (running instance కి attach కాని Elastic IP ఉంటే దానికి కూడా). మళ్ళీ start చేస్తే సాధారణంగా కొత్త hardware మీదకి వెళ్తుంది, Elastic IP లేకపోతే కొత్త public IP వస్తుంది. Instance-store data పోతుంది.\n- **Terminate**: instance శాశ్వతంగా delete అవుతుంది. Default గా root EBS volume కూడా delete అవుతుంది (`DeleteOnTermination` flag); extra volumes మిగిలిపోయి డబ్బులు ఖర్చు అవుతూనే ఉండొచ్చు.\n\nTips: ముఖ్యమైన servers కి **termination protection** on చేయండి, terminate చేసిన తర్వాత మిగిలిపోయిన volumes, snapshots, Elastic IPs check చేయండి."
+   }
+  },
+  {
+   "id": "aws-i6",
+   "level": "beginner",
+   "q": {
+    "en": "What is a security group? How would you set one up for a public web server?",
+    "te": "Security group అంటే ఏంటి? Public web server కి దాన్ని ఎలా set up చేస్తారు?"
+   },
+   "a": {
+    "en": "A security group is a **stateful virtual firewall** attached to an instance's network interface. It has allow rules only; anything not allowed is blocked, and replies to allowed traffic go back out automatically.\n\nFor a public web server:\n- Inbound **443 (HTTPS)** and **80 (HTTP, to redirect)** from `0.0.0.0/0` — or better, only from the load balancer's security group if there is an ALB in front.\n- **No port 22 open to the world.** Use Session Manager, or allow 22 only from my office/VPN IP.\n- Outbound: default allow all, or restrict in strict environments.\n- Database security group: allow 3306/5432 only **from the app security group**, never from the internet.\n\nI also keep rules documented in Terraform so changes are reviewed.",
+    "te": "Security group అంటే instance network interface కి attach అయ్యే **stateful virtual firewall**. దానిలో allow rules మాత్రమే ఉంటాయి; allow చేయనిది block అవుతుంది, allow చేసిన traffic కి replies automatic గా బయటకి వెళ్తాయి.\n\nPublic web server కి:\n- `0.0.0.0/0` నుంచి inbound **443 (HTTPS)**, **80 (HTTP, redirect కోసం)** — లేదా ముందు ALB ఉంటే, load balancer security group నుంచి మాత్రమే, అది ఇంకా మంచిది.\n- **Port 22 ని ప్రపంచానికి open చేయకూడదు.** Session Manager వాడాలి, లేదా 22 ని office/VPN IP నుంచి మాత్రమే allow చేయాలి.\n- Outbound: default allow all, strict environments లో restrict చేయొచ్చు.\n- Database security group: 3306/5432 ని **app security group నుంచి మాత్రమే** allow చేయాలి, internet నుంచి ఎప్పుడూ కాదు.\n\nChanges review అవ్వడానికి rules ని Terraform లో document చేసి ఉంచుతాను."
+   }
+  },
+  {
+   "id": "aws-i7",
+   "level": "beginner",
+   "q": {
+    "en": "How do you avoid surprise bills in a learning or dev AWS account?",
+    "te": "Learning లేదా dev AWS account లో surprise bills ఎలా avoid చేస్తారు?"
+   },
+   "a": {
+    "en": "- Create an **AWS Budgets** alert on day one — a zero spend budget or a small monthly limit with email alerts — and turn on **Cost Anomaly Detection**.\n- For a new personal account, pick the **Free plan**, which cannot charge you, and check the Free Tier page before each lab.\n- Prefer free or always-free resources: Lambda, small DynamoDB tables, CloudShell.\n- Avoid resources with an hourly charge in labs: NAT gateways, load balancers, RDS, EKS clusters, unattached Elastic IPs and public IPv4 addresses.\n- **Tag** everything (`owner`, `env`, `project`) and review Cost Explorer weekly.\n- Clean up after every lab, ideally with `terraform destroy`, and use schedules to stop dev instances at night.\n- In companies, use SCPs to block expensive instance types or unused regions.",
+    "te": "- మొదటి రోజే **AWS Budgets** alert create చేయాలి — zero spend budget లేదా email alerts తో చిన్న monthly limit — **Cost Anomaly Detection** కూడా on చేయాలి.\n- కొత్త personal account కి charge చేయలేని **Free plan** ఎంచుకోవాలి, ప్రతి lab ముందు Free Tier page check చేయాలి.\n- Free లేదా always-free resources వాడాలి: Lambda, చిన్న DynamoDB tables, CloudShell.\n- Labs లో hourly charge ఉన్న resources avoid చేయాలి: NAT gateways, load balancers, RDS, EKS clusters, attach కాని Elastic IPs, public IPv4 addresses.\n- అన్నిటికీ **tags** (`owner`, `env`, `project`) పెట్టి, ప్రతి వారం Cost Explorer review చేయాలి.\n- ప్రతి lab తర్వాత clean up, వీలైతే `terraform destroy` తో; dev instances ని రాత్రి stop చేయడానికి schedules.\n- Companies లో, ఖరీదైన instance types లేదా వాడని regions ని block చేయడానికి SCPs."
+   }
+  },
+  {
+   "id": "aws-i8",
+   "level": "intermediate",
+   "q": {
+    "en": "What makes a subnet public or private? How do NAT gateways and internet gateways differ?",
+    "te": "Subnet ని public లేదా private చేసేది ఏంటి? NAT gateway, internet gateway మధ్య తేడా ఏంటి?"
+   },
+   "a": {
+    "en": "A subnet is **public** when its route table has a route `0.0.0.0/0 → internet gateway`. Instances there can be reached from the internet if they have a public IP and the security group allows it. A subnet is **private** when it has no route to an internet gateway.\n\n- **Internet gateway (IGW)**: attached to the VPC, allows traffic in **both** directions for resources with public IPs. It is free and horizontally scaled by AWS.\n- **NAT gateway**: placed in a public subnet with an Elastic IP. Private subnets route `0.0.0.0/0` to it, so private instances can start **outbound** connections (updates, external APIs), but nobody on the internet can start a connection to them. It is zonal, so for high availability you run one per AZ, and it is billed per hour and per GB.\n\nTo reduce NAT cost for AWS services, I add VPC endpoints (gateway endpoints for S3/DynamoDB).",
+    "te": "Subnet route table లో `0.0.0.0/0 → internet gateway` route ఉంటే అది **public**. అక్కడి instances కి public IP ఉండి, security group allow చేస్తే internet నుంచి reach అవ్వొచ్చు. Internet gateway కి route లేకపోతే subnet **private**.\n\n- **Internet gateway (IGW)**: VPC కి attach అవుతుంది, public IPs ఉన్న resources కి **రెండు** directions లో traffic allow చేస్తుంది. ఇది free, AWS horizontal గా scale చేస్తుంది.\n- **NAT gateway**: Elastic IP తో public subnet లో పెడతారు. Private subnets `0.0.0.0/0` ని దానికి route చేస్తాయి, అప్పుడు private instances **outbound** connections (updates, external APIs) మొదలుపెట్టొచ్చు, కానీ internet లో ఎవరూ వాటికి connection మొదలుపెట్టలేరు. ఇది zonal, కాబట్టి high availability కోసం ప్రతి AZ కి ఒకటి run చేస్తారు, గంటకి, GB కి bill పడుతుంది.\n\nAWS services కి NAT cost తగ్గించడానికి VPC endpoints (S3/DynamoDB కి gateway endpoints) add చేస్తాను."
+   }
+  },
+  {
+   "id": "aws-i9",
+   "level": "intermediate",
+   "q": {
+    "en": "Compare security groups and network ACLs. When would you use a NACL?",
+    "te": "Security groups, network ACLs compare చేయండి. NACL ఎప్పుడు వాడతారు?"
+   },
+   "a": {
+    "en": "- **Level**: security groups attach to network interfaces (instances, load balancers, RDS); NACLs attach to subnets.\n- **State**: security groups are stateful; NACLs are stateless, so you must also allow return traffic on ephemeral ports (1024–65535).\n- **Rules**: security groups support allow only; NACLs support allow and deny, evaluated in number order, first match wins.\n- **References**: security groups can reference other security groups; NACLs use CIDR ranges only.\n\nSecurity groups are the main tool. I use NACLs as a coarse **second layer**, for example to quickly **deny** a malicious IP range at the subnet level, or to enforce that a DB subnet can never talk to the internet even if someone misconfigures a security group. I keep NACLs simple because stateless rules are easy to get wrong.",
+    "te": "- **Level**: security groups network interfaces (instances, load balancers, RDS) కి attach అవుతాయి; NACLs subnets కి.\n- **State**: security groups stateful; NACLs stateless, కాబట్టి ephemeral ports (1024–65535) మీద return traffic కూడా allow చేయాలి.\n- **Rules**: security groups allow మాత్రమే; NACLs allow, deny రెండూ, number order లో evaluate అవుతాయి, first match గెలుస్తుంది.\n- **References**: security groups వేరే security groups ని refer చేయొచ్చు; NACLs CIDR ranges మాత్రమే.\n\nMain tool security groups. NACLs ని coarse **second layer** గా వాడతాను, ఉదా: subnet level లో ఒక malicious IP range ని వెంటనే **deny** చేయడానికి, లేదా ఎవరైనా security group ని తప్పుగా configure చేసినా DB subnet internet తో మాట్లాడలేకుండా enforce చేయడానికి. Stateless rules లో తప్పులు easy కాబట్టి NACLs ని simple గా ఉంచుతాను."
+   }
+  },
+  {
+   "id": "aws-i10",
+   "level": "intermediate",
+   "q": {
+    "en": "ALB or NLB — how do you choose?",
+    "te": "ALB లేదా NLB — ఎలా ఎంచుకుంటారు?"
+   },
+   "a": {
+    "en": "**Application Load Balancer** works at layer 7 (HTTP/HTTPS). Choose it for web apps and APIs when you need path- or host-based routing (`/api` vs `/web`), HTTP→HTTPS redirects, header-based rules, authentication with Cognito/OIDC, WebSockets, gRPC, or routing to containers and Lambda. It terminates TLS with ACM certificates.\n\n**Network Load Balancer** works at layer 4 (TCP/UDP/TLS). Choose it for very high throughput and low latency, non-HTTP protocols (databases, MQTT, game servers), when clients need **static IPs** per AZ (firewall allow-lists), or when you must preserve the client source IP. It is also used behind PrivateLink to expose a service to other VPCs.\n\nBoth do health checks and integrate with Auto Scaling. For a normal web app I start with an ALB.",
+    "te": "**Application Load Balancer** layer 7 (HTTP/HTTPS) లో పని చేస్తుంది. Web apps, APIs కి path లేదా host-based routing (`/api` vs `/web`), HTTP→HTTPS redirects, header-based rules, Cognito/OIDC తో authentication, WebSockets, gRPC, containers, Lambda కి routing కావాలంటే ఇది ఎంచుకోవాలి. ACM certificates తో TLS terminate చేస్తుంది.\n\n**Network Load Balancer** layer 4 (TCP/UDP/TLS) లో పని చేస్తుంది. చాలా high throughput, low latency, HTTP కాని protocols (databases, MQTT, game servers), clients కి ప్రతి AZ లో **static IPs** కావాలంటే (firewall allow-lists), client source IP ని preserve చేయాలంటే ఇది. వేరే VPCs కి service ని expose చేయడానికి PrivateLink వెనకాల కూడా వాడతారు.\n\nరెండూ health checks చేస్తాయి, Auto Scaling తో integrate అవుతాయి. Normal web app కి నేను ALB తో మొదలుపెడతాను."
+   }
+  },
+  {
+   "id": "aws-i11",
+   "level": "intermediate",
+   "q": {
+    "en": "Design a highly available web application on AWS.",
+    "te": "AWS మీద highly available web application design చేయండి."
+   },
+   "a": {
+    "en": "1. **DNS**: Route 53 alias record to an ALB (and CloudFront in front for static content and TLS at the edge).\n2. **VPC** with public and private subnets in **at least two AZs**.\n3. **ALB** in the public subnets with HTTPS (ACM certificate) and health checks.\n4. **Auto Scaling group** (or ECS service) in private app subnets across AZs, min 2, target-tracking on CPU or request count; launch template with a hardened AMI.\n5. **Database**: RDS/Aurora **Multi-AZ** in private DB subnets; read replicas if reads are heavy.\n6. **Stateless app**: sessions in ElastiCache or DynamoDB, uploads in S3.\n7. **Security**: security groups chained ALB → app → DB, secrets in Secrets Manager, WAF on the ALB/CloudFront.\n8. **Observability**: CloudWatch alarms on 5xx, latency and unhealthy hosts; logs centralised.\n9. **Backups and DR**: automated snapshots, tested restore, IaC so the stack can be rebuilt in another region.",
+    "te": "1. **DNS**: Route 53 alias record ALB కి (static content, edge లో TLS కోసం ముందు CloudFront).\n2. **కనీసం రెండు AZs** లో public, private subnets ఉన్న **VPC**.\n3. Public subnets లో HTTPS (ACM certificate), health checks తో **ALB**.\n4. AZs మొత్తం private app subnets లో **Auto Scaling group** (లేదా ECS service), min 2, CPU లేదా request count మీద target-tracking; hardened AMI తో launch template.\n5. **Database**: private DB subnets లో RDS/Aurora **Multi-AZ**; reads ఎక్కువైతే read replicas.\n6. **Stateless app**: sessions ElastiCache లేదా DynamoDB లో, uploads S3 లో.\n7. **Security**: ALB → app → DB గా chain అయిన security groups, Secrets Manager లో secrets, ALB/CloudFront మీద WAF.\n8. **Observability**: 5xx, latency, unhealthy hosts మీద CloudWatch alarms; logs ఒక చోట.\n9. **Backups, DR**: automated snapshots, test చేసిన restore, stack ని వేరే region లో మళ్ళీ build చేయడానికి IaC."
+   }
+  },
+  {
+   "id": "aws-i12",
+   "level": "intermediate",
+   "q": {
+    "en": "RDS Multi-AZ vs read replica — what is the difference?",
+    "te": "RDS Multi-AZ vs read replica — తేడా ఏంటి?"
+   },
+   "a": {
+    "en": "- **Multi-AZ** is for **availability**. RDS keeps a standby in another AZ with **synchronous** replication. If the primary fails, or during maintenance, RDS fails over automatically and the same DNS endpoint points to the new primary, usually within a minute or two. In the classic Multi-AZ instance setup the standby does not serve traffic. (Multi-AZ DB *clusters* also offer readable standbys.)\n- A **read replica** is for **scaling reads**. It uses **asynchronous** replication, has its own endpoint, can be in another region, and can serve reporting or read-heavy traffic. It can lag behind the primary. A replica can be **promoted** to a standalone database, which is useful for disaster recovery or migration, but this is a manual or scripted step.\n\nIn production you often use both: Multi-AZ for failover and replicas for read scaling.",
+    "te": "- **Multi-AZ** **availability** కోసం. RDS వేరే AZ లో **synchronous** replication తో standby ఉంచుతుంది. Primary fail అయితే, లేదా maintenance సమయంలో, RDS automatic గా failover చేస్తుంది, అదే DNS endpoint కొత్త primary ని point చేస్తుంది, సాధారణంగా ఒకటి రెండు నిమిషాల్లో. Classic Multi-AZ instance setup లో standby traffic serve చేయదు. (Multi-AZ DB *clusters* లో readable standbys కూడా ఉంటాయి.)\n- **Read replica** **reads ని scale** చేయడానికి. ఇది **asynchronous** replication వాడుతుంది, దానికి సొంత endpoint ఉంటుంది, వేరే region లో కూడా ఉండొచ్చు, reporting లేదా read-heavy traffic serve చేయొచ్చు. Primary కంటే కొంచెం వెనకబడి (lag) ఉండొచ్చు. Replica ని standalone database గా **promote** చేయొచ్చు, disaster recovery లేదా migration కి ఉపయోగం, కానీ అది manual లేదా script చేసిన step.\n\nProduction లో తరచూ రెండూ వాడతారు: failover కి Multi-AZ, read scaling కి replicas."
+   }
+  },
+  {
+   "id": "aws-i13",
+   "level": "intermediate",
+   "q": {
+    "en": "CloudWatch, CloudTrail and AWS Config — what does each do?",
+    "te": "CloudWatch, CloudTrail, AWS Config — ఒక్కొక్కటి ఏం చేస్తుంది?"
+   },
+   "a": {
+    "en": "- **CloudWatch** answers \"how is my system performing?\" Metrics (CPU, latency, 5xx), logs (application logs, Lambda logs, VPC Flow Logs), alarms that notify or trigger Auto Scaling, and dashboards.\n- **CloudTrail** answers \"who did what, when, from where?\" It records API calls made by users, roles and services. It is the audit trail for security investigations and compliance. A multi-region trail should deliver to a locked-down S3 bucket.\n- **AWS Config** answers \"what did this resource look like, and is it compliant?\" It records configuration history (for example, a security group's rules over time) and evaluates rules such as \"S3 buckets must block public access\" or \"EBS volumes must be encrypted\", with optional auto-remediation.\n\nIn an incident I use CloudWatch to see the symptom, CloudTrail to find the change that caused it, and Config to see the before/after configuration.",
+    "te": "- **CloudWatch** \"నా system ఎలా perform చేస్తోంది?\" అనే దానికి answer. Metrics (CPU, latency, 5xx), logs (application logs, Lambda logs, VPC Flow Logs), notify చేసే లేదా Auto Scaling trigger చేసే alarms, dashboards.\n- **CloudTrail** \"ఎవరు, ఏం, ఎప్పుడు, ఎక్కడ నుంచి చేశారు?\" అనే దానికి answer. Users, roles, services చేసిన API calls record చేస్తుంది. Security investigations, compliance కి ఇదే audit trail. Multi-region trail ని lock చేసిన S3 bucket కి deliver చేయాలి.\n- **AWS Config** \"ఈ resource ఎలా ఉండేది, compliant గా ఉందా?\" అనే దానికి answer. Configuration history record చేస్తుంది (ఉదా: time తో security group rules), \"S3 buckets public access block చేయాలి\", \"EBS volumes encrypt అయి ఉండాలి\" లాంటి rules evaluate చేస్తుంది, కావాలంటే auto-remediation కూడా.\n\nIncident లో symptom చూడటానికి CloudWatch, దానికి కారణమైన change కనిపెట్టడానికి CloudTrail, ముందు/తర్వాత configuration చూడటానికి Config వాడతాను."
+   }
+  },
+  {
+   "id": "aws-i14",
+   "level": "intermediate",
+   "q": {
+    "en": "How would you store and use database passwords and API keys for an application on AWS?",
+    "te": "AWS మీద ఒక application కి database passwords, API keys ఎలా store చేసి వాడతారు?"
+   },
+   "a": {
+    "en": "Never in code, AMIs, Docker images, user data or Git. Instead:\n- Put secrets in **AWS Secrets Manager** (or **SSM Parameter Store SecureString** for simpler cases). They are encrypted with KMS.\n- Give the application an **IAM role** (instance profile, ECS task role, Lambda execution role, or IRSA/Pod Identity in EKS) with permission to read **only its own secrets**.\n- The app fetches the secret at startup or through an SDK cache, or ECS/EKS injects it as an environment variable or mounted file.\n- Turn on **automatic rotation** for database credentials (Secrets Manager integrates with RDS).\n- Audit access with CloudTrail; restrict the KMS key policy.\n- In CI/CD, use OIDC roles instead of stored keys, and run secret scanning (for example gitleaks) on repositories.",
+    "te": "ఎప్పుడూ code, AMIs, Docker images, user data, Git లో పెట్టకూడదు. బదులుగా:\n- Secrets ని **AWS Secrets Manager** లో పెట్టాలి (simple cases కి **SSM Parameter Store SecureString**). అవి KMS తో encrypt అవుతాయి.\n- Application కి **IAM role** (instance profile, ECS task role, Lambda execution role, లేదా EKS లో IRSA/Pod Identity) ఇవ్వాలి, దానికి **తన secrets మాత్రమే** read చేసే permission.\n- App startup లో లేదా SDK cache ద్వారా secret తీసుకుంటుంది, లేదా ECS/EKS దాన్ని environment variable లేదా mounted file గా inject చేస్తుంది.\n- Database credentials కి **automatic rotation** on చేయాలి (Secrets Manager RDS తో integrate అవుతుంది).\n- CloudTrail తో access audit చేయాలి; KMS key policy restrict చేయాలి.\n- CI/CD లో stored keys బదులు OIDC roles వాడాలి, repositories మీద secret scanning (ఉదా: gitleaks) run చేయాలి."
+   }
+  },
+  {
+   "id": "aws-i15",
+   "level": "advanced",
+   "q": {
+    "en": "You cannot SSH into an EC2 instance that was working yesterday. Walk me through your troubleshooting.",
+    "te": "నిన్న పని చేసిన EC2 instance లోకి ఇప్పుడు SSH అవ్వట్లేదు. మీ troubleshooting step by step చెప్పండి."
+   },
+   "a": {
+    "en": "First, **what changed?** Check CloudTrail for recent changes to the instance, its security group, NACL or route table.\n\nThen layer by layer:\n1. **Instance health**: is it running? Are both **status checks** passing? A failed instance status check can mean a full disk or a bad fstab; look at the system log or a screenshot from the console.\n2. **IP**: did a stop/start change the public IP? Am I using the right one?\n3. **Security group**: port 22 allowed from my *current* public IP (home IPs change)?\n4. **NACL**: inbound 22 and outbound ephemeral ports allowed?\n5. **Routing**: subnet still routes `0.0.0.0/0` to the IGW?\n6. **OS level**: right user name and key, `chmod 400`, sshd running, OS firewall, `authorized_keys` intact.\n7. If still stuck: connect with **Session Manager** or **EC2 Serial Console**, or stop the instance, attach the root volume to a helper instance and fix it.\n\nPrevention: use Session Manager instead of SSH, and manage security groups with IaC.",
+    "te": "ముందు, **ఏం మారింది?** Instance, దాని security group, NACL, route table కి recent changes కోసం CloudTrail check చేస్తాను.\n\nతర్వాత layer by layer:\n1. **Instance health**: running లో ఉందా? రెండు **status checks** pass అవుతున్నాయా? Instance status check fail అంటే disk నిండిపోవడం లేదా తప్పు fstab అవ్వొచ్చు; console నుంచి system log లేదా screenshot చూడాలి.\n2. **IP**: stop/start వల్ల public IP మారిందా? సరైన IP వాడుతున్నానా?\n3. **Security group**: నా *ప్రస్తుత* public IP నుంచి port 22 allow అయిందా (ఇంటి IPs మారుతుంటాయి)?\n4. **NACL**: inbound 22, outbound ephemeral ports allow అయ్యాయా?\n5. **Routing**: subnet ఇంకా `0.0.0.0/0` ని IGW కి route చేస్తుందా?\n6. **OS level**: సరైన user name, key, `chmod 400`, sshd running, OS firewall, `authorized_keys` సరిగ్గా ఉందా.\n7. ఇంకా అవ్వకపోతే: **Session Manager** లేదా **EC2 Serial Console** తో connect అవ్వడం, లేదా instance stop చేసి root volume ని helper instance కి attach చేసి fix చేయడం.\n\nPrevention: SSH బదులు Session Manager వాడటం, security groups ని IaC తో manage చేయడం."
+   }
+  },
+  {
+   "id": "aws-i16",
+   "level": "advanced",
+   "q": {
+    "en": "The AWS bill doubled this month. How do you investigate and fix it?",
+    "te": "ఈ నెల AWS bill రెట్టింపు అయింది. ఎలా investigate చేసి fix చేస్తారు?"
+   },
+   "a": {
+    "en": "1. **Find where**: Cost Explorer grouped by service, then by account, region, usage type and tag, with daily granularity to see the exact day the jump started.\n2. **Find why**: match that day to deployments and CloudTrail events. Common causes: a forgotten large instance or GPU, a new NAT gateway carrying heavy traffic, cross-AZ or internet data transfer, CloudWatch Logs with debug logging and no retention, unattached EBS volumes and old snapshots, an Auto Scaling group stuck at max, or a runaway Lambda/loop.\n3. **Fix**: stop or rightsize the resource, add VPC endpoints, set log retention, add lifecycle rules, fix the scaling policy.\n4. **Prevent**: budgets per account with alerts, Cost Anomaly Detection, mandatory cost-allocation tags enforced by policy, and a monthly cost review with each team. Long term, commit steady usage to Savings Plans.\n\nI would communicate the finding and the fix to the team, like any incident.",
+    "te": "1. **ఎక్కడ**: Cost Explorer లో service వారీగా, తర్వాత account, region, usage type, tag వారీగా group చేసి, daily granularity తో jump మొదలైన exact రోజు కనిపెట్టడం.\n2. **ఎందుకు**: ఆ రోజుని deployments, CloudTrail events తో match చేయడం. Common కారణాలు: మర్చిపోయిన పెద్ద instance లేదా GPU, heavy traffic మోస్తున్న కొత్త NAT gateway, cross-AZ లేదా internet data transfer, retention లేకుండా debug logging తో CloudWatch Logs, attach కాని EBS volumes, పాత snapshots, max దగ్గర ఇరుక్కుపోయిన Auto Scaling group, లేదా ఆగకుండా నడుస్తున్న Lambda/loop.\n3. **Fix**: resource ని stop లేదా rightsize చేయడం, VPC endpoints add చేయడం, log retention set చేయడం, lifecycle rules, scaling policy fix.\n4. **Prevent**: ప్రతి account కి alerts తో budgets, Cost Anomaly Detection, policy తో enforce చేసిన తప్పనిసరి cost-allocation tags, ప్రతి team తో monthly cost review. Long term లో steady usage కి Savings Plans.\n\nఏ incident లాగానే, finding, fix గురించి team కి communicate చేస్తాను."
+   }
+  },
+  {
+   "id": "aws-i17",
+   "level": "advanced",
+   "q": {
+    "en": "How would you set up AWS accounts for a growing company?",
+    "te": "పెరుగుతున్న company కి AWS accounts ఎలా set up చేస్తారు?"
+   },
+   "a": {
+    "en": "I would use a **multi-account landing zone** with AWS Organizations (often via Control Tower):\n- **OUs**: Security (log archive, security tooling), Infrastructure (shared networking, CI/CD tools), Workloads split into Prod and Non-prod, and a Sandbox OU for experiments with tight budgets.\n- **Identity**: IAM Identity Center connected to the company directory; permission sets like ReadOnly, Developer, Admin; no IAM users for humans.\n- **Guardrails (SCPs)**: deny leaving the organization, deny disabling CloudTrail/Config/GuardDuty, restrict regions, deny root user actions in member accounts.\n- **Central logging**: organization CloudTrail and Config into the log-archive account; GuardDuty and Security Hub delegated to the security account.\n- **Networking**: Transit Gateway or shared VPCs from the network account.\n- **Deployments**: pipelines in a tools account assume roles in target accounts.\n- **Cost**: consolidated billing, budgets per account, mandatory tags.\nNew accounts are created from code (Account Factory) so every one starts compliant.",
+    "te": "AWS Organizations తో (తరచూ Control Tower ద్వారా) **multi-account landing zone** వాడతాను:\n- **OUs**: Security (log archive, security tooling), Infrastructure (shared networking, CI/CD tools), Workloads ని Prod, Non-prod గా split, experiments కోసం tight budgets తో Sandbox OU.\n- **Identity**: company directory కి connect చేసిన IAM Identity Center; ReadOnly, Developer, Admin లాంటి permission sets; మనుషులకి IAM users వద్దు.\n- **Guardrails (SCPs)**: organization వదిలి వెళ్ళడం deny, CloudTrail/Config/GuardDuty disable చేయడం deny, regions restrict, member accounts లో root user actions deny.\n- **Central logging**: organization CloudTrail, Config ని log-archive account లోకి; GuardDuty, Security Hub ని security account కి delegate.\n- **Networking**: network account నుంచి Transit Gateway లేదా shared VPCs.\n- **Deployments**: tools account లోని pipelines target accounts లో roles assume చేస్తాయి.\n- **Cost**: consolidated billing, ప్రతి account కి budgets, తప్పనిసరి tags.\nకొత్త accounts code నుంచి (Account Factory) create అవుతాయి, కాబట్టి ప్రతిదీ మొదటి నుంచే compliant."
+   }
+  },
+  {
+   "id": "aws-i18",
+   "level": "advanced",
+   "q": {
+    "en": "CloudFormation or Terraform for a new AWS project — what would you choose and why?",
+    "te": "కొత్త AWS project కి CloudFormation లేదా Terraform — ఏది ఎంచుకుంటారు, ఎందుకు?"
+   },
+   "a": {
+    "en": "It depends on the team and the landscape, and I would explain the trade-offs:\n\n**CloudFormation** is native: no state file to manage or lock, deep AWS integration (StackSets for many accounts, drift detection, rollback on failure), support from AWS, and new AWS features sometimes appear on day one. With CDK, developers can write it in TypeScript or Python.\n\n**Terraform** works across providers: one language for AWS, GCP, Azure, Kubernetes, GitHub, Datadog, Cloudflare and so on, with a big module registry and readable `plan` output. You must manage remote state (S3 backend with locking) and provider versions. Note that Terraform is under the Business Source License since 2023; OpenTofu is an open-source fork with the same workflow.\n\nMy default: if the company is multi-cloud or already uses Terraform, choose Terraform; if it is AWS-only and wants AWS support for everything, CloudFormation/CDK. Mixing both for the same resources is the real mistake.",
+    "te": "Team, environment ని బట్టి ఉంటుంది, trade-offs explain చేస్తాను:\n\n**CloudFormation** native: manage లేదా lock చేయాల్సిన state file లేదు, లోతైన AWS integration (చాలా accounts కి StackSets, drift detection, failure అయితే rollback), AWS support, కొన్నిసార్లు కొత్త AWS features మొదటి రోజే వస్తాయి. CDK తో developers TypeScript లేదా Python లో రాయొచ్చు.\n\n**Terraform** providers అన్నిటి మీద పని చేస్తుంది: AWS, GCP, Azure, Kubernetes, GitHub, Datadog, Cloudflare మొదలైన వాటికి ఒకే language, పెద్ద module registry, చదవడానికి easy గా ఉండే `plan` output. Remote state (locking తో S3 backend), provider versions మీరే manage చేయాలి. 2023 నుంచి Terraform Business Source License కింద ఉంది; OpenTofu అదే workflow ఉన్న open-source fork.\n\nనా default: company multi-cloud అయితే లేదా ఇప్పటికే Terraform వాడుతుంటే Terraform; AWS-only అయి, అన్నిటికీ AWS support కావాలంటే CloudFormation/CDK. ఒకే resources కి రెండూ కలిపి వాడటమే అసలైన mistake."
+   }
+  },
+  {
+   "id": "aws-i19",
+   "level": "advanced",
+   "q": {
+    "en": "Explain disaster recovery strategies on AWS, with RTO and RPO.",
+    "te": "AWS మీద disaster recovery strategies ని RTO, RPO తో explain చేయండి."
+   },
+   "a": {
+    "en": "**RPO** (Recovery Point Objective) is how much data you can afford to lose, measured in time. **RTO** (Recovery Time Objective) is how long you can be down. Lower values cost more.\n\nFour common strategies, from cheapest to most expensive:\n1. **Backup and restore**: back up data (snapshots, S3 cross-region replication, AWS Backup) and rebuild infrastructure with IaC when needed. RPO/RTO in hours.\n2. **Pilot light**: core data is replicated live to the DR region (for example an Aurora Global Database or cross-region read replica); compute is defined in IaC but switched off. RTO in tens of minutes.\n3. **Warm standby**: a scaled-down but running copy of the whole stack in the DR region; scale it up and fail over with Route 53. RTO in minutes.\n4. **Multi-site active/active**: full traffic in two or more regions, latency or weighted routing; near-zero RTO and RPO, highest cost and complexity (data consistency).\n\nThe key is choosing per business need and **testing failover regularly** — an untested DR plan is a hope, not a plan.",
+    "te": "**RPO** (Recovery Point Objective) అంటే ఎంత data పోగొట్టుకోవచ్చో, time లో కొలుస్తారు. **RTO** (Recovery Time Objective) అంటే ఎంత సేపు down ఉండొచ్చో. Values తక్కువైతే cost ఎక్కువ.\n\nచవక నుంచి ఖరీదైనవి వరకు నాలుగు common strategies:\n1. **Backup and restore**: data backup (snapshots, S3 cross-region replication, AWS Backup), అవసరమైనప్పుడు IaC తో infrastructure మళ్ళీ build. RPO/RTO గంటల్లో.\n2. **Pilot light**: core data DR region కి live గా replicate అవుతుంది (ఉదా: Aurora Global Database లేదా cross-region read replica); compute IaC లో define అయి ఉంటుంది కానీ off. RTO పదుల నిమిషాల్లో.\n3. **Warm standby**: DR region లో మొత్తం stack చిన్న size లో run అవుతూ ఉంటుంది; scale up చేసి Route 53 తో failover. RTO నిమిషాల్లో.\n4. **Multi-site active/active**: రెండు లేదా ఎక్కువ regions లో full traffic, latency లేదా weighted routing; దాదాపు zero RTO, RPO, cost, complexity (data consistency) ఎక్కువ.\n\nBusiness అవసరాన్ని బట్టి ఎంచుకోవడం, **failover ని తరచూ test చేయడం** ముఖ్యం — test చేయని DR plan ఒక ఆశ మాత్రమే, plan కాదు."
+   }
+  },
+  {
+   "id": "aws-i20",
+   "level": "advanced",
+   "q": {
+    "en": "How do you deploy a new version with zero downtime on AWS?",
+    "te": "AWS మీద zero downtime తో కొత్త version ఎలా deploy చేస్తారు?"
+   },
+   "a": {
+    "en": "Options, depending on the platform:\n- **Rolling**: ECS services or Auto Scaling **instance refresh** replace tasks/instances a few at a time, keeping minimum healthy capacity. ALB health checks and **deregistration delay** make sure in-flight requests finish.\n- **Blue/green**: run the new version (green) next to the old (blue), test it, then switch traffic — with ALB listener rules, ALB **weighted target groups**, Route 53 weighted records, or CodeDeploy for ECS/EC2/Lambda. Rollback is just switching back.\n- **Canary**: send 5–10% of traffic to the new version (weighted target groups, Lambda alias weights, or Argo Rollouts/Flagger on EKS), watch CloudWatch alarms for errors and latency, then go to 100% or roll back automatically.\n\nSupporting practices: backward-compatible database migrations (expand, then contract), feature flags, immutable artifacts (versioned AMIs or image tags, never `latest`), and automated rollback tied to alarms.",
+    "te": "Platform ని బట్టి options:\n- **Rolling**: ECS services లేదా Auto Scaling **instance refresh** కొన్ని కొన్ని tasks/instances ని replace చేస్తాయి, minimum healthy capacity ఉంచుతూ. ALB health checks, **deregistration delay** వల్ల నడుస్తున్న requests పూర్తవుతాయి.\n- **Blue/green**: పాత version (blue) పక్కనే కొత్త version (green) run చేసి, test చేసి, traffic switch చేయడం — ALB listener rules, ALB **weighted target groups**, Route 53 weighted records, లేదా ECS/EC2/Lambda కి CodeDeploy తో. Rollback అంటే మళ్ళీ వెనక్కి switch చేయడమే.\n- **Canary**: 5–10% traffic కొత్త version కి పంపడం (weighted target groups, Lambda alias weights, లేదా EKS మీద Argo Rollouts/Flagger), errors, latency కోసం CloudWatch alarms చూడటం, తర్వాత 100% కి వెళ్ళడం లేదా automatic గా rollback.\n\nదానికి తోడు practices: backward-compatible database migrations (ముందు expand, తర్వాత contract), feature flags, immutable artifacts (versioned AMIs లేదా image tags, `latest` ఎప్పుడూ కాదు), alarms తో కలిపిన automated rollback."
+   }
+  },
+  {
+   "id": "aws-i21",
+   "level": "advanced",
+   "q": {
+    "en": "An AWS access key was pushed to a public GitHub repository. What do you do?",
+    "te": "ఒక AWS access key public GitHub repository కి push అయింది. మీరు ఏం చేస్తారు?"
+   },
+   "a": {
+    "en": "Treat it as a live security incident; bots scan GitHub within minutes.\n1. **Contain**: immediately **deactivate** the key in IAM, then delete it after confirming what used it. If it was a powerful user, also attach a deny-all policy temporarily and revoke active sessions for roles it could assume.\n2. **Investigate**: use CloudTrail (filtered by the access key ID) to see every API call made with it, from which IPs. Look for new IAM users/keys, new instances (often crypto-mining in many regions), changed security groups, data access to S3.\n3. **Eradicate**: remove anything the attacker created, rotate any other secrets that may have been exposed, check the AWS Health/abuse notices and the bill.\n4. **Clean the repo**: removing the commit is not enough — the key is already compromised — but rewrite history and enable secret scanning/push protection.\n5. **Prevent**: no long-lived keys (use SSO and roles/OIDC), pre-commit secret scanning, GuardDuty, budget and anomaly alerts, and a written runbook.",
+    "te": "దీన్ని live security incident లాగా treat చేయాలి; bots నిమిషాల్లో GitHub ని scan చేస్తాయి.\n1. **Contain**: వెంటనే IAM లో key ని **deactivate** చేయాలి, దాన్ని ఏది వాడిందో confirm చేసుకుని తర్వాత delete చేయాలి. అది powerful user అయితే, temporary గా deny-all policy attach చేసి, అది assume చేయగలిగే roles కి active sessions revoke చేయాలి.\n2. **Investigate**: CloudTrail (access key ID తో filter) లో దానితో జరిగిన ప్రతి API call, ఏ IPs నుంచో చూడాలి. కొత్త IAM users/keys, కొత్త instances (తరచూ చాలా regions లో crypto-mining), మారిన security groups, S3 data access కోసం వెతకాలి.\n3. **Eradicate**: attacker create చేసినవన్నీ తీసేయాలి, expose అయి ఉండొచ్చు అనుకునే ఇతర secrets rotate చేయాలి, AWS Health/abuse notices, bill check చేయాలి.\n4. **Repo clean**: commit తీసేస్తే సరిపోదు — key ఇప్పటికే compromise అయింది — అయినా history rewrite చేసి, secret scanning/push protection enable చేయాలి.\n5. **Prevent**: long-lived keys వద్దు (SSO, roles/OIDC వాడాలి), pre-commit secret scanning, GuardDuty, budget, anomaly alerts, రాసి పెట్టిన runbook."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "aws configure",
+   "desc": {
+    "en": "Set access key, secret, default region and output format (for IAM users). Prefer `aws configure sso` for SSO.",
+    "te": "Access key, secret, default region, output format set చేయడం (IAM users కి). SSO కి `aws configure sso` మంచిది."
+   }
+  },
+  {
+   "cmd": "aws configure sso && aws sso login --profile my-profile",
+   "desc": {
+    "en": "Set up and log in with IAM Identity Center (short-lived credentials).",
+    "te": "IAM Identity Center తో set up చేసి login అవ్వడం (short-lived credentials)."
+   }
+  },
+  {
+   "cmd": "aws sts get-caller-identity",
+   "desc": {
+    "en": "Show the account and identity the CLI is using.",
+    "te": "CLI వాడుతున్న account, identity చూపిస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws s3 ls s3://my-bucket/ --recursive --human-readable",
+   "desc": {
+    "en": "List every object in a bucket with readable sizes.",
+    "te": "Bucket లో ప్రతి object ని readable sizes తో list చేస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws s3 sync ./site s3://my-bucket/ --delete",
+   "desc": {
+    "en": "Make the bucket match a local folder (uploads new/changed files, removes deleted ones).",
+    "te": "Bucket ని local folder లాగా చేస్తుంది (కొత్త/మారిన files upload, delete చేసినవి తీసేస్తుంది)."
+   }
+  },
+  {
+   "cmd": "aws s3 presign s3://my-bucket/file.pdf --expires-in 3600",
+   "desc": {
+    "en": "Create a temporary download link for a private object (1 hour).",
+    "te": "Private object కి temporary download link (1 గంట) create చేస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,State.Name,Tags[?Key==`Name`]|[0].Value]' --output table",
+   "desc": {
+    "en": "Table of instance IDs, states and Name tags.",
+    "te": "Instance IDs, states, Name tags ని table గా చూపిస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws ec2 start-instances --instance-ids i-0abc123 / stop-instances / terminate-instances",
+   "desc": {
+    "en": "Start, stop or permanently delete an instance.",
+    "te": "Instance ని start, stop లేదా శాశ్వతంగా delete చేయడం."
+   }
+  },
+  {
+   "cmd": "aws ssm start-session --target i-0abc123",
+   "desc": {
+    "en": "Open a shell on an instance through Session Manager, no SSH port needed (needs the Session Manager plugin locally; built into CloudShell).",
+    "te": "SSH port లేకుండా Session Manager ద్వారా instance మీద shell (local లో Session Manager plugin కావాలి; CloudShell లో ముందే ఉంటుంది)."
+   }
+  },
+  {
+   "cmd": "aws ec2 describe-security-groups --group-ids sg-0abc123",
+   "desc": {
+    "en": "Show the rules of a security group.",
+    "te": "Security group rules చూపిస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws iam list-attached-role-policies --role-name my-role",
+   "desc": {
+    "en": "List managed policies attached to a role.",
+    "te": "Role కి attach అయిన managed policies list చేస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::123456789012:role/my-role --action-names s3:GetObject",
+   "desc": {
+    "en": "Test whether a user or role is allowed to do an action.",
+    "te": "ఒక user లేదా role ఒక action చేయగలదో లేదో test చేస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws logs tail /aws/lambda/my-fn --since 1h --follow",
+   "desc": {
+    "en": "Read and follow CloudWatch logs from the last hour.",
+    "te": "గత గంట నుంచి CloudWatch logs చదివి follow చేస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws cloudwatch describe-alarms --state-value ALARM",
+   "desc": {
+    "en": "List alarms that are currently firing.",
+    "te": "ఇప్పుడు fire అవుతున్న alarms list చేస్తుంది."
+   }
+  },
+  {
+   "cmd": "aws lambda invoke --function-name my-fn out.json && cat out.json",
+   "desc": {
+    "en": "Run a Lambda function once and see its output.",
+    "te": "Lambda function ని ఒకసారి run చేసి output చూడటం."
+   }
+  },
+  {
+   "cmd": "aws ecr get-login-password | docker login --username AWS --password-stdin 123456789012.dkr.ecr.ap-south-1.amazonaws.com",
+   "desc": {
+    "en": "Log Docker in to your ECR registry before `docker push`.",
+    "te": "`docker push` ముందు Docker ని మీ ECR registry లోకి login చేయడం."
+   }
+  },
+  {
+   "cmd": "aws eks update-kubeconfig --name my-cluster --region ap-south-1",
+   "desc": {
+    "en": "Add an EKS cluster to your kubeconfig so `kubectl` can talk to it.",
+    "te": "`kubectl` మాట్లాడగలిగేలా EKS cluster ని kubeconfig కి add చేయడం."
+   }
+  },
+  {
+   "cmd": "aws cloudformation deploy --template-file stack.yaml --stack-name my-stack --capabilities CAPABILITY_NAMED_IAM",
+   "desc": {
+    "en": "Create or update a CloudFormation stack from a template.",
+    "te": "Template నుంచి CloudFormation stack create లేదా update చేయడం."
+   }
+  },
+  {
+   "cmd": "aws ce get-cost-and-usage --time-period Start=2026-12-01,End=2026-12-19 --granularity DAILY --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE",
+   "desc": {
+    "en": "Daily cost per service from Cost Explorer (Cost Explorer API calls have a small per-request charge).",
+    "te": "Cost Explorer నుంచి service వారీగా daily cost (Cost Explorer API calls కి ప్రతి request కి చిన్న charge ఉంటుంది)."
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "AWS Free Tier",
+   "url": "https://aws.amazon.com/free",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Read this before every lab: current credits, Free vs Paid plan, and which services are included.",
+    "te": "ప్రతి lab ముందు ఇది చదవండి: ప్రస్తుత credits, Free vs Paid plan, ఏ services include అయ్యాయో."
+   }
+  },
+  {
+   "title": "AWS Billing docs – Explore AWS services with AWS Free Tier",
+   "url": "https://docs.aws.amazon.com/en_us/awsaccountbilling/latest/aboutv2/free-tier.html",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The official explanation of the Free plan, Paid plan, credits and when the free plan ends.",
+    "te": "Free plan, Paid plan, credits, free plan ఎప్పుడు అయిపోతుందో — official explanation."
+   }
+  },
+  {
+   "title": "AWS Budgets – Using a budget template (zero spend budget)",
+   "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Step-by-step guide for the zero spend and monthly budget templates. Do this on day one.",
+    "te": "Zero spend, monthly budget templates కి step-by-step guide. మొదటి రోజే చేయండి."
+   }
+  },
+  {
+   "title": "AWS Skill Builder",
+   "url": "https://skillbuilder.aws/",
+   "kind": "course",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "AWS's own learning site with hundreds of free digital courses; start with Cloud Practitioner Essentials, then the Solutions Architect learning plan.",
+    "te": "AWS సొంత learning site, వందల free digital courses ఉన్నాయి; Cloud Practitioner Essentials తో మొదలుపెట్టి, తర్వాత Solutions Architect learning plan."
+   }
+  },
+  {
+   "title": "Getting started with the AWS CLI",
+   "url": "https://docs.aws.amazon.com/us_en/cli/latest/userguide/cli-chap-getting-started.html",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Install and configure AWS CLI v2 on your laptop (CloudShell already has it).",
+    "te": "మీ laptop లో AWS CLI v2 install, configure చేయడం (CloudShell లో ముందే ఉంటుంది)."
+   }
+  },
+  {
+   "title": "AWS Tutorial for beginners in Telugu – Telugu DevOps Guru (YouTube playlist)",
+   "url": "https://www.youtube.com/playlist?list=PLuJTeEt6HH9frH1AC8kqfEvWvAeIsnTD0",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "A long, free AWS course taught in Telugu. Watch a topic here, then do the matching lab in this app.",
+    "te": "Telugu లో చెప్పిన పెద్ద free AWS course. ఇక్కడ ఒక topic చూసి, తర్వాత ఈ app లో దానికి సంబంధించిన lab చేయండి."
+   }
+  },
+  {
+   "title": "iam-veeramalla/aws-devops-zero-to-hero",
+   "url": "https://github.com/iam-veeramalla/aws-devops-zero-to-hero",
+   "kind": "repo",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "A 30-day AWS-for-DevOps path with notes, projects and interview questions (Apache-2.0). Pairs with free YouTube videos.",
+    "te": "Notes, projects, interview questions తో 30 రోజుల AWS-for-DevOps path (Apache-2.0). Free YouTube videos తో కలిపి వాడొచ్చు."
+   }
+  },
+  {
+   "title": "open-guides/og-aws – The Open Guide to AWS",
+   "url": "https://github.com/open-guides/og-aws",
+   "kind": "repo",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Practical tips and gotchas from engineers for many AWS services (CC-BY-4.0). Some parts are older, so cross-check with the official docs.",
+    "te": "చాలా AWS services కి engineers రాసిన practical tips, gotchas (CC-BY-4.0). కొన్ని భాగాలు పాతవి, official docs తో cross-check చేయండి."
+   }
+  },
+  {
+   "title": "AWS Well-Architected Framework – definitions and pillars",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The six pillars in AWS's own words. Read before senior or architect interviews.",
+    "te": "AWS సొంత మాటల్లో ఆరు pillars. Senior లేదా architect interviews ముందు చదవండి."
+   }
+  },
+  {
+   "title": "AWS Certified Cloud Practitioner",
+   "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+   "kind": "cert",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "First AWS certification (foundational). Good for non-IT backgrounds; the exam itself is paid.",
+    "te": "మొదటి AWS certification (foundational). Non-IT background వాళ్ళకి బాగుంటుంది; exam కి fee ఉంటుంది."
+   }
+  },
+  {
+   "title": "AWS Certified CloudOps Engineer – Associate (formerly SysOps Administrator)",
+   "url": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate",
+   "kind": "cert",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The operations-focused associate exam (SOA-C03). Typical path: Cloud Practitioner → Solutions Architect Associate → CloudOps Associate → DevOps Engineer Professional.",
+    "te": "Operations మీద focus ఉన్న associate exam (SOA-C03). Typical path: Cloud Practitioner → Solutions Architect Associate → CloudOps Associate → DevOps Engineer Professional."
+   }
+  },
+  {
+   "title": "AWS Certification Exam Guides",
+   "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html",
+   "kind": "cert",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official exam guides for every AWS certification: exact domains and topics to study, free to read.",
+    "te": "ప్రతి AWS certification కి official exam guides: చదవాల్సిన exact domains, topics, free గా చదవొచ్చు."
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "iam-veeramalla/aws-devops-zero-to-hero",
+   "url": "https://github.com/iam-veeramalla/aws-devops-zero-to-hero",
+   "license": "Apache-2.0",
+   "how": "Topic order and job-focused scenario ideas (no text copied)"
+  },
+  {
+   "name": "open-guides/og-aws",
+   "url": "https://github.com/open-guides/og-aws",
+   "license": "CC-BY-4.0",
+   "how": "Ideas for common gotchas (NAT cost, S3 ARNs) written in our own words"
+  }
+ ]
+}

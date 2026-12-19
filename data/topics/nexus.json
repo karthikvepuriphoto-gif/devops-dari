@@ -1,0 +1,1461 @@
+{
+ "id": "nexus",
+ "name": "Sonatype Nexus Repository",
+ "icon": "📦",
+ "group": "artifacts",
+ "summary": {
+  "en": "Sonatype Nexus Repository is a server where a company stores its built software packages (JARs, Docker images, npm and Python packages) and keeps a local copy of everything downloaded from the internet, so builds are fast, repeatable and controlled.",
+  "te": "Sonatype Nexus Repository అనేది ఒక server. Company build చేసిన software packages (JARs, Docker images, npm, Python packages) ని ఇందులో store చేస్తారు, internet నుంచి download చేసినవాటికి local copy కూడా ఉంచుతుంది. దీని వల్ల builds fast గా, మళ్ళీ మళ్ళీ ఒకేలా, control లో జరుగుతాయి."
+ },
+ "whyJobs": {
+  "en": "Almost every CI/CD pipeline ends by publishing an artifact, and Nexus is one of the two most common places it goes (the other is JFrog Artifactory). DevOps job posts ask for \"Nexus/Artifactory administration\", \"Maven/npm/Docker repository setup\" and \"Jenkins integration with Nexus\". In interviews you are expected to explain hosted, proxy and group repositories, fix 401/403 errors and keep the disk from filling up.",
+  "te": "దాదాపు ప్రతి CI/CD pipeline చివర్లో ఒక artifact publish అవుతుంది, అది వెళ్ళే రెండు common places లో Nexus ఒకటి (ఇంకొకటి JFrog Artifactory). DevOps job posts లో \"Nexus/Artifactory administration\", \"Maven/npm/Docker repository setup\", \"Jenkins integration with Nexus\" అడుగుతారు. Interviews లో hosted, proxy, group repositories explain చేయడం, 401/403 errors fix చేయడం, disk నిండకుండా చూసుకోవడం మీ నుంచి expect చేస్తారు."
+ },
+ "prereqs": [
+  "jenkins"
+ ],
+ "lessons": [
+  {
+   "id": "nexus-b1",
+   "level": "beginner",
+   "minutes": 6,
+   "title": {
+    "en": "What is an artifact repository and why do we need one?",
+    "te": "Artifact repository అంటే ఏమిటి, మనకి ఎందుకు కావాలి?"
+   },
+   "body": {
+    "en": "When developers write code, a build tool (Maven, npm, Docker) turns it into a ready-to-run package. That package is called an **artifact**: a `.jar` file, a Docker image, an npm package, a Python wheel, a zip.\n\nAn **artifact repository** is a storage server for these artifacts. Nexus Repository is one of the most popular.\n\n### The pharmacy picture\nThink of a big pharmacy. It stocks medicines from many suppliers in one place, labels every box with name, batch and expiry, and gives you the exact box you ask for. Nexus does the same for software:\n- It stores **your company's own packages** (like the pharmacy's own brand).\n- It keeps **copies of outside packages** from Maven Central, npmjs, PyPI and Docker Hub (like medicines from suppliers), so you do not go to the supplier every time.\n- Every package has a clear name and **version**, so you always get the exact same thing.\n\n### Why companies need it\n- **Build once, deploy many**: the pipeline builds `payment-service-2.4.1.jar` once, stores it, and the same file goes to test, staging and production. No rebuilding means no surprises.\n- **Speed**: downloads come from the local copy inside the company network, not the internet.\n- **Safety**: if the internet or a public site is down, builds still work from the cached copies.\n- **Control**: only approved people can upload, and you can see who uploaded what and when.\n- **Rollback**: old versions stay, so going back to version 2.4.0 is easy.\n\n> A Git repository stores **source code**. An artifact repository stores the **built output**. Interviewers like this one-line difference.",
+    "te": "Developers code రాసినప్పుడు, ఒక build tool (Maven, npm, Docker) దాన్ని run చేయడానికి ready గా ఉండే package గా మారుస్తుంది. ఆ package నే **artifact** అంటారు: `.jar` file, Docker image, npm package, Python wheel, zip.\n\n**Artifact repository** అంటే ఈ artifacts ని store చేసే server. Nexus Repository వీటిలో చాలా popular.\n\n### Pharmacy example\nఒక పెద్ద pharmacy ని ఊహించుకోండి. చాలా suppliers నుంచి medicines ని ఒకే చోట stock చేస్తుంది, ప్రతి box మీద name, batch, expiry label ఉంటుంది, మీరు అడిగిన exact box ఇస్తుంది. Software కి Nexus కూడా అదే చేస్తుంది:\n- **మీ company సొంత packages** store చేస్తుంది (pharmacy సొంత brand లాగా).\n- Maven Central, npmjs, PyPI, Docker Hub నుంచి **బయటి packages copies** ఉంచుతుంది (suppliers నుంచి వచ్చిన medicines లాగా), ప్రతిసారీ supplier దగ్గరికి వెళ్ళక్కర్లేదు.\n- ప్రతి package కి clear name, **version** ఉంటాయి, అందుకే ఎప్పుడూ exact same thing వస్తుంది.\n\n### Companies కి ఎందుకు కావాలి\n- **Build once, deploy many**: pipeline `payment-service-2.4.1.jar` ని ఒక్కసారి build చేసి store చేస్తుంది, అదే file test, staging, production కి వెళ్తుంది. మళ్ళీ build చేయడం లేదు కాబట్టి surprises ఉండవు.\n- **Speed**: downloads internet నుంచి కాకుండా company network లోని local copy నుంచి వస్తాయి.\n- **Safety**: internet లేదా public site down అయినా cached copies తో builds పని చేస్తాయి.\n- **Control**: approved people మాత్రమే upload చేయగలరు, ఎవరు ఏది ఎప్పుడు upload చేశారో చూడొచ్చు.\n- **Rollback**: పాత versions ఉంటాయి, అందుకే version 2.4.0 కి తిరిగి వెళ్ళడం easy.\n\n> Git repository **source code** ని store చేస్తుంది. Artifact repository **build output** ని store చేస్తుంది. Interviewers కి ఈ one-line తేడా బాగా నచ్చుతుంది."
+   }
+  },
+  {
+   "id": "nexus-b2",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Repository types: hosted, proxy and group; releases and snapshots",
+    "te": "Repository types: hosted, proxy, group; releases, snapshots తేడా"
+   },
+   "body": {
+    "en": "Nexus has three kinds of repositories. Each one is created for one **format** (Maven, npm, PyPI, Docker, Helm, raw files and more).\n\n### 1. Hosted: your own shelf\nA hosted repository stores packages that **your team uploads**. Example: `maven-releases` holds your company's finished JAR files.\n\n### 2. Proxy: copy from outside\nA proxy repository points to a public site (for example Maven Central). The first time someone asks for a package, Nexus downloads it, **saves a copy** and serves it. Next time it is served from the copy. Example: `maven-central`, `npm-proxy`, `dockerhub-proxy`.\n\n### 3. Group: one counter for everything\nA group repository combines several hosted and proxy repositories behind **one URL**. Developers configure only the group URL, for example `maven-public`, and Nexus searches its members in order.\n\n```\nmaven-public (group)\n  |-- maven-releases  (hosted)\n  |-- maven-snapshots (hosted)\n  |-- maven-central   (proxy -> internet)\n```\n\n> Rule to remember: **download from the group, upload to a hosted repo.** You cannot upload to a proxy.\n\n### Releases vs snapshots (Maven)\nEvery Maven artifact has coordinates `groupId:artifactId:version`, for example `com.dari:payment-service:2.4.1`.\n- A **release** version (like `2.4.1`) is final. By default a release repository does not allow uploading the same version twice. This protects production.\n- A **snapshot** version ends with `-SNAPSHOT` (like `2.5.0-SNAPSHOT`). It means \"work in progress\". You can upload it many times; Nexus stores each upload with a timestamp and gives the latest one.\n\nTeams normally deploy snapshots on every commit to the main branch, and a release only when they tag a real version.",
+    "te": "Nexus లో మూడు రకాల repositories ఉంటాయి. ప్రతి ఒక్కటీ ఒక **format** కోసం create చేస్తారు (Maven, npm, PyPI, Docker, Helm, raw files, ఇంకా చాలా).\n\n### 1. Hosted: మీ సొంత shelf\nHosted repository **మీ team upload చేసే** packages ని store చేస్తుంది. Example: `maven-releases` లో మీ company పూర్తి అయిన JAR files ఉంటాయి.\n\n### 2. Proxy: బయటి నుంచి copy\nProxy repository ఒక public site (ఉదా: Maven Central) కి point చేస్తుంది. ఎవరైనా ఒక package మొదటిసారి అడిగినప్పుడు Nexus దాన్ని download చేసి, **copy save చేసి** ఇస్తుంది. Next time ఆ copy నుంచే ఇస్తుంది. Example: `maven-central`, `npm-proxy`, `dockerhub-proxy`.\n\n### 3. Group: అన్నిటికీ ఒకే counter\nGroup repository చాలా hosted, proxy repositories ని **ఒకే URL** వెనక కలుపుతుంది. Developers group URL మాత్రమే configure చేస్తారు, ఉదా: `maven-public`, Nexus దాని members ని order లో వెతుకుతుంది.\n\n```\nmaven-public (group)\n  |-- maven-releases  (hosted)\n  |-- maven-snapshots (hosted)\n  |-- maven-central   (proxy -> internet)\n```\n\n> గుర్తుపెట్టుకోవాల్సిన rule: **group నుంచి download, hosted repo కి upload.** Proxy కి upload చేయలేరు.\n\n### Releases vs snapshots (Maven)\nప్రతి Maven artifact కి `groupId:artifactId:version` coordinates ఉంటాయి, ఉదా: `com.dari:payment-service:2.4.1`.\n- **Release** version (`2.4.1` లాంటిది) final. Default గా release repository same version ని రెండోసారి upload చేయనివ్వదు. ఇది production ని protect చేస్తుంది.\n- **Snapshot** version `-SNAPSHOT` తో ముగుస్తుంది (`2.5.0-SNAPSHOT` లాంటిది). అంటే \"పని జరుగుతోంది\". దీన్ని చాలాసార్లు upload చేయొచ్చు; Nexus ప్రతి upload ని timestamp తో store చేసి latest ది ఇస్తుంది.\n\nTeams సాధారణంగా main branch కి ప్రతి commit కి snapshots deploy చేస్తారు, real version tag చేసినప్పుడే release చేస్తారు."
+   }
+  },
+  {
+   "id": "nexus-b3",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Installing Nexus with Docker and a first look around",
+    "te": "Docker తో Nexus install చేసి మొదటిసారి చుట్టూ చూడడం"
+   },
+   "body": {
+    "en": "### Editions in simple words\nSince version 3.77 the free edition is called **Nexus Repository Community Edition** (it replaced the old \"OSS\" download). It is free and self-hosted, with usage limits: at the time of writing Sonatype's docs list about 40,000 components and 100,000 requests per day. That is plenty for learning and small teams. Paid editions (Pro and above) add high availability, single sign-on, cloud blob stores and more. Always check the current limits on Sonatype's site.\n\n### Running it in Docker\nThe official image is `sonatype/nexus3`. Nexus keeps all its data in `/nexus-data`, so always give it a volume:\n```\ndocker volume create nexus-data\ndocker run -d --name nexus -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3\ndocker logs -f nexus\n```\nStartup takes 2-3 minutes. Wait for a line like \"Started Sonatype Nexus\". It needs around 3-4 GB of RAM.\n\n### First login\nThe first admin password is generated into a file:\n```\ndocker exec nexus cat /nexus-data/admin.password\n```\nOpen `http://localhost:8081`, sign in as `admin` with that password, and the setup wizard asks you to set a new password and decide on **anonymous access** (whether people can read without logging in). After the wizard the file is deleted.\n\n### Tour of the screen\n- **Browse** (cube icon): see repositories and their contents.\n- **Search**: find a package by name or version.\n- **Administration** (gear icon): Repositories, Blob Stores, Cleanup, Security (Users, Roles, Privileges, Realms), System (Tasks, API, Email).\n- The default install already has Maven repositories: `maven-central` (proxy), `maven-releases`, `maven-snapshots` (hosted) and `maven-public` (group).\n\n> In Docker the container runs as user id 200. If you mount a host folder instead of a named volume, run `chown -R 200 <folder>` first, or Nexus fails to start.",
+    "te": "### Editions simple గా\nVersion 3.77 నుంచి free edition పేరు **Nexus Repository Community Edition** (పాత \"OSS\" download ని ఇది replace చేసింది). ఇది free, self-hosted, కొన్ని usage limits తో: ఇది రాసే సమయానికి Sonatype docs లో సుమారు 40,000 components, రోజుకి 100,000 requests అని ఉంది. Learning కి, చిన్న teams కి ఇది చాలు. Paid editions (Pro, ఇంకా పైవి) high availability, single sign-on, cloud blob stores లాంటివి add చేస్తాయి. Current limits ఎప్పుడూ Sonatype site లో check చేయండి.\n\n### Docker లో run చేయడం\nOfficial image `sonatype/nexus3`. Nexus తన data అంతా `/nexus-data` లో ఉంచుతుంది, అందుకే ఎప్పుడూ volume ఇవ్వండి:\n```\ndocker volume create nexus-data\ndocker run -d --name nexus -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3\ndocker logs -f nexus\n```\nStart అవ్వడానికి 2-3 నిమిషాలు పడుతుంది. \"Started Sonatype Nexus\" లాంటి line వచ్చే వరకు wait చేయండి. దీనికి సుమారు 3-4 GB RAM కావాలి.\n\n### మొదటి login\nమొదటి admin password ఒక file లో generate అవుతుంది:\n```\ndocker exec nexus cat /nexus-data/admin.password\n```\n`http://localhost:8081` open చేసి, ఆ password తో `admin` గా sign in చేస్తే setup wizard కొత్త password set చేయమని, **anonymous access** (login లేకుండా చదవనివ్వాలా) గురించి decide చేయమని అడుగుతుంది. Wizard తర్వాత ఆ file delete అవుతుంది.\n\n### Screen tour\n- **Browse** (cube icon): repositories, వాటి contents చూడొచ్చు.\n- **Search**: name లేదా version తో package వెతకొచ్చు.\n- **Administration** (gear icon): Repositories, Blob Stores, Cleanup, Security (Users, Roles, Privileges, Realms), System (Tasks, API, Email).\n- Default install లోనే Maven repositories ఉంటాయి: `maven-central` (proxy), `maven-releases`, `maven-snapshots` (hosted), `maven-public` (group).\n\n> Docker లో container user id 200 తో run అవుతుంది. Named volume కాకుండా host folder mount చేస్తే ముందు `chown -R 200 <folder>` run చేయండి, లేకపోతే Nexus start అవ్వదు."
+   }
+  },
+  {
+   "id": "nexus-i1",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Maven with Nexus: settings.xml, mirrors and distributionManagement",
+    "te": "Nexus తో Maven: settings.xml, mirrors, distributionManagement"
+   },
+   "body": {
+    "en": "Two files decide how Maven talks to Nexus.\n\n### 1. settings.xml: where to download from, and passwords\nIt lives in `~/.m2/settings.xml` (or is passed with `mvn -s file.xml`). A **mirror** sends every download to the Nexus group. **Server** entries hold credentials; their `id` must match the id used elsewhere.\n```\n<settings>\n  <mirrors>\n    <mirror>\n      <id>nexus</id>\n      <mirrorOf>*</mirrorOf>\n      <url>http://nexus.company.local:8081/repository/maven-public/</url>\n    </mirror>\n  </mirrors>\n  <servers>\n    <server><id>nexus</id><username>ci-reader</username><password>${env.NEXUS_PASS}</password></server>\n    <server><id>nexus-releases</id><username>ci-deployer</username><password>${env.NEXUS_PASS}</password></server>\n    <server><id>nexus-snapshots</id><username>ci-deployer</username><password>${env.NEXUS_PASS}</password></server>\n  </servers>\n</settings>\n```\n`${env.NEXUS_PASS}` reads the password from an environment variable, so it is not stored in the file.\n\n### 2. pom.xml: where to upload to\n```\n<distributionManagement>\n  <repository>\n    <id>nexus-releases</id>\n    <url>http://nexus.company.local:8081/repository/maven-releases/</url>\n  </repository>\n  <snapshotRepository>\n    <id>nexus-snapshots</id>\n    <url>http://nexus.company.local:8081/repository/maven-snapshots/</url>\n  </snapshotRepository>\n</distributionManagement>\n```\n`mvn deploy` uploads to `snapshotRepository` if the version ends in `-SNAPSHOT`, otherwise to `repository`.\n\n### Common errors\n- **401 Unauthorized**: no matching `<server>` id, or wrong password.\n- **403 Forbidden**: the user is known but has no permission to write to that repository.\n- **400 Bad Request** on a release: that version already exists and the repository's deployment policy is \"Disable redeploy\". Bump the version instead of overwriting.\n- **Could not resolve dependencies**: the group does not include the needed proxy, or the proxy cannot reach the internet.\n\n> Gradle works the same way: a `repositories { maven { url ... } }` block for downloads and a `publishing` block for uploads.",
+    "te": "Maven Nexus తో ఎలా మాట్లాడుతుందో రెండు files decide చేస్తాయి.\n\n### 1. settings.xml: ఎక్కడ నుంచి download, passwords\nఇది `~/.m2/settings.xml` లో ఉంటుంది (లేదా `mvn -s file.xml` తో ఇస్తారు). **Mirror** ప్రతి download ని Nexus group కి పంపుతుంది. **Server** entries లో credentials ఉంటాయి; వాటి `id` వేరే చోట వాడిన id తో match అవ్వాలి.\n```\n<settings>\n  <mirrors>\n    <mirror>\n      <id>nexus</id>\n      <mirrorOf>*</mirrorOf>\n      <url>http://nexus.company.local:8081/repository/maven-public/</url>\n    </mirror>\n  </mirrors>\n  <servers>\n    <server><id>nexus</id><username>ci-reader</username><password>${env.NEXUS_PASS}</password></server>\n    <server><id>nexus-releases</id><username>ci-deployer</username><password>${env.NEXUS_PASS}</password></server>\n    <server><id>nexus-snapshots</id><username>ci-deployer</username><password>${env.NEXUS_PASS}</password></server>\n  </servers>\n</settings>\n```\n`${env.NEXUS_PASS}` password ని environment variable నుంచి చదువుతుంది, అందుకే file లో store అవ్వదు.\n\n### 2. pom.xml: ఎక్కడికి upload\n```\n<distributionManagement>\n  <repository>\n    <id>nexus-releases</id>\n    <url>http://nexus.company.local:8081/repository/maven-releases/</url>\n  </repository>\n  <snapshotRepository>\n    <id>nexus-snapshots</id>\n    <url>http://nexus.company.local:8081/repository/maven-snapshots/</url>\n  </snapshotRepository>\n</distributionManagement>\n```\nVersion `-SNAPSHOT` తో ముగిస్తే `mvn deploy` `snapshotRepository` కి upload చేస్తుంది, లేకపోతే `repository` కి.\n\n### Common errors\n- **401 Unauthorized**: match అయ్యే `<server>` id లేదు, లేదా password తప్పు.\n- **403 Forbidden**: user ఎవరో తెలుసు కానీ ఆ repository కి write permission లేదు.\n- Release మీద **400 Bad Request**: ఆ version ఇప్పటికే ఉంది, repository deployment policy \"Disable redeploy\". Overwrite చేయకుండా version పెంచండి.\n- **Could not resolve dependencies**: కావాల్సిన proxy group లో లేదు, లేదా proxy internet reach అవ్వట్లేదు.\n\n> Gradle కూడా ఇలాగే: downloads కి `repositories { maven { url ... } }` block, uploads కి `publishing` block."
+   }
+  },
+  {
+   "id": "nexus-i2",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "npm, PyPI, Docker, Helm and raw repositories",
+    "te": "npm, PyPI, Docker, Helm, raw repositories ఎలా వాడాలి"
+   },
+   "body": {
+    "en": "The hosted/proxy/group idea is the same for every format. Only the client setup changes. Repository URLs look like `http://<nexus>:8081/repository/<repo-name>/`.\n\n### npm\n```\nnpm config set registry http://nexus:8081/repository/npm-group/\nnpm login --registry=http://nexus:8081/repository/npm-hosted/\nnpm publish --registry=http://nexus:8081/repository/npm-hosted/\n```\nPublishing and `npm login` need the **npm Bearer Token Realm** to be active (Administration > Security > Realms).\n\n### Python (PyPI)\n```\npip install requests --index-url http://nexus:8081/repository/pypi-group/simple\ntwine upload --repository-url http://nexus:8081/repository/pypi-hosted/ dist/*\n```\nNote the `/simple` at the end for pip. Put the index URL in `pip.conf` (Linux) or `pip.ini` (Windows) so every install uses it. Over plain HTTP, pip also needs `--trusted-host nexus`.\n\n### Docker\nDocker clients cannot use the `/repository/...` path. Nexus offers two ways:\n- **Port connectors** (classic): give each Docker repository its own HTTP or HTTPS port, for example 8082 for `docker-hosted` and 8083 for a `docker-group`. Then `docker login nexus:8082`.\n- **Path-based routing** (Nexus 3.83 and later): one address, with the repository name in the image path. Only one routing method can be active at a time.\nEither way, activate the **Docker Bearer Token Realm**. Docker refuses plain-HTTP registries other than localhost unless listed in `insecure-registries` in `/etc/docker/daemon.json`; in real companies put HTTPS in front with a reverse proxy (nginx, a load balancer).\n\nA **Docker Hub proxy** repository (remote `https://registry-1.docker.io`) caches public images and helps avoid Docker Hub pull rate limits.\n\n### Helm and raw\n- Helm hosted repos accept chart uploads with an HTTP PUT or POST; clients add them with `helm repo add`.\n- **Raw** repositories store any file (zips, installers, reports):\n```\ncurl -u user:pass --upload-file app.zip http://nexus:8081/repository/raw-hosted/app/1.0/app.zip\n```",
+    "te": "Hosted/proxy/group idea ప్రతి format కి ఒకటే. Client setup మాత్రమే మారుతుంది. Repository URLs `http://<nexus>:8081/repository/<repo-name>/` లాగా ఉంటాయి.\n\n### npm\n```\nnpm config set registry http://nexus:8081/repository/npm-group/\nnpm login --registry=http://nexus:8081/repository/npm-hosted/\nnpm publish --registry=http://nexus:8081/repository/npm-hosted/\n```\nPublish చేయడానికి, `npm login` కి **npm Bearer Token Realm** active గా ఉండాలి (Administration > Security > Realms).\n\n### Python (PyPI)\n```\npip install requests --index-url http://nexus:8081/repository/pypi-group/simple\ntwine upload --repository-url http://nexus:8081/repository/pypi-hosted/ dist/*\n```\npip కి చివర `/simple` ఉండాలి గమనించండి. ప్రతి install దీన్ని వాడేలా index URL ని `pip.conf` (Linux) లేదా `pip.ini` (Windows) లో పెట్టండి. Plain HTTP మీద pip కి `--trusted-host nexus` కూడా కావాలి.\n\n### Docker\nDocker clients `/repository/...` path వాడలేరు. Nexus రెండు ways ఇస్తుంది:\n- **Port connectors** (classic): ప్రతి Docker repository కి సొంత HTTP లేదా HTTPS port ఇవ్వడం, ఉదా: `docker-hosted` కి 8082, `docker-group` కి 8083. తర్వాత `docker login nexus:8082`.\n- **Path-based routing** (Nexus 3.83 నుంచి): ఒకే address, image path లో repository name. ఒకసారి ఒక routing method మాత్రమే active గా ఉంటుంది.\nఏది వాడినా **Docker Bearer Token Realm** activate చేయాలి. localhost కాకుండా ఉన్న plain-HTTP registries ని `/etc/docker/daemon.json` లో `insecure-registries` లో పెడితే తప్ప Docker refuse చేస్తుంది; real companies లో reverse proxy (nginx, load balancer) తో HTTPS పెడతారు.\n\n**Docker Hub proxy** repository (remote `https://registry-1.docker.io`) public images ని cache చేసి Docker Hub pull rate limits తప్పించడానికి help చేస్తుంది.\n\n### Helm, raw\n- Helm hosted repos HTTP PUT లేదా POST తో chart uploads తీసుకుంటాయి; clients `helm repo add` తో add చేసుకుంటారు.\n- **Raw** repositories ఏ file అయినా store చేస్తాయి (zips, installers, reports):\n```\ncurl -u user:pass --upload-file app.zip http://nexus:8081/repository/raw-hosted/app/1.0/app.zip\n```"
+   }
+  },
+  {
+   "id": "nexus-i3",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Security: users, roles, privileges, realms and anonymous access",
+    "te": "Security: users, roles, privileges, realms, anonymous access అర్థం చేసుకోవడం"
+   },
+   "body": {
+    "en": "Nexus security has four building blocks. Think of an office building.\n\n- **Privilege** = one key for one door, for example \"read the maven-releases repository\" or \"add to npm-hosted\". Repository privileges follow a pattern: `nx-repository-view-<format>-<repo>-<action>`, where action is `browse`, `read`, `add`, `edit`, `delete` or `*`. Example: `nx-repository-view-maven2-maven-releases-add`.\n- **Role** = a key ring: a named set of privileges (and other roles). Example role `ci-deployer` with read on `maven-public` and add/edit on `maven-releases` and `maven-snapshots`.\n- **User** = a person or a robot account with one or more roles. Built-in: `admin` (role `nx-admin`) and `anonymous` (role `nx-anonymous`).\n- **Realm** = a way to log in. The local user realm is on by default. You may add LDAP (Active Directory), and must activate the **Docker Bearer Token Realm** for Docker and the **npm Bearer Token Realm** for npm.\n\n### Good practice in companies\n- Never use `admin` in pipelines. Create service users such as `ci-deployer` (write) and `ci-reader` (read only).\n- Give developers read access to groups and write only where needed.\n- Connect LDAP/AD so people use company accounts and leavers lose access automatically.\n- Decide on **anonymous access** consciously: it is handy for read-only internal mirrors, but it means anyone on the network can download your private packages.\n- Change the default admin password on day one and store it in a password vault.\n\n### 401 vs 403, the interview favourite\n- **401 Unauthorized**: Nexus does not know who you are (no credentials, wrong password, or the needed realm is not active).\n- **403 Forbidden**: Nexus knows who you are, but your roles do not allow this action.",
+    "te": "Nexus security లో నాలుగు building blocks ఉన్నాయి. ఒక office building ని ఊహించుకోండి.\n\n- **Privilege** = ఒక door కి ఒక key, ఉదా: \"maven-releases repository చదవడం\" లేదా \"npm-hosted లో add చేయడం\". Repository privileges ఒక pattern లో ఉంటాయి: `nx-repository-view-<format>-<repo>-<action>`, action అంటే `browse`, `read`, `add`, `edit`, `delete` లేదా `*`. Example: `nx-repository-view-maven2-maven-releases-add`.\n- **Role** = key ring: privileges (ఇంకా ఇతర roles) ఉన్న పేరున్న set. Example role `ci-deployer`: `maven-public` మీద read, `maven-releases`, `maven-snapshots` మీద add/edit.\n- **User** = ఒకటి లేదా ఎక్కువ roles ఉన్న మనిషి లేదా robot account. Built-in: `admin` (role `nx-admin`), `anonymous` (role `nx-anonymous`).\n- **Realm** = login అయ్యే విధానం. Local user realm default గా on. LDAP (Active Directory) add చేయొచ్చు, Docker కి **Docker Bearer Token Realm**, npm కి **npm Bearer Token Realm** activate చేయాలి.\n\n### Companies లో good practice\n- Pipelines లో ఎప్పుడూ `admin` వాడొద్దు. `ci-deployer` (write), `ci-reader` (read only) లాంటి service users create చేయండి.\n- Developers కి groups మీద read access, అవసరమైన చోట మాత్రమే write.\n- LDAP/AD connect చేస్తే people company accounts వాడతారు, company వదిలినవాళ్ళకి access automatic గా పోతుంది.\n- **Anonymous access** ఆలోచించి decide చేయండి: read-only internal mirrors కి handy, కానీ network లో ఎవరైనా మీ private packages download చేయొచ్చు.\n- మొదటి రోజే default admin password మార్చి password vault లో ఉంచండి.\n\n### 401 vs 403, interview favourite\n- **401 Unauthorized**: మీరు ఎవరో Nexus కి తెలియదు (credentials లేవు, password తప్పు, లేదా కావాల్సిన realm active గా లేదు).\n- **403 Forbidden**: మీరు ఎవరో Nexus కి తెలుసు, కానీ మీ roles ఈ action ని allow చేయవు."
+   }
+  },
+  {
+   "id": "nexus-i4",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Publishing to Nexus from a Jenkins pipeline",
+    "te": "Jenkins pipeline నుంచి Nexus కి publish చేయడం"
+   },
+   "body": {
+    "en": "In a real CI/CD flow, nobody uploads by hand. Jenkins builds, tests and publishes. Three common ways:\n\n### 1. Maven deploy with credentials from Jenkins\nStore a username/password credential in Jenkins (id `nexus-deployer`). The pipeline injects it as environment variables, and `settings.xml` reads them with `${env.NEXUS_USER}` and `${env.NEXUS_PASS}`.\n```\npipeline {\n  agent any\n  stages {\n    stage('Build and test') {\n      steps { sh 'mvn -B clean verify' }\n    }\n    stage('Publish to Nexus') {\n      when { branch 'main' }\n      steps {\n        withCredentials([usernamePassword(credentialsId: 'nexus-deployer',\n                         usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASS')]) {\n          sh 'mvn -B -s ci-settings.xml deploy -DskipTests'\n        }\n      }\n    }\n  }\n}\n```\n\n### 2. Upload any file with curl to a raw repository\n```\nwithCredentials([usernamePassword(credentialsId: 'nexus-deployer',\n                 usernameVariable: 'U', passwordVariable: 'P')]) {\n  sh 'curl -fsS -u \"$U:$P\" --upload-file build/app.zip \"http://nexus:8081/repository/raw-hosted/app/${BUILD_NUMBER}/app.zip\"'\n}\n```\n`-f` makes curl fail the stage on a 401/403/400 instead of silently passing.\n\n### 3. Plugins\nThe **Nexus Artifact Uploader** plugin adds a `nexusArtifactUploader` step for uploading files with Maven coordinates. Sonatype's **Nexus Platform** plugin is mainly used with their paid security products.\n\n### Docker images\n```\nsh 'echo \"$P\" | docker login nexus.company.local:8082 -u \"$U\" --password-stdin'\nsh 'docker build -t nexus.company.local:8082/team/app:${BUILD_NUMBER} .'\nsh 'docker push nexus.company.local:8082/team/app:${BUILD_NUMBER}'\n```\n\n### Good habits\n- Version with something unique (build number, Git tag, commit hash). Never overwrite a release.\n- Deploy snapshots from main, releases only from tags.\n- Use a dedicated deployer account with write access only to the repositories it needs.",
+    "te": "Real CI/CD flow లో ఎవరూ చేతితో upload చేయరు. Jenkins build, test చేసి publish చేస్తుంది. మూడు common ways:\n\n### 1. Jenkins credentials తో Maven deploy\nJenkins లో username/password credential store చేయండి (id `nexus-deployer`). Pipeline దాన్ని environment variables గా inject చేస్తుంది, `settings.xml` వాటిని `${env.NEXUS_USER}`, `${env.NEXUS_PASS}` తో చదువుతుంది.\n```\npipeline {\n  agent any\n  stages {\n    stage('Build and test') {\n      steps { sh 'mvn -B clean verify' }\n    }\n    stage('Publish to Nexus') {\n      when { branch 'main' }\n      steps {\n        withCredentials([usernamePassword(credentialsId: 'nexus-deployer',\n                         usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASS')]) {\n          sh 'mvn -B -s ci-settings.xml deploy -DskipTests'\n        }\n      }\n    }\n  }\n}\n```\n\n### 2. curl తో raw repository కి ఏ file అయినా upload\n```\nwithCredentials([usernamePassword(credentialsId: 'nexus-deployer',\n                 usernameVariable: 'U', passwordVariable: 'P')]) {\n  sh 'curl -fsS -u \"$U:$P\" --upload-file build/app.zip \"http://nexus:8081/repository/raw-hosted/app/${BUILD_NUMBER}/app.zip\"'\n}\n```\n`-f` వల్ల 401/403/400 వస్తే silent గా pass అవ్వకుండా curl stage ని fail చేస్తుంది.\n\n### 3. Plugins\n**Nexus Artifact Uploader** plugin Maven coordinates తో files upload చేయడానికి `nexusArtifactUploader` step add చేస్తుంది. Sonatype **Nexus Platform** plugin ఎక్కువగా వాళ్ళ paid security products తో వాడతారు.\n\n### Docker images\n```\nsh 'echo \"$P\" | docker login nexus.company.local:8082 -u \"$U\" --password-stdin'\nsh 'docker build -t nexus.company.local:8082/team/app:${BUILD_NUMBER} .'\nsh 'docker push nexus.company.local:8082/team/app:${BUILD_NUMBER}'\n```\n\n### మంచి అలవాట్లు\n- Unique గా ఉండేది version గా వాడండి (build number, Git tag, commit hash). Release ని ఎప్పుడూ overwrite చేయొద్దు.\n- Main నుంచి snapshots, tags నుంచి మాత్రమే releases deploy చేయండి.\n- అవసరమైన repositories కి మాత్రమే write access ఉన్న dedicated deployer account వాడండి."
+   }
+  },
+  {
+   "id": "nexus-a1",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Storage: blob stores, cleanup and the disk-full incident",
+    "te": "Storage: blob stores, cleanup, disk నిండిపోయే incident"
+   },
+   "body": {
+    "en": "### Blob stores\nNexus keeps two kinds of data:\n- **Metadata** (which components exist, users, settings) in a database: the embedded H2 by default, or PostgreSQL for bigger setups.\n- **Binary files** (the actual JARs and image layers) in **blob stores**. The `default` blob store is a folder under `/nexus-data/blobs`. Paid editions can also use cloud object storage such as S3.\n\nEach repository points to one blob store. Good practice: separate blob stores for very large formats (for example one for Docker), so one format cannot fill the disk for everyone. You can set a **soft quota** on a blob store to get warned before it is full.\n\n### Why disks fill up\n- Snapshot builds on every commit, each one tens of MB.\n- Docker images with a new tag per build.\n- Proxy caches that grow forever.\n\n### Cleaning up\n- **Cleanup policies** delete components by rules such as age or \"not downloaded for N days\" and are attached to repositories. Sonatype's current documentation lists cleanup policies under its paid editions, so check what your Community Edition version offers.\n- **Tasks** (Administration > System > Tasks) also help: the Maven \"Delete SNAPSHOT\" task keeps only the last N snapshots, and Docker tasks remove unused manifests and images.\n- Deleting is **soft**: space is only freed when the **Admin - Compact blob store** task runs. Forgetting this step is the classic \"we deleted things but disk did not go down\" mistake.\n\n### Disk-full incident runbook\n1. When the disk is full, uploads fail and builds break at the publish step; Nexus may also put itself in read-only mode to protect its database.\n2. Check `/service/rest/v1/status/writable` and the blob store sizes in the UI.\n3. Free space quickly: run snapshot/Docker cleanup tasks, then **Compact blob store**. Never delete files inside `blobs/` by hand; that corrupts Nexus.\n4. Extend the volume if needed.\n5. Prevent it: schedule cleanup and compaction weekly, add disk alerts, use soft quotas.",
+    "te": "### Blob stores\nNexus రెండు రకాల data ఉంచుతుంది:\n- **Metadata** (ఏ components ఉన్నాయి, users, settings) database లో: default గా embedded H2, పెద్ద setups కి PostgreSQL.\n- **Binary files** (అసలు JARs, image layers) **blob stores** లో. `default` blob store అంటే `/nexus-data/blobs` కింద ఒక folder. Paid editions S3 లాంటి cloud object storage కూడా వాడొచ్చు.\n\nప్రతి repository ఒక blob store కి point చేస్తుంది. Good practice: చాలా పెద్ద formats కి వేరే blob stores (ఉదా: Docker కి ఒకటి), అప్పుడు ఒక format అందరికీ disk నింపేయలేదు. Blob store నిండే ముందే warning రావడానికి **soft quota** set చేయొచ్చు.\n\n### Disks ఎందుకు నిండుతాయి\n- ప్రతి commit కి snapshot builds, ఒక్కొక్కటి పదుల MB.\n- ప్రతి build కి కొత్త tag తో Docker images.\n- ఎప్పటికీ పెరుగుతూనే ఉండే proxy caches.\n\n### Cleaning up\n- **Cleanup policies** age లేదా \"N రోజులుగా download కాలేదు\" లాంటి rules తో components delete చేస్తాయి, repositories కి attach చేస్తారు. Sonatype current documentation cleanup policies ని paid editions కింద చూపిస్తోంది, అందుకే మీ Community Edition version లో ఏమున్నాయో check చేయండి.\n- **Tasks** (Administration > System > Tasks) కూడా help చేస్తాయి: Maven \"Delete SNAPSHOT\" task last N snapshots మాత్రమే ఉంచుతుంది, Docker tasks unused manifests, images తీసేస్తాయి.\n- Delete చేయడం **soft**: **Admin - Compact blob store** task run అయినప్పుడే space free అవుతుంది. ఈ step మర్చిపోవడమే \"delete చేశాం కానీ disk తగ్గలేదు\" అనే classic mistake.\n\n### Disk-full incident runbook\n1. Disk నిండిపోతే uploads fail అవుతాయి, publish step దగ్గర builds break అవుతాయి; database ని protect చేయడానికి Nexus తనని తాను read-only mode లో కూడా పెట్టుకోవచ్చు.\n2. `/service/rest/v1/status/writable`, UI లో blob store sizes check చేయండి.\n3. త్వరగా space free చేయండి: snapshot/Docker cleanup tasks run చేసి, తర్వాత **Compact blob store**. `blobs/` లోపల files ని చేతితో ఎప్పుడూ delete చేయొద్దు; అది Nexus ని corrupt చేస్తుంది.\n4. అవసరమైతే volume పెంచండి.\n5. మళ్ళీ రాకుండా: వారానికి ఒకసారి cleanup, compaction schedule చేయండి, disk alerts, soft quotas పెట్టండి."
+   }
+  },
+  {
+   "id": "nexus-a2",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Backup, upgrade, REST API automation and monitoring",
+    "te": "Backup, upgrade, REST API తో automation, monitoring"
+   },
+   "body": {
+    "en": "### Backup\nA useful backup needs **both** the database and the blob stores, taken close together.\n- Embedded H2: schedule the **Admin - Backup H2 Database** task; it writes a zip of the database to a folder you choose. Then back up the blob store folders (or take a volume/disk snapshot).\n- PostgreSQL: use normal PostgreSQL backups (`pg_dump` or the cloud database's snapshots) plus the blob stores.\n- Restore = stop Nexus, put back the database files and the matching blob stores, start.\n- Test a restore on a spare machine at least once. An untested backup is only a hope.\n\n### Upgrade (Docker)\n1. Read the release notes; some versions need extra steps (for example very old installs had to migrate from the OrientDB database before newer versions).\n2. Take a backup.\n3. `docker pull sonatype/nexus3:<new-version>`, stop and remove the old container, start the new one with the **same volume**.\n4. Watch the logs and check `/service/rest/v1/status`.\nPin versions (`sonatype/nexus3:3.x.y`) instead of `latest` so upgrades are planned, not accidental.\n\n### Automate with the REST API\nEverything in the UI is also in the REST API. Open **Administration > System > API** for the built-in Swagger page.\n```\n# is Nexus up?\ncurl -s -o /dev/null -w \"%{http_code}\\n\" http://nexus:8081/service/rest/v1/status\n# list repositories\ncurl -s -u admin:$PASS http://nexus:8081/service/rest/v1/repositories\n# search components in a repository\ncurl -s -u admin:$PASS \"http://nexus:8081/service/rest/v1/search?repository=maven-releases&name=payment-service\"\n```\nTeams also manage repositories as code with tools such as the community Terraform provider for Nexus or Ansible roles.\n\n### Monitoring\n- `GET /service/rest/v1/status` (alive) and `/status/writable` (can accept uploads).\n- `/service/rest/v1/status/check` (needs login) returns health checks such as available disk and thread pools.\n- Prometheus metrics at `/service/metrics/prometheus` (needs a user with metrics permission).\n- Watch disk, JVM heap, response times, and failed requests in `request.log`.",
+    "te": "### Backup\nఉపయోగపడే backup కి database, blob stores **రెండూ** కావాలి, దగ్గర దగ్గర time లో తీయాలి.\n- Embedded H2: **Admin - Backup H2 Database** task schedule చేయండి; అది మీరు ఎంచుకున్న folder లో database zip రాస్తుంది. తర్వాత blob store folders backup చేయండి (లేదా volume/disk snapshot తీయండి).\n- PostgreSQL: normal PostgreSQL backups (`pg_dump` లేదా cloud database snapshots), plus blob stores.\n- Restore = Nexus stop, database files, match అయ్యే blob stores తిరిగి పెట్టడం, start.\n- కనీసం ఒక్కసారి spare machine మీద restore test చేయండి. Test చేయని backup ఒక ఆశ మాత్రమే.\n\n### Upgrade (Docker)\n1. Release notes చదవండి; కొన్ని versions కి extra steps కావాలి (ఉదా: చాలా పాత installs కొత్త versions ముందు OrientDB database నుంచి migrate అవ్వాల్సి వచ్చింది).\n2. Backup తీయండి.\n3. `docker pull sonatype/nexus3:<new-version>`, పాత container stop, remove చేసి, **same volume** తో కొత్తది start చేయండి.\n4. Logs చూసి `/service/rest/v1/status` check చేయండి.\n`latest` కాకుండా versions pin చేయండి (`sonatype/nexus3:3.x.y`), అప్పుడు upgrades accident గా కాకుండా plan ప్రకారం జరుగుతాయి.\n\n### REST API తో automation\nUI లో ఉన్నదంతా REST API లో కూడా ఉంది. Built-in Swagger page కోసం **Administration > System > API** open చేయండి.\n```\n# is Nexus up?\ncurl -s -o /dev/null -w \"%{http_code}\\n\" http://nexus:8081/service/rest/v1/status\n# list repositories\ncurl -s -u admin:$PASS http://nexus:8081/service/rest/v1/repositories\n# search components in a repository\ncurl -s -u admin:$PASS \"http://nexus:8081/service/rest/v1/search?repository=maven-releases&name=payment-service\"\n```\nTeams community Terraform provider for Nexus, Ansible roles లాంటి tools తో repositories ని code లాగా కూడా manage చేస్తారు.\n\n### Monitoring\n- `GET /service/rest/v1/status` (alive), `/status/writable` (uploads accept చేయగలదా).\n- `/service/rest/v1/status/check` (login కావాలి) available disk, thread pools లాంటి health checks ఇస్తుంది.\n- `/service/metrics/prometheus` దగ్గర Prometheus metrics (metrics permission ఉన్న user కావాలి).\n- Disk, JVM heap, response times, `request.log` లో failed requests చూడండి."
+   }
+  },
+  {
+   "id": "nexus-a3",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Troubleshooting Nexus, and Nexus vs JFrog Artifactory",
+    "te": "Nexus troubleshooting, Nexus vs JFrog Artifactory పోలిక"
+   },
+   "body": {
+    "en": "### Real problems and first checks\n**\"Maven build cannot download dependencies\"**\n- Is the URL the group (`maven-public`), and does the group contain the proxy?\n- Can the Nexus server reach the internet? Corporate networks often need an outbound HTTP proxy: set it in Administration > System > HTTP.\n- In the proxy repository, check the status. After repeated failures Nexus **auto-blocks** the remote for a while; the UI shows it, and it unblocks when the remote is healthy again.\n- A \"negative cache\" remembers \"not found\" answers for a while; invalidate it from the repository page after fixing the problem.\n\n**401 / 403 / 400 on upload**\n- 401: credentials missing or wrong, server id mismatch in `settings.xml`, or for Docker/npm the bearer token realm is not active.\n- 403: the user lacks `add`/`edit` privilege on that repository, or you are trying to upload to a proxy or group.\n- 400 on a release: the version already exists and redeploy is disabled.\n\n**Docker push fails**\n- \"server gave HTTP response to HTTPS client\": registry is plain HTTP; use HTTPS or add `insecure-registries` for that host.\n- \"unauthorized\": run `docker login host:port` against the same host and port you push to, and activate the Docker Bearer Token Realm.\n\n**Nexus is slow or restarts**: check heap and direct memory settings (`INSTALL4J_ADD_VM_PARAMS` in Docker), disk speed, and huge proxy repositories.\n\n### Nexus vs JFrog Artifactory\n- **Terms**: Nexus hosted/proxy/group = Artifactory local/remote/virtual.\n- **Free options**: Nexus Community Edition supports many formats with usage limits. Artifactory's free self-hosted editions are narrower (OSS for Java formats, JFrog Container Registry for Docker/Helm); the full product is paid or a trial.\n- **Extras**: Artifactory has rich build info, promotion, the `jf` CLI, Xray scanning and federated repositories. Nexus pairs with Sonatype's own security products (Firewall, Lifecycle).\n- **In practice**: both do the core job well. Companies usually choose by price, formats, existing tools and security needs. Concepts transfer directly, so learning one makes the other easy.",
+    "te": "### Real problems, first checks\n**\"Maven build dependencies download చేయలేకపోతోంది\"**\n- URL group (`maven-public`) దా, group లో proxy ఉందా?\n- Nexus server internet reach అవుతోందా? Corporate networks లో తరచుగా outbound HTTP proxy కావాలి: Administration > System > HTTP లో set చేయండి.\n- Proxy repository status check చేయండి. మళ్ళీ మళ్ళీ failures వస్తే Nexus remote ని కొంతసేపు **auto-block** చేస్తుంది; UI లో కనిపిస్తుంది, remote healthy అయ్యాక unblock అవుతుంది.\n- \"Negative cache\" \"not found\" answers ని కొంతసేపు గుర్తుపెట్టుకుంటుంది; problem fix చేశాక repository page నుంచి దాన్ని invalidate చేయండి.\n\n**Upload మీద 401 / 403 / 400**\n- 401: credentials లేవు లేదా తప్పు, `settings.xml` లో server id mismatch, లేదా Docker/npm కి bearer token realm active గా లేదు.\n- 403: ఆ repository మీద user కి `add`/`edit` privilege లేదు, లేదా proxy లేదా group కి upload చేయడానికి try చేస్తున్నారు.\n- Release మీద 400: ఆ version ఇప్పటికే ఉంది, redeploy disabled.\n\n**Docker push fail అవుతోంది**\n- \"server gave HTTP response to HTTPS client\": registry plain HTTP; HTTPS వాడండి లేదా ఆ host ని `insecure-registries` లో add చేయండి.\n- \"unauthorized\": push చేసే same host, port కే `docker login host:port` run చేయండి, Docker Bearer Token Realm activate చేయండి.\n\n**Nexus slow గా ఉంది లేదా restart అవుతోంది**: heap, direct memory settings (Docker లో `INSTALL4J_ADD_VM_PARAMS`), disk speed, చాలా పెద్ద proxy repositories check చేయండి.\n\n### Nexus vs JFrog Artifactory\n- **Terms**: Nexus hosted/proxy/group = Artifactory local/remote/virtual.\n- **Free options**: Nexus Community Edition usage limits తో చాలా formats support చేస్తుంది. Artifactory free self-hosted editions narrow (Java formats కి OSS, Docker/Helm కి JFrog Container Registry); full product paid లేదా trial.\n- **Extras**: Artifactory లో rich build info, promotion, `jf` CLI, Xray scanning, federated repositories ఉన్నాయి. Nexus Sonatype సొంత security products (Firewall, Lifecycle) తో pair అవుతుంది.\n- **Practice లో**: రెండూ core పని బాగా చేస్తాయి. Companies సాధారణంగా price, formats, existing tools, security needs బట్టి ఎంచుకుంటాయి. Concepts నేరుగా transfer అవుతాయి, ఒకటి నేర్చుకుంటే ఇంకొకటి easy."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "nexus-lab1",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Install Nexus with Docker and log in",
+    "te": "Docker తో Nexus install చేసి login అవ్వండి"
+   },
+   "goal": {
+    "en": "Run Nexus Repository Community Edition in a container with a persistent volume, find the first admin password, finish the setup wizard and check the health endpoint.",
+    "te": "Persistent volume తో container లో Nexus Repository Community Edition run చేసి, మొదటి admin password కనుక్కుని, setup wizard పూర్తి చేసి, health endpoint check చేయండి."
+   },
+   "where": {
+    "en": "Laptop with Docker and at least 4 GB free RAM, or a free GitHub Codespace (open the forwarded port 8081 in the Ports tab to see the web page).",
+    "te": "Docker, కనీసం 4 GB free RAM ఉన్న laptop, లేదా free GitHub Codespace (web page చూడడానికి Ports tab లో forwarded port 8081 open చేయండి)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a Docker network (used again in later labs) and a volume for Nexus data.",
+      "te": "Docker network (తర్వాత labs లో కూడా వాడతాం), Nexus data కోసం volume create చేయండి."
+     },
+     "cmd": "docker network create devops\ndocker volume create nexus-data"
+    },
+    {
+     "text": {
+      "en": "Start Nexus. Port 8081 is the web UI and API; port 8082 is reserved for the Docker registry lab.",
+      "te": "Nexus start చేయండి. Port 8081 web UI, API కోసం; port 8082 Docker registry lab కోసం."
+     },
+     "cmd": "docker run -d --name nexus --network devops -p 8081:8081 -p 8082:8082 -v nexus-data:/nexus-data sonatype/nexus3"
+    },
+    {
+     "text": {
+      "en": "Follow the logs until you see \"Started Sonatype Nexus\" (2-3 minutes), then press Ctrl+C.",
+      "te": "\"Started Sonatype Nexus\" కనిపించే వరకు (2-3 నిమిషాలు) logs follow చేసి, తర్వాత Ctrl+C నొక్కండి."
+     },
+     "cmd": "docker logs -f nexus"
+    },
+    {
+     "text": {
+      "en": "Print the generated admin password.",
+      "te": "Generate అయిన admin password print చేయండి."
+     },
+     "cmd": "docker exec nexus cat /nexus-data/admin.password"
+    },
+    {
+     "text": {
+      "en": "Open http://localhost:8081, click Sign in, use admin and the password above. In the wizard set a new password you will remember (we use it as YOURPASS in later labs) and choose \"Disable anonymous access\" so you practise real logins.",
+      "te": "http://localhost:8081 open చేసి, Sign in click చేసి, admin, పై password వాడండి. Wizard లో మీకు గుర్తుండే కొత్త password set చేయండి (తర్వాత labs లో దాన్ని YOURPASS అంటాం), real logins practise చేయడానికి \"Disable anonymous access\" ఎంచుకోండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Look around. Open Browse and the Administration gear, then Repositories. Note the four Maven repositories and their types (proxy, hosted, group).",
+      "te": "చుట్టూ చూడండి. Browse, Administration gear, తర్వాత Repositories open చేయండి. నాలుగు Maven repositories, వాటి types (proxy, hosted, group) note చేసుకోండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Check the health endpoints from the terminal. Both should print 200.",
+      "te": "Terminal నుంచి health endpoints check చేయండి. రెండూ 200 print చేయాలి."
+     },
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:8081/service/rest/v1/status\ncurl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:8081/service/rest/v1/status/writable"
+    }
+   ],
+   "check": {
+    "en": "You can sign in with your new password, the Repositories page lists maven-central, maven-releases, maven-snapshots and maven-public, and both curl commands print 200. The file admin.password no longer exists.",
+    "te": "కొత్త password తో sign in అవ్వగలరు, Repositories page లో maven-central, maven-releases, maven-snapshots, maven-public ఉన్నాయి, రెండు curl commands 200 print చేశాయి. admin.password file ఇక లేదు."
+   }
+  },
+  {
+   "id": "nexus-lab2",
+   "level": "beginner",
+   "minutes": 20,
+   "title": {
+    "en": "Store and fetch files in a raw repository",
+    "te": "Raw repository లో files store చేసి తిరిగి తీసుకోండి"
+   },
+   "goal": {
+    "en": "Create a raw hosted repository, upload a file with curl, download it back, and see what 401 looks like.",
+    "te": "Raw hosted repository create చేసి, curl తో file upload చేసి, తిరిగి download చేసి, 401 ఎలా ఉంటుందో చూడండి."
+   },
+   "where": {
+    "en": "The Nexus from Lab 1 (laptop or Codespace).",
+    "te": "Lab 1 లోని Nexus (laptop లేదా Codespace)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "In the UI: Administration (gear) > Repositories > Create repository > raw (hosted). Name it raw-hosted, keep the default blob store, and click Create repository.",
+      "te": "UI లో: Administration (gear) > Repositories > Create repository > raw (hosted). పేరు raw-hosted పెట్టి, default blob store ఉంచి, Create repository click చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Save your password in a shell variable so you do not type it many times, and make a small file.",
+      "te": "Password ని చాలాసార్లు type చేయకుండా shell variable లో save చేసి, ఒక చిన్న file తయారు చేయండి."
+     },
+     "cmd": "export PASS='YOURPASS'\necho \"release notes for app 1.0\" > notes.txt"
+    },
+    {
+     "text": {
+      "en": "Upload the file. The -w option prints the HTTP status code; 201 means created.",
+      "te": "File upload చేయండి. -w option HTTP status code print చేస్తుంది; 201 అంటే created."
+     },
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -u admin:$PASS --upload-file notes.txt http://localhost:8081/repository/raw-hosted/app/1.0/notes.txt"
+    },
+    {
+     "text": {
+      "en": "Try again with a wrong password and see 401 Unauthorized.",
+      "te": "Wrong password తో మళ్ళీ try చేసి 401 Unauthorized చూడండి."
+     },
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -u admin:wrong --upload-file notes.txt http://localhost:8081/repository/raw-hosted/app/1.0/notes.txt"
+    },
+    {
+     "text": {
+      "en": "Download the file into a new name and compare it with the original.",
+      "te": "File ని కొత్త పేరుతో download చేసి original తో compare చేయండి."
+     },
+     "cmd": "curl -s -u admin:$PASS -o downloaded.txt http://localhost:8081/repository/raw-hosted/app/1.0/notes.txt\ndiff notes.txt downloaded.txt && echo SAME"
+    },
+    {
+     "text": {
+      "en": "List what the repository contains using the REST API, then find it in the UI under Browse > raw-hosted.",
+      "te": "REST API తో repository లో ఏముందో list చేసి, తర్వాత UI లో Browse > raw-hosted లో చూడండి."
+     },
+     "cmd": "curl -s -u admin:$PASS \"http://localhost:8081/service/rest/v1/components?repository=raw-hosted\""
+    }
+   ],
+   "check": {
+    "en": "The upload printed 201, the wrong password printed 401, diff printed SAME, and the API output and the Browse page both show app/1.0/notes.txt.",
+    "te": "Upload 201 print చేసింది, wrong password 401 print చేసింది, diff SAME print చేసింది, API output లో, Browse page లో app/1.0/notes.txt కనిపిస్తోంది."
+   }
+  },
+  {
+   "id": "nexus-lab3",
+   "level": "intermediate",
+   "minutes": 40,
+   "title": {
+    "en": "Use Nexus for a Maven project (download and deploy)",
+    "te": "Maven project కి Nexus వాడండి (download, deploy)"
+   },
+   "goal": {
+    "en": "Make Maven download everything through the maven-public group, deploy a SNAPSHOT and a release with mvn deploy, and see why a release cannot be deployed twice.",
+    "te": "Maven అన్నీ maven-public group ద్వారా download చేసేలా చేసి, mvn deploy తో SNAPSHOT, release deploy చేసి, release ని రెండుసార్లు ఎందుకు deploy చేయలేమో చూడండి."
+   },
+   "where": {
+    "en": "Linux laptop or a GitHub Codespace with the Nexus from Lab 1. Maven runs in a Docker container, so you do not need Java installed. On Docker Desktop (Windows/Mac), remove --network host from the function and use host.docker.internal:8081 instead of localhost:8081 in settings.xml and pom.xml; the sed commands are for Linux, so on a Mac edit pom.xml in an editor.",
+    "te": "Lab 1 Nexus ఉన్న Linux laptop లేదా GitHub Codespace. Maven Docker container లో run అవుతుంది, Java install చేయక్కర్లేదు. Docker Desktop (Windows/Mac) మీద function నుంచి --network host తీసేసి, settings.xml, pom.xml లో localhost:8081 బదులు host.docker.internal:8081 వాడండి; sed commands Linux కోసం, Mac లో pom.xml ని editor లో edit చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a working folder and a settings.xml. The mirror sends all downloads to maven-public; the server entries hold the login for downloading and deploying. Replace YOURPASS with your admin password (in real jobs you would use a deployer user, not admin).",
+      "te": "ఒక working folder, settings.xml create చేయండి. Mirror అన్ని downloads ని maven-public కి పంపుతుంది; server entries download, deploy కోసం login ఉంచుతాయి. YOURPASS ని మీ admin password తో replace చేయండి (real jobs లో admin కాకుండా deployer user వాడతారు)."
+     },
+     "cmd": "mkdir mvnlab && cd mvnlab\ncat > settings.xml <<'EOF'\n<settings>\n  <mirrors>\n    <mirror>\n      <id>nexus</id>\n      <mirrorOf>*</mirrorOf>\n      <url>http://localhost:8081/repository/maven-public/</url>\n    </mirror>\n  </mirrors>\n  <servers>\n    <server><id>nexus</id><username>admin</username><password>YOURPASS</password></server>\n    <server><id>nexus-releases</id><username>admin</username><password>YOURPASS</password></server>\n    <server><id>nexus-snapshots</id><username>admin</username><password>YOURPASS</password></server>\n  </servers>\n</settings>\nEOF"
+    },
+    {
+     "text": {
+      "en": "Make a small shell function that runs Maven in Docker as your own user (so files stay editable) with our settings.xml. Run it in the same terminal for the rest of the lab.",
+      "te": "మీ సొంత user గా (files edit చేయగలిగేలా), మన settings.xml తో Docker లో Maven run చేసే చిన్న shell function తయారు చేయండి. Lab మొత్తం అదే terminal లో run చేయండి."
+     },
+     "cmd": "mvnd() { docker run --rm --network host -u \"$(id -u)\" -e MAVEN_CONFIG=/work/.m2 -v \"$PWD\":/work -w /work maven:3.9-eclipse-temurin-17 mvn -Duser.home=/work -B -s /work/settings.xml \"$@\"; }"
+    },
+    {
+     "text": {
+      "en": "Generate a sample project. Every plugin and library is downloaded through Nexus, which caches it in maven-central.",
+      "te": "Sample project generate చేయండి. ప్రతి plugin, library Nexus ద్వారా download అయి maven-central లో cache అవుతుంది."
+     },
+     "cmd": "mvnd archetype:generate -DgroupId=com.dari -DartifactId=hello-app -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4"
+    },
+    {
+     "text": {
+      "en": "In the UI open Browse > maven-central. You now see many cached folders (org, junit and others). That is the proxy at work.",
+      "te": "UI లో Browse > maven-central open చేయండి. ఇప్పుడు చాలా cached folders (org, junit, ఇంకా) కనిపిస్తాయి. Proxy పని చేస్తోంది అని అర్థం."
+     }
+    },
+    {
+     "text": {
+      "en": "Add distributionManagement to the project's pom.xml, just before the closing project tag.",
+      "te": "Project pom.xml లో closing project tag ముందు distributionManagement add చేయండి."
+     },
+     "cmd": "sed -i 's#</project>#<distributionManagement><repository><id>nexus-releases</id><url>http://localhost:8081/repository/maven-releases/</url></repository><snapshotRepository><id>nexus-snapshots</id><url>http://localhost:8081/repository/maven-snapshots/</url></snapshotRepository></distributionManagement></project>#' hello-app/pom.xml\ntail -3 hello-app/pom.xml"
+    },
+    {
+     "text": {
+      "en": "Deploy. The version is 1.0-SNAPSHOT, so it goes to maven-snapshots. Run it twice; snapshots can be redeployed.",
+      "te": "Deploy చేయండి. Version 1.0-SNAPSHOT కాబట్టి maven-snapshots కి వెళ్తుంది. రెండుసార్లు run చేయండి; snapshots ని redeploy చేయొచ్చు."
+     },
+     "cmd": "mvnd -f hello-app/pom.xml deploy"
+    },
+    {
+     "text": {
+      "en": "Change the version to a release, 1.0.0, and deploy. It goes to maven-releases.",
+      "te": "Version ని release 1.0.0 కి మార్చి deploy చేయండి. ఇది maven-releases కి వెళ్తుంది."
+     },
+     "cmd": "sed -i '0,/<version>1.0-SNAPSHOT<\\/version>/s//<version>1.0.0<\\/version>/' hello-app/pom.xml\nmvnd -f hello-app/pom.xml deploy"
+    },
+    {
+     "text": {
+      "en": "Deploy 1.0.0 again. It fails with status 400, because the release repository's deployment policy is \"Disable redeploy\". This is the protection that stops someone from silently replacing a production build.",
+      "te": "1.0.0 ని మళ్ళీ deploy చేయండి. Status 400 తో fail అవుతుంది, ఎందుకంటే release repository deployment policy \"Disable redeploy\". Production build ని ఎవరూ silent గా replace చేయకుండా ఆపే protection ఇదే."
+     },
+     "cmd": "mvnd -f hello-app/pom.xml deploy"
+    }
+   ],
+   "check": {
+    "en": "Browse shows com/dari/hello-app/1.0-SNAPSHOT with timestamped files in maven-snapshots and com/dari/hello-app/1.0.0 in maven-releases, and the last deploy ended with BUILD FAILURE and a 400 status in the error.",
+    "te": "Browse లో maven-snapshots లో timestamped files తో com/dari/hello-app/1.0-SNAPSHOT, maven-releases లో com/dari/hello-app/1.0.0 కనిపిస్తాయి, చివరి deploy error లో 400 status తో BUILD FAILURE వచ్చింది."
+   }
+  },
+  {
+   "id": "nexus-lab4",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Run a private Docker registry in Nexus",
+    "te": "Nexus లో private Docker registry run చేయండి"
+   },
+   "goal": {
+    "en": "Create a Docker hosted repository with its own port, turn on the Docker Bearer Token Realm, then log in, push and pull an image.",
+    "te": "సొంత port తో Docker hosted repository create చేసి, Docker Bearer Token Realm on చేసి, తర్వాత login, image push, pull చేయండి."
+   },
+   "where": {
+    "en": "The Nexus from Lab 1, which already publishes port 8082. Docker allows plain HTTP for registries on localhost, so no extra Docker settings are needed.",
+    "te": "Lab 1 Nexus, ఇది ఇప్పటికే port 8082 publish చేస్తోంది. localhost మీద ఉన్న registries కి Docker plain HTTP allow చేస్తుంది, అందుకే extra Docker settings అక్కర్లేదు."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "In the UI: Administration > Repositories > Create repository > docker (hosted). Name: docker-hosted. Under the repository connectors, tick HTTP and enter port 8082. Click Create repository. (On Nexus 3.83 and later, if your instance is set to path-based routing instead of ports, image names use the repository name in the path; see the Docker docs page in Resources.)",
+      "te": "UI లో: Administration > Repositories > Create repository > docker (hosted). Name: docker-hosted. Repository connectors కింద HTTP tick చేసి port 8082 ఇవ్వండి. Create repository click చేయండి. (Nexus 3.83 తర్వాత మీ instance ports కాకుండా path-based routing కి set అయి ఉంటే, image names path లో repository name వాడతాయి; Resources లో Docker docs page చూడండి.)"
+     }
+    },
+    {
+     "text": {
+      "en": "Administration > Security > Realms: move Docker Bearer Token Realm to the Active list and Save.",
+      "te": "Administration > Security > Realms: Docker Bearer Token Realm ని Active list కి move చేసి Save చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Log in to the registry with your Nexus admin user.",
+      "te": "మీ Nexus admin user తో registry కి login అవ్వండి."
+     },
+     "cmd": "docker login localhost:8082 -u admin"
+    },
+    {
+     "text": {
+      "en": "Pull a small public image, tag it for your registry and push it.",
+      "te": "ఒక చిన్న public image pull చేసి, మీ registry కోసం tag చేసి push చేయండి."
+     },
+     "cmd": "docker pull alpine:3.20\ndocker tag alpine:3.20 localhost:8082/demo/alpine:3.20\ndocker push localhost:8082/demo/alpine:3.20"
+    },
+    {
+     "text": {
+      "en": "Delete the local copies and pull from Nexus to prove the image really lives there.",
+      "te": "Image నిజంగా Nexus లో ఉందని prove చేయడానికి local copies delete చేసి Nexus నుంచి pull చేయండి."
+     },
+     "cmd": "docker rmi localhost:8082/demo/alpine:3.20 alpine:3.20\ndocker pull localhost:8082/demo/alpine:3.20"
+    },
+    {
+     "text": {
+      "en": "Ask the registry API for the tags (Docker Registry v2 API, served on the connector port).",
+      "te": "Registry API నుంచి tags అడగండి (Docker Registry v2 API, connector port మీద వస్తుంది)."
+     },
+     "cmd": "curl -s -u admin:$PASS http://localhost:8082/v2/demo/alpine/tags/list"
+    }
+   ],
+   "check": {
+    "en": "docker login printed \"Login Succeeded\", the push and the final pull completed, Browse > docker-hosted shows demo/alpine with tag 3.20, and the tags API returns a JSON list containing \"3.20\".",
+    "te": "docker login \"Login Succeeded\" print చేసింది, push, final pull complete అయ్యాయి, Browse > docker-hosted లో 3.20 tag తో demo/alpine ఉంది, tags API \"3.20\" ఉన్న JSON list return చేసింది."
+   }
+  },
+  {
+   "id": "nexus-lab5",
+   "level": "advanced",
+   "minutes": 40,
+   "title": {
+    "en": "Automate Nexus with the REST API and practise 401, 403 and 400 errors",
+    "te": "REST API తో Nexus ని automate చేసి 401, 403, 400 errors practise చేయండి"
+   },
+   "goal": {
+    "en": "Without touching the UI, create a repository, a least-privilege role and a read-only user through the REST API, then prove which actions give 201, 400, 401 and 403.",
+    "te": "UI touch చేయకుండా, REST API ద్వారా ఒక repository, least-privilege role, read-only user create చేసి, ఏ actions కి 201, 400, 401, 403 వస్తాయో prove చేయండి."
+   },
+   "where": {
+    "en": "The Nexus from Lab 1. Only curl is needed. Keep PASS set to your admin password.",
+    "te": "Lab 1 Nexus. curl ఒక్కటి చాలు. PASS ని మీ admin password గా ఉంచండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a raw hosted repository called raw-api whose write policy allows each file only once (ALLOW_ONCE). Expect 201.",
+      "te": "ప్రతి file ని ఒక్కసారే allow చేసే (ALLOW_ONCE) write policy తో raw-api అనే raw hosted repository create చేయండి. 201 expect చేయండి."
+     },
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -u admin:$PASS -H \"Content-Type: application/json\" \\\n  -X POST http://localhost:8081/service/rest/v1/repositories/raw/hosted \\\n  -d '{\"name\":\"raw-api\",\"online\":true,\"storage\":{\"blobStoreName\":\"default\",\"strictContentTypeValidation\":false,\"writePolicy\":\"ALLOW_ONCE\"},\"raw\":{\"contentDisposition\":\"ATTACHMENT\"}}'"
+    },
+    {
+     "text": {
+      "en": "Upload a file twice as admin. The first gives 201; the second gives 400 because the write policy forbids overwriting.",
+      "te": "Admin గా ఒక file ని రెండుసార్లు upload చేయండి. మొదటిది 201; రెండోది 400, ఎందుకంటే write policy overwrite ని forbid చేస్తుంది."
+     },
+     "cmd": "echo \"v1\" > build.txt\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -u admin:$PASS --upload-file build.txt http://localhost:8081/repository/raw-api/build.txt\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -u admin:$PASS --upload-file build.txt http://localhost:8081/repository/raw-api/build.txt"
+    },
+    {
+     "text": {
+      "en": "Create a role that can only browse and read raw-api. Privilege names follow nx-repository-view-<format>-<repo>-<action>.",
+      "te": "raw-api ని browse, read మాత్రమే చేయగల role create చేయండి. Privilege names nx-repository-view-<format>-<repo>-<action> pattern లో ఉంటాయి."
+     },
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -u admin:$PASS -H \"Content-Type: application/json\" \\\n  -X POST http://localhost:8081/service/rest/v1/security/roles \\\n  -d '{\"id\":\"raw-api-reader\",\"name\":\"raw-api-reader\",\"description\":\"read raw-api\",\"privileges\":[\"nx-repository-view-raw-raw-api-browse\",\"nx-repository-view-raw-raw-api-read\"],\"roles\":[]}'"
+    },
+    {
+     "text": {
+      "en": "Create a user named reader with only that role.",
+      "te": "ఆ role మాత్రమే ఉన్న reader అనే user create చేయండి."
+     },
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -u admin:$PASS -H \"Content-Type: application/json\" \\\n  -X POST http://localhost:8081/service/rest/v1/security/users \\\n  -d '{\"userId\":\"reader\",\"firstName\":\"Read\",\"lastName\":\"Only\",\"emailAddress\":\"reader@example.com\",\"password\":\"Reader-2026\",\"status\":\"active\",\"roles\":[\"raw-api-reader\"]}'"
+    },
+    {
+     "text": {
+      "en": "Test as reader: downloading works (200), uploading is refused with 403 because reader is known but not allowed, and a wrong password gives 401 because Nexus does not know who you are.",
+      "te": "reader గా test చేయండి: download పని చేస్తుంది (200), upload 403 తో refuse అవుతుంది ఎందుకంటే reader ఎవరో తెలుసు కానీ allow కాదు, wrong password కి 401 ఎందుకంటే మీరు ఎవరో Nexus కి తెలియదు."
+     },
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -u reader:Reader-2026 http://localhost:8081/repository/raw-api/build.txt\necho \"v2\" > new.txt\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -u reader:Reader-2026 --upload-file new.txt http://localhost:8081/repository/raw-api/new.txt\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -u reader:wrongpass http://localhost:8081/repository/raw-api/build.txt"
+    },
+    {
+     "text": {
+      "en": "Look at storage through the API, then run the \"Admin - Compact blob store\" task once from Administration > System > Tasks > Create task, choosing the default blob store and \"Run\" after saving.",
+      "te": "API ద్వారా storage చూసి, తర్వాత Administration > System > Tasks > Create task నుంచి \"Admin - Compact blob store\" task ని default blob store ఎంచుకుని, save చేశాక \"Run\" తో ఒకసారి run చేయండి."
+     },
+     "cmd": "curl -s -u admin:$PASS http://localhost:8081/service/rest/v1/blobstores"
+    }
+   ],
+   "check": {
+    "en": "Your printed codes were, in order, 201 (repo), 201 then 400 (uploads), 204 or 200 (role and user), then 200, 403 and 401 for the reader tests. The blobstores call shows the default blob store with its size, and the compact task finished without errors.",
+    "te": "Print అయిన codes order లో: 201 (repo), 201 తర్వాత 400 (uploads), 204 లేదా 200 (role, user), తర్వాత reader tests కి 200, 403, 401. blobstores call default blob store ని size తో చూపించింది, compact task errors లేకుండా పూర్తయింది."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "nexus-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does an artifact repository like Nexus mainly store?",
+    "te": "Nexus లాంటి artifact repository ముఖ్యంగా ఏం store చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Source code and commit history",
+     "te": "Source code, commit history"
+    },
+    {
+     "en": "Server logs",
+     "te": "Server ల logs"
+    },
+    {
+     "en": "Built packages such as JARs, Docker images and npm packages",
+     "te": "JARs, Docker images, npm packages లాంటి build అయిన packages"
+    },
+    {
+     "en": "Jira tickets",
+     "te": "Jira లో tickets"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Git stores source code; an artifact repository stores the output of builds, with versions, so the same file can be deployed everywhere.",
+    "te": "Git source code store చేస్తుంది; artifact repository build output ని versions తో store చేస్తుంది, అందుకే అదే file ని అన్ని చోట్లా deploy చేయొచ్చు."
+   }
+  },
+  {
+   "id": "nexus-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does a proxy repository do?",
+    "te": "Proxy repository ఏం చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Downloads packages from a remote site the first time and keeps a cached copy",
+     "te": "Remote site నుంచి packages ని మొదటిసారి download చేసి cached copy ఉంచుతుంది"
+    },
+    {
+     "en": "Stores packages uploaded by your team",
+     "te": "మీ team upload చేసిన packages store చేస్తుంది"
+    },
+    {
+     "en": "Combines several repositories behind one URL",
+     "te": "చాలా repositories ని ఒకే URL వెనక కలుపుతుంది"
+    },
+    {
+     "en": "Backs up the Nexus database",
+     "te": "Nexus database backup చేస్తుంది"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "A proxy (for example maven-central) fetches from the internet once and serves the cached copy afterwards. Hosted stores your uploads; group combines repositories.",
+    "te": "Proxy (ఉదా: maven-central) internet నుంచి ఒక్కసారి తెచ్చి తర్వాత cached copy ఇస్తుంది. Hosted మీ uploads store చేస్తుంది; group repositories ని కలుపుతుంది."
+   }
+  },
+  {
+   "id": "nexus-q3",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Developers should point their build tool to one URL that serves both company packages and public packages. Which repository type is that?",
+    "te": "Company packages, public packages రెండిటినీ ఇచ్చే ఒకే URL కి developers తమ build tool ని point చేయాలి. అది ఏ repository type?"
+   },
+   "options": [
+    {
+     "en": "Hosted",
+     "te": "Hosted"
+    },
+    {
+     "en": "Proxy",
+     "te": "Proxy"
+    },
+    {
+     "en": "Blob store",
+     "te": "Blob store"
+    },
+    {
+     "en": "Group",
+     "te": "Group"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "A group, such as maven-public, puts hosted and proxy repositories behind one URL. Download from the group, upload to a hosted repository.",
+    "te": "maven-public లాంటి group hosted, proxy repositories ని ఒకే URL వెనక పెడుతుంది. Group నుంచి download, hosted repository కి upload."
+   }
+  },
+  {
+   "id": "nexus-q4",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Nexus runs in a Docker container named nexus. Type the command that prints the first admin password.",
+    "te": "Nexus nexus అనే Docker container లో run అవుతోంది. మొదటి admin password print చేసే command type చేయండి."
+   },
+   "accept": [
+    "docker exec nexus cat /nexus-data/admin.password",
+    "docker exec -it nexus cat /nexus-data/admin.password",
+    "docker exec -t nexus cat /nexus-data/admin.password",
+    "docker container exec nexus cat /nexus-data/admin.password"
+   ],
+   "explain": {
+    "en": "The first admin password is generated into /nexus-data/admin.password inside the container. It is removed after you finish the setup wizard.",
+    "te": "మొదటి admin password container లోపల /nexus-data/admin.password లో generate అవుతుంది. Setup wizard పూర్తి చేశాక అది తీసేయబడుతుంది."
+   }
+  },
+  {
+   "id": "nexus-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does a Maven version like 2.5.0-SNAPSHOT mean?",
+    "te": "2.5.0-SNAPSHOT లాంటి Maven version అంటే ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "A final release that can never change",
+     "te": "ఎప్పటికీ మారని final release"
+    },
+    {
+     "en": "A work-in-progress build that can be uploaded many times",
+     "te": "చాలాసార్లు upload చేయగల work-in-progress build"
+    },
+    {
+     "en": "A backup copy of version 2.5.0",
+     "te": "Version 2.5.0 backup copy"
+    },
+    {
+     "en": "A version downloaded from Maven Central",
+     "te": "Maven Central నుంచి download చేసిన version"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "SNAPSHOT versions are development builds. Nexus stores each upload with a timestamp in the snapshots repository. Releases like 2.5.0 are final.",
+    "te": "SNAPSHOT versions development builds. Nexus ప్రతి upload ని snapshots repository లో timestamp తో store చేస్తుంది. 2.5.0 లాంటి releases final."
+   }
+  },
+  {
+   "id": "nexus-q6",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the docker run command that starts sonatype/nexus3 in the background, names the container nexus and publishes port 8081.",
+    "te": "sonatype/nexus3 ని background లో start చేసి, container కి nexus అని పేరు పెట్టి, port 8081 publish చేసే docker run command type చేయండి."
+   },
+   "accept": [
+    "docker run -d --name nexus -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3",
+    "docker run -d -p 8081:8081 --name nexus -v nexus-data:/nexus-data sonatype/nexus3",
+    "docker run -d --name nexus -p 8081:8081 sonatype/nexus3",
+    "docker run -d -p 8081:8081 --name nexus sonatype/nexus3",
+    "docker run --name nexus -d -p 8081:8081 sonatype/nexus3",
+    "docker run --name nexus -p 8081:8081 -d sonatype/nexus3",
+    "docker run -p 8081:8081 -d --name nexus sonatype/nexus3",
+    "docker run -p 8081:8081 --name nexus -d sonatype/nexus3"
+   ],
+   "explain": {
+    "en": "-d runs it in the background, --name sets the container name and -p maps the UI port. In real use also add a volume for /nexus-data.",
+    "te": "-d background లో run చేస్తుంది, --name container పేరు set చేస్తుంది, -p UI port ని map చేస్తుంది. Real use లో /nexus-data కి volume కూడా add చేయండి."
+   }
+  },
+  {
+   "id": "nexus-q7",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "In settings.xml, a server entry has id nexus-releases. What must match this id for mvn deploy to use these credentials?",
+    "te": "settings.xml లో ఒక server entry id nexus-releases. mvn deploy ఈ credentials వాడాలంటే ఈ id దేనితో match అవ్వాలి?"
+   },
+   "options": [
+    {
+     "en": "The Nexus admin username",
+     "te": "Nexus admin username"
+    },
+    {
+     "en": "The groupId of the project",
+     "te": "Project groupId"
+    },
+    {
+     "en": "The repository id inside distributionManagement in pom.xml",
+     "te": "pom.xml లో distributionManagement లోపల repository id"
+    },
+    {
+     "en": "The name of the blob store",
+     "te": "Blob store పేరు"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Maven looks up credentials by id. If distributionManagement says id nexus-releases, settings.xml needs a server with the same id, otherwise you get 401.",
+    "te": "Maven credentials ని id తో వెతుకుతుంది. distributionManagement లో id nexus-releases అయితే settings.xml లో అదే id తో server ఉండాలి, లేకపోతే 401 వస్తుంది."
+   }
+  },
+  {
+   "id": "nexus-q8",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "A user logs in correctly but gets an error when uploading to maven-releases because their role has only read privileges. Which HTTP status is that?",
+    "te": "ఒక user సరిగ్గా login అయ్యాడు కానీ role కి read privileges మాత్రమే ఉండడం వల్ల maven-releases కి upload చేసేటప్పుడు error వచ్చింది. అది ఏ HTTP status?"
+   },
+   "options": [
+    {
+     "en": "401 Unauthorized",
+     "te": "401 Unauthorized"
+    },
+    {
+     "en": "404 Not Found",
+     "te": "404 Not Found"
+    },
+    {
+     "en": "500 Internal Server Error",
+     "te": "500 Internal Server Error"
+    },
+    {
+     "en": "403 Forbidden",
+     "te": "403 Forbidden"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "403 means Nexus knows who you are but you are not allowed. 401 means it does not know who you are (missing or wrong credentials).",
+    "te": "403 అంటే మీరు ఎవరో Nexus కి తెలుసు కానీ allow కాదు. 401 అంటే మీరు ఎవరో తెలియదు (credentials లేవు లేదా తప్పు)."
+   }
+  },
+  {
+   "id": "nexus-q9",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the Maven command that builds the project and uploads it to the repository configured in distributionManagement.",
+    "te": "Project ని build చేసి distributionManagement లో configure చేసిన repository కి upload చేసే Maven command type చేయండి."
+   },
+   "accept": [
+    "mvn deploy",
+    "mvn clean deploy",
+    "mvn -B deploy",
+    "mvn -B clean deploy"
+   ],
+   "explain": {
+    "en": "The deploy phase runs compile, test, package, install and then uploads the artifact to the release or snapshot repository, depending on the version.",
+    "te": "deploy phase compile, test, package, install run చేసి, తర్వాత version బట్టి artifact ని release లేదా snapshot repository కి upload చేస్తుంది."
+   }
+  },
+  {
+   "id": "nexus-q10",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "docker login to your Nexus Docker repository keeps failing with \"unauthorized\" even with the right password. What is the most likely missing setting?",
+    "te": "సరైన password తో కూడా మీ Nexus Docker repository కి docker login \"unauthorized\" తో fail అవుతోంది. Miss అయిన setting ఏది ఎక్కువగా అయ్యుండొచ్చు?"
+   },
+   "options": [
+    {
+     "en": "The Docker Bearer Token Realm is not active",
+     "te": "Docker Bearer Token Realm active గా లేదు"
+    },
+    {
+     "en": "The blob store is too small",
+     "te": "Blob store చాలా చిన్నది"
+    },
+    {
+     "en": "The Maven mirror is wrong",
+     "te": "Maven mirror తప్పు"
+    },
+    {
+     "en": "Anonymous access is disabled for Maven",
+     "te": "Maven కి anonymous access disable చేశారు"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Docker clients authenticate with bearer tokens, so Administration > Security > Realms must have the Docker Bearer Token Realm in the Active list.",
+    "te": "Docker clients bearer tokens తో authenticate అవుతారు, అందుకే Administration > Security > Realms లో Docker Bearer Token Realm Active list లో ఉండాలి."
+   }
+  },
+  {
+   "id": "nexus-q11",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type a curl command that uploads app.zip as user admin with password admin123 to http://localhost:8081/repository/raw-hosted/app.zip",
+    "te": "User admin, password admin123 తో app.zip ని http://localhost:8081/repository/raw-hosted/app.zip కి upload చేసే curl command type చేయండి."
+   },
+   "accept": [
+    "curl -u admin:admin123 -T app.zip http://localhost:8081/repository/raw-hosted/app.zip",
+    "curl -T app.zip -u admin:admin123 http://localhost:8081/repository/raw-hosted/app.zip",
+    "curl -u admin:admin123 --upload-file app.zip http://localhost:8081/repository/raw-hosted/app.zip",
+    "curl --upload-file app.zip -u admin:admin123 http://localhost:8081/repository/raw-hosted/app.zip"
+   ],
+   "explain": {
+    "en": "--upload-file (or -T) sends an HTTP PUT with the file. Raw repositories accept any file at the path you choose.",
+    "te": "--upload-file (లేదా -T) file తో HTTP PUT పంపుతుంది. Raw repositories మీరు ఎంచుకున్న path లో ఏ file అయినా తీసుకుంటాయి."
+   }
+  },
+  {
+   "id": "nexus-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Which index URL is correct for pip to install packages through a Nexus PyPI group called pypi-group?",
+    "te": "pypi-group అనే Nexus PyPI group ద్వారా packages install చేయడానికి pip కి సరైన index URL ఏది?"
+   },
+   "options": [
+    {
+     "en": "http://nexus:8081/repository/pypi-group/",
+     "te": "http://nexus:8081/repository/pypi-group/"
+    },
+    {
+     "en": "http://nexus:8081/repository/pypi-group/simple",
+     "te": "http://nexus:8081/repository/pypi-group/simple"
+    },
+    {
+     "en": "http://nexus:8081/pypi-group/pip",
+     "te": "http://nexus:8081/pypi-group/pip"
+    },
+    {
+     "en": "http://nexus:8082/v2/pypi-group",
+     "te": "http://nexus:8082/v2/pypi-group"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "pip uses the \"simple\" index API, so the URL ends with /simple. Uploads with twine go to the hosted repository URL without /simple.",
+    "te": "pip \"simple\" index API వాడుతుంది, అందుకే URL /simple తో ముగుస్తుంది. twine తో uploads /simple లేకుండా hosted repository URL కి వెళ్తాయి."
+   }
+  },
+  {
+   "id": "nexus-q13",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You deleted thousands of old snapshots, but the disk usage did not go down. What did you forget?",
+    "te": "వేల పాత snapshots delete చేశారు, కానీ disk usage తగ్గలేదు. ఏం మర్చిపోయారు?"
+   },
+   "options": [
+    {
+     "en": "Restarting Docker",
+     "te": "Docker restart చేయడం"
+    },
+    {
+     "en": "Rebuilding the search index",
+     "te": "Search index rebuild చేయడం"
+    },
+    {
+     "en": "Running the Admin - Compact blob store task",
+     "te": "Admin - Compact blob store task run చేయడం"
+    },
+    {
+     "en": "Disabling anonymous access",
+     "te": "Anonymous access disable చేయడం"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Deletes in Nexus are soft deletes. The Compact blob store task removes the soft-deleted files and frees the space.",
+    "te": "Nexus లో deletes soft deletes. Compact blob store task soft-delete అయిన files ని తీసేసి space free చేస్తుంది."
+   }
+  },
+  {
+   "id": "nexus-q14",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "mvn deploy of version 3.1.0 fails with status 400 from maven-releases. The same build passed yesterday. What is the most likely reason?",
+    "te": "Version 3.1.0 mvn deploy maven-releases నుంచి status 400 తో fail అవుతోంది. నిన్న అదే build pass అయింది. Most likely reason ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "Nexus is out of licences",
+     "te": "Nexus licences అయిపోయాయి"
+    },
+    {
+     "en": "The password expired",
+     "te": "Password expire అయింది"
+    },
+    {
+     "en": "The proxy cannot reach Maven Central",
+     "te": "Proxy Maven Central reach అవ్వట్లేదు"
+    },
+    {
+     "en": "Version 3.1.0 already exists and the repository does not allow redeploy",
+     "te": "Version 3.1.0 ఇప్పటికే ఉంది, repository redeploy allow చేయదు"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Release repositories use the \"Disable redeploy\" policy so a published version never changes. Bump the version (3.1.1) instead of overwriting. An expired password would give 401.",
+    "te": "Published version ఎప్పుడూ మారకుండా release repositories \"Disable redeploy\" policy వాడతాయి. Overwrite చేయకుండా version పెంచండి (3.1.1). Password expire అయితే 401 వస్తుంది."
+   }
+  },
+  {
+   "id": "nexus-q15",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Your Nexus Docker hosted repository listens on port 8082 on your own machine. Type the command to log in to it.",
+    "te": "మీ Nexus Docker hosted repository మీ machine మీద port 8082 లో listen చేస్తోంది. దానికి login అయ్యే command type చేయండి."
+   },
+   "accept": [
+    "docker login localhost:8082",
+    "docker login localhost:8082 -u admin",
+    "docker login -u admin localhost:8082"
+   ],
+   "explain": {
+    "en": "Log in to the exact host and port you push to. The image name must start with the same host:port, for example localhost:8082/team/app:1.0.",
+    "te": "మీరు push చేసే exact host, port కే login అవ్వండి. Image name అదే host:port తో మొదలవ్వాలి, ఉదా: localhost:8082/team/app:1.0."
+   }
+  },
+  {
+   "id": "nexus-q16",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What must a Nexus backup contain to be restorable?",
+    "te": "Restore చేయగలగాలంటే Nexus backup లో ఏం ఉండాలి?"
+   },
+   "options": [
+    {
+     "en": "The database backup and the matching blob stores, taken close together",
+     "te": "Database backup, దానికి match అయ్యే blob stores, దగ్గర దగ్గర time లో తీసినవి"
+    },
+    {
+     "en": "Only the blob stores, because they hold the files",
+     "te": "Blob stores మాత్రమే, ఎందుకంటే files అందులోనే ఉంటాయి"
+    },
+    {
+     "en": "Only the admin.password file",
+     "te": "admin.password file మాత్రమే"
+    },
+    {
+     "en": "Only the Docker image sonatype/nexus3",
+     "te": "Docker image sonatype/nexus3 మాత్రమే"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "The database knows which components exist and where their blobs are; the blob stores hold the bytes. You need both, from about the same moment.",
+    "te": "ఏ components ఉన్నాయి, వాటి blobs ఎక్కడ ఉన్నాయి అనేది database కి తెలుసు; bytes blob stores లో ఉంటాయి. రెండూ, దాదాపు ఒకే moment నుంచి కావాలి."
+   }
+  },
+  {
+   "id": "nexus-q17",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "The maven-central proxy shows remote errors because the company network only allows internet access through a corporate HTTP proxy. Where do you configure that?",
+    "te": "Company network corporate HTTP proxy ద్వారానే internet access ఇస్తుంది, అందుకే maven-central proxy remote errors చూపిస్తోంది. దాన్ని ఎక్కడ configure చేస్తారు?"
+   },
+   "options": [
+    {
+     "en": "In each developer's settings.xml",
+     "te": "ప్రతి developer settings.xml లో"
+    },
+    {
+     "en": "In Nexus under Administration > System > HTTP",
+     "te": "Nexus లో Administration > System > HTTP కింద"
+    },
+    {
+     "en": "In the blob store settings",
+     "te": "Blob store settings లో"
+    },
+    {
+     "en": "In the Docker Bearer Token Realm",
+     "te": "Docker Bearer Token Realm లో"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Nexus itself makes the outbound calls, so the corporate proxy belongs in Nexus's HTTP settings. Afterwards check the proxy repository status; it may be auto-blocked for a short time.",
+    "te": "Outbound calls Nexus నే చేస్తుంది, అందుకే corporate proxy Nexus HTTP settings లో పెట్టాలి. తర్వాత proxy repository status check చేయండి; కొంతసేపు auto-block అయి ఉండొచ్చు."
+   }
+  },
+  {
+   "id": "nexus-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Nexus calls its repository types hosted, proxy and group. What are the equivalent names in JFrog Artifactory?",
+    "te": "Nexus repository types ని hosted, proxy, group అంటుంది. JFrog Artifactory లో వాటికి సమానమైన పేర్లు ఏమిటి?"
+   },
+   "options": [
+    {
+     "en": "master, slave, cluster",
+     "te": "master, slave, cluster"
+    },
+    {
+     "en": "private, public, shared",
+     "te": "private, public, shared"
+    },
+    {
+     "en": "local, remote, virtual",
+     "te": "local, remote, virtual"
+    },
+    {
+     "en": "release, snapshot, staging",
+     "te": "release, snapshot, staging"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Artifactory local = hosted, remote = proxy, virtual = group. The concepts are the same, which is why skills move easily between the two tools.",
+    "te": "Artifactory local = hosted, remote = proxy, virtual = group. Concepts ఒకటే, అందుకే skills రెండు tools మధ్య easy గా transfer అవుతాయి."
+   }
+  },
+  {
+   "id": "nexus-q19",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "docker push nexus.company.local:8082/app:1.0 fails with: server gave HTTP response to HTTPS client. What is the best fix for a company setup?",
+    "te": "docker push nexus.company.local:8082/app:1.0 ఈ error తో fail అవుతోంది: server gave HTTP response to HTTPS client. Company setup కి best fix ఏది?"
+   },
+   "options": [
+    {
+     "en": "Re-create the repository as a proxy",
+     "te": "Repository ని proxy గా మళ్ళీ create చేయడం"
+    },
+    {
+     "en": "Increase the blob store quota",
+     "te": "Blob store quota పెంచడం"
+    },
+    {
+     "en": "Use a different image tag",
+     "te": "వేరే image tag వాడడం"
+    },
+    {
+     "en": "Put HTTPS in front of the registry (reverse proxy or HTTPS connector); insecure-registries only for a lab",
+     "te": "Registry ముందు HTTPS పెట్టడం (reverse proxy లేదా HTTPS connector); insecure-registries lab కి మాత్రమే"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Docker expects HTTPS for any registry that is not on localhost. The proper fix is TLS; adding the host to insecure-registries in daemon.json works but is only acceptable for testing.",
+    "te": "localhost కాని ఏ registry కైనా Docker HTTPS expect చేస్తుంది. Proper fix TLS; daemon.json లో host ని insecure-registries లో add చేస్తే పని చేస్తుంది కానీ testing కి మాత్రమే ok."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "nexus-iv1",
+   "level": "beginner",
+   "q": {
+    "en": "What is Nexus Repository and why do we use it in DevOps?",
+    "te": "Nexus Repository అంటే ఏమిటి, DevOps లో ఎందుకు వాడతాం?"
+   },
+   "a": {
+    "en": "Nexus Repository is an artifact repository manager. It stores the packages our builds produce, such as JARs, Docker images, npm and Python packages, and it proxies and caches public registries like Maven Central, npmjs, PyPI and Docker Hub.\n\nWe use it so that we build once and deploy the same versioned artifact to every environment, builds are faster because dependencies come from a local cache, builds keep working when the internet or a public registry has problems, and we control who can publish and download. It also keeps old versions for quick rollbacks and gives one place to see what was released.",
+    "te": "Nexus Repository ఒక artifact repository manager. మన builds తయారు చేసే JARs, Docker images, npm, Python packages లాంటివి store చేస్తుంది, Maven Central, npmjs, PyPI, Docker Hub లాంటి public registries ని proxy చేసి cache చేస్తుంది.\n\nదీన్ని వాడడానికి కారణాలు: ఒక్కసారి build చేసి అదే versioned artifact ని ప్రతి environment కి deploy చేయడం, dependencies local cache నుంచి రావడం వల్ల builds fast, internet లేదా public registry problems ఉన్నా builds పని చేయడం, ఎవరు publish, download చేయొచ్చో control చేయడం. Quick rollbacks కోసం పాత versions ఉంచుతుంది, ఏం release అయిందో చూడడానికి ఒకే చోటు ఇస్తుంది."
+   }
+  },
+  {
+   "id": "nexus-iv2",
+   "level": "beginner",
+   "q": {
+    "en": "Explain hosted, proxy and group repositories with an example.",
+    "te": "Hosted, proxy, group repositories ని example తో explain చేయండి."
+   },
+   "a": {
+    "en": "- **Hosted**: stores artifacts that we upload ourselves. Example: `maven-releases` holds our `payment-service-2.4.1.jar`.\n- **Proxy**: points to a remote registry. On the first request Nexus downloads the package and caches it; later requests are served from the cache. Example: `maven-central` proxying Maven Central.\n- **Group**: a single URL that combines several hosted and proxy repositories, searched in order. Example: `maven-public` containing `maven-releases`, `maven-snapshots` and `maven-central`.\n\nDevelopers and CI download from the group and upload to a hosted repository. You cannot upload to a proxy, and the group is normally read-only for uploads.",
+    "te": "- **Hosted**: మనం సొంతంగా upload చేసే artifacts store చేస్తుంది. Example: `maven-releases` లో మన `payment-service-2.4.1.jar`.\n- **Proxy**: ఒక remote registry కి point చేస్తుంది. మొదటి request కి Nexus package download చేసి cache చేస్తుంది; తర్వాత requests cache నుంచే serve అవుతాయి. Example: Maven Central ని proxy చేసే `maven-central`.\n- **Group**: చాలా hosted, proxy repositories ని కలిపి, order లో వెతికే ఒకే URL. Example: `maven-releases`, `maven-snapshots`, `maven-central` ఉన్న `maven-public`.\n\nDevelopers, CI group నుంచి download చేసి hosted repository కి upload చేస్తారు. Proxy కి upload చేయలేరు, group సాధారణంగా uploads కి read-only."
+   }
+  },
+  {
+   "id": "nexus-iv3",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between a release and a snapshot repository?",
+    "te": "Release, snapshot repository మధ్య తేడా ఏమిటి?"
+   },
+   "a": {
+    "en": "A snapshot repository stores development builds whose version ends in `-SNAPSHOT`, such as `1.3.0-SNAPSHOT`. The same version can be deployed many times; Nexus stores each upload with a timestamp and serves the latest. Teams deploy snapshots on every merge to the main branch so others can test the newest code.\n\nA release repository stores final versions like `1.3.0`. By default it does not allow redeploying an existing version, so once a release is published it never changes. This guarantees that what was tested is exactly what goes to production, and it is why a duplicate release deploy fails with HTTP 400. Old snapshots are usually cleaned up regularly; releases are kept longer.",
+    "te": "Snapshot repository `1.3.0-SNAPSHOT` లాంటి `-SNAPSHOT` తో ముగిసే development builds ని store చేస్తుంది. Same version ని చాలాసార్లు deploy చేయొచ్చు; Nexus ప్రతి upload ని timestamp తో store చేసి latest ది ఇస్తుంది. ఇతరులు కొత్త code test చేయడానికి teams main branch కి ప్రతి merge కి snapshots deploy చేస్తారు.\n\nRelease repository `1.3.0` లాంటి final versions store చేస్తుంది. Default గా ఉన్న version ని redeploy చేయనివ్వదు, అందుకే ఒకసారి publish అయిన release ఎప్పుడూ మారదు. Test చేసినదే exact గా production కి వెళ్తుందని guarantee, అందుకే duplicate release deploy HTTP 400 తో fail అవుతుంది. పాత snapshots ని సాధారణంగా regular గా clean చేస్తారు; releases ఎక్కువ కాలం ఉంచుతారు."
+   }
+  },
+  {
+   "id": "nexus-iv4",
+   "level": "beginner",
+   "q": {
+    "en": "How do you install Nexus, and how do you get the first admin password?",
+    "te": "Nexus ని ఎలా install చేస్తారు, మొదటి admin password ఎలా తీసుకుంటారు?"
+   },
+   "a": {
+    "en": "The quickest way is the official Docker image:\n```\ndocker volume create nexus-data\ndocker run -d --name nexus -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3\n```\nThe volume keeps data across container restarts and upgrades. Nexus needs a few minutes to start and around 3-4 GB of RAM. The first admin password is written to `/nexus-data/admin.password`, so I read it with `docker exec nexus cat /nexus-data/admin.password`, log in at port 8081, and the setup wizard makes me set a new password and choose whether anonymous access is allowed. On servers it can also be installed from the archive as a system service, or on Kubernetes with a Helm chart.",
+    "te": "Quickest way official Docker image:\n```\ndocker volume create nexus-data\ndocker run -d --name nexus -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3\n```\nContainer restarts, upgrades తర్వాత కూడా volume data ని ఉంచుతుంది. Nexus start అవ్వడానికి కొన్ని నిమిషాలు, సుమారు 3-4 GB RAM కావాలి. మొదటి admin password `/nexus-data/admin.password` లో రాయబడుతుంది, అందుకే `docker exec nexus cat /nexus-data/admin.password` తో చదివి, port 8081 లో login అవుతాను. Setup wizard కొత్త password set చేయమని, anonymous access allow చేయాలా అని అడుగుతుంది. Servers మీద archive నుంచి system service గా, లేదా Kubernetes మీద Helm chart తో కూడా install చేయొచ్చు."
+   }
+  },
+  {
+   "id": "nexus-iv5",
+   "level": "beginner",
+   "q": {
+    "en": "Which package formats can Nexus handle? Name the ones you have used.",
+    "te": "Nexus ఏ package formats handle చేయగలదు? మీరు వాడినవి చెప్పండి."
+   },
+   "a": {
+    "en": "Nexus supports many formats, each with hosted, proxy and group repositories. The common ones in DevOps work are:\n- **Maven** for Java JARs and WARs (also used by Gradle),\n- **npm** for JavaScript packages,\n- **PyPI** for Python packages,\n- **Docker** for container images,\n- **Helm** for Kubernetes charts,\n- **raw** for any file such as zips, installers or reports,\n- plus NuGet, Go, apt, yum and others.\n\nIn my practice I set up a Maven group with a Central proxy, deployed snapshots and releases with `mvn deploy`, ran a Docker hosted registry on its own port, and stored build zips in a raw repository using curl.",
+    "te": "Nexus చాలా formats support చేస్తుంది, ప్రతి దానికీ hosted, proxy, group repositories ఉంటాయి. DevOps పనిలో common వి:\n- Java JARs, WARs కి **Maven** (Gradle కూడా వాడుతుంది),\n- JavaScript packages కి **npm**,\n- Python packages కి **PyPI**,\n- Container images కి **Docker**,\n- Kubernetes charts కి **Helm**,\n- zips, installers, reports లాంటి ఏ file కైనా **raw**,\n- plus NuGet, Go, apt, yum, ఇంకా ఇతరాలు.\n\nనా practice లో Central proxy తో Maven group setup చేశాను, `mvn deploy` తో snapshots, releases deploy చేశాను, సొంత port మీద Docker hosted registry run చేశాను, curl తో build zips ని raw repository లో store చేశాను."
+   }
+  },
+  {
+   "id": "nexus-iv6",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between Git (GitHub) and Nexus?",
+    "te": "Git (GitHub) కి Nexus కి తేడా ఏమిటి?"
+   },
+   "a": {
+    "en": "Git and GitHub store **source code** and its history: text files, branches, commits and pull requests. Nexus stores **binary artifacts**, the output of building that code: JARs, Docker images, npm packages, with versions.\n\nBinaries do not belong in Git because they are large, change completely on every build and make the repository slow. In a pipeline, Jenkins checks out a commit from GitHub, builds and tests it, and publishes the resulting artifact to Nexus. Deployments then pull the exact versioned artifact from Nexus, so we never rebuild for each environment. In short: Git answers \"what code?\", Nexus answers \"which built package?\".",
+    "te": "Git, GitHub **source code**, దాని history store చేస్తాయి: text files, branches, commits, pull requests. Nexus **binary artifacts** store చేస్తుంది, అంటే ఆ code ని build చేసిన output: versions తో JARs, Docker images, npm packages.\n\nBinaries Git లో ఉండకూడదు, ఎందుకంటే అవి పెద్దవి, ప్రతి build కి పూర్తిగా మారతాయి, repository ని slow చేస్తాయి. Pipeline లో Jenkins GitHub నుంచి commit checkout చేసి, build, test చేసి, వచ్చిన artifact ని Nexus కి publish చేస్తుంది. Deployments తర్వాత Nexus నుంచి exact versioned artifact ని pull చేస్తాయి, అందుకే ప్రతి environment కి మళ్ళీ build చేయం. Short గా: Git \"ఏ code?\" కి answer, Nexus \"ఏ built package?\" కి answer."
+   }
+  },
+  {
+   "id": "nexus-iv7",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you configure Maven to download from and deploy to Nexus?",
+    "te": "Maven Nexus నుంచి download, Nexus కి deploy చేసేలా ఎలా configure చేస్తారు?"
+   },
+   "a": {
+    "en": "Two places:\n1. **settings.xml** (in `~/.m2` or passed with `-s`): a `<mirror>` with `<mirrorOf>*</mirrorOf>` pointing to the group URL, for example `.../repository/maven-public/`, so every download goes through Nexus; and `<server>` entries with credentials whose ids match the repository ids. In CI the password comes from an environment variable or Jenkins credentials, never hard-coded.\n2. **pom.xml**: a `<distributionManagement>` section with `<repository>` pointing to `maven-releases` and `<snapshotRepository>` pointing to `maven-snapshots`, each with the matching id.\n\nThen `mvn deploy` sends SNAPSHOT versions to the snapshot repository and other versions to the release repository.",
+    "te": "రెండు చోట్ల:\n1. **settings.xml** (`~/.m2` లో లేదా `-s` తో): group URL కి (ఉదా: `.../repository/maven-public/`) point చేసే `<mirrorOf>*</mirrorOf>` ఉన్న `<mirror>`, అప్పుడు ప్రతి download Nexus ద్వారా వెళ్తుంది; repository ids తో match అయ్యే ids ఉన్న credentials తో `<server>` entries. CI లో password environment variable లేదా Jenkins credentials నుంచి వస్తుంది, hard-code చేయం.\n2. **pom.xml**: `maven-releases` కి point చేసే `<repository>`, `maven-snapshots` కి point చేసే `<snapshotRepository>` ఉన్న `<distributionManagement>` section, ప్రతి దానికీ match అయ్యే id తో.\n\nతర్వాత `mvn deploy` SNAPSHOT versions ని snapshot repository కి, మిగతా versions ని release repository కి పంపుతుంది."
+   }
+  },
+  {
+   "id": "nexus-iv8",
+   "level": "intermediate",
+   "q": {
+    "en": "Scenario: a Maven build in Jenkins suddenly cannot download dependencies from Nexus. How do you troubleshoot?",
+    "te": "Scenario: Jenkins లో Maven build సడన్ గా Nexus నుంచి dependencies download చేయలేకపోతోంది. ఎలా troubleshoot చేస్తారు?"
+   },
+   "a": {
+    "en": "1. Read the exact error: 401 (credentials), 403 (permissions), 404/\"could not find artifact\" (missing), or a timeout (network).\n2. Check Nexus is up: `/service/rest/v1/status`, disk space and logs.\n3. Check the URL in settings.xml points to the group and that the group still contains the proxy.\n4. Open the proxy repository: is it online, or auto-blocked because the remote failed? From the Nexus host, test the remote with curl. If the company uses an outbound proxy, check Administration > System > HTTP.\n5. If the artifact is new upstream, a negative cache may remember an earlier \"not found\"; invalidate it.\n6. For 401/403, check the CI user's password and roles.\n\nFinally, re-run the build with `-U` to force Maven to check for updates.",
+    "te": "1. Exact error చదువుతాను: 401 (credentials), 403 (permissions), 404/\"could not find artifact\" (లేదు), లేదా timeout (network).\n2. Nexus up గా ఉందా check: `/service/rest/v1/status`, disk space, logs.\n3. settings.xml లో URL group కి point చేస్తోందా, group లో proxy ఇంకా ఉందా check.\n4. Proxy repository open చేస్తాను: online గా ఉందా, remote fail అయి auto-block అయిందా? Nexus host నుంచి curl తో remote test చేస్తాను. Company outbound proxy వాడితే Administration > System > HTTP check చేస్తాను.\n5. Artifact upstream లో కొత్తది అయితే, negative cache పాత \"not found\" ని గుర్తుపెట్టుకుని ఉండొచ్చు; దాన్ని invalidate చేస్తాను.\n6. 401/403 కి CI user password, roles check చేస్తాను.\n\nచివరగా Maven updates check చేసేలా `-U` తో build మళ్ళీ run చేస్తాను."
+   }
+  },
+  {
+   "id": "nexus-iv9",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you set up a Docker registry in Nexus?",
+    "te": "Nexus లో Docker registry ఎలా setup చేస్తారు?"
+   },
+   "a": {
+    "en": "I create a **docker (hosted)** repository for our images, often a **docker (proxy)** for Docker Hub (remote `https://registry-1.docker.io`) to cache public images and avoid rate limits, and a **docker (group)** combining both so clients pull from one place.\n\nBecause Docker clients cannot use the `/repository/` path, I either give repositories their own connector ports (for example 8082 hosted for pushes, 8083 group for pulls) or, on Nexus 3.83 and later, use path-based routing. I activate the **Docker Bearer Token Realm**, put HTTPS in front with a reverse proxy or certificate, and create a CI user with push rights. Then: `docker login`, `docker tag`, `docker push`. I also plan a separate blob store and cleanup for Docker, because images grow quickly.",
+    "te": "మన images కోసం **docker (hosted)** repository create చేస్తాను, public images cache చేసి rate limits తప్పించడానికి తరచుగా Docker Hub (remote `https://registry-1.docker.io`) కి **docker (proxy)**, clients ఒకే చోట నుంచి pull చేయడానికి రెండిటినీ కలిపే **docker (group)**.\n\nDocker clients `/repository/` path వాడలేరు కాబట్టి, repositories కి సొంత connector ports ఇస్తాను (ఉదా: pushes కి 8082 hosted, pulls కి 8083 group), లేదా Nexus 3.83 తర్వాత path-based routing వాడతాను. **Docker Bearer Token Realm** activate చేసి, reverse proxy లేదా certificate తో HTTPS పెట్టి, push rights ఉన్న CI user create చేస్తాను. తర్వాత: `docker login`, `docker tag`, `docker push`. Images త్వరగా పెరుగుతాయి కాబట్టి Docker కి వేరే blob store, cleanup కూడా plan చేస్తాను."
+   }
+  },
+  {
+   "id": "nexus-iv10",
+   "level": "intermediate",
+   "q": {
+    "en": "How do users, roles and privileges work in Nexus? How would you set up access for a CI pipeline?",
+    "te": "Nexus లో users, roles, privileges ఎలా పని చేస్తాయి? CI pipeline కి access ఎలా setup చేస్తారు?"
+   },
+   "a": {
+    "en": "A **privilege** is one permission, such as `nx-repository-view-maven2-maven-releases-add`. A **role** groups privileges and can include other roles. A **user** gets one or more roles. **Realms** decide how users authenticate: local users, LDAP/Active Directory, and bearer-token realms for Docker and npm.\n\nFor CI I create a dedicated service user, for example `ci-deployer`, with a role that has read on the group repository and add/edit on only the hosted repositories it publishes to, with no delete and no admin rights. I store its password in Jenkins credentials and inject it at runtime. Developers get read access through LDAP groups. This follows least privilege and makes audit logs meaningful.",
+    "te": "**Privilege** అంటే ఒక permission, ఉదా: `nx-repository-view-maven2-maven-releases-add`. **Role** privileges ని group చేస్తుంది, ఇతర roles ని కూడా include చేయొచ్చు. **User** కి ఒకటి లేదా ఎక్కువ roles వస్తాయి. Users ఎలా authenticate అవుతారో **Realms** decide చేస్తాయి: local users, LDAP/Active Directory, Docker, npm కి bearer-token realms.\n\nCI కోసం dedicated service user create చేస్తాను, ఉదా: `ci-deployer`. దాని role కి group repository మీద read, publish చేసే hosted repositories మీద మాత్రమే add/edit, delete, admin rights లేవు. దాని password ని Jenkins credentials లో store చేసి runtime లో inject చేస్తాను. Developers కి LDAP groups ద్వారా read access. ఇది least privilege follow అవుతుంది, audit logs కి అర్థం వస్తుంది."
+   }
+  },
+  {
+   "id": "nexus-iv11",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you publish artifacts from a Jenkins pipeline to Nexus?",
+    "te": "Jenkins pipeline నుంచి Nexus కి artifacts ఎలా publish చేస్తారు?"
+   },
+   "a": {
+    "en": "I keep the Nexus deployer credentials in Jenkins as a username/password credential and use `withCredentials` to expose them only inside the publish step.\n\n- For Maven projects: `mvn -B -s ci-settings.xml deploy`, where the settings file reads `${env.NEXUS_USER}` and `${env.NEXUS_PASS}`, and the POM has `distributionManagement`.\n- For other files: `curl -fsS -u \"$U:$P\" --upload-file app.zip <raw-repo-url>/app/${BUILD_NUMBER}/app.zip`; `-f` makes the stage fail on HTTP errors.\n- For Docker: `docker login` with `--password-stdin`, then build, tag with the build number or Git SHA, and push.\n\nThe publish stage runs only on the main branch or tags, after tests pass, and the version is unique so releases are never overwritten. The Nexus Artifact Uploader plugin is another option.",
+    "te": "Nexus deployer credentials ని Jenkins లో username/password credential గా ఉంచి, `withCredentials` తో publish step లోపల మాత్రమే expose చేస్తాను.\n\n- Maven projects కి: `mvn -B -s ci-settings.xml deploy`, settings file `${env.NEXUS_USER}`, `${env.NEXUS_PASS}` చదువుతుంది, POM లో `distributionManagement` ఉంటుంది.\n- ఇతర files కి: `curl -fsS -u \"$U:$P\" --upload-file app.zip <raw-repo-url>/app/${BUILD_NUMBER}/app.zip`; `-f` వల్ల HTTP errors వస్తే stage fail అవుతుంది.\n- Docker కి: `--password-stdin` తో `docker login`, తర్వాత build, build number లేదా Git SHA తో tag, push.\n\nTests pass అయ్యాక, main branch లేదా tags మీద మాత్రమే publish stage run అవుతుంది, version unique కాబట్టి releases ఎప్పుడూ overwrite అవ్వవు. Nexus Artifact Uploader plugin ఇంకో option."
+   }
+  },
+  {
+   "id": "nexus-iv12",
+   "level": "intermediate",
+   "q": {
+    "en": "What is a blob store and how would you organise them?",
+    "te": "Blob store అంటే ఏమిటి, వాటిని ఎలా organise చేస్తారు?"
+   },
+   "a": {
+    "en": "A blob store is where Nexus keeps the actual binary files. The database holds metadata (which components exist and where their blobs are); the blob store holds the bytes. The default is a file blob store under `/nexus-data/blobs`; paid editions also support cloud object storage such as S3.\n\nEvery repository is assigned to one blob store when it is created. I separate big, fast-growing formats, for example one blob store for Docker and one for Maven and npm, so one format cannot fill the disk for everyone and I can see usage per format. I set soft quotas to get warnings, put blob stores on a volume that can be extended, and schedule the compact task after cleanup so deleted content actually frees space.",
+    "te": "Blob store అంటే Nexus అసలు binary files ఉంచే చోటు. Database metadata ఉంచుతుంది (ఏ components ఉన్నాయి, వాటి blobs ఎక్కడ); blob store bytes ఉంచుతుంది. Default `/nexus-data/blobs` కింద file blob store; paid editions S3 లాంటి cloud object storage కూడా support చేస్తాయి.\n\nప్రతి repository create చేసేటప్పుడు ఒక blob store కి assign అవుతుంది. పెద్దగా, త్వరగా పెరిగే formats ని వేరు చేస్తాను, ఉదా: Docker కి ఒక blob store, Maven, npm కి ఒకటి. అప్పుడు ఒక format అందరికీ disk నింపలేదు, ప్రతి format usage చూడొచ్చు. Warnings కోసం soft quotas పెడతాను, blob stores ని extend చేయగల volume మీద ఉంచుతాను, delete చేసిన content నిజంగా space free చేసేలా cleanup తర్వాత compact task schedule చేస్తాను."
+   }
+  },
+  {
+   "id": "nexus-iv13",
+   "level": "advanced",
+   "q": {
+    "en": "Scenario: the Nexus disk is 95% full and builds are failing. What do you do now and later?",
+    "te": "Scenario: Nexus disk 95% నిండిపోయింది, builds fail అవుతున్నాయి. ఇప్పుడు ఏం చేస్తారు, తర్వాత ఏం చేస్తారు?"
+   },
+   "a": {
+    "en": "**Now:** tell the teams, then find what is using space by checking blob store sizes in the UI or API. The usual suspects are snapshot and Docker repositories. Run the snapshot cleanup task (keep the last few per version) and the Docker unused-manifest cleanup, or delete clearly obsolete components through the UI or API, then run **Admin - Compact blob store**, because deletes are soft until compaction. Never delete files inside the blob folder by hand. If that is not enough, extend the volume.\n\n**Later:** automated cleanup rules per repository (using cleanup policies where the edition provides them), weekly compaction, separate blob stores with soft quotas, alerts at 75-80% disk, and a review of retention needs with the teams, for example keeping only 30 days of snapshots.",
+    "te": "**ఇప్పుడు:** teams కి చెప్పి, UI లేదా API లో blob store sizes check చేసి space ఏది వాడుతోందో కనుక్కుంటాను. Usual suspects snapshot, Docker repositories. Snapshot cleanup task (ప్రతి version కి last కొన్ని ఉంచడం), Docker unused-manifest cleanup run చేస్తాను, లేదా UI లేదా API ద్వారా స్పష్టంగా పనికిరాని components delete చేస్తాను. తర్వాత **Admin - Compact blob store** run చేస్తాను, ఎందుకంటే compaction వరకు deletes soft. Blob folder లోపల files ని చేతితో ఎప్పుడూ delete చేయను. అది చాలకపోతే volume extend చేస్తాను.\n\n**తర్వాత:** ప్రతి repository కి automated cleanup rules (edition ఇస్తే cleanup policies వాడి), వారానికి compaction, soft quotas తో వేరే blob stores, 75-80% disk దగ్గర alerts, teams తో retention needs review, ఉదా: 30 రోజుల snapshots మాత్రమే ఉంచడం."
+   }
+  },
+  {
+   "id": "nexus-iv14",
+   "level": "advanced",
+   "q": {
+    "en": "How do you back up and restore Nexus?",
+    "te": "Nexus ని ఎలా backup, restore చేస్తారు?"
+   },
+   "a": {
+    "en": "A consistent backup needs the database and the blob stores from about the same time.\n\n- With the embedded H2 database, I schedule the **Admin - Backup H2 Database** task, which writes a zip of the database to a backup folder, and right after it back up the blob store directories or take a volume snapshot.\n- With PostgreSQL, I use regular PostgreSQL backups (`pg_dump` or managed snapshots) together with the blob stores; for cloud blob stores, the bucket's versioning or replication.\n\nI copy backups off the server. To restore: stop Nexus, restore the database files and the matching blob stores, start Nexus and check the status endpoint and a few downloads. I test this restore regularly on a separate machine, because an untested backup cannot be trusted.",
+    "te": "Consistent backup కి database, blob stores దాదాపు ఒకే time నుంచి కావాలి.\n\n- Embedded H2 database అయితే **Admin - Backup H2 Database** task schedule చేస్తాను, అది database zip ని backup folder లో రాస్తుంది, వెంటనే blob store directories backup చేస్తాను లేదా volume snapshot తీస్తాను.\n- PostgreSQL అయితే blob stores తో పాటు regular PostgreSQL backups (`pg_dump` లేదా managed snapshots); cloud blob stores కి bucket versioning లేదా replication.\n\nBackups ని server బయటకు copy చేస్తాను. Restore: Nexus stop, database files, match అయ్యే blob stores restore, Nexus start, status endpoint, కొన్ని downloads check. ఈ restore ని వేరే machine మీద regular గా test చేస్తాను, ఎందుకంటే test చేయని backup ని నమ్మలేం."
+   }
+  },
+  {
+   "id": "nexus-iv15",
+   "level": "advanced",
+   "q": {
+    "en": "How would you upgrade Nexus running in Docker with minimal risk?",
+    "te": "Docker లో run అవుతున్న Nexus ని minimal risk తో ఎలా upgrade చేస్తారు?"
+   },
+   "a": {
+    "en": "1. Read the release notes and upgrade path for my current version: some versions require database migration first, a newer Java runtime or extra steps.\n2. Pin versions: we run `sonatype/nexus3:3.x.y`, never `latest`.\n3. Take a fresh backup (database plus blob stores) and, if possible, a volume snapshot.\n4. Test the upgrade on a copy of production data in a test environment.\n5. In a maintenance window: `docker pull` the new tag, stop and remove the old container, start the new one with the same volume and settings.\n6. Watch the logs, check `/service/rest/v1/status`, log in, run a Maven download and a test upload, and confirm tasks are scheduled.\n7. Keep the old image and backup until we are confident, so rollback is quick.",
+    "te": "1. నా current version కి release notes, upgrade path చదువుతాను: కొన్ని versions కి ముందు database migration, కొత్త Java runtime, extra steps కావాలి.\n2. Versions pin చేస్తాం: `sonatype/nexus3:3.x.y` run చేస్తాం, `latest` ఎప్పుడూ వద్దు.\n3. Fresh backup (database plus blob stores), వీలైతే volume snapshot తీస్తాను.\n4. Test environment లో production data copy మీద upgrade test చేస్తాను.\n5. Maintenance window లో: కొత్త tag `docker pull`, పాత container stop, remove, same volume, settings తో కొత్తది start.\n6. Logs చూసి, `/service/rest/v1/status` check చేసి, login అయి, ఒక Maven download, ఒక test upload run చేసి, tasks schedule అయి ఉన్నాయో confirm చేస్తాను.\n7. Confident అయ్యే వరకు పాత image, backup ఉంచుతాను, rollback త్వరగా చేయడానికి."
+   }
+  },
+  {
+   "id": "nexus-iv16",
+   "level": "advanced",
+   "q": {
+    "en": "How would you design Nexus for a company with 200 developers?",
+    "te": "200 developers ఉన్న company కి Nexus ని ఎలా design చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Edition and sizing**: check Community Edition's usage limits against our expected components and daily requests; at this size a paid edition with PostgreSQL and high availability is often justified. Plan CPU, RAM and fast disk with room to grow.\n- **Repositories**: per format, one group for consumption, hosted repositories split by releases and snapshots (and by team if needed), and proxies for Maven Central, npmjs, PyPI and Docker Hub.\n- **Storage**: separate blob stores for Docker and for other formats, soft quotas, cleanup and compaction schedules.\n- **Security**: LDAP/SSO for people, service accounts per pipeline, least-privilege roles, HTTPS everywhere via a reverse proxy, anonymous access off.\n- **Operations**: configuration as code (REST API, Terraform or Ansible), monitoring of status endpoints, disk and Prometheus metrics, tested backups, and a documented upgrade process.",
+    "te": "- **Edition, sizing**: expect చేసే components, daily requests తో Community Edition usage limits compare చేస్తాను; ఈ size లో PostgreSQL, high availability ఉన్న paid edition తరచుగా justify అవుతుంది. Growth కి room తో CPU, RAM, fast disk plan చేస్తాను.\n- **Repositories**: ప్రతి format కి consumption కోసం ఒక group, releases, snapshots గా (అవసరమైతే team వారీగా) split చేసిన hosted repositories, Maven Central, npmjs, PyPI, Docker Hub కి proxies.\n- **Storage**: Docker కి, ఇతర formats కి వేరే blob stores, soft quotas, cleanup, compaction schedules.\n- **Security**: people కి LDAP/SSO, ప్రతి pipeline కి service accounts, least-privilege roles, reverse proxy ద్వారా అన్ని చోట్లా HTTPS, anonymous access off.\n- **Operations**: configuration as code (REST API, Terraform లేదా Ansible), status endpoints, disk, Prometheus metrics monitoring, test చేసిన backups, documented upgrade process."
+   }
+  },
+  {
+   "id": "nexus-iv17",
+   "level": "advanced",
+   "q": {
+    "en": "Nexus or JFrog Artifactory? How would you compare them for a new project?",
+    "te": "Nexus లేదా JFrog Artifactory? కొత్త project కి వాటిని ఎలా compare చేస్తారు?"
+   },
+   "a": {
+    "en": "Both are mature artifact repositories with the same core ideas; Nexus hosted/proxy/group map to Artifactory local/remote/virtual.\n\n- **Cost and free options**: Nexus Community Edition is free and self-hosted with many formats but has usage limits. Artifactory's free self-hosted editions are narrow (OSS for Java formats, JFrog Container Registry for Docker and Helm); the full platform is paid, with SaaS and a time-limited trial.\n- **Features**: Artifactory is strong on build info and promotion, the `jf` CLI, Xray security scanning, federated repositories and many integrations. Nexus pairs with Sonatype's Firewall and Lifecycle products for supply-chain security.\n- **Decision factors**: budget, formats needed, SaaS vs self-hosted, existing tooling and security requirements, and what the team already knows.\n\nI would run a short proof of concept with our real pipelines before deciding.",
+    "te": "రెండూ same core ideas ఉన్న mature artifact repositories; Nexus hosted/proxy/group Artifactory local/remote/virtual కి సమానం.\n\n- **Cost, free options**: Nexus Community Edition free, self-hosted, చాలా formats తో, కానీ usage limits ఉన్నాయి. Artifactory free self-hosted editions narrow (Java formats కి OSS, Docker, Helm కి JFrog Container Registry); full platform paid, SaaS, time-limited trial తో.\n- **Features**: Artifactory build info, promotion, `jf` CLI, Xray security scanning, federated repositories, చాలా integrations లో strong. Nexus supply-chain security కోసం Sonatype Firewall, Lifecycle products తో pair అవుతుంది.\n- **Decision factors**: budget, కావాల్సిన formats, SaaS vs self-hosted, existing tooling, security requirements, team కి ఇప్పటికే ఏం తెలుసు.\n\nDecide చేసే ముందు మన real pipelines తో చిన్న proof of concept run చేస్తాను."
+   }
+  },
+  {
+   "id": "nexus-iv18",
+   "level": "advanced",
+   "q": {
+    "en": "How do you monitor Nexus and what would you alert on?",
+    "te": "Nexus ని ఎలా monitor చేస్తారు, వేటి మీద alert పెడతారు?"
+   },
+   "a": {
+    "en": "- **Availability**: probe `/service/rest/v1/status` (alive) and `/service/rest/v1/status/writable` (can accept writes) from the monitoring system; alert if either fails for a few minutes.\n- **Health checks**: `/service/rest/v1/status/check` reports items such as available disk space and thread pools.\n- **Metrics**: scrape `/service/metrics/prometheus` with a service user that has metrics permission; graph JVM heap, GC, request rates and response times in Grafana.\n- **Disk**: alert on volume usage at 75-80% and on blob store soft-quota violations.\n- **Logs**: ship `nexus.log` and `request.log` to central logging; alert on spikes of 5xx responses, repeated 401s from a CI user (expired password) and proxy repositories being auto-blocked.\n- **Tasks**: alert if cleanup, compaction or backup tasks fail.",
+    "te": "- **Availability**: monitoring system నుంచి `/service/rest/v1/status` (alive), `/service/rest/v1/status/writable` (writes accept చేయగలదా) probe చేస్తాను; ఏదైనా కొన్ని నిమిషాలు fail అయితే alert.\n- **Health checks**: `/service/rest/v1/status/check` available disk space, thread pools లాంటివి report చేస్తుంది.\n- **Metrics**: metrics permission ఉన్న service user తో `/service/metrics/prometheus` scrape చేసి, JVM heap, GC, request rates, response times ని Grafana లో graph చేస్తాను.\n- **Disk**: volume usage 75-80% దగ్గర, blob store soft-quota violations మీద alert.\n- **Logs**: `nexus.log`, `request.log` ని central logging కి పంపి, 5xx responses spikes, CI user నుంచి repeated 401s (password expire), proxy repositories auto-block అవ్వడం మీద alert.\n- **Tasks**: cleanup, compaction, backup tasks fail అయితే alert."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "docker run -d --name nexus -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3",
+   "desc": {
+    "en": "Start Nexus with a persistent volume",
+    "te": "Persistent volume తో Nexus start చేయండి"
+   }
+  },
+  {
+   "cmd": "docker exec nexus cat /nexus-data/admin.password",
+   "desc": {
+    "en": "Show the first admin password",
+    "te": "మొదటి admin password చూపిస్తుంది"
+   }
+  },
+  {
+   "cmd": "curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8081/service/rest/v1/status",
+   "desc": {
+    "en": "Health check, 200 means Nexus is up",
+    "te": "Health check, 200 అంటే Nexus up గా ఉంది"
+   }
+  },
+  {
+   "cmd": "curl -u user:pass --upload-file app.zip http://localhost:8081/repository/raw-hosted/app/1.0/app.zip",
+   "desc": {
+    "en": "Upload any file to a raw repository",
+    "te": "Raw repository కి ఏ file అయినా upload చేయండి"
+   }
+  },
+  {
+   "cmd": "curl -u user:pass -O http://localhost:8081/repository/raw-hosted/app/1.0/app.zip",
+   "desc": {
+    "en": "Download a file from a raw repository",
+    "te": "Raw repository నుంచి file download చేయండి"
+   }
+  },
+  {
+   "cmd": "curl -u admin:pass http://localhost:8081/service/rest/v1/repositories",
+   "desc": {
+    "en": "List repositories through the REST API",
+    "te": "REST API ద్వారా repositories list చేయండి"
+   }
+  },
+  {
+   "cmd": "curl -u admin:pass \"http://localhost:8081/service/rest/v1/search?repository=maven-releases&name=hello-app\"",
+   "desc": {
+    "en": "Search components in a repository",
+    "te": "ఒక repository లో components వెతకండి"
+   }
+  },
+  {
+   "cmd": "mvn -s settings.xml deploy",
+   "desc": {
+    "en": "Build and upload a Maven project to Nexus",
+    "te": "Maven project ని build చేసి Nexus కి upload చేయండి"
+   }
+  },
+  {
+   "cmd": "npm config set registry http://localhost:8081/repository/npm-group/",
+   "desc": {
+    "en": "Make npm install through Nexus",
+    "te": "npm installs Nexus ద్వారా జరిగేలా set చేయండి"
+   }
+  },
+  {
+   "cmd": "pip install requests --index-url http://localhost:8081/repository/pypi-group/simple --trusted-host localhost",
+   "desc": {
+    "en": "Install a Python package through Nexus",
+    "te": "Nexus ద్వారా Python package install చేయండి"
+   }
+  },
+  {
+   "cmd": "docker login localhost:8082",
+   "desc": {
+    "en": "Log in to a Nexus Docker repository on connector port 8082",
+    "te": "Connector port 8082 మీద ఉన్న Nexus Docker repository కి login"
+   }
+  },
+  {
+   "cmd": "docker push localhost:8082/team/app:1.0",
+   "desc": {
+    "en": "Push an image tagged with the Nexus registry address",
+    "te": "Nexus registry address తో tag చేసిన image push చేయండి"
+   }
+  },
+  {
+   "cmd": "curl -u admin:pass http://localhost:8081/service/rest/v1/blobstores",
+   "desc": {
+    "en": "Show blob stores and their size",
+    "te": "Blob stores, వాటి size చూపిస్తుంది"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "Nexus Repository editions and feature availability",
+   "url": "https://help.sonatype.com/en/nexus-repository-tiers-and-feature-availability.html",
+   "kind": "docs",
+   "level": "beginner",
+   "note": {
+    "en": "Official comparison of Community Edition and paid editions, including the current usage limits.",
+    "te": "Community Edition, paid editions official comparison, current usage limits తో సహా."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Introducing Nexus Repository Community Edition (Sonatype blog)",
+   "url": "https://www.sonatype.com/blog/sonatype-nexus-repository-community-edition",
+   "kind": "docs",
+   "level": "beginner",
+   "note": {
+    "en": "Explains what the free Community Edition is and why it replaced the OSS download.",
+    "te": "Free Community Edition అంటే ఏమిటి, OSS download ని ఎందుకు replace చేసిందో explain చేస్తుంది."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "sonatype/docker-nexus3 README",
+   "url": "https://github.com/sonatype/docker-nexus3/blob/main/README.md",
+   "kind": "repo",
+   "level": "beginner",
+   "note": {
+    "en": "Official Docker instructions, volume, user id 200 and JVM memory settings.",
+    "te": "Official Docker instructions, volume, user id 200, JVM memory settings అన్నీ ఇక్కడ ఉన్నాయి."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Nexus Repository – Maven repositories",
+   "url": "https://help.sonatype.com/repomanager3/nexus-repository-administration/formats/maven-repositories",
+   "kind": "docs",
+   "level": "intermediate",
+   "note": {
+    "en": "How Nexus handles Maven releases, snapshots and groups, with client configuration.",
+    "te": "Nexus Maven releases, snapshots, groups ని ఎలా handle చేస్తుందో, client configuration తో."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Nexus Repository – Docker authentication",
+   "url": "https://help.sonatype.com/en/docker-authentication.html",
+   "kind": "docs",
+   "level": "intermediate",
+   "note": {
+    "en": "Why the Docker Bearer Token Realm is needed and how anonymous pulls work.",
+    "te": "Docker Bearer Token Realm ఎందుకు కావాలి, anonymous pulls ఎలా పని చేస్తాయి."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Nexus Repository – Docker connectors and path-based routing",
+   "url": "https://help.sonatype.com/en/ssl-and-repository-connector-configuration.html",
+   "kind": "docs",
+   "level": "intermediate",
+   "note": {
+    "en": "Port connectors versus path-based routing for Docker registries.",
+    "te": "Docker registries కి port connectors vs path-based routing."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Nexus Repository – Backup and restore the H2 database",
+   "url": "https://help.sonatype.com/repomanager3/planning-your-implementation/backup-and-restore/configure-and-run-the-backup-task",
+   "kind": "docs",
+   "level": "advanced",
+   "note": {
+    "en": "The official backup task and restore steps; read before any upgrade.",
+    "te": "Official backup task, restore steps; ఏ upgrade కైనా ముందు చదవండి."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Apache Maven – Settings reference",
+   "url": "https://maven.apache.org/settings",
+   "kind": "docs",
+   "level": "intermediate",
+   "note": {
+    "en": "Every settings.xml element (mirrors, servers, profiles) explained by the Maven project.",
+    "te": "settings.xml లో ప్రతి element (mirrors, servers, profiles) ని Maven project explain చేస్తుంది."
+   },
+   "free": true,
+   "lang": "en"
+  },
+  {
+   "title": "Nexus Overview in Telugu – Telugu DevOps Guru",
+   "url": "https://www.youtube.com/watch?v=Uuicsvw_F98",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "note": {
+    "en": "A Telugu-language overview of Nexus; good to watch after Lessons 1-3.",
+    "te": "Nexus మీద తెలుగులో overview; Lessons 1-3 అయ్యాక చూడడానికి బాగుంటుంది."
+   },
+   "free": true
+  }
+ ],
+ "credits": []
+}

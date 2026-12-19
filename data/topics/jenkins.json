@@ -1,0 +1,1891 @@
+{
+ "id": "jenkins",
+ "name": "Jenkins",
+ "icon": "🔧",
+ "group": "cicd",
+ "summary": {
+  "en": "Jenkins is a free, open-source automation server. Every time code changes, it can build it, test it, package it and deploy it automatically, following steps you write in a file called a Jenkinsfile.",
+  "te": "Jenkins అనేది free, open-source automation server. Code మారిన ప్రతిసారీ, మీరు Jenkinsfile అనే file లో రాసిన steps ప్రకారం, దాన్ని automatic గా build, test, package, deploy చేయగలదు."
+ },
+ "whyJobs": {
+  "en": "Jenkins is still one of the most widely used CI/CD tools, especially in banks, telecom, IT services companies and large enterprises — exactly where many freshers in Hyderabad and Bengaluru start. Job posts ask for 'Jenkins pipelines', 'Jenkinsfile', 'shared libraries', 'integrating Jenkins with Git, Maven, Docker, SonarQube, Nexus/JFrog and Kubernetes'. Even teams moving to GitHub Actions value people who understand Jenkins, because they must maintain and migrate existing pipelines.",
+  "te": "Jenkins ఇప్పటికీ ఎక్కువగా వాడే CI/CD tools లో ఒకటి — ముఖ్యంగా banks, telecom, IT services companies, పెద్ద enterprises లో — Hyderabad, Bengaluru లో చాలా మంది freshers start చేసేది ఇక్కడే. Job posts లో 'Jenkins pipelines', 'Jenkinsfile', 'shared libraries', 'Jenkins ని Git, Maven, Docker, SonarQube, Nexus/JFrog, Kubernetes తో integrate చేయడం' అని అడుగుతారు. GitHub Actions కి మారుతున్న teams కూడా Jenkins అర్థమయ్యే వాళ్ళని value చేస్తాయి, ఎందుకంటే ఉన్న pipelines ని maintain, migrate చేయాలి."
+ },
+ "prereqs": [
+  "git-github",
+  "linux"
+ ],
+ "lessons": [
+  {
+   "id": "jk-b1",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "What is CI/CD, and where does Jenkins fit?",
+    "te": "CI/CD అంటే ఏంటి, Jenkins ఎక్కడ fit అవుతుంది?"
+   },
+   "body": {
+    "en": "### CI/CD in plain words\n- **CI — Continuous Integration**: every time a developer pushes code, it is automatically built and tested. Problems are caught within minutes, not at release time.\n- **CD — Continuous Delivery / Deployment**: tested code is automatically packaged and made ready to release (delivery), or released straight to servers (deployment).\n\n### An analogy: a bus depot\nThink of Jenkins as a **bus depot manager**:\n- **Jobs** are the bus routes — each describes a journey (build → test → deploy).\n- A **build** is one trip on a route, numbered #1, #2, #3...\n- **Agents** are the buses and drivers that actually do the trip.\n- The **controller** (the depot office) plans trips, keeps records and shows the dashboard.\n- **Plugins** are extra equipment: Git, Docker, Slack, Kubernetes — Jenkins has well over a thousand plugins.\n\n### What a typical pipeline does\n1. Developer pushes code to GitHub.\n2. GitHub notifies Jenkins (a *webhook*).\n3. Jenkins checks out the code on an agent.\n4. Build (e.g. `mvn package`, `npm run build`, `docker build`).\n5. Test and scan (unit tests, SonarQube, security scans).\n6. Publish the artifact (Nexus/JFrog, a Docker registry).\n7. Deploy to dev/test, and later to production with approval.\n8. Notify the team (email, Slack, Teams) — green ✅ or red ❌.\n\n### Words you'll hear\n- **Workspace** — the folder on the agent where the job's files live.\n- **Artifact** — the output of a build (a `.jar`, a zip, a Docker image).\n- **Console output** — the log of a build; the first place to look when something fails.\n- **Jenkinsfile** — the pipeline written as code, stored in Git with the application.\n\n> Jenkins is free and self-hosted: your company runs it on its own servers or cloud. That means someone must install, secure, upgrade and back it up — which is part of a DevOps engineer's job.",
+    "te": "### Simple మాటల్లో CI/CD\n- **CI — Continuous Integration**: developer code push చేసిన ప్రతిసారీ, అది automatic గా build, test అవుతుంది. Problems release టైంలో కాదు, నిమిషాల్లోనే దొరుకుతాయి.\n- **CD — Continuous Delivery / Deployment**: test అయిన code automatic గా package అయి release కి ready అవుతుంది (delivery), లేదా direct గా servers కి release అవుతుంది (deployment).\n\n### ఒక పోలిక: bus depot\nJenkins ని **bus depot manager** లా అనుకోండి:\n- **Jobs** అంటే bus routes — ప్రతి ఒక్కటీ ఒక ప్రయాణం describe చేస్తుంది (build → test → deploy).\n- **Build** అంటే ఒక route మీద ఒక trip, #1, #2, #3... అని numbers.\n- **Agents** అంటే నిజంగా trip చేసే buses, drivers.\n- **Controller** (depot office) trips plan చేస్తుంది, records ఉంచుతుంది, dashboard చూపిస్తుంది.\n- **Plugins** extra equipment: Git, Docker, Slack, Kubernetes — Jenkins కి వెయ్యికి పైగా plugins ఉన్నాయి.\n\n### మామూలు pipeline ఏమి చేస్తుంది\n1. Developer GitHub కి code push చేస్తారు.\n2. GitHub Jenkins కి చెబుతుంది (*webhook*).\n3. Jenkins ఒక agent మీద code checkout చేస్తుంది.\n4. Build (ఉదా. `mvn package`, `npm run build`, `docker build`).\n5. Test, scan (unit tests, SonarQube, security scans).\n6. Artifact publish (Nexus/JFrog, Docker registry).\n7. dev/test కి deploy, తర్వాత approval తో production కి.\n8. Team కి notify (email, Slack, Teams) — green ✅ లేదా red ❌.\n\n### మీరు వినే words\n- **Workspace** — agent మీద job files ఉండే folder.\n- **Artifact** — build output (`.jar`, zip, Docker image).\n- **Console output** — build log; ఏదైనా fail అయితే మొదట చూడాల్సిన చోటు.\n- **Jenkinsfile** — code గా రాసిన pipeline, application తో పాటు Git లో store అవుతుంది.\n\n> Jenkins free, self-hosted: మీ company దాన్ని తమ సొంత servers లేదా cloud మీద run చేస్తుంది. అంటే ఎవరో ఒకరు install, secure, upgrade, backup చేయాలి — అది DevOps engineer పనిలో భాగం."
+   }
+  },
+  {
+   "id": "jk-b2",
+   "level": "beginner",
+   "minutes": 9,
+   "title": {
+    "en": "Install Jenkins the easy way: Docker",
+    "te": "Jenkins ని easy గా install చేయడం: Docker"
+   },
+   "body": {
+    "en": "The fastest way to get a practice Jenkins is the official Docker image. It already contains the right Java version.\n\n### Java requirement\nJenkins runs on Java. Current Jenkins LTS releases support **Java 21 and Java 25**; Java 17 support has ended. If you install Jenkins directly on a Linux server (apt/yum packages), install a supported JDK first. With Docker you don't need to think about it.\n\n### LTS or weekly?\n- **LTS (Long-Term Support)** — a stable line updated about every 4 weeks. Companies use this.\n- **Weekly** — newest features, more change. Use LTS for learning and work.\n\n### Run it\n```\ndocker network create jenkins\ndocker run -d --name jenkins --restart=on-failure \\\n  --network jenkins \\\n  -p 8080:8080 -p 50000:50000 \\\n  -v jenkins_home:/var/jenkins_home \\\n  jenkins/jenkins:lts-jdk21\n```\n- `-p 8080:8080` — the web UI.\n- `-p 50000:50000` — port for inbound agents.\n- `-v jenkins_home:/var/jenkins_home` — **all** Jenkins data (jobs, builds, plugins, config) lives in `JENKINS_HOME`. A named volume keeps it when the container is replaced.\n\n### Unlock and set up\n1. Open `http://localhost:8080` (in GitHub Codespaces, open the forwarded port 8080).\n2. Get the one-time unlock password:\n```\ndocker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword\n```\n3. Choose **Install suggested plugins** (Git, Pipeline, credentials, and more).\n4. Create your first admin user. Keep the instance URL as shown.\n\n### Everyday container commands\n```\ndocker logs -f jenkins     # watch the log\ndocker stop jenkins        # stop\ndocker start jenkins       # start again; data is kept in the volume\n```\n\n### On a real server\nProduction installs often use the Linux package (`apt`/`dnf`) with a systemd service, or Kubernetes with the official Helm chart. Put Jenkins behind HTTPS (a reverse proxy like Nginx or a load balancer) — never expose plain port 8080 to the internet.",
+    "te": "Practice Jenkins పొందడానికి fastest మార్గం official Docker image. దానిలో already సరైన Java version ఉంటుంది.\n\n### Java requirement\nJenkins Java మీద run అవుతుంది. ప్రస్తుత Jenkins LTS releases **Java 21, Java 25** ని support చేస్తాయి; Java 17 support ముగిసింది. Linux server మీద direct గా (apt/yum packages) install చేస్తే, ముందు supported JDK install చేయండి. Docker తో అయితే దీని గురించి ఆలోచించాల్సిన పని లేదు.\n\n### LTS లేదా weekly?\n- **LTS (Long-Term Support)** — stable line, సుమారు ప్రతి 4 వారాలకు update అవుతుంది. Companies ఇదే వాడతాయి.\n- **Weekly** — కొత్త features, ఎక్కువ మార్పులు. నేర్చుకోవడానికి, పనికి LTS వాడండి.\n\n### Run చేయండి\n```\ndocker network create jenkins\ndocker run -d --name jenkins --restart=on-failure \\\n  --network jenkins \\\n  -p 8080:8080 -p 50000:50000 \\\n  -v jenkins_home:/var/jenkins_home \\\n  jenkins/jenkins:lts-jdk21\n```\n- `-p 8080:8080` — web UI.\n- `-p 50000:50000` — inbound agents కోసం port.\n- `-v jenkins_home:/var/jenkins_home` — Jenkins data **అంతా** (jobs, builds, plugins, config) `JENKINS_HOME` లో ఉంటుంది. Container మార్చినా named volume దాన్ని ఉంచుతుంది.\n\n### Unlock చేసి set up చేయడం\n1. `http://localhost:8080` open చేయండి (GitHub Codespaces లో forwarded port 8080 open చేయండి).\n2. One-time unlock password తీసుకోండి:\n```\ndocker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword\n```\n3. **Install suggested plugins** ఎంచుకోండి (Git, Pipeline, credentials, ఇంకా).\n4. మీ మొదటి admin user create చేయండి. Instance URL చూపించినట్టే ఉంచండి.\n\n### రోజూ వాడే container commands\n```\ndocker logs -f jenkins     # log చూడటం\ndocker stop jenkins        # stop\ndocker start jenkins       # మళ్ళీ start; data volume లో ఉంటుంది\n```\n\n### నిజమైన server మీద\nProduction installs తరచుగా systemd service తో Linux package (`apt`/`dnf`), లేదా official Helm chart తో Kubernetes వాడతాయి. Jenkins ని HTTPS వెనక పెట్టండి (Nginx లాంటి reverse proxy లేదా load balancer) — plain port 8080 ని internet కి ఎప్పుడూ open చేయకండి."
+   }
+  },
+  {
+   "id": "jk-b3",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "Freestyle jobs vs Pipeline jobs",
+    "te": "Freestyle jobs vs Pipeline jobs — ఏది ఎప్పుడు?"
+   },
+   "body": {
+    "en": "Jenkins has two main ways to define a job.\n\n### Freestyle job — click and configure\nYou fill in web forms: where the code is (Source Code Management → Git), when to run (Build Triggers), what to run (Build Steps → *Execute shell*), and what to do afterwards (Post-build Actions → archive artifacts, email).\n\nGood for: learning, one-off utility jobs.\nProblems at scale:\n- Configuration lives only inside Jenkins (in XML under `JENKINS_HOME`), not in Git — no review, no history.\n- Hard to express complex flows: parallel steps, approvals, conditional stages.\n- Copying 50 similar jobs by hand leads to drift.\n\n### Pipeline job — pipeline as code\nYou write the whole process in a **Jenkinsfile** (Groovy-based syntax) and keep it in the application's Git repo:\n```\npipeline {\n    agent any\n    stages {\n        stage('Build') { steps { sh 'echo building' } }\n        stage('Test')  { steps { sh 'echo testing' } }\n    }\n}\n```\nBenefits:\n- Reviewed in pull requests and versioned with the code.\n- Survives Jenkins restarts; supports stages, parallel work, manual approvals and retries.\n- The stage view shows each stage's time and result.\n- Works with **multibranch** jobs: every branch and pull request gets its own pipeline automatically.\n\n### Build triggers you'll meet\n- **Manually** — *Build Now*.\n- **GitHub hook trigger** — instant, from a webhook (best).\n- **Poll SCM** — Jenkins checks Git on a schedule, e.g. `H/5 * * * *` (wasteful; use when webhooks are impossible).\n- **Build periodically** — cron, e.g. a nightly job `H 2 * * *`.\n- **After other projects** — chain jobs upstream/downstream.\n\nThe `H` in Jenkins cron means \"hash\": Jenkins spreads jobs over the hour so they don't all start at minute 0.\n\n> In interviews, say: \"We use Pipeline jobs with Jenkinsfiles in Git. Freestyle only for small admin utilities.\"",
+    "te": "Job define చేయడానికి Jenkins లో రెండు ముఖ్యమైన మార్గాలు ఉన్నాయి.\n\n### Freestyle job — click చేసి configure చేయడం\nWeb forms fill చేస్తారు: code ఎక్కడ ఉంది (Source Code Management → Git), ఎప్పుడు run అవ్వాలి (Build Triggers), ఏమి run చేయాలి (Build Steps → *Execute shell*), తర్వాత ఏమి చేయాలి (Post-build Actions → artifacts archive, email).\n\nదేనికి మంచిది: నేర్చుకోవడానికి, ఒక్కసారి వాడే utility jobs కి.\nపెద్ద scale లో problems:\n- Configuration Jenkins లోపల మాత్రమే ఉంటుంది (`JENKINS_HOME` కింద XML లో), Git లో కాదు — review లేదు, history లేదు.\n- Complex flows express చేయడం కష్టం: parallel steps, approvals, conditional stages.\n- 50 ఒకేలాంటి jobs ని చేతితో copy చేస్తే తేడాలు వస్తాయి.\n\n### Pipeline job — pipeline as code\nమొత్తం process ని **Jenkinsfile** (Groovy-based syntax) లో రాసి, application Git repo లో ఉంచుతారు:\n```\npipeline {\n    agent any\n    stages {\n        stage('Build') { steps { sh 'echo building' } }\n        stage('Test')  { steps { sh 'echo testing' } }\n    }\n}\n```\nBenefits:\n- Pull requests లో review అవుతుంది, code తో పాటు version అవుతుంది.\n- Jenkins restarts తర్వాత కూడా నిలుస్తుంది; stages, parallel పని, manual approvals, retries support చేస్తుంది.\n- Stage view ప్రతి stage time, result చూపిస్తుంది.\n- **Multibranch** jobs తో పని చేస్తుంది: ప్రతి branch, pull request కి సొంత pipeline automatic గా వస్తుంది.\n\n### మీరు చూసే build triggers\n- **Manually** — *Build Now*.\n- **GitHub hook trigger** — webhook నుండి instant (best).\n- **Poll SCM** — Jenkins schedule ప్రకారం Git check చేస్తుంది, ఉదా. `H/5 * * * *` (waste; webhooks అసాధ్యమైనప్పుడు మాత్రమే).\n- **Build periodically** — cron, ఉదా. nightly job `H 2 * * *`.\n- **After other projects** — upstream/downstream jobs chain చేయడం.\n\nJenkins cron లో `H` అంటే \"hash\": అన్ని jobs minute 0 దగ్గరే start అవ్వకుండా Jenkins వాటిని గంటలో spread చేస్తుంది.\n\n> Interview లో ఇలా చెప్పండి: \"Git లో Jenkinsfiles తో Pipeline jobs వాడతాం. Freestyle చిన్న admin utilities కి మాత్రమే.\""
+   }
+  },
+  {
+   "id": "jk-b4",
+   "level": "beginner",
+   "minutes": 9,
+   "title": {
+    "en": "Your first Jenkinsfile: agent, stages, steps and post",
+    "te": "మీ మొదటి Jenkinsfile: agent, stages, steps, post"
+   },
+   "body": {
+    "en": "**Declarative Pipeline** is the recommended way to write a Jenkinsfile. It has a fixed structure, like a form with required boxes.\n\n```\npipeline {\n    agent any\n\n    stages {\n        stage('Checkout') {\n            steps {\n                checkout scm\n            }\n        }\n        stage('Build') {\n            steps {\n                sh 'echo \"Compiling...\"'\n                sh 'mkdir -p dist && date > dist/build-info.txt'\n            }\n        }\n        stage('Test') {\n            steps {\n                sh 'test -f dist/build-info.txt'\n            }\n        }\n    }\n\n    post {\n        success { archiveArtifacts artifacts: 'dist/**' }\n        failure { echo 'Build failed - read the console output' }\n        always  { echo \"Result: ${currentBuild.currentResult}\" }\n    }\n}\n```\n\n### The building blocks\n- `pipeline { }` — wraps everything.\n- `agent` — **where** to run. `any` = any available agent. Others: `agent { label 'linux' }`, `agent { docker { image 'maven:3.9-eclipse-temurin-21' } }`, `agent none` (then each stage picks its own).\n- `stages` → `stage('Name')` — the visible phases. Name them clearly; they appear on the dashboard.\n- `steps` — the actual commands: `sh` (Linux shell), `bat`/`powershell` (Windows), `echo`, `checkout scm` (get the code the job is configured with), `archiveArtifacts`, `junit` (publish test reports).\n- `post` — runs after the stages. Conditions: `always`, `success`, `failure`, `unstable`, `changed`, `cleanup`.\n\n### Where the Jenkinsfile lives\nUsually at the root of the application repo. In the job, choose *Pipeline script from SCM*, point to the repo and keep *Script Path* as `Jenkinsfile`. While learning, you can paste a script directly into the job (*Pipeline script*).\n\n### Helpful tools inside Jenkins\n- **Pipeline Syntax** link (in any pipeline job) — a *snippet generator*: choose a step from a list, fill a form, and it writes the code for you.\n- **Replay** — edit and re-run a pipeline from a past build without committing, for quick debugging.\n- **Declarative Directive Generator** — builds `when`, `options`, `parameters` blocks.\n\n> A failing `sh` command (non-zero exit code) fails the stage and the build. That's how tests \"break the build\".",
+    "te": "Jenkinsfile రాయడానికి recommended మార్గం **Declarative Pipeline**. దానికి fixed structure ఉంటుంది, required boxes ఉన్న form లాగా.\n\n```\npipeline {\n    agent any\n\n    stages {\n        stage('Checkout') {\n            steps {\n                checkout scm\n            }\n        }\n        stage('Build') {\n            steps {\n                sh 'echo \"Compiling...\"'\n                sh 'mkdir -p dist && date > dist/build-info.txt'\n            }\n        }\n        stage('Test') {\n            steps {\n                sh 'test -f dist/build-info.txt'\n            }\n        }\n    }\n\n    post {\n        success { archiveArtifacts artifacts: 'dist/**' }\n        failure { echo 'Build failed - read the console output' }\n        always  { echo \"Result: ${currentBuild.currentResult}\" }\n    }\n}\n```\n\n### Building blocks\n- `pipeline { }` — అన్నింటినీ wrap చేస్తుంది.\n- `agent` — **ఎక్కడ** run అవ్వాలి. `any` = available గా ఉన్న ఏ agent అయినా. ఇతరవి: `agent { label 'linux' }`, `agent { docker { image 'maven:3.9-eclipse-temurin-21' } }`, `agent none` (అప్పుడు ప్రతి stage తన agent తానే ఎంచుకుంటుంది).\n- `stages` → `stage('Name')` — కనిపించే phases. Clear గా పేర్లు పెట్టండి; dashboard లో కనిపిస్తాయి.\n- `steps` — అసలు commands: `sh` (Linux shell), `bat`/`powershell` (Windows), `echo`, `checkout scm` (job configure చేసిన code తీసుకోవడం), `archiveArtifacts`, `junit` (test reports publish).\n- `post` — stages తర్వాత run అవుతుంది. Conditions: `always`, `success`, `failure`, `unstable`, `changed`, `cleanup`.\n\n### Jenkinsfile ఎక్కడ ఉంటుంది\nసాధారణంగా application repo root లో. Job లో *Pipeline script from SCM* ఎంచుకుని, repo కి point చేసి, *Script Path* ని `Jenkinsfile` గా ఉంచండి. నేర్చుకునేటప్పుడు script ని direct గా job లో paste చేయొచ్చు (*Pipeline script*).\n\n### Jenkins లోపల useful tools\n- **Pipeline Syntax** link (ఏ pipeline job లో అయినా) — *snippet generator*: list నుండి step ఎంచుకుని, form fill చేస్తే, code మీ కోసం రాస్తుంది.\n- **Replay** — commit చేయకుండానే పాత build నుండి pipeline edit చేసి re-run చేయడం, quick debugging కి.\n- **Declarative Directive Generator** — `when`, `options`, `parameters` blocks build చేస్తుంది.\n\n> Fail అయిన `sh` command (non-zero exit code) stage ని, build ని fail చేస్తుంది. Tests \"build ని break చేయడం\" అంటే ఇదే."
+   }
+  },
+  {
+   "id": "jk-i1",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Declarative pipelines in depth: environment, parameters, when, options, parallel, input",
+    "te": "Declarative pipelines లోతుగా: environment, parameters, when, options, parallel, input"
+   },
+   "body": {
+    "en": "```\npipeline {\n    agent { label 'linux' }\n\n    options {\n        timeout(time: 30, unit: 'MINUTES')\n        buildDiscarder(logRotator(numToKeepStr: '20'))\n        disableConcurrentBuilds()\n        timestamps()\n    }\n\n    parameters {\n        choice(name: 'ENV', choices: ['dev', 'qa', 'prod'], description: 'Target')\n        booleanParam(name: 'RUN_E2E', defaultValue: false)\n        string(name: 'VERSION', defaultValue: '1.0.0')\n    }\n\n    environment {\n        APP = 'payments-api'\n        IMAGE = \"myorg/${APP}:${BUILD_NUMBER}\"\n    }\n\n    triggers { cron('H 2 * * 1-5') }\n\n    stages {\n        stage('Tests') {\n            parallel {\n                stage('Unit') { steps { sh 'make unit-test' } }\n                stage('Lint') { steps { sh 'make lint' } }\n            }\n        }\n        stage('E2E') {\n            when { expression { params.RUN_E2E } }\n            steps { sh 'make e2e' }\n        }\n        stage('Approve prod') {\n            when { expression { params.ENV == 'prod' } }\n            steps { input message: 'Deploy to production?', ok: 'Deploy' }\n        }\n        stage('Deploy') {\n            when { branch 'main' }\n            steps { sh \"./deploy.sh ${params.ENV} ${params.VERSION}\" }\n        }\n    }\n}\n```\n\n### What each part does\n- **options** — `timeout` kills hung builds; `buildDiscarder` keeps disk usage under control; `disableConcurrentBuilds` stops two deploys at once; `timestamps()` (Timestamper plugin) adds times to log lines; also `retry(2)`, `skipDefaultCheckout()`.\n- **parameters** — inputs shown on *Build with Parameters*; read as `params.NAME`. They appear after the first run of the Jenkinsfile.\n- **environment** — variables for all steps. Built-ins include `BUILD_NUMBER`, `JOB_NAME`, `BRANCH_NAME` (multibranch), `WORKSPACE`, `BUILD_URL`.\n- **triggers** — `cron`, `pollSCM`, `upstream`. (Webhook triggers are set up by the SCM plugins.)\n- **when** — run a stage only if: `branch 'main'`, `expression { ... }`, `environment name: 'X', value: 'y'`, `changeset 'src/**'`, `tag 'v*'`; combine with `allOf`, `anyOf`, `not`.\n- **parallel** — run stages side by side to save time.\n- **input** — pause for human approval. Put it **outside** an agent (e.g. with `agent none` at that stage) so it doesn't hold an executor while waiting.\n- **tools** — e.g. `tools { maven 'maven-3.9'; jdk 'jdk21' }` from *Manage Jenkins → Tools*.\n\n### Groovy strings\nSingle quotes `'...'` = no Groovy interpolation (shell sees `$VAR`). Double quotes `\"...\"` = Groovy fills `${...}` first. This matters a lot for secrets (next lesson).",
+    "te": "```\npipeline {\n    agent { label 'linux' }\n\n    options {\n        timeout(time: 30, unit: 'MINUTES')\n        buildDiscarder(logRotator(numToKeepStr: '20'))\n        disableConcurrentBuilds()\n        timestamps()\n    }\n\n    parameters {\n        choice(name: 'ENV', choices: ['dev', 'qa', 'prod'], description: 'Target')\n        booleanParam(name: 'RUN_E2E', defaultValue: false)\n        string(name: 'VERSION', defaultValue: '1.0.0')\n    }\n\n    environment {\n        APP = 'payments-api'\n        IMAGE = \"myorg/${APP}:${BUILD_NUMBER}\"\n    }\n\n    triggers { cron('H 2 * * 1-5') }\n\n    stages {\n        stage('Tests') {\n            parallel {\n                stage('Unit') { steps { sh 'make unit-test' } }\n                stage('Lint') { steps { sh 'make lint' } }\n            }\n        }\n        stage('E2E') {\n            when { expression { params.RUN_E2E } }\n            steps { sh 'make e2e' }\n        }\n        stage('Approve prod') {\n            when { expression { params.ENV == 'prod' } }\n            steps { input message: 'Deploy to production?', ok: 'Deploy' }\n        }\n        stage('Deploy') {\n            when { branch 'main' }\n            steps { sh \"./deploy.sh ${params.ENV} ${params.VERSION}\" }\n        }\n    }\n}\n```\n\n### ప్రతి part ఏమి చేస్తుంది\n- **options** — `timeout` hang అయిన builds ని kill చేస్తుంది; `buildDiscarder` disk usage ని control లో ఉంచుతుంది; `disableConcurrentBuilds` ఒకేసారి రెండు deploys ని ఆపుతుంది; `timestamps()` (Timestamper plugin) log lines కి times add చేస్తుంది; ఇంకా `retry(2)`, `skipDefaultCheckout()`.\n- **parameters** — *Build with Parameters* లో కనిపించే inputs; `params.NAME` గా చదువుతారు. Jenkinsfile మొదటి run తర్వాత కనిపిస్తాయి.\n- **environment** — అన్ని steps కి variables. Built-ins: `BUILD_NUMBER`, `JOB_NAME`, `BRANCH_NAME` (multibranch), `WORKSPACE`, `BUILD_URL`.\n- **triggers** — `cron`, `pollSCM`, `upstream`. (Webhook triggers ని SCM plugins set up చేస్తాయి.)\n- **when** — ఈ conditions ఉంటేనే stage run: `branch 'main'`, `expression { ... }`, `environment name: 'X', value: 'y'`, `changeset 'src/**'`, `tag 'v*'`; `allOf`, `anyOf`, `not` తో కలపొచ్చు.\n- **parallel** — time save చేయడానికి stages ని పక్కపక్కన run చేయడం.\n- **input** — human approval కోసం ఆగడం. Wait చేసేటప్పుడు executor ని పట్టుకోకుండా దాన్ని agent **బయట** పెట్టండి (ఉదా. ఆ stage లో `agent none` తో).\n- **tools** — ఉదా. *Manage Jenkins → Tools* నుండి `tools { maven 'maven-3.9'; jdk 'jdk21' }`.\n\n### Groovy strings\nSingle quotes `'...'` = Groovy interpolation ఉండదు (shell `$VAR` చూస్తుంది). Double quotes `\"...\"` = Groovy ముందే `${...}` fill చేస్తుంది. Secrets కి ఇది చాలా ముఖ్యం (తర్వాతి lesson)."
+   }
+  },
+  {
+   "id": "jk-i2",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Credentials: handling secrets safely",
+    "te": "Credentials: secrets ని safe గా handle చేయడం"
+   },
+   "body": {
+    "en": "Pipelines need secrets: Git tokens, Docker registry passwords, cloud keys, SSH keys. Jenkins stores them encrypted in its **credentials store** — never put them in a Jenkinsfile.\n\n### Credential types\n- **Username with password** — registries, Nexus, Artifactory.\n- **Secret text** — API tokens (GitHub, SonarQube, Slack).\n- **Secret file** — a kubeconfig or a service-account JSON.\n- **SSH Username with private key** — Git over SSH, SSH agents, deployments.\n- **Certificate**, and cloud-specific types via plugins (e.g. AWS credentials).\n\nAdd them in *Manage Jenkins → Credentials*, give each a clear **ID** like `dockerhub-creds`, and choose the right **scope**: *Global* (usable by jobs) or *System* (only for Jenkins itself, e.g. agent connections). Folder-level credentials limit a secret to one team's jobs.\n\n### Using them in a pipeline\n```\nstage('Push image') {\n    steps {\n        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',\n                          usernameVariable: 'REG_USER',\n                          passwordVariable: 'REG_PASS')]) {\n            sh 'echo \"$REG_PASS\" | docker login -u \"$REG_USER\" --password-stdin'\n            sh 'docker push myorg/app:$BUILD_NUMBER'\n        }\n    }\n}\n```\nShortcut in `environment`:\n```\nenvironment {\n    SONAR_TOKEN = credentials('sonar-token')     // secret text\n    REG = credentials('dockerhub-creds')         // gives REG_USR and REG_PSW too\n}\n```\n\n### Rules that interviewers check\n- Use **single quotes** around `sh` commands that use secrets: `sh 'curl -H \"Authorization: Bearer $TOKEN\" ...'`. With double quotes, Groovy inserts the secret into the command string first, and Jenkins warns about insecure interpolation.\n- Jenkins **masks** known secret values as `****` in logs — but masking can't catch transformed values (base64, split strings). Don't `echo` secrets or use `set -x` around them.\n- Use `--password-stdin` instead of passing passwords as command arguments (visible in process lists).\n- Least privilege: a deploy token for one repo, not an admin token.\n- Prefer short-lived credentials where possible: cloud roles on agents, OIDC, or a secrets manager (Vault, AWS Secrets Manager) via plugins.\n- Rotate tokens and remove unused credentials.",
+    "te": "Pipelines కి secrets కావాలి: Git tokens, Docker registry passwords, cloud keys, SSH keys. Jenkins వాటిని తన **credentials store** లో encrypt చేసి ఉంచుతుంది — Jenkinsfile లో ఎప్పుడూ పెట్టకండి.\n\n### Credential types\n- **Username with password** — registries, Nexus, Artifactory.\n- **Secret text** — API tokens (GitHub, SonarQube, Slack).\n- **Secret file** — kubeconfig లేదా service-account JSON.\n- **SSH Username with private key** — SSH మీద Git, SSH agents, deployments.\n- **Certificate**, plugins ద్వారా cloud-specific types (ఉదా. AWS credentials).\n\n*Manage Jenkins → Credentials* లో add చేసి, ప్రతి దానికి `dockerhub-creds` లాంటి clear **ID** ఇచ్చి, సరైన **scope** ఎంచుకోండి: *Global* (jobs వాడొచ్చు) లేదా *System* (Jenkins కోసమే, ఉదా. agent connections). Folder-level credentials secret ని ఒక team jobs కి మాత్రమే limit చేస్తాయి.\n\n### Pipeline లో వాడటం\n```\nstage('Push image') {\n    steps {\n        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',\n                          usernameVariable: 'REG_USER',\n                          passwordVariable: 'REG_PASS')]) {\n            sh 'echo \"$REG_PASS\" | docker login -u \"$REG_USER\" --password-stdin'\n            sh 'docker push myorg/app:$BUILD_NUMBER'\n        }\n    }\n}\n```\n`environment` లో shortcut:\n```\nenvironment {\n    SONAR_TOKEN = credentials('sonar-token')     // secret text\n    REG = credentials('dockerhub-creds')         // REG_USR, REG_PSW కూడా ఇస్తుంది\n}\n```\n\n### Interviewers check చేసే rules\n- Secrets వాడే `sh` commands కి **single quotes** వాడండి: `sh 'curl -H \"Authorization: Bearer $TOKEN\" ...'`. Double quotes తో అయితే Groovy ముందే secret ని command string లో పెట్టేస్తుంది, Jenkins insecure interpolation అని warn చేస్తుంది.\n- Jenkins తెలిసిన secret values ని logs లో `****` గా **mask** చేస్తుంది — కానీ మార్చిన values (base64, split strings) ని masking పట్టుకోలేదు. Secrets ని `echo` చేయకండి, వాటి చుట్టూ `set -x` వాడకండి.\n- Passwords ని command arguments గా ఇవ్వకుండా (process lists లో కనిపిస్తాయి) `--password-stdin` వాడండి.\n- Least privilege: admin token కాదు, ఒక repo కి deploy token.\n- వీలైనప్పుడు short-lived credentials: agents మీద cloud roles, OIDC, లేదా plugins ద్వారా secrets manager (Vault, AWS Secrets Manager).\n- Tokens rotate చేయండి, వాడని credentials తీసేయండి."
+   }
+  },
+  {
+   "id": "jk-i3",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Git integration: webhooks, multibranch pipelines and pull requests",
+    "te": "Git integration: webhooks, multibranch pipelines, pull requests — code తో కలిసి పని"
+   },
+   "body": {
+    "en": "### Pipeline from SCM\nIn a Pipeline job choose *Pipeline script from SCM → Git*, give the repo URL, a credential (for private repos), the branch, and the script path `Jenkinsfile`. Jenkins reads the pipeline from Git on every run.\n\n### Webhooks: build on every push\nPolling asks GitHub \"anything new?\" every few minutes. A **webhook** is GitHub calling Jenkins the moment something happens.\n1. Jenkins side: the GitHub plugin (in suggested plugins). In the job, tick *GitHub hook trigger for GITScm polling* (or let multibranch handle it).\n2. GitHub side: *Repo → Settings → Webhooks → Add webhook* with Payload URL `https://jenkins.example.com/github-webhook/` (note the trailing slash), content type `application/json`, and a secret.\n3. Check *Recent Deliveries* in GitHub: a green tick and HTTP 200 means Jenkins received it.\n\nJenkins must be reachable from the internet (or GitHub's IP ranges) for webhooks. A Jenkins on your laptop at `localhost` can't receive them — use polling or periodic scanning when practising.\n\n### Multibranch Pipeline\nOne job that automatically creates a sub-job for **every branch (and pull request) that contains a Jenkinsfile**. Delete a branch → its job is removed.\n- Branch source: *GitHub* (GitHub Branch Source plugin, supports PRs and status checks) or plain *Git*.\n- Use `when { branch 'main' }` so only main deploys, while feature branches just build and test.\n- `env.BRANCH_NAME` tells the pipeline which branch it's on; for PRs there's `env.CHANGE_ID`.\n\n### Organization Folders\nPoint Jenkins at a whole GitHub organisation; it discovers every repo with a Jenkinsfile and makes a multibranch job for each. Great for large companies.\n\n### Status checks back on GitHub\nWith the GitHub Branch Source plugin and a GitHub App or token credential, Jenkins reports build results on commits and pull requests. Combine with **branch protection** (\"require status checks to pass\") so a PR can't merge until Jenkins is green.\n\n### Good practice\n- Use a **GitHub App** credential rather than a personal token — better rate limits and not tied to one person.\n- Keep the Jenkinsfile in the same repo as the code it builds.\n- Put the Jira key in branch names and commit messages; the Jira plugins can then show build info on tickets.",
+    "te": "### SCM నుండి Pipeline\nPipeline job లో *Pipeline script from SCM → Git* ఎంచుకుని, repo URL, credential (private repos కి), branch, script path `Jenkinsfile` ఇవ్వండి. ప్రతి run లో Jenkins pipeline ని Git నుండి చదువుతుంది.\n\n### Webhooks: ప్రతి push కి build\nPolling అంటే కొన్ని నిమిషాలకు ఒకసారి GitHub ని \"ఏమైనా కొత్తది ఉందా?\" అని అడగడం. **Webhook** అంటే ఏదైనా జరిగిన వెంటనే GitHub Jenkins ని call చేయడం.\n1. Jenkins side: GitHub plugin (suggested plugins లో ఉంటుంది). Job లో *GitHub hook trigger for GITScm polling* tick చేయండి (లేదా multibranch చూసుకుంటుంది).\n2. GitHub side: *Repo → Settings → Webhooks → Add webhook* — Payload URL `https://jenkins.example.com/github-webhook/` (చివర slash గమనించండి), content type `application/json`, ఒక secret.\n3. GitHub లో *Recent Deliveries* check చేయండి: green tick, HTTP 200 అంటే Jenkins కి చేరింది.\n\nWebhooks కోసం Jenkins internet నుండి (లేదా GitHub IP ranges నుండి) reach అవ్వాలి. మీ laptop లో `localhost` మీద ఉన్న Jenkins వాటిని receive చేయలేదు — practice చేసేటప్పుడు polling లేదా periodic scanning వాడండి.\n\n### Multibranch Pipeline\n**Jenkinsfile ఉన్న ప్రతి branch (pull request) కి** automatic గా sub-job create చేసే ఒకే job. Branch delete చేస్తే → దాని job remove అవుతుంది.\n- Branch source: *GitHub* (GitHub Branch Source plugin, PRs, status checks support చేస్తుంది) లేదా plain *Git*.\n- `when { branch 'main' }` వాడండి — main మాత్రమే deploy అవుతుంది, feature branches build, test మాత్రమే.\n- Pipeline ఏ branch మీద ఉందో `env.BRANCH_NAME` చెబుతుంది; PRs కి `env.CHANGE_ID` ఉంటుంది.\n\n### Organization Folders\nJenkins ని మొత్తం GitHub organisation కి point చేయండి; Jenkinsfile ఉన్న ప్రతి repo ని కనుక్కుని, ప్రతి దానికి multibranch job చేస్తుంది. పెద్ద companies కి చాలా బాగుంటుంది.\n\n### GitHub కి status checks\nGitHub Branch Source plugin, GitHub App లేదా token credential తో, Jenkins build results ని commits, pull requests మీద report చేస్తుంది. **Branch protection** (\"require status checks to pass\") తో కలిపితే, Jenkins green అయ్యే వరకు PR merge అవ్వదు.\n\n### Good practice\n- Personal token కంటే **GitHub App** credential వాడండి — better rate limits, ఒక వ్యక్తికి tie అవ్వదు.\n- Jenkinsfile ని అది build చేసే code ఉన్న repo లోనే ఉంచండి.\n- Branch names, commit messages లో Jira key పెట్టండి; Jira plugins tickets మీద build info చూపించగలవు."
+   }
+  },
+  {
+   "id": "jk-i4",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Plugins: power and risk",
+    "te": "Plugins: power, risk రెండూ"
+   },
+   "body": {
+    "en": "Almost everything in Jenkins — Git, Pipeline, Docker, Kubernetes, credentials — comes from **plugins**. Managing them well is a big part of running Jenkins.\n\n### Managing plugins\n*Manage Jenkins → Plugins*: tabs for **Updates**, **Available**, **Installed** and **Advanced**. Many changes need a restart (`/safeRestart` waits for running builds to finish).\n\nFrom the command line (used in Docker images):\n```\njenkins-plugin-cli --plugins git workflow-aggregator configuration-as-code\njenkins-plugin-cli --plugin-file plugins.txt\n```\n\n### Plugins worth knowing\n- **Pipeline** (`workflow-aggregator`) — Jenkinsfile support.\n- **Git**, **GitHub**, **GitHub Branch Source** — source control and webhooks.\n- **Credentials Binding** — `withCredentials`.\n- **Docker Pipeline** — `docker.build`, `agent { docker ... }`.\n- **Kubernetes** — agents as pods.\n- **Configuration as Code (JCasC)**, **Job DSL** — Jenkins setup as code.\n- **Matrix Authorization Strategy**, **Role-based Authorization Strategy** — permissions.\n- **JUnit**, **Timestamper**, **Workspace Cleanup** (`cleanWs()`), **Email Extension**, **Slack Notification**.\n- **SonarQube Scanner**, **JFrog** (runs the JFrog CLI with the `jf` step), **Nexus Artifact Uploader**.\n- **Pipeline Graph View** and **Pipeline: Stage View** — visualise runs.\n\n### About Blue Ocean\nBlue Ocean was a modern UI for pipelines. It is **no longer developed** — the Jenkins project marks it as deprecated and points users to Pipeline Graph View and Stage View instead. If you see Blue Ocean in an old setup, don't build new work on it.\n\n### Plugin hygiene (an interview favourite)\n- Install **only what you need**. Every plugin adds memory use, startup time, upgrade risk and security exposure.\n- Read the plugin page: health score, last release, open security warnings, deprecation notices.\n- Update plugins **regularly** together with Jenkins LTS — Jenkins shows security warnings in the UI.\n- Test upgrades on a **staging** Jenkins first (easy if your setup is in code: JCasC + `plugins.txt` with pinned versions).\n- Remove unused plugins.\n- Take a backup of `JENKINS_HOME` before big upgrades.\n\n> \"Plugin hell\" — incompatible versions after a careless upgrade — is the most common Jenkins outage. Pinned versions in a plugins.txt in Git avoid it.",
+    "te": "Jenkins లో దాదాపు అన్నీ — Git, Pipeline, Docker, Kubernetes, credentials — **plugins** నుండే వస్తాయి. వాటిని బాగా manage చేయడం Jenkins run చేయడంలో పెద్ద భాగం.\n\n### Plugins manage చేయడం\n*Manage Jenkins → Plugins*: **Updates**, **Available**, **Installed**, **Advanced** tabs. చాలా changes కి restart కావాలి (`/safeRestart` run అవుతున్న builds పూర్తయ్యే వరకు wait చేస్తుంది).\n\nCommand line నుండి (Docker images లో వాడతారు):\n```\njenkins-plugin-cli --plugins git workflow-aggregator configuration-as-code\njenkins-plugin-cli --plugin-file plugins.txt\n```\n\n### తెలుసుకోవాల్సిన plugins\n- **Pipeline** (`workflow-aggregator`) — Jenkinsfile support.\n- **Git**, **GitHub**, **GitHub Branch Source** — source control, webhooks.\n- **Credentials Binding** — `withCredentials`.\n- **Docker Pipeline** — `docker.build`, `agent { docker ... }`.\n- **Kubernetes** — pods గా agents.\n- **Configuration as Code (JCasC)**, **Job DSL** — Jenkins setup ని code గా.\n- **Matrix Authorization Strategy**, **Role-based Authorization Strategy** — permissions.\n- **JUnit**, **Timestamper**, **Workspace Cleanup** (`cleanWs()`), **Email Extension**, **Slack Notification**.\n- **SonarQube Scanner**, **JFrog** (`jf` step తో JFrog CLI run చేస్తుంది), **Nexus Artifact Uploader**.\n- **Pipeline Graph View**, **Pipeline: Stage View** — runs ని visual గా చూపిస్తాయి.\n\n### Blue Ocean గురించి\nBlue Ocean pipelines కి modern UI. ఇప్పుడు అది **develop చేయబడటం లేదు** — Jenkins project దాన్ని deprecated గా mark చేసి, బదులుగా Pipeline Graph View, Stage View వాడమని చెబుతోంది. పాత setup లో Blue Ocean కనిపిస్తే, కొత్త పని దాని మీద build చేయకండి.\n\n### Plugin hygiene (interview favourite)\n- **అవసరమైనవి మాత్రమే** install చేయండి. ప్రతి plugin memory, startup time, upgrade risk, security exposure పెంచుతుంది.\n- Plugin page చదవండి: health score, last release, open security warnings, deprecation notices.\n- Jenkins LTS తో కలిపి plugins ని **regular గా** update చేయండి — Jenkins UI లో security warnings చూపిస్తుంది.\n- Upgrades ని ముందు **staging** Jenkins మీద test చేయండి (మీ setup code లో ఉంటే easy: JCasC + pinned versions తో `plugins.txt`).\n- వాడని plugins తీసేయండి.\n- పెద్ద upgrades ముందు `JENKINS_HOME` backup తీయండి.\n\n> \"Plugin hell\" — జాగ్రత్త లేని upgrade తర్వాత incompatible versions — అనేది అత్యంత common Jenkins outage. Git లో pinned versions ఉన్న plugins.txt దీన్ని avoid చేస్తుంది."
+   }
+  },
+  {
+   "id": "jk-i5",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Build and push Docker images, publish artifacts to Nexus or JFrog",
+    "te": "Docker images build, push; Nexus లేదా JFrog కి artifacts publish"
+   },
+   "body": {
+    "en": "A CI pipeline should end with a **versioned artifact** stored in a repository — not just \"it compiled\".\n\n### Building and pushing a Docker image\nThe agent needs Docker (or a tool like Kaniko/Buildah on Kubernetes). With plain shell steps:\n```\nstage('Docker build & push') {\n    environment { IMAGE = \"myorg/shop-api:${env.BUILD_NUMBER}\" }\n    steps {\n        sh 'docker build -t $IMAGE .'\n        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',\n                         usernameVariable: 'U', passwordVariable: 'P')]) {\n            sh 'echo \"$P\" | docker login -u \"$U\" --password-stdin'\n            sh 'docker push $IMAGE'\n        }\n    }\n    post { always { sh 'docker logout || true' } }\n}\n```\nOr with the Docker Pipeline plugin:\n```\nscript {\n    def img = docker.build(\"myorg/shop-api:${env.BUILD_NUMBER}\")\n    docker.withRegistry('https://registry.example.com', 'registry-creds') {\n        img.push()\n        img.push('latest')\n    }\n}\n```\n### Tagging strategy\nUse unique, traceable tags: build number, Git short SHA (`git rev-parse --short HEAD`), or a semantic version from a Git tag. Avoid deploying `latest` — you can't tell what's running or roll back cleanly.\n\n### Publishing to Nexus or JFrog Artifactory\nArtifact repositories store build outputs (jars, npm packages, Python wheels, Helm charts, Docker images) and proxy public registries.\n- **Maven**: `mvn deploy` with the repository URL in `pom.xml` (`distributionManagement`) and credentials in `settings.xml` — provide that file from a Jenkins credential (Config File Provider plugin or a secret file).\n- **Nexus raw repo** with curl:\n```\nwithCredentials([usernamePassword(credentialsId: 'nexus-creds', usernameVariable: 'U', passwordVariable: 'P')]) {\n    sh 'curl -fsS -u \"$U:$P\" --upload-file dist/app.zip https://nexus.example.com/repository/raw-releases/app/$BUILD_NUMBER/app.zip'\n}\n```\n- **JFrog**: the JFrog plugin's `jf` step runs JFrog CLI commands, e.g. `jf 'rt u dist/*.zip generic-local/app/'` and `jf 'rt bp'` to publish build info.\n\n### Keep it traceable\nRecord the artifact version in the build description, archive a small `build-info.json`, and promote the **same** artifact from dev → QA → prod instead of rebuilding for each environment.",
+    "te": "CI pipeline \"compile అయింది\" తో ఆగకూడదు — repository లో store చేసిన **versioned artifact** తో end అవ్వాలి.\n\n### Docker image build చేసి push చేయడం\nAgent కి Docker కావాలి (లేదా Kubernetes మీద Kaniko/Buildah లాంటి tool). Plain shell steps తో:\n```\nstage('Docker build & push') {\n    environment { IMAGE = \"myorg/shop-api:${env.BUILD_NUMBER}\" }\n    steps {\n        sh 'docker build -t $IMAGE .'\n        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',\n                         usernameVariable: 'U', passwordVariable: 'P')]) {\n            sh 'echo \"$P\" | docker login -u \"$U\" --password-stdin'\n            sh 'docker push $IMAGE'\n        }\n    }\n    post { always { sh 'docker logout || true' } }\n}\n```\nలేదా Docker Pipeline plugin తో:\n```\nscript {\n    def img = docker.build(\"myorg/shop-api:${env.BUILD_NUMBER}\")\n    docker.withRegistry('https://registry.example.com', 'registry-creds') {\n        img.push()\n        img.push('latest')\n    }\n}\n```\n### Tagging strategy\nUnique, trace చేయగలిగే tags వాడండి: build number, Git short SHA (`git rev-parse --short HEAD`), లేదా Git tag నుండి semantic version. `latest` ని deploy చేయకండి — ఏది run అవుతోందో చెప్పలేరు, clean గా rollback చేయలేరు.\n\n### Nexus లేదా JFrog Artifactory కి publish\nArtifact repositories build outputs (jars, npm packages, Python wheels, Helm charts, Docker images) ని store చేస్తాయి, public registries ని proxy చేస్తాయి.\n- **Maven**: `pom.xml` (`distributionManagement`) లో repository URL, `settings.xml` లో credentials తో `mvn deploy` — ఆ file ని Jenkins credential నుండి ఇవ్వండి (Config File Provider plugin లేదా secret file).\n- curl తో **Nexus raw repo**:\n```\nwithCredentials([usernamePassword(credentialsId: 'nexus-creds', usernameVariable: 'U', passwordVariable: 'P')]) {\n    sh 'curl -fsS -u \"$U:$P\" --upload-file dist/app.zip https://nexus.example.com/repository/raw-releases/app/$BUILD_NUMBER/app.zip'\n}\n```\n- **JFrog**: JFrog plugin `jf` step JFrog CLI commands run చేస్తుంది, ఉదా. `jf 'rt u dist/*.zip generic-local/app/'`, build info publish చేయడానికి `jf 'rt bp'`.\n\n### Traceable గా ఉంచడం\nBuild description లో artifact version record చేయండి, చిన్న `build-info.json` archive చేయండి, ప్రతి environment కి మళ్ళీ build చేయకుండా **అదే** artifact ని dev → QA → prod కి promote చేయండి."
+   }
+  },
+  {
+   "id": "jk-i6",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Jenkins vs GitHub Actions vs GitLab CI",
+    "te": "Jenkins vs GitHub Actions vs GitLab CI — పోలిక"
+   },
+   "body": {
+    "en": "You'll be asked to compare CI tools. Here's a fair picture.\n\n### Jenkins\n- **Self-hosted**, open source, free licence — but you pay in servers and engineering time (install, upgrades, plugins, security, backups).\n- Huge **plugin ecosystem**; integrates with almost anything, including old on-prem systems.\n- Very flexible: Groovy pipelines, shared libraries, any OS for agents (Linux, Windows, macOS), air-gapped networks.\n- Downsides: plugin compatibility issues, UI feels older, controller is a single point of failure unless designed carefully, Groovy learning curve.\n\n### GitHub Actions\n- Built into GitHub; YAML workflows in `.github/workflows/`.\n- **GitHub-hosted runners** (no servers to manage) plus self-hosted runners.\n- Large marketplace of reusable actions; tight PR integration, built-in secrets, OIDC to clouds.\n- Downsides: tied to GitHub; private-repo minutes cost money beyond the free allowance; complex orchestration across many repos is harder than with Jenkins shared libraries.\n\n### GitLab CI/CD\n- Built into GitLab; `.gitlab-ci.yml` in the repo; runners (shared or self-managed).\n- Strong all-in-one story: repos, CI, container registry, security scanning, environments.\n- Downsides: best when your code is in GitLab.\n\n### Others you may see\nAzure Pipelines, CircleCI, Bitbucket Pipelines, Tekton, and Argo CD for GitOps-style deployment (often paired with any CI).\n\n### How to answer \"Which would you choose?\"\n- Code on GitHub, cloud-native team, small ops team → **GitHub Actions**.\n- Code on GitLab → **GitLab CI**.\n- Large enterprise with many existing jobs, on-prem/air-gapped systems, Windows or special hardware agents, heavy customisation → **Jenkins**.\n- Many companies run **both** during a migration — knowing Jenkins *and* Actions makes you more valuable.\n\n### Mapping the concepts\n- Jenkinsfile ↔ workflow YAML ↔ `.gitlab-ci.yml`\n- Agent/node ↔ runner\n- Stage ↔ job (roughly), Step ↔ step\n- Shared library ↔ reusable workflow/composite action ↔ CI/CD components or `include:`\n- Credentials ↔ secrets ↔ CI/CD variables",
+    "te": "CI tools compare చేయమని అడుగుతారు. ఇదిగో fair picture.\n\n### Jenkins\n- **Self-hosted**, open source, free licence — కానీ servers, engineering time రూపంలో ఖర్చు ఉంటుంది (install, upgrades, plugins, security, backups).\n- చాలా పెద్ద **plugin ecosystem**; పాత on-prem systems తో సహా దాదాపు అన్నింటితో integrate అవుతుంది.\n- చాలా flexible: Groovy pipelines, shared libraries, agents కి ఏ OS అయినా (Linux, Windows, macOS), air-gapped networks.\n- Downsides: plugin compatibility issues, UI పాతగా అనిపిస్తుంది, జాగ్రత్తగా design చేయకపోతే controller single point of failure, Groovy learning curve.\n\n### GitHub Actions\n- GitHub లోనే built in; `.github/workflows/` లో YAML workflows.\n- **GitHub-hosted runners** (manage చేయాల్సిన servers లేవు), self-hosted runners కూడా.\n- Reusable actions యొక్క పెద్ద marketplace; PR తో tight integration, built-in secrets, clouds కి OIDC.\n- Downsides: GitHub కి tie అయి ఉంటుంది; free allowance దాటాక private-repo minutes కి డబ్బు; చాలా repos అంతటా complex orchestration Jenkins shared libraries కంటే కష్టం.\n\n### GitLab CI/CD\n- GitLab లో built in; repo లో `.gitlab-ci.yml`; runners (shared లేదా self-managed).\n- Strong all-in-one: repos, CI, container registry, security scanning, environments.\n- Downsides: మీ code GitLab లో ఉన్నప్పుడే best.\n\n### మీరు చూడగలిగే ఇతరవి\nAzure Pipelines, CircleCI, Bitbucket Pipelines, Tekton, GitOps-style deployment కి Argo CD (తరచుగా ఏ CI తో అయినా కలిపి).\n\n### \"ఏది ఎంచుకుంటారు?\" కి ఎలా answer చేయాలి\n- Code GitHub లో, cloud-native team, చిన్న ops team → **GitHub Actions**.\n- Code GitLab లో → **GitLab CI**.\n- చాలా existing jobs ఉన్న పెద్ద enterprise, on-prem/air-gapped systems, Windows లేదా special hardware agents, heavy customisation → **Jenkins**.\n- Migration సమయంలో చాలా companies **రెండూ** run చేస్తాయి — Jenkins *మరియు* Actions రెండూ తెలిస్తే మీ value పెరుగుతుంది.\n\n### Concepts mapping\n- Jenkinsfile ↔ workflow YAML ↔ `.gitlab-ci.yml`\n- Agent/node ↔ runner\n- Stage ↔ job (సుమారుగా), Step ↔ step\n- Shared library ↔ reusable workflow/composite action ↔ CI/CD components లేదా `include:`\n- Credentials ↔ secrets ↔ CI/CD variables"
+   }
+  },
+  {
+   "id": "jk-a1",
+   "level": "advanced",
+   "minutes": 11,
+   "title": {
+    "en": "Agents and distributed builds: SSH, inbound, Docker and Kubernetes agents",
+    "te": "Agents, distributed builds: SSH, inbound, Docker, Kubernetes agents — పని పంచడం"
+   },
+   "body": {
+    "en": "### Controller vs agents\nThe **controller** schedules builds, serves the UI and stores configuration and history. **Agents** run the actual build steps. Best practice: set the controller's **number of executors to 0** so no build runs on it — builds on the controller can read `JENKINS_HOME` (including secrets) and starve the UI of CPU and memory.\n\nEach agent has **executors** (parallel build slots) and **labels** (e.g. `linux docker`, `windows`, `gpu`). Pipelines pick agents with `agent { label 'linux && docker' }`.\n\n### Ways to connect agents\n1. **SSH agents** (SSH Build Agents plugin) — the controller connects out to the agent over SSH with a private-key credential and starts the agent process. The agent machine needs Java and an SSH server. Verify the host key (don't use \"non-verifying\").\n2. **Inbound agents** — the agent connects **to** the controller (port 50000 TCP, or WebSocket over the normal HTTPS port). Useful when the controller can't reach the agent, e.g. behind a firewall or on Windows. Uses an agent secret.\n3. **Docker agents** — run each build in a fresh container:\n```\nagent { docker { image 'maven:3.9-eclipse-temurin-21'; args '-v $HOME/.m2:/root/.m2' } }\n```\nNeeds Docker on the agent host. Clean, reproducible tool versions per pipeline.\n4. **Kubernetes agents** (Kubernetes plugin) — each build gets a **pod**, created on demand and deleted afterwards:\n```\nagent {\n    kubernetes {\n        yaml '''\napiVersion: v1\nkind: Pod\nspec:\n  containers:\n  - name: maven\n    image: maven:3.9-eclipse-temurin-21\n    command: [\"sleep\"]\n    args: [\"infinity\"]\n'''\n        defaultContainer 'maven'\n    }\n}\n```\nPods scale with demand and you only pay for capacity in use. Use `container('name') { ... }` to switch between containers in the pod. For building images inside Kubernetes, use tools like Kaniko or BuildKit rather than mounting the Docker socket.\n\n5. **Cloud agents** — plugins for EC2, Azure VMs or GCE start VMs on demand and terminate them when idle.\n\n### Static vs ephemeral\n- **Static agents**: always on; fast caches, but drift, leftover files and wasted cost.\n- **Ephemeral agents** (Docker/Kubernetes/cloud): clean every time, scale automatically; needs caching (dependency proxy in Nexus/Artifactory, persistent volumes) to stay fast.\n\n> Interview line: \"Controller with zero executors, ephemeral Kubernetes pod agents with labels per tool stack, and a Nexus proxy for dependency caching.\"",
+    "te": "### Controller vs agents\n**Controller** builds schedule చేస్తుంది, UI serve చేస్తుంది, configuration, history store చేస్తుంది. అసలు build steps ని **agents** run చేస్తాయి. Best practice: controller **number of executors ని 0** గా set చేయండి, దాని మీద ఏ build run అవ్వకూడదు — controller మీద builds `JENKINS_HOME` (secrets తో సహా) చదవగలవు, UI కి CPU, memory లేకుండా చేస్తాయి.\n\nప్రతి agent కి **executors** (parallel build slots), **labels** (ఉదా. `linux docker`, `windows`, `gpu`) ఉంటాయి. Pipelines `agent { label 'linux && docker' }` తో agents ని ఎంచుకుంటాయి.\n\n### Agents connect చేసే మార్గాలు\n1. **SSH agents** (SSH Build Agents plugin) — controller private-key credential తో SSH మీద agent కి connect అయి, agent process start చేస్తుంది. Agent machine కి Java, SSH server కావాలి. Host key verify చేయండి (\"non-verifying\" వాడకండి).\n2. **Inbound agents** — agent controller **కి** connect అవుతుంది (port 50000 TCP, లేదా normal HTTPS port మీద WebSocket). Controller agent ని reach చేయలేనప్పుడు useful, ఉదా. firewall వెనక లేదా Windows మీద. Agent secret వాడుతుంది.\n3. **Docker agents** — ప్రతి build ని fresh container లో run చేయడం:\n```\nagent { docker { image 'maven:3.9-eclipse-temurin-21'; args '-v $HOME/.m2:/root/.m2' } }\n```\nAgent host మీద Docker కావాలి. ప్రతి pipeline కి clean, reproducible tool versions.\n4. **Kubernetes agents** (Kubernetes plugin) — ప్రతి build కి ఒక **pod**, అవసరమైనప్పుడు create అయి, తర్వాత delete అవుతుంది:\n```\nagent {\n    kubernetes {\n        yaml '''\napiVersion: v1\nkind: Pod\nspec:\n  containers:\n  - name: maven\n    image: maven:3.9-eclipse-temurin-21\n    command: [\"sleep\"]\n    args: [\"infinity\"]\n'''\n        defaultContainer 'maven'\n    }\n}\n```\nDemand తో pods scale అవుతాయి, వాడే capacity కి మాత్రమే pay చేస్తారు. Pod లో containers మధ్య మారడానికి `container('name') { ... }` వాడండి. Kubernetes లోపల images build చేయడానికి Docker socket mount చేయకుండా Kaniko లేదా BuildKit లాంటి tools వాడండి.\n\n5. **Cloud agents** — EC2, Azure VMs, GCE plugins అవసరమైనప్పుడు VMs start చేసి, idle అయితే terminate చేస్తాయి.\n\n### Static vs ephemeral\n- **Static agents**: ఎప్పుడూ on; fast caches, కానీ drift, మిగిలిపోయిన files, waste cost.\n- **Ephemeral agents** (Docker/Kubernetes/cloud): ప్రతిసారీ clean, automatic గా scale; fast గా ఉండటానికి caching (Nexus/Artifactory లో dependency proxy, persistent volumes) కావాలి.\n\n> Interview line: \"Zero executors తో controller, ప్రతి tool stack కి labels తో ephemeral Kubernetes pod agents, dependency caching కి Nexus proxy.\""
+   }
+  },
+  {
+   "id": "jk-a2",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Shared libraries: reuse pipeline code across hundreds of repos",
+    "te": "Shared libraries: వందల repos అంతటా pipeline code reuse"
+   },
+   "body": {
+    "en": "When 200 microservices each copy the same 150-line Jenkinsfile, one change means 200 pull requests. **Shared libraries** put common pipeline code in one Git repo.\n\n### Layout\n```\n(repo root)\n├── vars/\n│   ├── buildJavaApp.groovy     # a global step: buildJavaApp(...)\n│   └── notifySlack.groovy\n├── src/\n│   └── org/acme/Versioning.groovy   # normal Groovy classes\n└── resources/\n    └── templates/deploy.yaml        # files loaded with libraryResource\n```\n- `vars/*.groovy` — each file becomes a step. A `call()` method makes it callable directly.\n- `src/` — Groovy classes in packages, for more complex logic.\n- `resources/` — non-Groovy files (templates, scripts).\n\n### A global step\n`vars/buildJavaApp.groovy`:\n```\ndef call(Map cfg = [:]) {\n    pipeline {\n        agent { label cfg.get('agent', 'linux') }\n        stages {\n            stage('Build') { steps { sh 'mvn -B clean package' } }\n            stage('Test')  { steps { junit 'target/surefire-reports/*.xml' } }\n        }\n    }\n}\n```\nAn application's whole Jenkinsfile becomes:\n```\n@Library('acme-pipeline-lib@v2.3.0') _\nbuildJavaApp(agent: 'linux-maven')\n```\n\n### Registering the library\n*Manage Jenkins → System → Global Trusted Pipeline Libraries*: name, default version (branch or tag), and the Git source. Trusted global libraries run **outside the Groovy sandbox**, so only trusted people should be able to change that repo (protect it with reviews). There is also a section for untrusted libraries that run in the sandbox, and libraries can be configured at folder level for one team.\n\n### Good practice\n- **Version** the library with Git tags and pin it in Jenkinsfiles (`@v2.3.0`); test new versions on a few repos first.\n- Keep heavy work in `sh` steps; Groovy in pipelines runs on the **controller** (CPS), so big loops or file parsing in Groovy slow the controller down.\n- Write clear parameters with sensible defaults and document each step (`vars/name.txt` shows help in the UI).\n- Unit-test library code (e.g. with JenkinsPipelineUnit) and lint it in CI.\n- Avoid \"one giant library that does everything\": balance standardisation with teams' freedom.",
+    "te": "200 microservices ప్రతి ఒక్కటీ అదే 150-line Jenkinsfile ని copy చేస్తే, ఒక్క change కి 200 pull requests. **Shared libraries** common pipeline code ని ఒకే Git repo లో పెడతాయి.\n\n### Layout\n```\n(repo root)\n├── vars/\n│   ├── buildJavaApp.groovy     # global step: buildJavaApp(...)\n│   └── notifySlack.groovy\n├── src/\n│   └── org/acme/Versioning.groovy   # normal Groovy classes\n└── resources/\n    └── templates/deploy.yaml        # libraryResource తో load చేసే files\n```\n- `vars/*.groovy` — ప్రతి file ఒక step అవుతుంది. `call()` method ఉంటే direct గా call చేయొచ్చు.\n- `src/` — ఎక్కువ complex logic కోసం packages లో Groovy classes.\n- `resources/` — Groovy కాని files (templates, scripts).\n\n### Global step\n`vars/buildJavaApp.groovy`:\n```\ndef call(Map cfg = [:]) {\n    pipeline {\n        agent { label cfg.get('agent', 'linux') }\n        stages {\n            stage('Build') { steps { sh 'mvn -B clean package' } }\n            stage('Test')  { steps { junit 'target/surefire-reports/*.xml' } }\n        }\n    }\n}\n```\nApplication మొత్తం Jenkinsfile ఇంతే అవుతుంది:\n```\n@Library('acme-pipeline-lib@v2.3.0') _\nbuildJavaApp(agent: 'linux-maven')\n```\n\n### Library register చేయడం\n*Manage Jenkins → System → Global Trusted Pipeline Libraries*: name, default version (branch లేదా tag), Git source. Trusted global libraries **Groovy sandbox బయట** run అవుతాయి, కాబట్టి trust చేసిన వాళ్ళు మాత్రమే ఆ repo మార్చగలగాలి (reviews తో protect చేయండి). Sandbox లో run అయ్యే untrusted libraries కి వేరే section ఉంది, ఒక team కోసం folder level లో కూడా libraries configure చేయొచ్చు.\n\n### Good practice\n- Library ని Git tags తో **version** చేసి Jenkinsfiles లో pin చేయండి (`@v2.3.0`); కొత్త versions ని ముందు కొన్ని repos మీద test చేయండి.\n- Heavy పని `sh` steps లో ఉంచండి; pipelines లోని Groovy **controller** మీద run అవుతుంది (CPS), కాబట్టి Groovy లో పెద్ద loops లేదా file parsing controller ని slow చేస్తాయి.\n- Sensible defaults తో clear parameters రాసి, ప్రతి step ని document చేయండి (`vars/name.txt` UI లో help చూపిస్తుంది).\n- Library code ని unit-test చేయండి (ఉదా. JenkinsPipelineUnit తో), CI లో lint చేయండి.\n- \"అన్నీ చేసే ఒకే పెద్ద library\" avoid చేయండి: standardisation, teams freedom మధ్య balance ఉంచండి."
+   }
+  },
+  {
+   "id": "jk-a3",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Jenkins as code and operations: JCasC, Job DSL, backup and upgrades",
+    "te": "Jenkins as code, operations: JCasC, Job DSL, backup, upgrades — రోజువారీ నిర్వహణ"
+   },
+   "body": {
+    "en": "A Jenkins configured by clicking is a \"pet\": nobody remembers how it was built. A Jenkins defined in code is reproducible.\n\n### Jenkins Configuration as Code (JCasC)\nThe Configuration as Code plugin reads YAML and configures Jenkins at startup: security realm, authorisation, agents/clouds, credentials (referencing secrets, not storing them), tool installations, system message, and plugin settings.\n```\njenkins:\n  systemMessage: \"Managed by JCasC - changes in the UI will be overwritten\"\n  numExecutors: 0\n  securityRealm:\n    local:\n      allowsSignup: false\n      users:\n        - id: \"admin\"\n          password: \"${ADMIN_PASSWORD}\"\n  authorizationStrategy:\n    loggedInUsersCanDoAnything:\n      allowAnonymousRead: false\n```\n- Point to the file with the `CASC_JENKINS_CONFIG` environment variable (a file, folder or URL). Default: `$JENKINS_HOME/jenkins.yaml`.\n- `${VARIABLE}` placeholders are filled from environment variables or secret sources (Kubernetes secrets, Vault, AWS secret stores via plugins), so the YAML can live in Git safely.\n- *Manage Jenkins → Configuration as Code* lets you **view/export** the current config — a quick way to start.\n\n### Jobs as code: Job DSL and seed jobs\nThe Job DSL plugin creates jobs from Groovy scripts (`pipelineJob`, `multibranchPipelineJob`, `folder`). JCasC can run them via its `jobs:` section, or a \"seed job\" can apply them. Combined with Organization Folders, almost nothing needs clicking.\n\n### A full \"immutable Jenkins\"\n- `Dockerfile` FROM `jenkins/jenkins:lts-jdk21` + `plugins.txt` (pinned versions, installed with `jenkins-plugin-cli`) + `casc.yaml`.\n- Build and test the image in CI, deploy with Helm on Kubernetes or as a container.\n- Upgrade = change versions in Git → PR → test on staging Jenkins → roll out.\n\n### Backup and restore\nEverything important is in **`JENKINS_HOME`**: `config.xml`, `jobs/` (config and build history), `credentials.xml`, and the `secrets/` folder (needed to decrypt credentials — back it up securely, separately).\n- Back up with volume snapshots (EBS/persistent volume), filesystem backups, or the ThinBackup plugin. Exclude workspaces and caches.\n- **Test restores** regularly — an untested backup is a hope, not a backup.\n- With JCasC + jobs in Git, you mainly need build history and credentials from backup.\n\n### Upgrades\nFollow LTS; read the upgrade guide and changelog; check Java compatibility; back up; upgrade plugins and core together on staging; use `/safeRestart`. Monitor with the Prometheus metrics plugin and Grafana (queue length, executor usage, build durations).",
+    "te": "Click చేసి configure చేసిన Jenkins ఒక \"pet\": అది ఎలా build అయిందో ఎవరికీ గుర్తుండదు. Code లో define చేసిన Jenkins reproducible.\n\n### Jenkins Configuration as Code (JCasC)\nConfiguration as Code plugin YAML చదివి startup లో Jenkins ని configure చేస్తుంది: security realm, authorisation, agents/clouds, credentials (secrets ని store చేయకుండా reference చేస్తుంది), tool installations, system message, plugin settings.\n```\njenkins:\n  systemMessage: \"Managed by JCasC - changes in the UI will be overwritten\"\n  numExecutors: 0\n  securityRealm:\n    local:\n      allowsSignup: false\n      users:\n        - id: \"admin\"\n          password: \"${ADMIN_PASSWORD}\"\n  authorizationStrategy:\n    loggedInUsersCanDoAnything:\n      allowAnonymousRead: false\n```\n- `CASC_JENKINS_CONFIG` environment variable తో file కి point చేయండి (file, folder లేదా URL). Default: `$JENKINS_HOME/jenkins.yaml`.\n- `${VARIABLE}` placeholders environment variables లేదా secret sources (Kubernetes secrets, Vault, plugins ద్వారా AWS secret stores) నుండి fill అవుతాయి, కాబట్టి YAML ని Git లో safe గా ఉంచొచ్చు.\n- *Manage Jenkins → Configuration as Code* current config ని **view/export** చేయనిస్తుంది — start చేయడానికి quick మార్గం.\n\n### Jobs as code: Job DSL, seed jobs\nJob DSL plugin Groovy scripts నుండి jobs create చేస్తుంది (`pipelineJob`, `multibranchPipelineJob`, `folder`). JCasC తన `jobs:` section ద్వారా వాటిని run చేయగలదు, లేదా ఒక \"seed job\" apply చేయగలదు. Organization Folders తో కలిపితే, దాదాపు ఏదీ click చేయాల్సిన పని లేదు.\n\n### పూర్తి \"immutable Jenkins\"\n- `Dockerfile` FROM `jenkins/jenkins:lts-jdk21` + `plugins.txt` (pinned versions, `jenkins-plugin-cli` తో install) + `casc.yaml`.\n- CI లో image build, test చేసి, Kubernetes మీద Helm తో లేదా container గా deploy చేయడం.\n- Upgrade = Git లో versions మార్చడం → PR → staging Jenkins మీద test → roll out.\n\n### Backup, restore\nముఖ్యమైనవన్నీ **`JENKINS_HOME`** లో ఉంటాయి: `config.xml`, `jobs/` (config, build history), `credentials.xml`, `secrets/` folder (credentials decrypt చేయడానికి కావాలి — దాన్ని secure గా, వేరేగా backup చేయండి).\n- Volume snapshots (EBS/persistent volume), filesystem backups, లేదా ThinBackup plugin తో backup. Workspaces, caches exclude చేయండి.\n- Restores ని regular గా **test చేయండి** — test చేయని backup ఒక ఆశ మాత్రమే, backup కాదు.\n- JCasC + Git లో jobs ఉంటే, backup నుండి ముఖ్యంగా build history, credentials మాత్రమే కావాలి.\n\n### Upgrades\nLTS follow అవ్వండి; upgrade guide, changelog చదవండి; Java compatibility check చేయండి; backup తీయండి; staging లో plugins, core కలిపి upgrade చేయండి; `/safeRestart` వాడండి. Prometheus metrics plugin, Grafana తో monitor చేయండి (queue length, executor usage, build durations)."
+   }
+  },
+  {
+   "id": "jk-a4",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Securing Jenkins: authentication, matrix and role-based access, sandbox",
+    "te": "Jenkins ని secure చేయడం: authentication, matrix, role-based access, sandbox"
+   },
+   "body": {
+    "en": "Jenkins holds credentials to your source code, registries and production. Attackers love a weak Jenkins.\n\n### Authentication (who are you?)\n*Manage Jenkins → Security → Security Realm*: Jenkins' own user database for small setups; in companies, **LDAP/Active Directory**, **SAML** or **OIDC** single sign-on (Okta, Azure AD/Entra ID, Keycloak) via plugins, with MFA at the identity provider.\n\n### Authorisation (what may you do?)\n- *Logged-in users can do anything* — only for labs.\n- **Matrix-based security** (Matrix Authorization Strategy plugin) — a grid of users/groups × permissions (Overall/Read, Job/Build, Job/Configure, Credentials/View...). **Project-based matrix** adds per-job and per-folder permissions.\n- **Role-based strategy** (Role-based Authorization Strategy plugin) — define roles like `developer`, `release-manager`, `admin`; assign global roles and **item roles** matched by regex on job/folder names (e.g. `payments-.*`). Easier to manage for many teams.\n- Give `Overall/Administer` to very few people; it's effectively full control of the server.\n- Use **folders** per team with folder-scoped credentials and permissions.\n\n### Script security and the sandbox\nPipeline Groovy runs in a **sandbox** that blocks dangerous methods. When a script needs a non-whitelisted method, an admin sees it under *In-process Script Approval*. Approve carefully — approving things like `java.lang.Runtime` or arbitrary file access gives pipeline authors control of the controller. Prefer moving such logic to `sh` steps on agents or into a reviewed trusted shared library. The **Script Console** (`/script`) runs any Groovy as the Jenkins process — admins only.\n\n### Hardening checklist\n- HTTPS everywhere (reverse proxy or load balancer), never expose Jenkins to the internet without SSO, ideally behind a VPN.\n- **0 executors on the controller**; builds run on agents with minimal permissions.\n- Keep CSRF protection on (default), and agent → controller security on (default in modern Jenkins).\n- Update Jenkins core and plugins promptly; read Jenkins security advisories.\n- Use API tokens (not passwords) for scripts, with per-user tokens that can be revoked.\n- Audit: the Audit Trail plugin logs who changed what; ship logs to your SIEM.\n- Least-privilege credentials, separated by folder; no long-lived cloud keys where roles or OIDC can be used.\n- Secure `JENKINS_HOME` backups — they contain encrypted secrets **and** the key to decrypt them.",
+    "te": "Jenkins మీ source code, registries, production కి credentials పట్టుకుని ఉంటుంది. Weak Jenkins అంటే attackers కి ఇష్టం.\n\n### Authentication (మీరు ఎవరు?)\n*Manage Jenkins → Security → Security Realm*: చిన్న setups కి Jenkins సొంత user database; companies లో plugins ద్వారా **LDAP/Active Directory**, **SAML**, లేదా **OIDC** single sign-on (Okta, Azure AD/Entra ID, Keycloak), identity provider దగ్గర MFA తో.\n\n### Authorisation (మీరు ఏమి చేయొచ్చు?)\n- *Logged-in users can do anything* — labs కి మాత్రమే.\n- **Matrix-based security** (Matrix Authorization Strategy plugin) — users/groups × permissions grid (Overall/Read, Job/Build, Job/Configure, Credentials/View...). **Project-based matrix** per-job, per-folder permissions add చేస్తుంది.\n- **Role-based strategy** (Role-based Authorization Strategy plugin) — `developer`, `release-manager`, `admin` లాంటి roles define చేసి; global roles, job/folder names మీద regex తో match అయ్యే **item roles** assign చేయడం (ఉదా. `payments-.*`). చాలా teams ఉంటే manage చేయడం easy.\n- `Overall/Administer` చాలా కొద్ది మందికే ఇవ్వండి; అది server మీద పూర్తి control తో సమానం.\n- ప్రతి team కి folder-scoped credentials, permissions తో **folders** వాడండి.\n\n### Script security, sandbox\nPipeline Groovy ప్రమాదకరమైన methods ని block చేసే **sandbox** లో run అవుతుంది. Script కి whitelist లో లేని method కావాలంటే, admin కి *In-process Script Approval* కింద కనిపిస్తుంది. జాగ్రత్తగా approve చేయండి — `java.lang.Runtime` లేదా arbitrary file access లాంటివి approve చేస్తే pipeline authors కి controller మీద control ఇచ్చినట్టే. అలాంటి logic ని agents మీద `sh` steps కి లేదా review చేసిన trusted shared library కి మార్చడం better. **Script Console** (`/script`) ఏ Groovy అయినా Jenkins process గా run చేస్తుంది — admins మాత్రమే.\n\n### Hardening checklist\n- అన్నిచోట్లా HTTPS (reverse proxy లేదా load balancer), SSO లేకుండా Jenkins ని internet కి ఎప్పుడూ open చేయకండి, వీలైతే VPN వెనక.\n- **Controller మీద 0 executors**; minimal permissions తో agents మీద builds.\n- CSRF protection on గా ఉంచండి (default), agent → controller security on (modern Jenkins లో default).\n- Jenkins core, plugins ని వెంటనే update చేయండి; Jenkins security advisories చదవండి.\n- Scripts కి passwords కాదు, revoke చేయగలిగే per-user API tokens వాడండి.\n- Audit: Audit Trail plugin ఎవరు ఏమి మార్చారో log చేస్తుంది; logs ని మీ SIEM కి పంపండి.\n- Folder ప్రకారం వేరు చేసిన least-privilege credentials; roles లేదా OIDC వాడగలిగే చోట long-lived cloud keys వద్దు.\n- `JENKINS_HOME` backups ని secure చేయండి — వాటిలో encrypted secrets **మరియు** వాటిని decrypt చేసే key రెండూ ఉంటాయి."
+   }
+  },
+  {
+   "id": "jk-a5",
+   "level": "advanced",
+   "minutes": 11,
+   "title": {
+    "en": "Scaling, performance and troubleshooting stuck builds",
+    "te": "Scaling, performance, ఆగిపోయిన builds ని troubleshoot చేయడం"
+   },
+   "body": {
+    "en": "### Why is my build waiting in the queue?\nHover over the queued item or open it: Jenkins shows the reason.\n- *Waiting for next available executor on 'linux'* — all matching agents are busy or offline. Add executors/agents, or check the label spelling.\n- *There are no nodes with the label 'dockr'* — typo or no agent has that label.\n- *Build is already in progress* with `disableConcurrentBuilds()` — expected.\n- Kubernetes/cloud agents not starting — check the cloud configuration, pod events (`kubectl describe pod`), image pull errors, quota or capacity limits.\n\n### Why is my build stuck while running?\n1. Read the **console output** — which step was last?\n2. A step waiting on `input`, a lock (`lock` step), or a remote system (Git clone, `npm install` without a timeout, tests waiting on a dead database).\n3. Agent disconnected (network, out of memory, disk full on the agent).\n4. Take a **thread dump** (`/threadDump` on the controller, or the agent's page) to see what's blocked.\n5. Abort it; if it won't stop, use the *Terminate* and *Kill* links that appear after an abort — last resort.\n\nPrevention: `options { timeout(...) }` on every pipeline, timeouts on network calls, `retry` around flaky steps.\n\n### Controller slow or crashing\n- **Builds running on the controller** → set executors to 0.\n- **Too much Groovy logic** in pipelines (big loops, JSON parsing, `readFile` of large files) → move to `sh` steps or scripts on agents. Prefer `readJSON` from Pipeline Utility Steps over custom Groovy parsing.\n- **Huge build history** → `buildDiscarder` / log rotation; keep artifacts in Nexus/Artifactory, not in Jenkins.\n- **Too many plugins** → remove unused ones.\n- **JVM memory** → set the heap appropriately (e.g. `-Xmx` in `JAVA_OPTS`) and monitor GC; use the Prometheus metrics plugin with Grafana.\n- **Disk full** on `JENKINS_HOME` → clean old builds and workspaces (`cleanWs()`), monitor disk.\n- **Pipeline durability**: for non-critical pipelines, `options { durabilityHint('PERFORMANCE_OPTIMIZED') }` reduces disk writes (at the cost of resuming after a crash).\n\n### Scaling patterns\n- Scale **out** with more agents, ideally ephemeral (Kubernetes/cloud).\n- Split one giant controller into several controllers per business unit when it becomes a bottleneck; standardise them with JCasC and shared libraries.\n- Use a Nexus/Artifactory proxy and caches to make builds faster.\n- Run tests in `parallel` stages and only build what changed in monorepos.\n\n### Typical scenario question\n\"Builds got 3× slower this week.\" → Compare stage durations over time, check agent load and disk, recent plugin/core upgrades, dependency repository latency, test growth, and whether caches were lost after agents became ephemeral.",
+    "te": "### నా build queue లో ఎందుకు wait చేస్తోంది?\nQueue లో ఉన్న item మీద hover చేయండి లేదా open చేయండి: Jenkins reason చూపిస్తుంది.\n- *Waiting for next available executor on 'linux'* — match అయ్యే agents అన్నీ busy లేదా offline. Executors/agents add చేయండి, లేదా label spelling check చేయండి.\n- *There are no nodes with the label 'dockr'* — typo, లేదా ఏ agent కీ ఆ label లేదు.\n- `disableConcurrentBuilds()` తో *Build is already in progress* — expected.\n- Kubernetes/cloud agents start అవ్వడం లేదు — cloud configuration, pod events (`kubectl describe pod`), image pull errors, quota లేదా capacity limits check చేయండి.\n\n### Run అవుతున్న build ఎందుకు stuck అయింది?\n1. **Console output** చదవండి — చివరి step ఏది?\n2. `input` కోసం, lock (`lock` step) కోసం, లేదా remote system కోసం wait చేస్తున్న step (Git clone, timeout లేని `npm install`, dead database కోసం wait చేస్తున్న tests).\n3. Agent disconnect అయింది (network, out of memory, agent మీద disk full).\n4. ఏది block అయిందో చూడటానికి **thread dump** తీయండి (controller మీద `/threadDump`, లేదా agent page).\n5. Abort చేయండి; ఆగకపోతే, abort తర్వాత కనిపించే *Terminate*, *Kill* links వాడండి — last resort.\n\nPrevention: ప్రతి pipeline మీద `options { timeout(...) }`, network calls కి timeouts, flaky steps చుట్టూ `retry`.\n\n### Controller slow లేదా crash అవుతోంది\n- **Controller మీద builds run అవుతున్నాయి** → executors ని 0 చేయండి.\n- Pipelines లో **ఎక్కువ Groovy logic** (పెద్ద loops, JSON parsing, పెద్ద files `readFile`) → agents మీద `sh` steps లేదా scripts కి మార్చండి. Custom Groovy parsing కంటే Pipeline Utility Steps లోని `readJSON` better.\n- **చాలా పెద్ద build history** → `buildDiscarder` / log rotation; artifacts ని Jenkins లో కాదు, Nexus/Artifactory లో ఉంచండి.\n- **చాలా plugins** → వాడనివి తీసేయండి.\n- **JVM memory** → heap ని సరిగ్గా set చేయండి (ఉదా. `JAVA_OPTS` లో `-Xmx`), GC monitor చేయండి; Grafana తో Prometheus metrics plugin వాడండి.\n- `JENKINS_HOME` మీద **disk full** → పాత builds, workspaces clean చేయండి (`cleanWs()`), disk monitor చేయండి.\n- **Pipeline durability**: critical కాని pipelines కి `options { durabilityHint('PERFORMANCE_OPTIMIZED') }` disk writes తగ్గిస్తుంది (crash తర్వాత resume అవ్వడం తగ్గుతుంది).\n\n### Scaling patterns\n- ఎక్కువ agents తో **out** scale చేయండి, వీలైతే ephemeral (Kubernetes/cloud).\n- ఒక పెద్ద controller bottleneck అయితే, business unit కి ఒక controller గా split చేయండి; JCasC, shared libraries తో standardise చేయండి.\n- Builds fast అవ్వడానికి Nexus/Artifactory proxy, caches వాడండి.\n- Tests ని `parallel` stages లో run చేయండి, monorepos లో మారిన వాటినే build చేయండి.\n\n### Typical scenario question\n\"ఈ వారం builds 3× slow అయ్యాయి.\" → కాలక్రమంలో stage durations compare చేయండి, agent load, disk check చేయండి, ఇటీవల plugin/core upgrades, dependency repository latency, tests పెరగడం, agents ephemeral అయ్యాక caches పోయాయా అని చూడండి."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "jk-lab1",
+   "level": "beginner",
+   "minutes": 30,
+   "title": {
+    "en": "Run Jenkins in Docker and create your first job",
+    "te": "Docker లో Jenkins run చేసి మీ మొదటి job create చేయడం"
+   },
+   "goal": {
+    "en": "Start Jenkins with a persistent volume, unlock it, install the suggested plugins, and run a Freestyle job that executes shell commands.",
+    "te": "Persistent volume తో Jenkins start చేసి, unlock చేసి, suggested plugins install చేసి, shell commands run చేసే Freestyle job run చేయడం."
+   },
+   "where": {
+    "en": "Your own laptop with Docker (Docker Desktop on Windows/Mac, Docker Engine on Linux; give it about 4 GB RAM), or a free GitHub Codespace (Docker is available there; open the forwarded port 8080 from the Ports tab). Personal GitHub accounts get free Codespaces hours each month — stop the codespace when done.",
+    "te": "Docker ఉన్న మీ సొంత laptop (Windows/Mac లో Docker Desktop, Linux లో Docker Engine; సుమారు 4 GB RAM ఇవ్వండి), లేదా free GitHub Codespace (అక్కడ Docker ఉంటుంది; Ports tab నుండి forwarded port 8080 open చేయండి). Personal GitHub accounts కి ప్రతి నెలా free Codespaces hours ఉంటాయి — పని అయ్యాక codespace stop చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a Docker network and start the Jenkins LTS container.",
+      "te": "Docker network create చేసి Jenkins LTS container start చేయండి."
+     },
+     "cmd": "docker network create jenkins\ndocker run -d --name jenkins --restart=on-failure \\\n  --network jenkins \\\n  -p 8080:8080 -p 50000:50000 \\\n  -v jenkins_home:/var/jenkins_home \\\n  jenkins/jenkins:lts-jdk21"
+    },
+    {
+     "text": {
+      "en": "Wait about a minute, then print the one-time unlock password.",
+      "te": "సుమారు ఒక నిమిషం ఆగి, one-time unlock password print చేయండి."
+     },
+     "cmd": "docker logs jenkins | tail -20\ndocker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword"
+    },
+    {
+     "text": {
+      "en": "Open http://localhost:8080, paste the password, choose 'Install suggested plugins', then create your admin user and finish the wizard.",
+      "te": "http://localhost:8080 open చేసి, password paste చేసి, 'Install suggested plugins' ఎంచుకుని, మీ admin user create చేసి wizard పూర్తి చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Click 'New Item', name it hello-freestyle, choose 'Freestyle project', OK. Under 'Build Steps' add 'Execute shell' with the commands below, then Save.",
+      "te": "'New Item' click చేసి, hello-freestyle అని పేరు పెట్టి, 'Freestyle project' ఎంచుకుని OK. 'Build Steps' కింద 'Execute shell' add చేసి కింది commands పెట్టి Save చేయండి."
+     },
+     "cmd": "echo \"Hello from Jenkins build $BUILD_NUMBER\"\necho \"Workspace: $WORKSPACE\"\ndate > build-time.txt\nls -la"
+    },
+    {
+     "text": {
+      "en": "Click 'Build Now'. Open build #1 → 'Console Output' and read the log.",
+      "te": "'Build Now' click చేయండి. Build #1 → 'Console Output' open చేసి log చదవండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Make it fail on purpose: add the line `exit 1` at the end of the shell step, save and build again. See the red build. Then remove the line.",
+      "te": "కావాలనే fail చేయండి: shell step చివర `exit 1` line add చేసి, save చేసి మళ్ళీ build చేయండి. Red build చూడండి. తర్వాత ఆ line తీసేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Prove the data survives a restart.",
+      "te": "Restart తర్వాత కూడా data ఉంటుందని prove చేయండి."
+     },
+     "cmd": "docker restart jenkins"
+    }
+   ],
+   "check": {
+    "en": "Build #1 is green and its console shows 'Hello from Jenkins build 1' and 'Finished: SUCCESS'; build #2 is red with 'Finished: FAILURE'; after `docker restart`, the job and both builds are still there.",
+    "te": "Build #1 green గా ఉండి console లో 'Hello from Jenkins build 1', 'Finished: SUCCESS' చూపించాలి; build #2 'Finished: FAILURE' తో red గా ఉండాలి; `docker restart` తర్వాత కూడా job, రెండు builds అలాగే ఉండాలి."
+   }
+  },
+  {
+   "id": "jk-lab2",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Your first declarative pipeline with parameters",
+    "te": "Parameters తో మీ మొదటి declarative pipeline"
+   },
+   "goal": {
+    "en": "Create a Pipeline job with build, test and deploy stages, parameters, conditions and post actions, and see how parameters change what runs.",
+    "te": "Build, test, deploy stages, parameters, conditions, post actions ఉన్న Pipeline job create చేసి, parameters వల్ల ఏమి run అవుతుందో ఎలా మారుతుందో చూడటం."
+   },
+   "where": {
+    "en": "The Jenkins you started in Lab 1 (same laptop or Codespace).",
+    "te": "Lab 1 లో start చేసిన Jenkins (అదే laptop లేదా Codespace)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "New Item → name it first-pipeline → choose 'Pipeline' → OK.",
+      "te": "New Item → first-pipeline అని పేరు → 'Pipeline' ఎంచుకుని → OK."
+     }
+    },
+    {
+     "text": {
+      "en": "Scroll to 'Pipeline', keep 'Pipeline script', paste this script and Save.",
+      "te": "'Pipeline' వరకు scroll చేసి, 'Pipeline script' ఉంచి, ఈ script paste చేసి Save చేయండి."
+     },
+     "cmd": "pipeline {\n    agent any\n    parameters {\n        choice(name: 'ENV', choices: ['dev', 'qa', 'prod'], description: 'Where to deploy')\n        booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Run tests?')\n    }\n    environment {\n        APP_NAME = 'shop-app'\n    }\n    stages {\n        stage('Build') {\n            steps {\n                echo \"Building ${APP_NAME}, build #${env.BUILD_NUMBER}\"\n                sh 'mkdir -p dist && echo \"version-$BUILD_NUMBER\" > dist/version.txt'\n            }\n        }\n        stage('Test') {\n            when { expression { params.RUN_TESTS } }\n            steps {\n                sh 'test -f dist/version.txt && echo \"tests passed\"'\n            }\n        }\n        stage('Deploy') {\n            when { expression { params.ENV != 'prod' } }\n            steps {\n                echo \"Deploying ${APP_NAME} to ${params.ENV}\"\n            }\n        }\n    }\n    post {\n        success { archiveArtifacts artifacts: 'dist/*.txt' }\n        failure { echo 'Something failed - read the console output' }\n        always  { echo \"Finished with status: ${currentBuild.currentResult}\" }\n    }\n}"
+    },
+    {
+     "text": {
+      "en": "Click 'Build Now' once. Jenkins reads the parameters during this first run; afterwards the button becomes 'Build with Parameters'.",
+      "te": "ఒకసారి 'Build Now' click చేయండి. ఈ మొదటి run లో Jenkins parameters చదువుతుంది; తర్వాత button 'Build with Parameters' గా మారుతుంది."
+     }
+    },
+    {
+     "text": {
+      "en": "Click 'Build with Parameters', choose ENV = qa, keep RUN_TESTS ticked, and build. Look at the stage view and the archived artifact version.txt.",
+      "te": "'Build with Parameters' click చేసి, ENV = qa ఎంచుకుని, RUN_TESTS tick ఉంచి build చేయండి. Stage view, archive అయిన artifact version.txt చూడండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Build again with ENV = prod and RUN_TESTS unticked. Read the console: which stages were skipped and why?",
+      "te": "ENV = prod, RUN_TESTS untick చేసి మళ్ళీ build చేయండి. Console చదవండి: ఏ stages skip అయ్యాయి, ఎందుకు?"
+     }
+    },
+    {
+     "text": {
+      "en": "Open the 'Pipeline Syntax' link in the job and generate a snippet for the `archiveArtifacts` step to see how the snippet generator works.",
+      "te": "Job లోని 'Pipeline Syntax' link open చేసి, `archiveArtifacts` step కి snippet generate చేయండి — snippet generator ఎలా పని చేస్తుందో చూడండి."
+     }
+    }
+   ],
+   "check": {
+    "en": "The ENV=qa build runs all three stages and shows 'Deploying shop-app to qa'; the ENV=prod build without tests shows 'Stage \"Test\" skipped due to when conditional' and the same for Deploy; every green build has version.txt under 'Build Artifacts'.",
+    "te": "ENV=qa build మూడు stages run చేసి 'Deploying shop-app to qa' చూపించాలి; tests లేని ENV=prod build 'Stage \"Test\" skipped due to when conditional' అని, Deploy కి కూడా అలాగే చూపించాలి; ప్రతి green build లో 'Build Artifacts' కింద version.txt ఉండాలి."
+   }
+  },
+  {
+   "id": "jk-lab3",
+   "level": "intermediate",
+   "minutes": 35,
+   "title": {
+    "en": "Jenkinsfile in GitHub with a Multibranch Pipeline",
+    "te": "GitHub లో Jenkinsfile, Multibranch Pipeline తో"
+   },
+   "goal": {
+    "en": "Keep the pipeline in Git, let Jenkins discover branches automatically, and make only `main` deploy.",
+    "te": "Pipeline ని Git లో ఉంచి, Jenkins branches ని automatic గా కనుక్కునేలా చేసి, `main` మాత్రమే deploy అయ్యేలా చేయడం."
+   },
+   "where": {
+    "en": "The Jenkins from Lab 1, plus a free GitHub account. A Jenkins on localhost can't receive GitHub webhooks, so this lab uses periodic branch scanning instead.",
+    "te": "Lab 1 Jenkins, free GitHub account. localhost మీద ఉన్న Jenkins GitHub webhooks receive చేయలేదు, కాబట్టి ఈ lab లో periodic branch scanning వాడతాం."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "On GitHub create a new PUBLIC repo named jenkins-demo with 'Add a README file' ticked. Clone it (replace YOUR-USER).",
+      "te": "GitHub లో 'Add a README file' tick చేసి jenkins-demo అనే కొత్త PUBLIC repo create చేయండి. Clone చేయండి (YOUR-USER మార్చండి)."
+     },
+     "cmd": "git clone git@github.com:YOUR-USER/jenkins-demo.git\ncd jenkins-demo"
+    },
+    {
+     "text": {
+      "en": "Add a Jenkinsfile and push it.",
+      "te": "Jenkinsfile add చేసి push చేయండి."
+     },
+     "cmd": "cat > Jenkinsfile <<'EOF'\npipeline {\n    agent any\n    stages {\n        stage('Build') {\n            steps { sh 'echo \"Building branch $BRANCH_NAME\"' }\n        }\n        stage('Test') {\n            steps { sh 'test -f README.md && echo \"README found - test passed\"' }\n        }\n        stage('Deploy') {\n            when { branch 'main' }\n            steps { echo 'Deploying - only the main branch does this' }\n        }\n    }\n}\nEOF\ngit add Jenkinsfile\ngit commit -m \"Add Jenkinsfile\"\ngit push"
+    },
+    {
+     "text": {
+      "en": "In Jenkins: New Item → name jenkins-demo → 'Multibranch Pipeline' → OK. Under 'Branch Sources' add 'Git' with your repo's https URL (no credentials needed for a public repo).",
+      "te": "Jenkins లో: New Item → jenkins-demo అని పేరు → 'Multibranch Pipeline' → OK. 'Branch Sources' కింద 'Git' add చేసి మీ repo https URL ఇవ్వండి (public repo కి credentials అవసరం లేదు)."
+     }
+    },
+    {
+     "text": {
+      "en": "Under 'Scan Multibranch Pipeline Triggers' tick 'Periodically if not otherwise run' and pick 1 minute. Save. Jenkins scans and starts a build for main.",
+      "te": "'Scan Multibranch Pipeline Triggers' కింద 'Periodically if not otherwise run' tick చేసి 1 minute ఎంచుకోండి. Save. Jenkins scan చేసి main కి build start చేస్తుంది."
+     }
+    },
+    {
+     "text": {
+      "en": "Create a feature branch and push it.",
+      "te": "Feature branch create చేసి push చేయండి."
+     },
+     "cmd": "git switch -c feature/login\necho \"login page\" > login.txt\ngit add login.txt\ngit commit -m \"Add login page\"\ngit push -u origin feature/login"
+    },
+    {
+     "text": {
+      "en": "Within a minute or two a new job 'feature/login' appears and builds. Compare its console with main's.",
+      "te": "ఒకటి రెండు నిమిషాల్లో 'feature/login' అనే కొత్త job వచ్చి build అవుతుంది. దాని console ని main తో compare చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Optional: delete the branch on GitHub and rescan ('Scan Multibranch Pipeline Now'). The branch job is removed (or marked for removal, depending on orphan settings).",
+      "te": "Optional: GitHub లో branch delete చేసి rescan చేయండి ('Scan Multibranch Pipeline Now'). Branch job remove అవుతుంది (orphan settings ని బట్టి, remove కి mark అవుతుంది)."
+     }
+    }
+   ],
+   "check": {
+    "en": "The multibranch job shows two branches; main's build log contains 'Deploying - only the main branch does this', while feature/login shows the Deploy stage as skipped and 'Building branch feature/login'.",
+    "te": "Multibranch job లో రెండు branches కనిపించాలి; main build log లో 'Deploying - only the main branch does this' ఉండాలి, feature/login లో Deploy stage skip అయినట్టు, 'Building branch feature/login' కనిపించాలి."
+   }
+  },
+  {
+   "id": "jk-lab4",
+   "level": "intermediate",
+   "minutes": 25,
+   "title": {
+    "en": "Credentials, secret masking and parallel stages",
+    "te": "Credentials, secret masking, parallel stages — secrets ని దాచడం"
+   },
+   "goal": {
+    "en": "Store a secret in Jenkins, use it safely in a pipeline, see Jenkins mask it in logs, and speed up checks with parallel stages.",
+    "te": "Jenkins లో secret store చేసి, pipeline లో safe గా వాడి, logs లో Jenkins దాన్ని mask చేయడం చూసి, parallel stages తో checks ని fast చేయడం."
+   },
+   "where": {
+    "en": "The Jenkins you started in Lab 1 (same laptop or Codespace).",
+    "te": "Lab 1 లో start చేసిన Jenkins (అదే laptop లేదా Codespace)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Manage Jenkins → Credentials → System → Global credentials → Add Credentials. Kind: 'Secret text'. Secret: any made-up value like demo-123-not-real. ID: demo-api-token. Create.",
+      "te": "Manage Jenkins → Credentials → System → Global credentials → Add Credentials. Kind: 'Secret text'. Secret: demo-123-not-real లాంటి ఏదైనా made-up value. ID: demo-api-token. Create."
+     }
+    },
+    {
+     "text": {
+      "en": "Create a new Pipeline job named secrets-demo with this script. Note the single quotes around the sh commands.",
+      "te": "ఈ script తో secrets-demo అనే కొత్త Pipeline job create చేయండి. sh commands చుట్టూ single quotes గమనించండి."
+     },
+     "cmd": "pipeline {\n    agent any\n    options { timeout(time: 10, unit: 'MINUTES') }\n    stages {\n        stage('Use a secret') {\n            steps {\n                withCredentials([string(credentialsId: 'demo-api-token', variable: 'API_TOKEN')]) {\n                    sh 'echo \"Token length is ${#API_TOKEN} characters\"'\n                    sh 'echo \"Trying to print it: $API_TOKEN\"'\n                }\n            }\n        }\n        stage('Checks in parallel') {\n            parallel {\n                stage('Lint')       { steps { sh 'sleep 5; echo \"lint ok\"' } }\n                stage('Unit tests') { steps { sh 'sleep 5; echo \"unit tests ok\"' } }\n                stage('Security')   { steps { sh 'sleep 5; echo \"scan ok\"' } }\n            }\n        }\n    }\n}"
+    },
+    {
+     "text": {
+      "en": "Build it and open the console output. Find the line 'Trying to print it:'.",
+      "te": "Build చేసి console output open చేయండి. 'Trying to print it:' line కనుక్కోండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Look at the stage view (or Pipeline Graph View if installed): the three checks ran side by side.",
+      "te": "Stage view (install చేసి ఉంటే Pipeline Graph View) చూడండి: మూడు checks పక్కపక్కన run అయ్యాయి."
+     }
+    },
+    {
+     "text": {
+      "en": "Discuss: why would `sh \"echo $API_TOKEN\"` (double quotes) be worse? Jenkins would warn about insecure Groovy string interpolation, because Groovy puts the secret into the command text before the shell runs.",
+      "te": "చర్చించండి: `sh \"echo $API_TOKEN\"` (double quotes) ఎందుకు worse? Shell run అయ్యే ముందే Groovy secret ని command text లో పెడుతుంది కాబట్టి, insecure Groovy string interpolation అని Jenkins warn చేస్తుంది."
+     }
+    }
+   ],
+   "check": {
+    "en": "The console shows 'Token length is 17 characters' (for demo-123-not-real) and 'Trying to print it: ****' — the secret itself never appears. The parallel stage takes about 5 seconds, not 15.",
+    "te": "Console లో 'Token length is 17 characters' (demo-123-not-real కి), 'Trying to print it: ****' కనిపించాలి — secret ఎక్కడా కనిపించకూడదు. Parallel stage 15 కాదు, సుమారు 5 seconds పట్టాలి."
+   }
+  },
+  {
+   "id": "jk-lab5",
+   "level": "advanced",
+   "minutes": 40,
+   "title": {
+    "en": "Add an SSH build agent and stop building on the controller",
+    "te": "SSH build agent add చేసి, controller మీద builds ఆపేయడం"
+   },
+   "goal": {
+    "en": "Run a separate agent container, connect it over SSH with a private-key credential and verified host key, label it, and set the controller to 0 executors.",
+    "te": "వేరే agent container run చేసి, private-key credential, verified host key తో SSH మీద connect చేసి, label పెట్టి, controller ని 0 executors కి set చేయడం."
+   },
+   "where": {
+    "en": "The Jenkins from Lab 1 (it is already on the 'jenkins' Docker network). Make sure the 'SSH Build Agents' plugin is installed (Manage Jenkins → Plugins).",
+    "te": "Lab 1 Jenkins (అది already 'jenkins' Docker network మీద ఉంది). 'SSH Build Agents' plugin install అయి ఉందని చూసుకోండి (Manage Jenkins → Plugins)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a key pair just for the agent (no passphrase, lab only).",
+      "te": "Agent కోసమే ఒక key pair create చేయండి (passphrase లేకుండా, lab కి మాత్రమే)."
+     },
+     "cmd": "ssh-keygen -t ed25519 -f ~/.ssh/jenkins_agent_key -N \"\""
+    },
+    {
+     "text": {
+      "en": "Start the official SSH agent image on the same network, giving it only the PUBLIC key.",
+      "te": "అదే network మీద official SSH agent image start చేయండి, దానికి PUBLIC key మాత్రమే ఇవ్వండి."
+     },
+     "cmd": "docker run -d --rm --name=agent1 --network jenkins \\\n  -e \"JENKINS_AGENT_SSH_PUBKEY=$(cat ~/.ssh/jenkins_agent_key.pub)\" \\\n  jenkins/ssh-agent:alpine-jdk25\ndocker ps --filter name=agent1"
+    },
+    {
+     "text": {
+      "en": "In Jenkins add a credential: Kind 'SSH Username with private key', ID jenkins, Username jenkins, Private Key → Enter directly → paste the output of this command.",
+      "te": "Jenkins లో credential add చేయండి: Kind 'SSH Username with private key', ID jenkins, Username jenkins, Private Key → Enter directly → ఈ command output paste చేయండి."
+     },
+     "cmd": "cat ~/.ssh/jenkins_agent_key"
+    },
+    {
+     "text": {
+      "en": "Get the agent's host key so Jenkins can verify it is talking to the right machine.",
+      "te": "Jenkins సరైన machine తో మాట్లాడుతోందని verify చేయడానికి agent host key తీసుకోండి."
+     },
+     "cmd": "docker exec agent1 cat /etc/ssh/ssh_host_ed25519_key.pub"
+    },
+    {
+     "text": {
+      "en": "Manage Jenkins → Nodes → New Node: name agent1, Permanent Agent. Remote root directory /home/jenkins/agent, executors 1, Labels agent1, Usage 'Only build jobs with label expressions matching this node'. Launch method 'Launch agents via SSH': Host agent1, Credentials jenkins, Host Key Verification Strategy 'Manually provided key' (paste the host key). Save.",
+      "te": "Manage Jenkins → Nodes → New Node: పేరు agent1, Permanent Agent. Remote root directory /home/jenkins/agent, executors 1, Labels agent1, Usage 'Only build jobs with label expressions matching this node'. Launch method 'Launch agents via SSH': Host agent1, Credentials jenkins, Host Key Verification Strategy 'Manually provided key' (host key paste చేయండి). Save."
+     }
+    },
+    {
+     "text": {
+      "en": "Open the agent's Log page and wait for 'Agent successfully connected and online'.",
+      "te": "Agent Log page open చేసి 'Agent successfully connected and online' కోసం wait చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Set the controller to 0 executors: Manage Jenkins → Nodes → Built-In Node → Configure → Number of executors = 0 → Save.",
+      "te": "Controller ని 0 executors కి set చేయండి: Manage Jenkins → Nodes → Built-In Node → Configure → Number of executors = 0 → Save."
+     }
+    },
+    {
+     "text": {
+      "en": "Create a Pipeline job agent-demo with this script and build it.",
+      "te": "ఈ script తో agent-demo అనే Pipeline job create చేసి build చేయండి."
+     },
+     "cmd": "pipeline {\n    agent { label 'agent1' }\n    stages {\n        stage('Where am I running?') {\n            steps {\n                sh 'hostname; whoami; pwd; java -version'\n            }\n        }\n    }\n}"
+    }
+   ],
+   "check": {
+    "en": "agent1 shows as online in the Nodes list; the build console says 'Running on agent1' and prints the agent's hostname, user `jenkins`, the workspace under /home/jenkins/agent and a Java version. The Built-In Node shows 0 executors.",
+    "te": "Nodes list లో agent1 online గా కనిపించాలి; build console లో 'Running on agent1' అని, agent hostname, user `jenkins`, /home/jenkins/agent కింద workspace, Java version print అవ్వాలి. Built-In Node 0 executors చూపించాలి."
+   }
+  },
+  {
+   "id": "jk-lab6",
+   "level": "advanced",
+   "minutes": 40,
+   "title": {
+    "en": "Jenkins as code: build a pre-configured Jenkins with JCasC",
+    "te": "Jenkins as code: JCasC తో pre-configured Jenkins build చేయడం"
+   },
+   "goal": {
+    "en": "Build a Docker image that installs pinned plugins and configures security, a system message and a pipeline job from YAML — no setup wizard, no clicking.",
+    "te": "Plugins install చేసి, security, system message, pipeline job ని YAML నుండి configure చేసే Docker image build చేయడం — setup wizard లేదు, clicking లేదు."
+   },
+   "where": {
+    "en": "Your own laptop with Docker (Docker Desktop on Windows/Mac, Docker Engine on Linux; give it about 4 GB RAM), or a free GitHub Codespace (Docker is available there; open the forwarded port 8080 from the Ports tab). Personal GitHub accounts get free Codespaces hours each month — stop the codespace when done.",
+    "te": "Docker ఉన్న మీ సొంత laptop (Windows/Mac లో Docker Desktop, Linux లో Docker Engine; సుమారు 4 GB RAM ఇవ్వండి), లేదా free GitHub Codespace (అక్కడ Docker ఉంటుంది; Ports tab నుండి forwarded port 8080 open చేయండి). Personal GitHub accounts కి ప్రతి నెలా free Codespaces hours ఉంటాయి — పని అయ్యాక codespace stop చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the plugin list and the JCasC YAML. `${ADMIN_PASSWORD}` is filled from an environment variable at startup, so no password is stored in the file.",
+      "te": "Plugin list, JCasC YAML create చేయండి. `${ADMIN_PASSWORD}` startup లో environment variable నుండి fill అవుతుంది, కాబట్టి file లో password store అవ్వదు."
+     },
+     "cmd": "mkdir jcasc-lab && cd jcasc-lab\ncat > plugins.txt <<'EOF'\nconfiguration-as-code\nworkflow-aggregator\njob-dsl\nEOF\ncat > casc.yaml <<'EOF'\njenkins:\n  systemMessage: \"Configured by JCasC - DevOps Dari lab\"\n  numExecutors: 2\n  securityRealm:\n    local:\n      allowsSignup: false\n      users:\n        - id: \"admin\"\n          password: \"${ADMIN_PASSWORD}\"\n  authorizationStrategy:\n    loggedInUsersCanDoAnything:\n      allowAnonymousRead: false\njobs:\n  - script: |\n      pipelineJob('hello-casc') {\n        definition {\n          cps {\n            script('''\n              pipeline {\n                agent any\n                stages {\n                  stage('Hello') {\n                    steps { echo 'Hello from a job created by code' }\n                  }\n                }\n              }\n            ''')\n            sandbox()\n          }\n        }\n      }\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create the Dockerfile and build the image (it downloads plugins, so it takes a few minutes). In real teams you would pin versions, like `git:5.x.y`, in plugins.txt.",
+      "te": "Dockerfile create చేసి image build చేయండి (plugins download చేస్తుంది కాబట్టి కొన్ని నిమిషాలు పడుతుంది). నిజమైన teams plugins.txt లో `git:5.x.y` లా versions pin చేస్తాయి."
+     },
+     "cmd": "cat > Dockerfile <<'EOF'\nFROM jenkins/jenkins:lts-jdk21\nENV JAVA_OPTS=\"-Djenkins.install.runSetupWizard=false\"\nENV CASC_JENKINS_CONFIG=/var/jenkins_casc/casc.yaml\nCOPY plugins.txt /usr/share/jenkins/ref/plugins.txt\nRUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt\nCOPY casc.yaml /var/jenkins_casc/casc.yaml\nEOF\ndocker build -t jenkins-casc ."
+    },
+    {
+     "text": {
+      "en": "Run it on port 8081 (so it doesn't clash with Lab 1). Pick your own admin password for this lab.",
+      "te": "Port 8081 మీద run చేయండి (Lab 1 తో clash అవ్వకుండా). ఈ lab కోసం మీ సొంత admin password ఎంచుకోండి."
+     },
+     "cmd": "export ADMIN_PASSWORD='pick-a-lab-password'\ndocker run -d --name jenkins-casc -p 8081:8080 -e ADMIN_PASSWORD jenkins-casc\nsleep 60\ndocker logs jenkins-casc 2>&1 | tail -5"
+    },
+    {
+     "text": {
+      "en": "Open http://localhost:8081 and log in as admin with the password you chose. Read the system message on the dashboard.",
+      "te": "http://localhost:8081 open చేసి, మీరు ఎంచుకున్న password తో admin గా login అవ్వండి. Dashboard మీద system message చదవండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Run the job hello-casc that was created from code and read its console.",
+      "te": "Code నుండి create అయిన hello-casc job run చేసి దాని console చదవండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Change the systemMessage text in casc.yaml, rebuild the image, replace the container, and see the new message — configuration changes now go through Git and code review.",
+      "te": "casc.yaml లో systemMessage text మార్చి, image rebuild చేసి, container replace చేసి, కొత్త message చూడండి — ఇప్పుడు configuration changes Git, code review ద్వారా వెళ్తాయి."
+     },
+     "cmd": "docker build -t jenkins-casc .\ndocker rm -f jenkins-casc\ndocker run -d --name jenkins-casc -p 8081:8080 -e ADMIN_PASSWORD jenkins-casc"
+    },
+    {
+     "text": {
+      "en": "Explore Manage Jenkins → Configuration as Code → 'View Configuration' to see the YAML Jenkins can export. Clean up when done.",
+      "te": "Manage Jenkins → Configuration as Code → 'View Configuration' explore చేసి Jenkins export చేయగల YAML చూడండి. పని అయ్యాక clean up చేయండి."
+     },
+     "cmd": "docker rm -f jenkins-casc"
+    }
+   ],
+   "check": {
+    "en": "No setup wizard appears; login works with your chosen password; the dashboard shows 'Configured by JCasC - DevOps Dari lab'; and the hello-casc job exists and prints 'Hello from a job created by code'.",
+    "te": "Setup wizard రాకూడదు; మీరు ఎంచుకున్న password తో login అవ్వాలి; dashboard 'Configured by JCasC - DevOps Dari lab' చూపించాలి; hello-casc job ఉండి 'Hello from a job created by code' print చేయాలి."
+   }
+  },
+  {
+   "id": "jk-lab7",
+   "level": "advanced",
+   "minutes": 35,
+   "title": {
+    "en": "Write and use a shared library",
+    "te": "Shared library రాసి వాడటం"
+   },
+   "goal": {
+    "en": "Create a small shared library in GitHub with two custom steps, register it in Jenkins, and call it from a pipeline.",
+    "te": "GitHub లో రెండు custom steps తో చిన్న shared library create చేసి, Jenkins లో register చేసి, pipeline నుండి call చేయడం."
+   },
+   "where": {
+    "en": "The Jenkins from Lab 1 plus a free GitHub account (a public repo, so no credentials are needed).",
+    "te": "Lab 1 Jenkins, free GitHub account (public repo, కాబట్టి credentials అవసరం లేదు)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "On GitHub create a PUBLIC repo named jenkins-shared-lib with a README. Then add two steps under vars/ and push (replace YOUR-USER).",
+      "te": "GitHub లో README తో jenkins-shared-lib అనే PUBLIC repo create చేయండి. తర్వాత vars/ కింద రెండు steps add చేసి push చేయండి (YOUR-USER మార్చండి)."
+     },
+     "cmd": "git clone git@github.com:YOUR-USER/jenkins-shared-lib.git\ncd jenkins-shared-lib\nmkdir -p vars\ncat > vars/greet.groovy <<'EOF'\ndef call(String name = 'DevOps learner') {\n    echo \"Namaste, ${name}! This is build #${env.BUILD_NUMBER} of ${env.JOB_NAME}\"\n}\nEOF\ncat > vars/writeBuildInfo.groovy <<'EOF'\ndef call() {\n    def info = \"{\\\"job\\\": \\\"${env.JOB_NAME}\\\", \\\"build\\\": ${env.BUILD_NUMBER}}\"\n    writeFile file: 'build-info.json', text: info + \"\\n\"\n    echo \"Wrote build-info.json for build ${env.BUILD_NUMBER}\"\n}\nEOF\ngit add vars\ngit commit -m \"Add greet and writeBuildInfo steps\"\ngit push"
+    },
+    {
+     "text": {
+      "en": "Manage Jenkins → System → 'Global Trusted Pipeline Libraries' → Add. Name: devops-dari-lib. Default version: main. Retrieval method: Modern SCM → Git → your repo's https URL. Save.",
+      "te": "Manage Jenkins → System → 'Global Trusted Pipeline Libraries' → Add. Name: devops-dari-lib. Default version: main. Retrieval method: Modern SCM → Git → మీ repo https URL. Save."
+     }
+    },
+    {
+     "text": {
+      "en": "Create a Pipeline job named lib-demo with this script and build it.",
+      "te": "ఈ script తో lib-demo అనే Pipeline job create చేసి build చేయండి."
+     },
+     "cmd": "@Library('devops-dari-lib') _\n\npipeline {\n    agent any\n    stages {\n        stage('Greet') {\n            steps { greet 'Telugu learner' }\n        }\n        stage('Build info') {\n            steps { writeBuildInfo() }\n        }\n    }\n    post {\n        success { archiveArtifacts artifacts: 'build-info.json' }\n    }\n}"
+    },
+    {
+     "text": {
+      "en": "Change the greeting text in vars/greet.groovy, push, and build again — every pipeline using the library gets the change without editing its own Jenkinsfile.",
+      "te": "vars/greet.groovy లో greeting text మార్చి, push చేసి, మళ్ళీ build చేయండి — library వాడే ప్రతి pipeline తన Jenkinsfile edit చేయకుండానే change పొందుతుంది."
+     }
+    },
+    {
+     "text": {
+      "en": "Make it safe: tag the library (`git tag v1.0.0 && git push origin v1.0.0`) and change the first line of the pipeline to `@Library('devops-dari-lib@v1.0.0') _` so later library changes don't surprise this job.",
+      "te": "Safe గా చేయండి: library ని tag చేసి (`git tag v1.0.0 && git push origin v1.0.0`), pipeline మొదటి line ని `@Library('devops-dari-lib@v1.0.0') _` గా మార్చండి — తర్వాత library changes ఈ job ని surprise చేయవు."
+     }
+    }
+   ],
+   "check": {
+    "en": "The console shows 'Loading library devops-dari-lib@main' (later @v1.0.0), 'Namaste, Telugu learner! This is build #1 of lib-demo', and build-info.json appears under Build Artifacts.",
+    "te": "Console లో 'Loading library devops-dari-lib@main' (తర్వాత @v1.0.0), 'Namaste, Telugu learner! This is build #1 of lib-demo' కనిపించాలి, Build Artifacts కింద build-info.json ఉండాలి."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "jk-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does CI (Continuous Integration) mean?",
+    "te": "CI (Continuous Integration) అంటే ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "Deploying to production once a month",
+     "te": "నెలకు ఒకసారి production కి deploy చేయడం"
+    },
+    {
+     "en": "Writing code without tests",
+     "te": "Tests లేకుండా code రాయడం"
+    },
+    {
+     "en": "Automatically building and testing code every time someone pushes a change",
+     "te": "ఎవరైనా change push చేసిన ప్రతిసారీ code ని automatic గా build, test చేయడం"
+    },
+    {
+     "en": "Installing Jenkins on every laptop",
+     "te": "ప్రతి laptop లో Jenkins install చేయడం"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "CI catches problems within minutes of a push, while the change is still fresh in the developer's mind.",
+    "te": "CI push అయిన నిమిషాల్లోనే problems పట్టుకుంటుంది, change developer మనసులో ఇంకా fresh గా ఉన్నప్పుడే."
+   }
+  },
+  {
+   "id": "jk-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Where does Jenkins keep its jobs, build history, plugins and configuration?",
+    "te": "Jenkins తన jobs, build history, plugins, configuration ని ఎక్కడ ఉంచుతుంది?"
+   },
+   "options": [
+    {
+     "en": "In JENKINS_HOME (/var/jenkins_home in the Docker image)",
+     "te": "JENKINS_HOME లో (Docker image లో /var/jenkins_home)"
+    },
+    {
+     "en": "In a MySQL database",
+     "te": "MySQL database లో"
+    },
+    {
+     "en": "On GitHub",
+     "te": "GitHub లో"
+    },
+    {
+     "en": "In the browser's cache",
+     "te": "Browser cache లో"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Jenkins stores everything as files in JENKINS_HOME. That's what you back up and what the Docker volume protects.",
+    "te": "Jenkins అన్నింటినీ JENKINS_HOME లో files గా store చేస్తుంది. Backup చేసేది, Docker volume protect చేసేది అదే."
+   }
+  },
+  {
+   "id": "jk-q3",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Jenkins runs in a container named `jenkins`. Type the command that prints the initial admin password.",
+    "te": "Jenkins `jenkins` అనే container లో run అవుతోంది. Initial admin password print చేసే command type చేయండి."
+   },
+   "accept": [
+    "docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword",
+    "sudo docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword",
+    "docker container exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword"
+   ],
+   "explain": {
+    "en": "The file is created on first start; it is also printed in `docker logs jenkins`.",
+    "te": "మొదటి start లో ఈ file create అవుతుంది; `docker logs jenkins` లో కూడా print అవుతుంది."
+   }
+  },
+  {
+   "id": "jk-q4",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What is a Jenkinsfile?",
+    "te": "Jenkinsfile అంటే ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "Jenkins' log file",
+     "te": "Jenkins log file"
+    },
+    {
+     "en": "A text file, usually in the app's Git repo, that defines the pipeline as code",
+     "te": "Pipeline ని code గా define చేసే text file, సాధారణంగా app Git repo లో ఉంటుంది"
+    },
+    {
+     "en": "The Jenkins installer",
+     "te": "Jenkins installer"
+    },
+    {
+     "en": "A list of installed plugins",
+     "te": "Install అయిన plugins list"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Pipeline as code means reviews, history and the same pipeline for every branch.",
+    "te": "Pipeline as code అంటే reviews, history, ప్రతి branch కి అదే pipeline."
+   }
+  },
+  {
+   "id": "jk-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which `post` condition runs whether the build passed or failed?",
+    "te": "Build pass అయినా fail అయినా ఏ `post` condition run అవుతుంది?"
+   },
+   "options": [
+    {
+     "en": "success",
+     "te": "success"
+    },
+    {
+     "en": "failure",
+     "te": "failure"
+    },
+    {
+     "en": "changed",
+     "te": "changed"
+    },
+    {
+     "en": "always",
+     "te": "always"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "`always` is good for notifications and cleanup; `cleanup` runs last of all.",
+    "te": "Notifications, cleanup కి `always` మంచిది; `cleanup` అన్నింటికంటే చివర run అవుతుంది."
+   }
+  },
+  {
+   "id": "jk-q6",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which Jenkins release line should a company normally run?",
+    "te": "Company సాధారణంగా ఏ Jenkins release line run చేయాలి?"
+   },
+   "options": [
+    {
+     "en": "Weekly",
+     "te": "Weekly"
+    },
+    {
+     "en": "Any random version",
+     "te": "ఏదైనా random version"
+    },
+    {
+     "en": "LTS (Long-Term Support)",
+     "te": "LTS (Long-Term Support)"
+    },
+    {
+     "en": "The oldest available",
+     "te": "అందుబాటులో ఉన్న అతి పాతది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "LTS is the stable line with regular fix releases; weekly gets new features first.",
+    "te": "LTS regular fix releases ఉన్న stable line; weekly కి కొత్త features ముందు వస్తాయి."
+   }
+  },
+  {
+   "id": "jk-q7",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the Jenkinsfile step that runs the shell command `make test`.",
+    "te": "`make test` shell command run చేసే Jenkinsfile step type చేయండి."
+   },
+   "accept": [
+    "sh 'make test'",
+    "sh \"make test\"",
+    "sh('make test')",
+    "sh(\"make test\")",
+    "sh script: 'make test'"
+   ],
+   "explain": {
+    "en": "`sh` runs a shell command on Linux/macOS agents; on Windows use `bat` or `powershell`.",
+    "te": "`sh` Linux/macOS agents మీద shell command run చేస్తుంది; Windows లో `bat` లేదా `powershell` వాడండి."
+   }
+  },
+  {
+   "id": "jk-q8",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "In a Jenkins cron expression like `H/15 * * * *`, what does `H` do?",
+    "te": "`H/15 * * * *` లాంటి Jenkins cron expression లో `H` ఏమి చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Runs the job every hour exactly at minute 0",
+     "te": "Job ని ప్రతి గంటకు సరిగ్గా minute 0 కి run చేస్తుంది"
+    },
+    {
+     "en": "Spreads start times using a hash of the job name, so jobs don't all start at once",
+     "te": "Job name hash తో start times ని spread చేస్తుంది, అన్ని jobs ఒకేసారి start అవ్వవు"
+    },
+    {
+     "en": "Means 'holiday' — skip on holidays",
+     "te": "'holiday' అని అర్థం — holidays లో skip"
+    },
+    {
+     "en": "Runs only on the controller",
+     "te": "Controller మీద మాత్రమే run అవుతుంది"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "H avoids load spikes when many jobs share the same schedule.",
+    "te": "చాలా jobs ఒకే schedule share చేసినప్పుడు load spikes రాకుండా H ఆపుతుంది."
+   }
+  },
+  {
+   "id": "jk-q9",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Which step makes a stored Jenkins credential available to commands only inside its block?",
+    "te": "Store చేసిన Jenkins credential ని తన block లోపల commands కి మాత్రమే available చేసే step ఏది?"
+   },
+   "options": [
+    {
+     "en": "withCredentials",
+     "te": "withCredentials"
+    },
+    {
+     "en": "withEnv",
+     "te": "withEnv"
+    },
+    {
+     "en": "input",
+     "te": "input"
+    },
+    {
+     "en": "stash",
+     "te": "stash"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "withCredentials binds secrets to variables for that block and masks them in the log.",
+    "te": "withCredentials ఆ block కి secrets ని variables గా bind చేసి, log లో mask చేస్తుంది."
+   }
+  },
+  {
+   "id": "jk-q10",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Why write `sh 'curl -H \"Authorization: Bearer $TOKEN\" ...'` with SINGLE quotes?",
+    "te": "`sh 'curl -H \"Authorization: Bearer $TOKEN\" ...'` ని SINGLE quotes తో ఎందుకు రాయాలి?"
+   },
+   "options": [
+    {
+     "en": "Single quotes run faster",
+     "te": "Single quotes fast గా run అవుతాయి"
+    },
+    {
+     "en": "Double quotes are not allowed in Jenkinsfiles",
+     "te": "Jenkinsfiles లో double quotes allowed కాదు"
+    },
+    {
+     "en": "To make the token visible for debugging",
+     "te": "Debugging కి token కనిపించేలా"
+    },
+    {
+     "en": "So the shell reads the secret from the environment instead of Groovy pasting it into the command text",
+     "te": "Groovy secret ని command text లో paste చేయకుండా, shell దాన్ని environment నుండి చదవడానికి"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Groovy interpolation of secrets is insecure, and Jenkins shows a warning when it detects it.",
+    "te": "Secrets ని Groovy interpolate చేయడం insecure, Jenkins detect చేస్తే warning చూపిస్తుంది."
+   }
+  },
+  {
+   "id": "jk-q11",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the declarative `when` block that runs a stage only on the `main` branch.",
+    "te": "Stage ని `main` branch మీద మాత్రమే run చేసే declarative `when` block type చేయండి."
+   },
+   "accept": [
+    "when { branch 'main' }",
+    "when { branch \"main\" }",
+    "when {branch 'main'}",
+    "when {branch \"main\"}"
+   ],
+   "explain": {
+    "en": "`branch` works in multibranch pipelines, where Jenkins knows the branch name.",
+    "te": "`branch` multibranch pipelines లో పని చేస్తుంది, అక్కడ Jenkins కి branch name తెలుసు."
+   }
+  },
+  {
+   "id": "jk-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What does a Multibranch Pipeline job do?",
+    "te": "Multibranch Pipeline job ఏమి చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Builds many apps from one Jenkinsfile in one repo",
+     "te": "ఒక repo లో ఒకే Jenkinsfile నుండి చాలా apps build చేస్తుంది"
+    },
+    {
+     "en": "Merges branches automatically",
+     "te": "Branches ని automatic గా merge చేస్తుంది"
+    },
+    {
+     "en": "Creates a pipeline for each branch and pull request that contains a Jenkinsfile",
+     "te": "Jenkinsfile ఉన్న ప్రతి branch, pull request కి pipeline create చేస్తుంది"
+    },
+    {
+     "en": "Runs the same build on many agents for speed",
+     "te": "Speed కోసం అదే build ని చాలా agents మీద run చేస్తుంది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Branch jobs appear and disappear automatically as branches are created and deleted.",
+    "te": "Branches create, delete అయ్యేకొద్దీ branch jobs automatic గా వస్తాయి, పోతాయి."
+   }
+  },
+  {
+   "id": "jk-q13",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "With the GitHub plugin, which payload URL path do you give GitHub for webhooks?",
+    "te": "GitHub plugin తో, webhooks కోసం GitHub కి ఏ payload URL path ఇస్తారు?"
+   },
+   "options": [
+    {
+     "en": "/webhook.php",
+     "te": "/webhook.php"
+    },
+    {
+     "en": "/github-webhook/",
+     "te": "/github-webhook/"
+    },
+    {
+     "en": "/api/json",
+     "te": "/api/json"
+    },
+    {
+     "en": "/build",
+     "te": "/build"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "For example https://jenkins.example.com/github-webhook/ — keep the trailing slash.",
+    "te": "ఉదాహరణకు https://jenkins.example.com/github-webhook/ — చివర slash ఉంచండి."
+   }
+  },
+  {
+   "id": "jk-q14",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What is the status of the Blue Ocean UI today?",
+    "te": "Blue Ocean UI status ఇప్పుడు ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "It is the new default UI in Jenkins",
+     "te": "అది Jenkins లో కొత్త default UI"
+    },
+    {
+     "en": "It is required for declarative pipelines",
+     "te": "Declarative pipelines కి అది తప్పనిసరి"
+    },
+    {
+     "en": "It is a paid CloudBees product",
+     "te": "అది paid CloudBees product"
+    },
+    {
+     "en": "It is deprecated and no longer developed; use Pipeline Graph View or Stage View",
+     "te": "అది deprecated, develop చేయబడటం లేదు; Pipeline Graph View లేదా Stage View వాడండి"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Don't build new work on Blue Ocean; modern Jenkins has other pipeline visualisations.",
+    "te": "కొత్త పని Blue Ocean మీద build చేయకండి; modern Jenkins లో వేరే pipeline visualisations ఉన్నాయి."
+   }
+  },
+  {
+   "id": "jk-q15",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the declarative option (inside `options { }`) that aborts the whole pipeline after 30 minutes.",
+    "te": "30 నిమిషాల తర్వాత మొత్తం pipeline ని abort చేసే declarative option (`options { }` లోపల) type చేయండి."
+   },
+   "accept": [
+    "timeout(time: 30, unit: 'MINUTES')",
+    "timeout(time: 30, unit: \"MINUTES\")",
+    "timeout(30)",
+    "options { timeout(time: 30, unit: 'MINUTES') }",
+    "timeout(time:30, unit:'MINUTES')"
+   ],
+   "explain": {
+    "en": "Timeouts stop hung builds from holding executors forever. The default unit is minutes.",
+    "te": "Hang అయిన builds executors ని ఎప్పటికీ పట్టుకోకుండా timeouts ఆపుతాయి. Default unit minutes."
+   }
+  },
+  {
+   "id": "jk-q16",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What is the recommended number of executors on the Jenkins controller (built-in node)?",
+    "te": "Jenkins controller (built-in node) మీద recommended number of executors ఎంత?"
+   },
+   "options": [
+    {
+     "en": "As many as the CPU cores",
+     "te": "CPU cores అన్ని"
+    },
+    {
+     "en": "2",
+     "te": "2"
+    },
+    {
+     "en": "0 — run builds only on agents",
+     "te": "0 — builds agents మీద మాత్రమే run చేయాలి"
+    },
+    {
+     "en": "100",
+     "te": "100"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Builds on the controller can access JENKINS_HOME secrets and slow down the UI and scheduler.",
+    "te": "Controller మీద builds JENKINS_HOME secrets ని access చేయగలవు, UI, scheduler ని slow చేస్తాయి."
+   }
+  },
+  {
+   "id": "jk-q17",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Which environment variable tells the Configuration as Code plugin where the YAML is?",
+    "te": "YAML ఎక్కడ ఉందో Configuration as Code plugin కి ఏ environment variable చెబుతుంది?"
+   },
+   "options": [
+    {
+     "en": "CASC_JENKINS_CONFIG",
+     "te": "CASC_JENKINS_CONFIG"
+    },
+    {
+     "en": "JENKINS_YAML",
+     "te": "JENKINS_YAML"
+    },
+    {
+     "en": "JAVA_HOME",
+     "te": "JAVA_HOME"
+    },
+    {
+     "en": "JENKINS_URL",
+     "te": "JENKINS_URL"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "It can point to a file, a folder or a URL. Without it, Jenkins looks for $JENKINS_HOME/jenkins.yaml.",
+    "te": "అది file, folder లేదా URL కి point చేయొచ్చు. లేకపోతే Jenkins $JENKINS_HOME/jenkins.yaml కోసం చూస్తుంది."
+   }
+  },
+  {
+   "id": "jk-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "In a shared library, which folder holds files that become global pipeline steps (like `greet()`)?",
+    "te": "Shared library లో global pipeline steps (`greet()` లాంటివి) అయ్యే files ఏ folder లో ఉంటాయి?"
+   },
+   "options": [
+    {
+     "en": "src/",
+     "te": "src/"
+    },
+    {
+     "en": "vars/",
+     "te": "vars/"
+    },
+    {
+     "en": "resources/",
+     "te": "resources/"
+    },
+    {
+     "en": "steps/",
+     "te": "steps/"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "vars/greet.groovy with a call() method becomes the step greet. src/ holds Groovy classes; resources/ holds other files.",
+    "te": "call() method ఉన్న vars/greet.groovy greet step అవుతుంది. src/ లో Groovy classes; resources/ లో ఇతర files."
+   }
+  },
+  {
+   "id": "jk-q19",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the first line of a Jenkinsfile that loads the shared library `my-lib` pinned to tag `v1.2.0`.",
+    "te": "`my-lib` shared library ని `v1.2.0` tag కి pin చేసి load చేసే Jenkinsfile మొదటి line type చేయండి."
+   },
+   "accept": [
+    "@Library('my-lib@v1.2.0') _",
+    "@Library(\"my-lib@v1.2.0\") _"
+   ],
+   "explain": {
+    "en": "The underscore `_` is needed when nothing is imported directly. Pinning a version protects jobs from surprise changes.",
+    "te": "ఏమీ direct గా import చేయనప్పుడు underscore `_` అవసరం. Version pin చేస్తే surprise changes నుండి jobs safe."
+   }
+  },
+  {
+   "id": "jk-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A build waits in the queue with 'There are no nodes with the label ‘dockr’'. What's most likely?",
+    "te": "Build 'There are no nodes with the label ‘dockr’' అని queue లో wait చేస్తోంది. Most likely ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "Docker is not installed on the controller",
+     "te": "Controller మీద Docker install కాలేదు"
+    },
+    {
+     "en": "Jenkins needs a restart",
+     "te": "Jenkins restart కావాలి"
+    },
+    {
+     "en": "The build is too big",
+     "te": "Build చాలా పెద్దది"
+    },
+    {
+     "en": "A typo in the agent label in the Jenkinsfile, or no agent has that label",
+     "te": "Jenkinsfile లో agent label typo, లేదా ఏ agent కీ ఆ label లేదు"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Check `agent { label ... }` spelling against the labels on the Nodes page.",
+    "te": "`agent { label ... }` spelling ని Nodes page లోని labels తో compare చేయండి."
+   }
+  },
+  {
+   "id": "jk-q21",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A pipeline author asks you to approve a signature like `java.lang.Runtime exec` in In-process Script Approval. What's the right response?",
+    "te": "In-process Script Approval లో `java.lang.Runtime exec` లాంటి signature approve చేయమని pipeline author అడుగుతున్నారు. సరైన response ఏది?"
+   },
+   "options": [
+    {
+     "en": "Refuse; it would let pipelines run anything on the controller. Move the logic to an sh step on an agent or a reviewed trusted library",
+     "te": "Refuse చేయాలి; దాంతో pipelines controller మీద ఏదైనా run చేయగలవు. Logic ని agent మీద sh step కి లేదా review చేసిన trusted library కి మార్చాలి"
+    },
+    {
+     "en": "Approve all pending signatures to save time",
+     "te": "Time save చేయడానికి pending signatures అన్నీ approve చేయాలి"
+    },
+    {
+     "en": "Disable script security globally",
+     "te": "Script security ని globally disable చేయాలి"
+    },
+    {
+     "en": "Give the author Overall/Administer",
+     "te": "Author కి Overall/Administer ఇవ్వాలి"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Dangerous approvals effectively hand over the controller. Keep the sandbox meaningful.",
+    "te": "ప్రమాదకరమైన approvals controller ని అప్పగించినట్టే. Sandbox కి అర్థం ఉండేలా చూడండి."
+   }
+  },
+  {
+   "id": "jk-q22",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "When restoring Jenkins on a new server, which part of JENKINS_HOME is required to decrypt stored credentials?",
+    "te": "కొత్త server మీద Jenkins restore చేసేటప్పుడు, store చేసిన credentials decrypt చేయడానికి JENKINS_HOME లో ఏ part తప్పనిసరి?"
+   },
+   "options": [
+    {
+     "en": "workspace/",
+     "te": "workspace/"
+    },
+    {
+     "en": "logs/",
+     "te": "logs/"
+    },
+    {
+     "en": "secrets/ (with the master key)",
+     "te": "secrets/ (master key తో)"
+    },
+    {
+     "en": "war/",
+     "te": "war/"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "credentials.xml is encrypted with keys in secrets/. Back both up — and protect that backup.",
+    "te": "credentials.xml secrets/ లోని keys తో encrypt అయి ఉంటుంది. రెండింటినీ backup చేయండి — ఆ backup ని protect చేయండి."
+   }
+  },
+  {
+   "id": "jk-q23",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "In the Role-based Authorization Strategy plugin, how are item (project) roles matched to jobs?",
+    "te": "Role-based Authorization Strategy plugin లో item (project) roles jobs కి ఎలా match అవుతాయి?"
+   },
+   "options": [
+    {
+     "en": "By build number",
+     "te": "Build number తో"
+    },
+    {
+     "en": "By regular-expression patterns on job/folder names",
+     "te": "Job/folder names మీద regular-expression patterns తో"
+    },
+    {
+     "en": "By agent label",
+     "te": "Agent label తో"
+    },
+    {
+     "en": "By Git branch",
+     "te": "Git branch తో"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "For example, the pattern payments-.* gives the payments team rights only on their jobs.",
+    "te": "ఉదాహరణకు, payments-.* pattern payments team కి వాళ్ళ jobs మీద మాత్రమే rights ఇస్తుంది."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "jk-iv1",
+   "level": "beginner",
+   "q": {
+    "en": "What is Jenkins, and why do companies use it?",
+    "te": "Jenkins అంటే ఏంటి, companies ఎందుకు వాడతాయి?"
+   },
+   "a": {
+    "en": "Jenkins is an open-source **automation server**, mainly used for CI/CD. It watches source control, and when code changes it runs a pipeline: checkout, build, test, scan, package, publish and deploy — then reports the result.\n\nCompanies use it because:\n- It's free and **self-hosted**, so it can run inside private networks and reach on-prem systems.\n- It has a huge **plugin ecosystem** (Git, Maven, Docker, Kubernetes, SonarQube, Nexus, Jira, Slack).\n- Pipelines are code (**Jenkinsfile**) stored in Git.\n- It scales with **agents** on Linux, Windows, macOS, Docker or Kubernetes.\n\nThe trade-off is that the team must operate it: upgrades, plugins, security and backups.",
+    "te": "Jenkins అనేది open-source **automation server**, ముఖ్యంగా CI/CD కోసం వాడతారు. Source control ని గమనిస్తూ, code మారినప్పుడు pipeline run చేస్తుంది: checkout, build, test, scan, package, publish, deploy — తర్వాత result report చేస్తుంది.\n\nCompanies ఎందుకు వాడతాయంటే:\n- Free, **self-hosted** — private networks లోపల run అవుతుంది, on-prem systems ని reach చేయగలదు.\n- చాలా పెద్ద **plugin ecosystem** (Git, Maven, Docker, Kubernetes, SonarQube, Nexus, Jira, Slack).\n- Pipelines code (**Jenkinsfile**) గా Git లో ఉంటాయి.\n- Linux, Windows, macOS, Docker, Kubernetes మీద **agents** తో scale అవుతుంది.\n\nTrade-off ఏంటంటే team దాన్ని operate చేయాలి: upgrades, plugins, security, backups."
+   }
+  },
+  {
+   "id": "jk-iv2",
+   "level": "beginner",
+   "q": {
+    "en": "Explain Continuous Integration, Continuous Delivery and Continuous Deployment.",
+    "te": "Continuous Integration, Continuous Delivery, Continuous Deployment explain చేయండి."
+   },
+   "a": {
+    "en": "- **Continuous Integration (CI)**: developers merge small changes often, and every change is automatically built and tested. The goal is fast feedback and a main branch that always works.\n- **Continuous Delivery**: every change that passes the pipeline produces a release-ready artifact and is deployed automatically to test/staging environments. Production release is a **business decision** — usually one approval click.\n- **Continuous Deployment**: goes one step further — every change that passes all automated checks goes to **production automatically**, with no manual approval.\n\nContinuous deployment needs strong automated tests, monitoring, and safe release techniques (feature flags, canary or blue-green deployments, quick rollback). Many enterprises practise continuous delivery with an approval gate for production.",
+    "te": "- **Continuous Integration (CI)**: developers చిన్న changes ని తరచుగా merge చేస్తారు, ప్రతి change automatic గా build, test అవుతుంది. Goal: fast feedback, ఎప్పుడూ పని చేసే main branch.\n- **Continuous Delivery**: pipeline pass అయిన ప్రతి change release-ready artifact ఇస్తుంది, test/staging environments కి automatic గా deploy అవుతుంది. Production release ఒక **business decision** — సాధారణంగా ఒక్క approval click.\n- **Continuous Deployment**: ఇంకో step ముందుకు — అన్ని automated checks pass అయిన ప్రతి change manual approval లేకుండా **automatic గా production** కి వెళ్తుంది.\n\nContinuous deployment కి strong automated tests, monitoring, safe release techniques (feature flags, canary లేదా blue-green deployments, quick rollback) కావాలి. చాలా enterprises production కి approval gate తో continuous delivery practise చేస్తాయి."
+   }
+  },
+  {
+   "id": "jk-iv3",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between a Freestyle job and a Pipeline job?",
+    "te": "Freestyle job, Pipeline job మధ్య తేడా ఏంటి?"
+   },
+   "a": {
+    "en": "A **Freestyle** job is configured through web forms — SCM, triggers, build steps, post-build actions. Its configuration lives only in Jenkins, so it isn't reviewed or versioned, and complex flows are hard.\n\nA **Pipeline** job defines the whole process as code in a **Jenkinsfile** (declarative or scripted syntax), usually stored in the application repo. Benefits:\n- version control, code review and history for the pipeline itself;\n- stages with visual progress, parallel stages, manual approvals, retries and timeouts;\n- survives controller restarts;\n- works with multibranch jobs and shared libraries.\n\nIn real projects I use Pipeline jobs; Freestyle only for very simple admin tasks or legacy jobs we're migrating.",
+    "te": "**Freestyle** job web forms ద్వారా configure అవుతుంది — SCM, triggers, build steps, post-build actions. దాని configuration Jenkins లోనే ఉంటుంది — review కాదు, version కాదు, complex flows కష్టం.\n\n**Pipeline** job మొత్తం process ని **Jenkinsfile** లో code గా define చేస్తుంది (declarative లేదా scripted syntax), సాధారణంగా application repo లో ఉంటుంది. Benefits:\n- pipeline కే version control, code review, history;\n- visual progress తో stages, parallel stages, manual approvals, retries, timeouts;\n- controller restarts తర్వాత కూడా నిలుస్తుంది;\n- multibranch jobs, shared libraries తో పని చేస్తుంది.\n\nReal projects లో Pipeline jobs వాడతాను; Freestyle చాలా simple admin tasks కి లేదా migrate చేస్తున్న legacy jobs కి మాత్రమే."
+   }
+  },
+  {
+   "id": "jk-iv4",
+   "level": "beginner",
+   "q": {
+    "en": "Walk me through the structure of a declarative Jenkinsfile.",
+    "te": "Declarative Jenkinsfile structure explain చేయండి."
+   },
+   "a": {
+    "en": "```\npipeline {\n    agent any                      // where to run\n    environment { APP = 'shop' }   // variables\n    options { timeout(time: 20, unit: 'MINUTES') }\n    stages {\n        stage('Build') { steps { sh 'mvn -B package' } }\n        stage('Test')  { steps { sh 'mvn test' } }\n    }\n    post {\n        always  { junit 'target/surefire-reports/*.xml' }\n        failure { echo 'notify the team' }\n    }\n}\n```\n- `pipeline` wraps everything; `agent` chooses the node, label, Docker image or Kubernetes pod.\n- `stages` contains named `stage` blocks; each has `steps` like `sh`, `echo`, `checkout scm`, `archiveArtifacts`.\n- Optional directives: `environment`, `parameters`, `options`, `triggers`, `tools`, `when`, `input`, `parallel`.\n- `post` runs after stages, with conditions like `always`, `success`, `failure`, `unstable`, `cleanup`.",
+    "te": "```\npipeline {\n    agent any                      // ఎక్కడ run అవ్వాలి\n    environment { APP = 'shop' }   // variables\n    options { timeout(time: 20, unit: 'MINUTES') }\n    stages {\n        stage('Build') { steps { sh 'mvn -B package' } }\n        stage('Test')  { steps { sh 'mvn test' } }\n    }\n    post {\n        always  { junit 'target/surefire-reports/*.xml' }\n        failure { echo 'notify the team' }\n    }\n}\n```\n- `pipeline` అన్నింటినీ wrap చేస్తుంది; `agent` node, label, Docker image లేదా Kubernetes pod ఎంచుకుంటుంది.\n- `stages` లో పేర్లు ఉన్న `stage` blocks ఉంటాయి; ప్రతి దానిలో `sh`, `echo`, `checkout scm`, `archiveArtifacts` లాంటి `steps`.\n- Optional directives: `environment`, `parameters`, `options`, `triggers`, `tools`, `when`, `input`, `parallel`.\n- `post` stages తర్వాత run అవుతుంది, `always`, `success`, `failure`, `unstable`, `cleanup` లాంటి conditions తో."
+   }
+  },
+  {
+   "id": "jk-iv5",
+   "level": "beginner",
+   "q": {
+    "en": "How can a Jenkins job be triggered automatically?",
+    "te": "Jenkins job ని automatic గా ఎలా trigger చేయొచ్చు?"
+   },
+   "a": {
+    "en": "- **Webhooks** (best): GitHub/GitLab/Bitbucket call Jenkins on push or pull request — e.g. GitHub to `https://jenkins.example.com/github-webhook/`. Multibranch and organisation folders use these to build branches and PRs instantly.\n- **Poll SCM**: Jenkins checks the repo on a schedule (`H/5 * * * *`). Simple but wasteful; used when the Git server can't reach Jenkins.\n- **Build periodically / `cron` trigger**: nightly builds, scheduled maintenance jobs.\n- **Upstream/downstream**: a job triggers after another finishes (`upstream` trigger or `build job:` step).\n- **Remote API**: `curl` to the job's `/build` endpoint with a user API token, e.g. from another system.\n- **Manually**: *Build Now* / *Build with Parameters*.",
+    "te": "- **Webhooks** (best): push లేదా pull request అయినప్పుడు GitHub/GitLab/Bitbucket Jenkins ని call చేస్తాయి — ఉదా. GitHub నుండి `https://jenkins.example.com/github-webhook/` కి. Multibranch, organisation folders branches, PRs ని instant గా build చేయడానికి వీటినే వాడతాయి.\n- **Poll SCM**: Jenkins schedule ప్రకారం repo check చేస్తుంది (`H/5 * * * *`). Simple కానీ waste; Git server Jenkins ని reach చేయలేనప్పుడు వాడతారు.\n- **Build periodically / `cron` trigger**: nightly builds, scheduled maintenance jobs.\n- **Upstream/downstream**: ఇంకో job పూర్తయ్యాక trigger (`upstream` trigger లేదా `build job:` step).\n- **Remote API**: user API token తో job `/build` endpoint కి `curl`, ఉదా. వేరే system నుండి.\n- **Manually**: *Build Now* / *Build with Parameters*."
+   }
+  },
+  {
+   "id": "jk-iv6",
+   "level": "beginner",
+   "q": {
+    "en": "How do you install Jenkins, and what is JENKINS_HOME?",
+    "te": "Jenkins ఎలా install చేస్తారు, JENKINS_HOME అంటే ఏంటి?"
+   },
+   "a": {
+    "en": "Options: the official **Docker image** (`jenkins/jenkins:lts-jdk21`) with a volume for `/var/jenkins_home`; the Linux **packages** (apt/dnf) running as a systemd service with a supported Java (current LTS supports Java 21 and 25); or **Kubernetes** with the official Helm chart. After install you unlock it with the initial admin password, install plugins and create an admin user — or skip the wizard by using JCasC.\n\n**JENKINS_HOME** is the directory where Jenkins stores everything: global config (`config.xml`), jobs and build history (`jobs/`), plugins, users, credentials (`credentials.xml`) and the keys to decrypt them (`secrets/`). That's why it must be on persistent storage and backed up, and why the controller's disk usage needs monitoring.",
+    "te": "Options: `/var/jenkins_home` కి volume తో official **Docker image** (`jenkins/jenkins:lts-jdk21`); supported Java తో systemd service గా run అయ్యే Linux **packages** (apt/dnf) (ప్రస్తుత LTS Java 21, 25 support చేస్తుంది); లేదా official Helm chart తో **Kubernetes**. Install తర్వాత initial admin password తో unlock చేసి, plugins install చేసి, admin user create చేస్తారు — లేదా JCasC వాడి wizard skip చేయొచ్చు.\n\n**JENKINS_HOME** అంటే Jenkins అన్నీ store చేసే directory: global config (`config.xml`), jobs, build history (`jobs/`), plugins, users, credentials (`credentials.xml`), వాటిని decrypt చేసే keys (`secrets/`). అందుకే అది persistent storage మీద ఉండాలి, backup అవ్వాలి, controller disk usage monitor చేయాలి."
+   }
+  },
+  {
+   "id": "jk-iv7",
+   "level": "beginner",
+   "q": {
+    "en": "Which Jenkins plugins have you used?",
+    "te": "మీరు ఏ Jenkins plugins వాడారు?"
+   },
+   "a": {
+    "en": "A good answer names plugins with their purpose:\n- **Pipeline** and **Git/GitHub Branch Source** — Jenkinsfiles, multibranch, webhooks and PR status.\n- **Credentials Binding** — `withCredentials` for tokens and passwords.\n- **Docker Pipeline** and **Kubernetes** — container-based and pod-based agents, building images.\n- **SonarQube Scanner** — code quality gates.\n- **JUnit** and **HTML Publisher** — test reports.\n- **Configuration as Code** and **Job DSL** — Jenkins and jobs as code.\n- **Role-based Authorization Strategy** or **Matrix Authorization** — permissions.\n- **Email Extension / Slack Notification** — alerts.\n- **Pipeline Graph View**, **Timestamper**, **Workspace Cleanup**.\n\nThen add hygiene: \"We keep a pinned plugins.txt, update monthly with LTS on staging first, and remove unused plugins.\"",
+    "te": "మంచి answer plugins ని వాటి purpose తో చెబుతుంది:\n- **Pipeline**, **Git/GitHub Branch Source** — Jenkinsfiles, multibranch, webhooks, PR status.\n- **Credentials Binding** — tokens, passwords కోసం `withCredentials`.\n- **Docker Pipeline**, **Kubernetes** — container-based, pod-based agents, images build చేయడం.\n- **SonarQube Scanner** — code quality gates.\n- **JUnit**, **HTML Publisher** — test reports.\n- **Configuration as Code**, **Job DSL** — Jenkins, jobs ని code గా.\n- **Role-based Authorization Strategy** లేదా **Matrix Authorization** — permissions.\n- **Email Extension / Slack Notification** — alerts.\n- **Pipeline Graph View**, **Timestamper**, **Workspace Cleanup**.\n\nతర్వాత hygiene కూడా చెప్పండి: \"Pinned plugins.txt ఉంచుతాం, ముందు staging లో LTS తో నెలకోసారి update చేస్తాం, వాడని plugins తీసేస్తాం.\""
+   }
+  },
+  {
+   "id": "jk-iv8",
+   "level": "intermediate",
+   "q": {
+    "en": "Declarative vs scripted pipeline — what's the difference?",
+    "te": "Declarative vs scripted pipeline — తేడా ఏంటి?"
+   },
+   "a": {
+    "en": "Both run on the same Pipeline engine.\n- **Declarative** (`pipeline { ... }`) has a fixed, opinionated structure: `agent`, `stages`, `steps`, `post`, plus directives like `when`, `options`, `parameters`. It's easier to read, validates syntax before running, supports *Restart from stage*, and is recommended for most pipelines.\n- **Scripted** (`node { ... }`) is plain Groovy with loops, try/catch and full flexibility. Powerful, but harder to read and easier to misuse — for example heavy logic running on the controller.\n\nYou can embed scripted code in declarative with a `script { }` block when needed, but if you need a lot of it, move the logic into a shared library or a shell/Python script on the agent.",
+    "te": "రెండూ ఒకే Pipeline engine మీద run అవుతాయి.\n- **Declarative** (`pipeline { ... }`) కి fixed, opinionated structure: `agent`, `stages`, `steps`, `post`, ఇంకా `when`, `options`, `parameters` లాంటి directives. చదవడం easy, run చేసే ముందే syntax validate చేస్తుంది, *Restart from stage* support చేస్తుంది, చాలా pipelines కి recommended.\n- **Scripted** (`node { ... }`) loops, try/catch, full flexibility ఉన్న plain Groovy. Powerful, కానీ చదవడం కష్టం, misuse చేయడం easy — ఉదాహరణకు heavy logic controller మీద run అవ్వడం.\n\nఅవసరమైనప్పుడు declarative లోపల `script { }` block తో scripted code పెట్టొచ్చు, కానీ ఎక్కువ అవసరమైతే, ఆ logic ని shared library కి లేదా agent మీద shell/Python script కి మార్చాలి."
+   }
+  },
+  {
+   "id": "jk-iv9",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you manage secrets in Jenkins pipelines?",
+    "te": "Jenkins pipelines లో secrets ని ఎలా manage చేస్తారు?"
+   },
+   "a": {
+    "en": "- Store them in the **Jenkins credentials store** (or an external secrets manager like Vault or AWS Secrets Manager via plugins) — never in the Jenkinsfile or repo.\n- Use clear IDs and the narrowest **scope**: folder-level credentials per team; System scope for Jenkins-internal use.\n- Inject them only where needed with `withCredentials([...]) { }` or `credentials()` in `environment`.\n- Use **single-quoted** `sh` strings so Groovy doesn't interpolate secrets; Jenkins masks bound values in logs, but avoid `echo` and `set -x`.\n- Pass passwords via stdin (`docker login --password-stdin`), not command-line arguments.\n- Prefer short-lived credentials: cloud IAM roles on agents, OIDC, GitHub App tokens.\n- Rotate regularly, audit usage, and remove unused credentials. Protect `JENKINS_HOME/secrets` and its backups.",
+    "te": "- వాటిని **Jenkins credentials store** లో (లేదా plugins ద్వారా Vault, AWS Secrets Manager లాంటి external secrets manager లో) store చేయడం — Jenkinsfile లో, repo లో ఎప్పుడూ కాదు.\n- Clear IDs, narrowest **scope**: ప్రతి team కి folder-level credentials; Jenkins internal use కి System scope.\n- అవసరమైన చోట మాత్రమే `withCredentials([...]) { }` లేదా `environment` లో `credentials()` తో inject చేయడం.\n- Groovy secrets ని interpolate చేయకుండా **single-quoted** `sh` strings; Jenkins bound values ని logs లో mask చేస్తుంది, కానీ `echo`, `set -x` avoid చేయాలి.\n- Passwords ని command-line arguments గా కాదు, stdin ద్వారా pass చేయడం (`docker login --password-stdin`).\n- Short-lived credentials better: agents మీద cloud IAM roles, OIDC, GitHub App tokens.\n- Regular గా rotate, usage audit, వాడని credentials తీసేయడం. `JENKINS_HOME/secrets`, దాని backups ని protect చేయడం."
+   }
+  },
+  {
+   "id": "jk-iv10",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you build and validate pull requests in Jenkins?",
+    "te": "Jenkins లో pull requests ని ఎలా build, validate చేస్తారు?"
+   },
+   "a": {
+    "en": "I use a **Multibranch Pipeline** (or an Organization Folder) with the **GitHub Branch Source** plugin, authenticated with a GitHub App. Jenkins discovers branches and PRs that contain a Jenkinsfile and creates a job for each.\n\n- A webhook triggers a build on every push to a PR.\n- The pipeline runs build, unit tests, lint, SonarQube quality gate and security scans; deploy stages are skipped with `when { branch 'main' }` or `when { not { changeRequest() } }`.\n- Jenkins reports the status check back to GitHub.\n- **Branch protection** on main requires that check to pass plus code review before merge.\n- After merge, the main branch job runs the full pipeline including publish and deploy.\n\nThis means broken code is caught on the PR, not after it lands on main.",
+    "te": "GitHub App తో authenticate అయిన **GitHub Branch Source** plugin తో **Multibranch Pipeline** (లేదా Organization Folder) వాడతాను. Jenkinsfile ఉన్న branches, PRs ని Jenkins కనుక్కుని, ప్రతి దానికి job create చేస్తుంది.\n\n- PR కి ప్రతి push కి webhook build trigger చేస్తుంది.\n- Pipeline build, unit tests, lint, SonarQube quality gate, security scans run చేస్తుంది; deploy stages `when { branch 'main' }` లేదా `when { not { changeRequest() } }` తో skip అవుతాయి.\n- Jenkins status check ని GitHub కి report చేస్తుంది.\n- main మీద **branch protection** merge కి ముందు ఆ check pass అవ్వడం, code review తప్పనిసరి చేస్తుంది.\n- Merge తర్వాత, main branch job publish, deploy తో సహా full pipeline run చేస్తుంది.\n\nఅంటే broken code main కి చేరిన తర్వాత కాదు, PR లోనే దొరుకుతుంది."
+   }
+  },
+  {
+   "id": "jk-iv11",
+   "level": "intermediate",
+   "q": {
+    "en": "Describe an end-to-end CI/CD pipeline you have built.",
+    "te": "మీరు build చేసిన end-to-end CI/CD pipeline describe చేయండి."
+   },
+   "a": {
+    "en": "Example for a Java microservice:\n1. **Trigger**: GitHub webhook to a multibranch job.\n2. **Checkout** and **build** with Maven on a Kubernetes pod agent (`mvn -B clean verify`), dependencies pulled through a **Nexus** proxy.\n3. **Tests**: unit tests published with `junit`; coverage report.\n4. **Quality**: SonarQube analysis and `waitForQualityGate` — fail if the gate fails.\n5. **Security**: dependency and image scanning (for example Trivy).\n6. **Package**: Docker image tagged with the Git short SHA and build number; pushed to the registry (Nexus/Artifactory/ECR) using credentials.\n7. **Deploy to dev** automatically (Helm upgrade or updating a GitOps repo for Argo CD).\n8. **Smoke tests**, then **approval** (`input`) for staging/prod, promoting the same image.\n9. **Notify** Slack/Teams and update Jira.\n\nBe ready to explain why each step exists and what happens when it fails.",
+    "te": "Java microservice కి example:\n1. **Trigger**: multibranch job కి GitHub webhook.\n2. Kubernetes pod agent మీద Maven తో **checkout**, **build** (`mvn -B clean verify`), dependencies **Nexus** proxy ద్వారా.\n3. **Tests**: `junit` తో unit tests publish; coverage report.\n4. **Quality**: SonarQube analysis, `waitForQualityGate` — gate fail అయితే fail.\n5. **Security**: dependency, image scanning (ఉదా. Trivy).\n6. **Package**: Git short SHA, build number తో tag చేసిన Docker image; credentials తో registry కి push (Nexus/Artifactory/ECR).\n7. **Dev కి deploy** automatic గా (Helm upgrade లేదా Argo CD కోసం GitOps repo update).\n8. **Smoke tests**, తర్వాత staging/prod కి **approval** (`input`), అదే image promote.\n9. Slack/Teams కి **notify**, Jira update.\n\nప్రతి step ఎందుకు ఉంది, fail అయితే ఏమవుతుందో explain చేయడానికి ready గా ఉండండి."
+   }
+  },
+  {
+   "id": "jk-iv12",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you build Docker images in Jenkins, especially when Jenkins runs on Kubernetes?",
+    "te": "Jenkins లో, ముఖ్యంగా Kubernetes మీద run అవుతున్నప్పుడు, Docker images ఎలా build చేస్తారు?"
+   },
+   "a": {
+    "en": "On VM or bare-metal agents with Docker installed, I run `docker build` and `docker push` in `sh` steps (or the Docker Pipeline plugin's `docker.build` / `docker.withRegistry`), logging in with `withCredentials` and `--password-stdin`, and tagging images with the commit SHA.\n\nOn Kubernetes agents, mounting the host's Docker socket is risky (root-equivalent access to the node) and many clusters no longer run Docker at all. Instead I use **daemonless builders** in the pod: Kaniko or BuildKit (rootless), or Buildah. The pod template has a builder container, and the pipeline runs inside it with `container('kaniko') { ... }`, pushing directly to the registry with credentials mounted from a Kubernetes secret.\n\nI also cache layers (registry cache) and scan the image before pushing it to a release repository.",
+    "te": "Docker install అయిన VM లేదా bare-metal agents మీద, `sh` steps లో `docker build`, `docker push` run చేస్తాను (లేదా Docker Pipeline plugin `docker.build` / `docker.withRegistry`) — `withCredentials`, `--password-stdin` తో login అయ్యి, commit SHA తో images tag చేస్తాను.\n\nKubernetes agents మీద host Docker socket mount చేయడం risky (node కి root-equivalent access), చాలా clusters ఇప్పుడు అసలు Docker run చేయడం లేదు. బదులుగా pod లో **daemonless builders** వాడతాను: Kaniko లేదా BuildKit (rootless), లేదా Buildah. Pod template లో builder container ఉంటుంది, pipeline `container('kaniko') { ... }` తో దాని లోపల run అవుతుంది, Kubernetes secret నుండి mount చేసిన credentials తో direct గా registry కి push చేస్తుంది.\n\nLayers ని cache చేస్తాను (registry cache), release repository కి push చేసే ముందు image scan చేస్తాను."
+   }
+  },
+  {
+   "id": "jk-iv13",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you handle deployments to production with approvals in Jenkins?",
+    "te": "Jenkins లో approvals తో production deployments ఎలా handle చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Build once, promote many**: the same artifact/image (by version or digest) moves dev → QA → staging → prod; we never rebuild for prod.\n- **Approval gate**: an `input` step with `submitter` limited to a release-manager group, placed in a stage with `agent none` so it doesn't hold an executor, and wrapped in a `timeout` so it doesn't wait forever.\n- **Change control**: link to the Jira change ticket; record who approved and when.\n- **Safe deploy**: `disableConcurrentBuilds()` or `lock` on the environment, health checks after deploy, canary or blue-green where possible, and an automated rollback stage (e.g. `helm rollback`).\n- **Credentials** for prod are separate, folder-scoped, and only usable by the prod deploy job.\n- Many teams move the actual deploy to GitOps (Argo CD), with Jenkins only updating the desired version.",
+    "te": "- **ఒక్కసారి build, చాలాసార్లు promote**: అదే artifact/image (version లేదా digest తో) dev → QA → staging → prod కి వెళ్తుంది; prod కోసం మళ్ళీ build చేయం.\n- **Approval gate**: `submitter` ని release-manager group కి limit చేసిన `input` step — executor ని పట్టుకోకుండా `agent none` ఉన్న stage లో, ఎప్పటికీ wait చేయకుండా `timeout` లో wrap చేసి.\n- **Change control**: Jira change ticket link; ఎవరు, ఎప్పుడు approve చేశారో record.\n- **Safe deploy**: environment మీద `disableConcurrentBuilds()` లేదా `lock`, deploy తర్వాత health checks, వీలైన చోట canary లేదా blue-green, automated rollback stage (ఉదా. `helm rollback`).\n- Prod కి **credentials** వేరే, folder-scoped, prod deploy job మాత్రమే వాడగలదు.\n- చాలా teams అసలు deploy ని GitOps (Argo CD) కి మార్చి, Jenkins కేవలం desired version update చేసేలా చేస్తాయి."
+   }
+  },
+  {
+   "id": "jk-iv14",
+   "level": "intermediate",
+   "q": {
+    "en": "A pipeline takes 40 minutes. How would you speed it up?",
+    "te": "Pipeline కి 40 నిమిషాలు పడుతోంది. దాన్ని ఎలా fast చేస్తారు?"
+   },
+   "a": {
+    "en": "First **measure**: stage durations in the stage/graph view over several runs to find the slowest parts.\n\nThen typical fixes:\n- **Parallel stages** for independent work (unit tests, lint, scans), and test splitting across agents.\n- **Caching**: dependency proxy in Nexus/Artifactory, persistent Maven/npm caches on agents, Docker layer caching.\n- **Build only what changed** in monorepos (`changeset` conditions or build tools that understand the dependency graph).\n- **Shallow clone** and skip unnecessary checkouts.\n- Move slow end-to-end tests to a nightly or post-merge pipeline, keeping PR checks fast.\n- Right-size agents (CPU/memory), and make sure builds aren't waiting in the queue for executors.\n- Remove sleeps and long polling; fail fast on lint before running long tests.\n\nThen measure again and set a target, like PR feedback under 10 minutes.",
+    "te": "ముందు **measure**: చాలా runs లో stage/graph view లో stage durations చూసి, slowest parts కనుక్కోవడం.\n\nతర్వాత typical fixes:\n- Independent పనికి **parallel stages** (unit tests, lint, scans), agents అంతటా test splitting.\n- **Caching**: Nexus/Artifactory లో dependency proxy, agents మీద persistent Maven/npm caches, Docker layer caching.\n- Monorepos లో **మారిన వాటినే build** చేయడం (`changeset` conditions లేదా dependency graph అర్థమయ్యే build tools).\n- **Shallow clone**, అనవసరమైన checkouts skip.\n- Slow end-to-end tests ని nightly లేదా post-merge pipeline కి మార్చి, PR checks ని fast గా ఉంచడం.\n- Agents ని right-size చేయడం (CPU/memory), builds executors కోసం queue లో wait చేయడం లేదని చూడటం.\n- Sleeps, long polling తీసేయడం; పొడవైన tests ముందు lint తో fast గా fail అవ్వడం.\n\nతర్వాత మళ్ళీ measure చేసి target set చేయడం, ఉదా. PR feedback 10 నిమిషాల లోపు."
+   }
+  },
+  {
+   "id": "jk-iv15",
+   "level": "intermediate",
+   "q": {
+    "en": "Jenkins or GitHub Actions — how do you compare them?",
+    "te": "Jenkins లేదా GitHub Actions — ఎలా compare చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Hosting**: Jenkins is self-hosted — full control, works in air-gapped networks, but you operate it. GitHub Actions offers GitHub-hosted runners with zero maintenance, plus self-hosted runners.\n- **Integration**: Actions is native to GitHub (PRs, checks, secrets, environments, OIDC). Jenkins integrates with any SCM and many legacy tools via plugins.\n- **Reuse**: Jenkins shared libraries vs Actions reusable workflows and composite actions.\n- **Language**: Groovy-based Jenkinsfile vs YAML workflows.\n- **Cost**: Jenkins licence is free but servers and engineer time cost money; Actions bills minutes for private repos beyond the free allowance and for larger runners.\n- **Operations**: plugin upgrades and security patching for Jenkins.\n\nMy view: GitHub-centric, cloud-native teams often prefer Actions; enterprises with many existing pipelines, special hardware or strict on-prem needs often keep Jenkins. Knowing both helps with migrations.",
+    "te": "- **Hosting**: Jenkins self-hosted — full control, air-gapped networks లో పని చేస్తుంది, కానీ మీరే operate చేయాలి. GitHub Actions zero maintenance తో GitHub-hosted runners ఇస్తుంది, self-hosted runners కూడా.\n- **Integration**: Actions GitHub కి native (PRs, checks, secrets, environments, OIDC). Jenkins plugins ద్వారా ఏ SCM తో అయినా, చాలా legacy tools తో integrate అవుతుంది.\n- **Reuse**: Jenkins shared libraries vs Actions reusable workflows, composite actions.\n- **Language**: Groovy-based Jenkinsfile vs YAML workflows.\n- **Cost**: Jenkins licence free కానీ servers, engineer time కి డబ్బు; Actions private repos కి free allowance దాటాక, పెద్ద runners కి minutes bill చేస్తుంది.\n- **Operations**: Jenkins కి plugin upgrades, security patching.\n\nనా view: GitHub-centric, cloud-native teams తరచుగా Actions prefer చేస్తాయి; చాలా existing pipelines, special hardware, strict on-prem needs ఉన్న enterprises తరచుగా Jenkins ఉంచుతాయి. రెండూ తెలిస్తే migrations లో help అవుతుంది."
+   }
+  },
+  {
+   "id": "jk-iv16",
+   "level": "advanced",
+   "q": {
+    "en": "Explain Jenkins controller/agent architecture and how you'd scale it.",
+    "te": "Jenkins controller/agent architecture explain చేసి, దాన్ని ఎలా scale చేస్తారో చెప్పండి."
+   },
+   "a": {
+    "en": "The **controller** handles the UI, scheduling, configuration, credentials and build records; **agents** execute builds through executors, connected by SSH (controller → agent) or as inbound agents (agent → controller via TCP port or WebSocket). Pipelines select agents by **labels**.\n\nScaling:\n- Controller with **0 executors**; enough heap and fast disk for `JENKINS_HOME`.\n- **Ephemeral agents**: Kubernetes plugin pod templates per stack (maven, node, python), or cloud plugins (EC2) that scale up on queue length and terminate when idle.\n- **Caching** via Nexus/Artifactory proxies and persistent volumes so ephemeral agents stay fast.\n- Keep Groovy light so the controller's CPU isn't consumed by pipeline logic.\n- When one controller becomes a bottleneck or a blast-radius risk, **split into multiple controllers** per business unit, all built from the same JCasC + plugins image and sharing libraries.\n- Monitor queue length, executor utilisation and build times with Prometheus/Grafana.",
+    "te": "**Controller** UI, scheduling, configuration, credentials, build records చూసుకుంటుంది; **agents** executors ద్వారా builds execute చేస్తాయి — SSH తో (controller → agent) లేదా inbound agents గా (TCP port లేదా WebSocket ద్వారా agent → controller) connect అవుతాయి. Pipelines **labels** తో agents ఎంచుకుంటాయి.\n\nScaling:\n- **0 executors** తో controller; `JENKINS_HOME` కి సరిపడా heap, fast disk.\n- **Ephemeral agents**: ప్రతి stack కి (maven, node, python) Kubernetes plugin pod templates, లేదా queue length ప్రకారం scale up అయి idle అయితే terminate అయ్యే cloud plugins (EC2).\n- Ephemeral agents fast గా ఉండటానికి Nexus/Artifactory proxies, persistent volumes తో **caching**.\n- Pipeline logic controller CPU తినకుండా Groovy ని light గా ఉంచడం.\n- ఒక controller bottleneck లేదా blast-radius risk అయితే, business unit కి ఒక్కటి చొప్పున **multiple controllers గా split** చేయడం — అన్నీ అదే JCasC + plugins image నుండి build, libraries share.\n- Prometheus/Grafana తో queue length, executor utilisation, build times monitor చేయడం."
+   }
+  },
+  {
+   "id": "jk-iv17",
+   "level": "advanced",
+   "q": {
+    "en": "How would you design shared libraries for 200 microservices?",
+    "te": "200 microservices కోసం shared libraries ఎలా design చేస్తారు?"
+   },
+   "a": {
+    "en": "- One library repo, reviewed via PRs and protected by CODEOWNERS (trusted libraries run outside the sandbox).\n- **`vars/`** exposes a few high-level steps per stack, e.g. `javaServicePipeline(config)`, `nodeServicePipeline(config)`, plus small building blocks (`dockerBuildPush`, `notify`, `deployHelm`).\n- **`src/`** holds reusable Groovy classes; **`resources/`** holds templates (pod YAML, scripts).\n- Application Jenkinsfiles become a few lines of configuration, with escape hatches (extra stages, skip flags) so teams aren't blocked.\n- **Semantic versioning** with Git tags; Jenkinsfiles pin a major version (`@v3`) or exact tag; breaking changes go to a new major version with a migration note.\n- **Testing**: unit tests with JenkinsPipelineUnit, plus a test Jenkins that runs sample repos before releasing a new version.\n- Keep logic light: delegate heavy work to shell/Python scripts or containers on agents.\n- Document every step (`vars/*.txt`, README) and publish a changelog.",
+    "te": "- ఒక library repo — PRs తో review, CODEOWNERS తో protect (trusted libraries sandbox బయట run అవుతాయి).\n- **`vars/`** ప్రతి stack కి కొన్ని high-level steps expose చేస్తుంది, ఉదా. `javaServicePipeline(config)`, `nodeServicePipeline(config)`, ఇంకా చిన్న building blocks (`dockerBuildPush`, `notify`, `deployHelm`).\n- **`src/`** లో reusable Groovy classes; **`resources/`** లో templates (pod YAML, scripts).\n- Application Jenkinsfiles కొన్ని lines configuration అవుతాయి, escape hatches తో (extra stages, skip flags) — teams block అవ్వవు.\n- Git tags తో **semantic versioning**; Jenkinsfiles major version (`@v3`) లేదా exact tag pin చేస్తాయి; breaking changes migration note తో కొత్త major version లోకి.\n- **Testing**: JenkinsPipelineUnit తో unit tests, కొత్త version release ముందు sample repos run చేసే test Jenkins.\n- Logic light గా ఉంచడం: heavy పనిని agents మీద shell/Python scripts లేదా containers కి delegate చేయడం.\n- ప్రతి step document చేయడం (`vars/*.txt`, README), changelog publish."
+   }
+  },
+  {
+   "id": "jk-iv18",
+   "level": "advanced",
+   "q": {
+    "en": "How do you manage Jenkins itself as code and keep upgrades safe?",
+    "te": "Jenkins ని code గా ఎలా manage చేస్తారు, upgrades ని safe గా ఎలా ఉంచుతారు?"
+   },
+   "a": {
+    "en": "- **Image**: a Dockerfile based on the official LTS image, a `plugins.txt` with **pinned versions** installed by `jenkins-plugin-cli`, built and scanned in CI.\n- **Configuration**: JCasC YAML in Git for security realm, authorisation, clouds/agents, tools, global libraries and credentials references; secrets injected from Kubernetes secrets or Vault, never stored in Git.\n- **Jobs**: Organization Folders / multibranch discovered automatically, plus Job DSL for anything else — so no manual job creation.\n- **Deploy**: Helm chart on Kubernetes (or container on a VM) with persistent storage for `JENKINS_HOME`.\n- **Upgrades**: bump core and plugin versions in a PR → deploy to a **staging Jenkins** → run smoke pipelines → roll out to prod in a maintenance window with a fresh backup → keep the previous image tag for rollback.\n- Watch the Jenkins security advisories and upgrade promptly; check Java requirements on LTS baseline changes.",
+    "te": "- **Image**: official LTS image మీద based Dockerfile, `jenkins-plugin-cli` తో install అయ్యే **pinned versions** ఉన్న `plugins.txt`, CI లో build, scan.\n- **Configuration**: security realm, authorisation, clouds/agents, tools, global libraries, credentials references కోసం Git లో JCasC YAML; secrets Kubernetes secrets లేదా Vault నుండి inject, Git లో ఎప్పుడూ store కాదు.\n- **Jobs**: Organization Folders / multibranch automatic గా discover, మిగతా వాటికి Job DSL — manual job creation ఉండదు.\n- **Deploy**: `JENKINS_HOME` కి persistent storage తో Kubernetes మీద Helm chart (లేదా VM మీద container).\n- **Upgrades**: PR లో core, plugin versions పెంచడం → **staging Jenkins** కి deploy → smoke pipelines run → fresh backup తో maintenance window లో prod కి roll out → rollback కోసం previous image tag ఉంచడం.\n- Jenkins security advisories గమనించి వెంటనే upgrade చేయడం; LTS baseline మారినప్పుడు Java requirements check చేయడం."
+   }
+  },
+  {
+   "id": "jk-iv19",
+   "level": "advanced",
+   "q": {
+    "en": "How do you back up Jenkins and recover from losing the controller?",
+    "te": "Jenkins ని ఎలా backup చేస్తారు, controller పోతే ఎలా recover చేస్తారు?"
+   },
+   "a": {
+    "en": "**What to protect**: `JENKINS_HOME` — `config.xml`, `jobs/` (configs and build history), `users/`, `credentials.xml`, **`secrets/`** (keys to decrypt credentials), plugin configs. Exclude workspaces, caches and anything reproducible.\n\n**How**: scheduled volume snapshots (EBS/persistent volume) or file-level backups (e.g. ThinBackup plugin or a backup job), copied off-site and encrypted, with retention rules. Back up `secrets/` securely — whoever has it plus the backup can decrypt every credential.\n\n**Recovery plan**:\n1. Provision a new controller from the same image (pinned Jenkins + plugins) and JCasC.\n2. Restore `JENKINS_HOME` data (or only history and credentials, since config and jobs come from Git).\n3. Update DNS, check agents reconnect, webhooks deliver, and run a test pipeline.\n\nDocument RPO/RTO targets and **test restores** regularly — a backup that has never been restored can't be trusted.",
+    "te": "**ఏమి protect చేయాలి**: `JENKINS_HOME` — `config.xml`, `jobs/` (configs, build history), `users/`, `credentials.xml`, **`secrets/`** (credentials decrypt చేసే keys), plugin configs. Workspaces, caches, reproducible గా ఉండేవి exclude.\n\n**ఎలా**: scheduled volume snapshots (EBS/persistent volume) లేదా file-level backups (ఉదా. ThinBackup plugin లేదా backup job) — off-site కి copy చేసి, encrypt చేసి, retention rules తో. `secrets/` ని secure గా backup చేయాలి — అది, backup రెండూ ఉన్నవాళ్ళు ప్రతి credential ని decrypt చేయగలరు.\n\n**Recovery plan**:\n1. అదే image (pinned Jenkins + plugins), JCasC నుండి కొత్త controller provision చేయడం.\n2. `JENKINS_HOME` data restore (లేదా history, credentials మాత్రమే, ఎందుకంటే config, jobs Git నుండి వస్తాయి).\n3. DNS update, agents reconnect అయ్యాయా, webhooks deliver అవుతున్నాయా check చేసి, test pipeline run చేయడం.\n\nRPO/RTO targets document చేసి, regular గా **restores test చేయాలి** — ఎప్పుడూ restore చేయని backup ని నమ్మలేం."
+   }
+  },
+  {
+   "id": "jk-iv20",
+   "level": "advanced",
+   "q": {
+    "en": "How do you secure a Jenkins instance?",
+    "te": "Jenkins instance ని ఎలా secure చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Access**: SSO via LDAP/AD, SAML or OIDC with MFA; no anonymous access; no open sign-up.\n- **Authorisation**: Role-based or project-matrix strategy; few admins; team folders with their own permissions and credentials.\n- **Network**: HTTPS behind a reverse proxy/load balancer, not exposed to the internet (VPN or allow-listed webhook sources); restrict the inbound agent port.\n- **Controller**: 0 executors; builds on isolated, ideally ephemeral agents with least-privilege cloud roles.\n- **Pipelines**: keep the Groovy sandbox; review script approvals carefully; trusted shared libraries protected by code review.\n- **Credentials**: scoped, rotated, short-lived where possible; never in Git.\n- **Patching**: track Jenkins security advisories; update core and plugins regularly; remove unused or abandoned plugins.\n- **Audit and monitoring**: Audit Trail plugin, logs to SIEM, alerts on config changes.\n- **Backups** encrypted and access-controlled.",
+    "te": "- **Access**: MFA తో LDAP/AD, SAML లేదా OIDC ద్వారా SSO; anonymous access లేదు; open sign-up లేదు.\n- **Authorisation**: Role-based లేదా project-matrix strategy; కొద్ది మంది admins; సొంత permissions, credentials తో team folders.\n- **Network**: reverse proxy/load balancer వెనక HTTPS, internet కి open కాదు (VPN లేదా allow-list చేసిన webhook sources); inbound agent port restrict.\n- **Controller**: 0 executors; least-privilege cloud roles తో isolated, వీలైతే ephemeral agents మీద builds.\n- **Pipelines**: Groovy sandbox ఉంచడం; script approvals జాగ్రత్తగా review; code review తో protect చేసిన trusted shared libraries.\n- **Credentials**: scoped, rotated, వీలైతే short-lived; Git లో ఎప్పుడూ కాదు.\n- **Patching**: Jenkins security advisories track చేయడం; core, plugins regular గా update; వాడని లేదా abandoned plugins తీసేయడం.\n- **Audit, monitoring**: Audit Trail plugin, SIEM కి logs, config changes మీద alerts.\n- **Backups** encrypted, access-controlled."
+   }
+  },
+  {
+   "id": "jk-iv21",
+   "level": "advanced",
+   "q": {
+    "en": "Builds are stuck in the queue and the UI is slow. How do you troubleshoot?",
+    "te": "Builds queue లో stuck అయ్యాయి, UI slow గా ఉంది. ఎలా troubleshoot చేస్తారు?"
+   },
+   "a": {
+    "en": "**Queue**: open a queued item and read the reason. Typical: all executors busy, agents offline, label typo, cloud/Kubernetes agents failing to start (check the cloud logs, pod events, image pull errors, quotas), or `disableConcurrentBuilds`/`lock` holding it.\n\n**Controller health**:\n- CPU and memory of the JVM; GC logs; heap too small → frequent full GCs.\n- Thread dump (`/threadDump`) to find blocked threads — often a plugin or heavy pipeline Groovy.\n- Disk space in `JENKINS_HOME` (full disk breaks everything).\n- Builds running on the built-in node → move to agents.\n- Recent plugin/core upgrades → check the logs (`/manage/log` or container logs) for exceptions.\n- Huge job/build counts → enable build discarders.\n\n**Fix and prevent**: add/scale agents, fix labels, tune heap, remove bad plugins, set timeouts, and add monitoring (Prometheus metrics: queue size, executor usage, JVM) with alerts so we see it before users do.",
+    "te": "**Queue**: queued item open చేసి reason చదవడం. Typical: executors అన్నీ busy, agents offline, label typo, cloud/Kubernetes agents start అవ్వకపోవడం (cloud logs, pod events, image pull errors, quotas check), లేదా `disableConcurrentBuilds`/`lock` పట్టుకోవడం.\n\n**Controller health**:\n- JVM CPU, memory; GC logs; heap చిన్నదైతే → తరచుగా full GCs.\n- Block అయిన threads కనుక్కోవడానికి thread dump (`/threadDump`) — తరచుగా ఒక plugin లేదా heavy pipeline Groovy.\n- `JENKINS_HOME` లో disk space (disk full అయితే అన్నీ break).\n- Built-in node మీద builds run అవుతున్నాయి → agents కి మార్చడం.\n- ఇటీవల plugin/core upgrades → exceptions కోసం logs (`/manage/log` లేదా container logs) check.\n- చాలా పెద్ద job/build counts → build discarders enable.\n\n**Fix, prevent**: agents add/scale, labels fix, heap tune, bad plugins తీసేయడం, timeouts set చేయడం, users కంటే ముందే మనకు కనిపించేలా alerts తో monitoring (Prometheus metrics: queue size, executor usage, JVM) add చేయడం."
+   }
+  },
+  {
+   "id": "jk-iv22",
+   "level": "advanced",
+   "q": {
+    "en": "How would you migrate pipelines from Jenkins to GitHub Actions?",
+    "te": "Jenkins నుండి GitHub Actions కి pipelines ఎలా migrate చేస్తారు?"
+   },
+   "a": {
+    "en": "1. **Inventory**: list jobs, plugins used, agents/labels, credentials, triggers, and which jobs are actually used. Retire dead jobs.\n2. **Map concepts**: stages → jobs/steps, agents/labels → runner labels (GitHub-hosted or self-hosted for special hardware/network), credentials → secrets/environments (prefer OIDC to clouds), shared libraries → reusable workflows/composite actions, `input` → environment protection rules with required reviewers.\n3. **Tooling**: GitHub provides an Actions Importer tool to audit and convert Jenkins pipelines as a starting point — treat its output as a draft to review.\n4. **Pilot** a few representative repos; run both systems in parallel and compare results and timings.\n5. **Roll out** in waves with templates and documentation; enforce via repo rulesets.\n6. **Decommission** Jenkins jobs gradually, keeping read-only history as long as compliance requires.\n\nRisks to call out: plugin features with no direct equivalent, self-hosted runner security, and cost of minutes for private repos.",
+    "te": "1. **Inventory**: jobs, వాడే plugins, agents/labels, credentials, triggers, నిజంగా వాడే jobs ఏవో list చేయడం. Dead jobs retire.\n2. **Concepts map**: stages → jobs/steps, agents/labels → runner labels (GitHub-hosted, లేదా special hardware/network కి self-hosted), credentials → secrets/environments (clouds కి OIDC better), shared libraries → reusable workflows/composite actions, `input` → required reviewers తో environment protection rules.\n3. **Tooling**: Jenkins pipelines ని audit, convert చేయడానికి GitHub Actions Importer tool ఇస్తుంది — starting point గా; దాని output ని review చేయాల్సిన draft గా చూడాలి.\n4. కొన్ని representative repos తో **pilot**; రెండు systems parallel గా run చేసి results, timings compare.\n5. Templates, documentation తో waves లో **roll out**; repo rulesets తో enforce.\n6. Jenkins jobs ని క్రమంగా **decommission**, compliance కి అవసరమైనంత కాలం read-only history ఉంచడం.\n\nచెప్పాల్సిన risks: direct equivalent లేని plugin features, self-hosted runner security, private repos కి minutes cost."
+   }
+  },
+  {
+   "id": "jk-iv23",
+   "level": "advanced",
+   "q": {
+    "en": "A pipeline fails randomly — sometimes green, sometimes red. What do you do?",
+    "te": "Pipeline random గా fail అవుతోంది — కొన్నిసార్లు green, కొన్నిసార్లు red. ఏమి చేస్తారు?"
+   },
+   "a": {
+    "en": "Treat flakiness as a real bug — it destroys trust in CI.\n1. **Collect evidence**: which stage fails, error messages, which agent, time of day, duration. Compare failing and passing console logs.\n2. **Classify**:\n   - *Infrastructure*: specific agent (disk full, old tools, network), registry/repository timeouts, rate limits, Kubernetes pod evictions.\n   - *Test flakiness*: order-dependent tests, timing/sleeps, shared test data or ports, external services.\n   - *Concurrency*: two builds sharing a workspace, database or environment.\n3. **Fix the cause**: ephemeral clean agents, pinned tool versions, dependency proxies, isolated test data, `lock` for shared environments, proper waits instead of sleeps.\n4. **Short-term guard rails**: `retry` only around genuinely transient steps (like a network download), never to hide failing tests; quarantine known-flaky tests with a ticket to fix.\n5. **Track** flaky rate over time (test reports, dashboards) so it doesn't creep back.",
+    "te": "Flakiness ని నిజమైన bug గా చూడాలి — అది CI మీద నమ్మకాన్ని పోగొడుతుంది.\n1. **Evidence collect**: ఏ stage fail అవుతోంది, error messages, ఏ agent, రోజులో ఏ time, duration. Fail, pass అయిన console logs compare.\n2. **Classify**:\n   - *Infrastructure*: specific agent (disk full, పాత tools, network), registry/repository timeouts, rate limits, Kubernetes pod evictions.\n   - *Test flakiness*: order మీద ఆధారపడే tests, timing/sleeps, shared test data లేదా ports, external services.\n   - *Concurrency*: రెండు builds ఒకే workspace, database లేదా environment share చేయడం.\n3. **Cause fix**: ephemeral clean agents, pinned tool versions, dependency proxies, isolated test data, shared environments కి `lock`, sleeps బదులు proper waits.\n4. **Short-term guard rails**: నిజంగా temporary అయిన steps (network download లాంటివి) చుట్టూ మాత్రమే `retry` — fail అవుతున్న tests ని దాచడానికి ఎప్పుడూ కాదు; తెలిసిన flaky tests ని fix చేయడానికి ticket తో quarantine.\n5. Flaky rate ని కాలక్రమంలో **track** చేయడం (test reports, dashboards) — మళ్ళీ పెరగకుండా."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "docker run -d --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk21",
+   "desc": {
+    "en": "Run Jenkins LTS in Docker with persistent data",
+    "te": "Persistent data తో Docker లో Jenkins LTS run"
+   }
+  },
+  {
+   "cmd": "docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword",
+   "desc": {
+    "en": "Print the first-time unlock password",
+    "te": "మొదటిసారి unlock password print"
+   }
+  },
+  {
+   "cmd": "stage('Build') { steps { sh 'make' } }",
+   "desc": {
+    "en": "A stage with one shell step (goes inside stages { })",
+    "te": "ఒక shell step ఉన్న stage (stages { } లోపల ఉంటుంది)"
+   }
+  },
+  {
+   "cmd": "agent { label 'linux && docker' }",
+   "desc": {
+    "en": "Run on an agent that has both labels",
+    "te": "రెండు labels ఉన్న agent మీద run"
+   }
+  },
+  {
+   "cmd": "agent { docker { image 'maven:3.9-eclipse-temurin-21' } }",
+   "desc": {
+    "en": "Run the stage inside a container",
+    "te": "Stage ని container లోపల run"
+   }
+  },
+  {
+   "cmd": "when { branch 'main' }",
+   "desc": {
+    "en": "Run a stage only on main",
+    "te": "Stage ని main మీద మాత్రమే run"
+   }
+  },
+  {
+   "cmd": "parallel { stage('A') {...} stage('B') {...} }",
+   "desc": {
+    "en": "Run stages at the same time",
+    "te": "Stages ని ఒకేసారి run"
+   }
+  },
+  {
+   "cmd": "options { timeout(time: 30, unit: 'MINUTES'); buildDiscarder(logRotator(numToKeepStr: '20')) }",
+   "desc": {
+    "en": "Stop hung builds and limit history",
+    "te": "Hang అయిన builds ఆపడం, history limit"
+   }
+  },
+  {
+   "cmd": "parameters { choice(name: 'ENV', choices: ['dev','prod']) }  →  params.ENV",
+   "desc": {
+    "en": "Add a build parameter and read it",
+    "te": "Build parameter add చేసి చదవడం"
+   }
+  },
+  {
+   "cmd": "withCredentials([string(credentialsId: 'tok', variable: 'TOKEN')]) { sh 'use $TOKEN' }",
+   "desc": {
+    "en": "Use a secret safely (single quotes!)",
+    "te": "Secret ని safe గా వాడటం (single quotes!)"
+   }
+  },
+  {
+   "cmd": "environment { REG = credentials('reg-creds') }  →  REG_USR / REG_PSW",
+   "desc": {
+    "en": "Bind username/password credentials as variables",
+    "te": "Username/password credentials ని variables గా bind"
+   }
+  },
+  {
+   "cmd": "input message: 'Deploy to prod?', submitter: 'release-managers'",
+   "desc": {
+    "en": "Pause for approval by a specific group",
+    "te": "ఒక specific group approval కోసం ఆగడం"
+   }
+  },
+  {
+   "cmd": "post { always { junit '**/target/*.xml' } failure { ... } }",
+   "desc": {
+    "en": "Publish test results and react to failures",
+    "te": "Test results publish, failures కి react"
+   }
+  },
+  {
+   "cmd": "archiveArtifacts artifacts: 'dist/**', fingerprint: true",
+   "desc": {
+    "en": "Keep build outputs with the build",
+    "te": "Build outputs ని build తో పాటు ఉంచడం"
+   }
+  },
+  {
+   "cmd": "@Library('my-lib@v1.2.0') _",
+   "desc": {
+    "en": "Load a pinned shared library version",
+    "te": "Pin చేసిన shared library version load"
+   }
+  },
+  {
+   "cmd": "triggers { cron('H 2 * * 1-5') }",
+   "desc": {
+    "en": "Run on weekdays around 2 AM (H spreads the minute)",
+    "te": "Weekdays లో సుమారు 2 AM కి run (H minute ని spread చేస్తుంది)"
+   }
+  },
+  {
+   "cmd": "jenkins-plugin-cli --plugin-file plugins.txt",
+   "desc": {
+    "en": "Install plugins from a list (in Docker images)",
+    "te": "List నుండి plugins install (Docker images లో)"
+   }
+  },
+  {
+   "cmd": "CASC_JENKINS_CONFIG=/var/jenkins_casc/casc.yaml",
+   "desc": {
+    "en": "Point JCasC to its YAML configuration",
+    "te": "JCasC ని దాని YAML configuration కి point"
+   }
+  },
+  {
+   "cmd": "https://JENKINS/github-webhook/",
+   "desc": {
+    "en": "Payload URL for GitHub webhooks (GitHub plugin)",
+    "te": "GitHub webhooks కి payload URL (GitHub plugin)"
+   }
+  },
+  {
+   "cmd": "https://JENKINS/safeRestart   ·   /threadDump",
+   "desc": {
+    "en": "Restart after running builds finish · see what threads are doing",
+    "te": "Run అవుతున్న builds పూర్తయ్యాక restart · threads ఏమి చేస్తున్నాయో చూడటం"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "Jenkins User Handbook – Installing Jenkins with Docker",
+   "url": "https://www.jenkins.io/doc/book/installing/docker/",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official install guide for the Docker image, including the unlock password and volumes.",
+    "te": "Docker image కి official install guide — unlock password, volumes తో సహా."
+   }
+  },
+  {
+   "title": "Jenkins Tutorials overview",
+   "url": "https://www.jenkins.io/doc/tutorials/",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official step-by-step tutorials: first pipeline, multibranch, shared libraries, building Python/Java/Node apps.",
+    "te": "Official step-by-step tutorials: మొదటి pipeline, multibranch, shared libraries, Python/Java/Node apps build."
+   }
+  },
+  {
+   "title": "Pipeline Syntax reference",
+   "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The reference for every declarative directive: agent, when, options, parameters, post. Keep it open while writing Jenkinsfiles.",
+    "te": "ప్రతి declarative directive కి reference: agent, when, options, parameters, post. Jenkinsfiles రాసేటప్పుడు open గా ఉంచుకోండి."
+   }
+  },
+  {
+   "title": "Extending with Shared Libraries",
+   "url": "https://www.jenkins.io/doc/book/pipeline/shared-libraries/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official guide to vars/, src/, versioning and trusted vs untrusted libraries.",
+    "te": "vars/, src/, versioning, trusted vs untrusted libraries కి official guide."
+   }
+  },
+  {
+   "title": "Using Jenkins agents (official tutorial)",
+   "url": "https://www.jenkins.io/doc/book/using/using-agents/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Step-by-step SSH agent setup with Docker; Lab 5 follows this approach.",
+    "te": "Docker తో step-by-step SSH agent setup; Lab 5 ఇదే approach follow అవుతుంది."
+   }
+  },
+  {
+   "title": "Configuration as Code plugin",
+   "url": "https://plugins.jenkins.io/configuration-as-code/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "JCasC documentation: CASC_JENKINS_CONFIG, secrets in YAML, examples.",
+    "te": "JCasC documentation: CASC_JENKINS_CONFIG, YAML లో secrets, examples."
+   }
+  },
+  {
+   "title": "Java Support Policy (Jenkins)",
+   "url": "https://www.jenkins.io/doc/book/platform-information/support-policy-java/",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Check which Java versions the current Jenkins LTS needs before installing or upgrading.",
+    "te": "Install లేదా upgrade చేసే ముందు ప్రస్తుత Jenkins LTS కి ఏ Java versions కావాలో check చేయండి."
+   }
+  },
+  {
+   "title": "iam-veeramalla/Jenkins-Zero-To-Hero",
+   "url": "https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero",
+   "kind": "repo",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Popular MIT-licensed repo with Jenkins setup steps, Docker agents and an end-to-end CI/CD project.",
+    "te": "Jenkins setup steps, Docker agents, end-to-end CI/CD project ఉన్న popular MIT-licensed repo."
+   }
+  },
+  {
+   "title": "DevOps Zero to Hero Full Course in Telugu (Technical Adda, YouTube playlist)",
+   "url": "https://www.youtube.com/playlist?list=PLGv2x6mk3qVGtaShCx19ZFk0DX3rohDAU",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "Free Telugu playlist covering DevOps tools including Git and Jenkins. Watch the Jenkins videos, then do the labs here.",
+    "te": "Git, Jenkins తో సహా DevOps tools cover చేసే free Telugu playlist. Jenkins videos చూసి, తర్వాత ఇక్కడ labs చేయండి."
+   }
+  },
+  {
+   "title": "Jenkins Overview in Telugu (Telugu DevOps Guru, YouTube)",
+   "url": "https://www.youtube.com/watch?v=VqrsmZZir_s",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "A Telugu introduction to what Jenkins is and how it fits into DevOps.",
+    "te": "Jenkins అంటే ఏంటి, DevOps లో ఎలా fit అవుతుందో Telugu లో introduction."
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "iam-veeramalla/Jenkins-Zero-To-Hero",
+   "url": "https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero",
+   "license": "MIT",
+   "how": "Topic ideas for the learning order (install, agents, Docker-based builds, end-to-end CI/CD)"
+  }
+ ]
+}

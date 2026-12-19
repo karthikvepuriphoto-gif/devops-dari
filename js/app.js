@@ -1,0 +1,770 @@
+import { md, esc, inline, codeBlock } from './md.js';
+import { UI } from './i18n.js';
+
+/* ---------------- state ---------------- */
+const KEY = 'devops-dari.v1';
+const LEVELS = ['beginner', 'intermediate', 'advanced'];
+const ROLES = ['user', 'manager', 'admin'];
+const GROUPS = {
+  foundations: { en: 'Foundations', te: 'పునాది (Foundations)' },
+  code: { en: 'Code', te: 'Code' },
+  cloud: { en: 'Cloud', te: 'Cloud' },
+  containers: { en: 'Containers', te: 'Containers' },
+  cicd: { en: 'CI/CD', te: 'CI/CD' },
+  iac: { en: 'Infrastructure as Code', te: 'Infrastructure as Code' },
+  monitoring: { en: 'Monitoring', te: 'Monitoring' },
+  streaming: { en: 'Streaming', te: 'Streaming' },
+  artifacts: { en: 'Artifact repositories', te: 'Artifact repositories' },
+  agile: { en: 'Agile & Jira', te: 'Agile & Jira' },
+};
+const GROUP_ORDER = Object.keys(GROUPS);
+
+const defaults = () => ({ lang: 'te', level: 'beginner', path: null, onboarded: false, done: {}, labSteps: {}, labsDone: {}, quizStats: {}, wrong: {}, iv: {}, filters: { level: 'all', role: 'all' }, lastVisit: null });
+let S = defaults();
+try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* fresh */ }
+S.filters = Object.assign({ level: 'all', role: 'all' }, S.filters);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage full or private mode */ } };
+
+/* ---------------- data ---------------- */
+const cache = new Map();
+async function getJSON(url) {
+  if (cache.has(url)) return cache.get(url);
+  const p = fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+  cache.set(url, p);
+  try { return await p; } catch (e) { cache.delete(url); throw e; }
+}
+const catalog = () => getJSON('data/catalog.json');
+const paths = () => getJSON('data/paths.json');
+const projects = () => getJSON('data/projects.json');
+const topic = id => getJSON(`data/topics/${id}.json`);
+
+/* ---------------- language helpers ---------------- */
+const L = () => S.lang;
+function T(bi) { // short text, HTML
+  if (bi == null) return '';
+  if (typeof bi === 'string') return esc(bi);
+  if (L() === 'both') return bi.en === bi.te ? inline(bi.en) : `<span class="bi"><span lang="en">${inline(bi.en)}</span><span lang="te" class="bi-te">${inline(bi.te)}</span></span>`;
+  return inline(bi[L()] || bi.en);
+}
+function P(bi) { // plain text for attributes
+  if (bi == null) return '';
+  if (typeof bi === 'string') return bi;
+  return L() === 'both' ? (bi.en === bi.te ? bi.en : `${bi.en} / ${bi.te}`) : (bi[L()] || bi.en);
+}
+function M(bi) { // long markdown text
+  if (!bi) return '';
+  if (L() === 'both') return `<div class="both"><div lang="en">${md(bi.en)}</div><div lang="te">${md(bi.te)}</div></div>`;
+  return `<div lang="${L()}">${md(bi[L()] || bi.en)}</div>`;
+}
+const u = k => T(UI[k]);
+const up = k => P(UI[k]);
+const lvl = l => `<span class="lvl lvl-${l}">${u(l)}</span>`;
+
+/* ---------------- router ---------------- */
+const app = document.getElementById('app');
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [p, q] = h.split('?');
+  return { parts: p.split('/').filter(Boolean).map(decodeURIComponent), query: new URLSearchParams(q || '') };
+}
+const go = h => { location.hash = h; };
+
+async function render() {
+  const { parts, query } = parseHash();
+  const [a, b, c, d] = parts;
+  document.documentElement.lang = L() === 'en' ? 'en' : 'te';
+  updateChrome(a || 'home');
+  try {
+    if (!S.onboarded && a !== 'welcome' && a !== 'about') return go('/welcome');
+    let html;
+    switch (a) {
+      case undefined: case 'home': html = await viewHome(); break;
+      case 'welcome': html = await viewWelcome(query); break;
+      case 'paths': html = await viewPaths(); break;
+      case 'path': html = await viewPath(b); break;
+      case 'topics': html = await viewTopics(); break;
+      case 'topic':
+        if (c === 'lesson') html = await viewLesson(b, d);
+        else if (c === 'lab') html = await viewLab(b, d);
+        else html = await viewTopic(b, c || 'learn', query);
+        break;
+      case 'quiz': html = b === 'run' ? await viewQuizRun() : await viewQuizSetup(query); break;
+      case 'interview': html = b === 'run' ? await viewIvRun() : await viewIvSetup(query); break;
+      case 'projects': html = await viewProjects(); break;
+      case 'project': html = await viewProject(b); break;
+      case 'progress': html = await viewProgress(); break;
+      case 'search': html = await viewSearch(query); break;
+      case 'about': html = await viewAbout(); break;
+      default: html = `<p>Not found.</p>`;
+    }
+    app.innerHTML = html;
+    afterRender();
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="card err"><p>⚠️ ${esc(e.message)}</p><p><a href="#/">${u('home')}</a></p></div>`;
+  }
+}
+
+function updateChrome(route) {
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L())));
+  const map = { home: 'home', paths: 'paths', path: 'paths', topics: 'topics', topic: 'topics', quiz: 'quiz', interview: 'interview', progress: 'progress', projects: 'projects', project: 'projects' };
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === map[route]));
+  document.querySelectorAll('[data-ui]').forEach(el => { el.innerHTML = u(el.dataset.ui); });
+  const s = document.getElementById('q');
+  if (s) s.placeholder = up('searchHint');
+}
+
+let pendingScroll = null;
+function afterRender() {
+  if (pendingScroll) {
+    const el = document.getElementById(pendingScroll);
+    pendingScroll = null;
+    if (el) { el.scrollIntoView({ block: 'start' }); if (el.tagName === 'DETAILS') el.open = true; return; }
+  }
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- progress helpers ---------------- */
+function lessonProgress(cat, level, role) {
+  let ids;
+  if (role && cat.roleLessons && cat.roleLessons[role]) ids = level === 'all' ? LEVELS.flatMap(l => cat.roleLessons[role][l]) : cat.roleLessons[role][level];
+  else ids = level === 'all' ? LEVELS.flatMap(l => cat.lessonIds[l]) : cat.lessonIds[level];
+  const done = ids.filter(id => S.done[id]).length;
+  return { done, total: ids.length, ids };
+}
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const bar = (a, b) => `<div class="bar" role="progressbar" aria-valuenow="${pct(a, b)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct(a, b)}%"></span></div>`;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/* ---------------- views ---------------- */
+async function viewWelcome(query) {
+  const ps = await paths();
+  const step = query.get('s') || 'lang';
+  if (step === 'lang') {
+    return `<section class="welcome card">
+      <div class="logo-big">🛤️</div>
+      <h1>DevOps దారి · DevOps Dari</h1>
+      <p class="lead">Learn DevOps and cloud for your next job.<br><span lang="te">మీ next job కోసం DevOps, cloud నేర్చుకోండి.</span></p>
+      <h2>Which language? · ఏ భాష?</h2>
+      <div class="choices">
+        <button class="choice" data-act="setlang" data-v="te" data-next="#/welcome?s=level"><b>తెలుగు</b><small>Telugu, with English tech words</small></button>
+        <button class="choice" data-act="setlang" data-v="en" data-next="#/welcome?s=level"><b>English</b><small>Simple English</small></button>
+        <button class="choice" data-act="setlang" data-v="both" data-next="#/welcome?s=level"><b>రెండూ · Both</b><small>English and Telugu together</small></button>
+      </div>
+      <p class="muted small">You can change this any time at the top. · పైన ఎప్పుడైనా మార్చుకోవచ్చు.</p>
+    </section>`;
+  }
+  if (step === 'level') {
+    return `<section class="welcome card"><h2>${u('q_level')}</h2><div class="choices">
+      ${LEVELS.map(l => `<button class="choice" data-act="setlevel" data-v="${l}" data-next="#/welcome?s=path"><b>${u(l)}</b><small>${u('lvl_' + l + '_d')}</small></button>`).join('')}
+    </div></section>`;
+  }
+  return `<section class="welcome card"><h2>${u('q_path')}</h2><div class="choices paths-choices">
+    ${ps.map(p => `<button class="choice" data-act="setpath" data-v="${p.id}" data-next="#/path/${p.id}"><b>${p.icon} ${T(p.title)}</b><small>${T(p.summary)}</small></button>`).join('')}
+    </div><p><button class="btn ghost" data-act="finishwelcome" data-next="#/">${u('skip')}</button></p></section>`;
+}
+
+async function nextStep(ps, cat) {
+  const p = ps.find(x => x.id === S.path);
+  if (!p) return null;
+  for (const st of p.stages) for (const s of st.steps) {
+    const c = cat.find(x => x.id === s.topic);
+    if (!c) continue;
+    const pr = lessonProgress(c, s.level, s.role);
+    if (pr.done < pr.total) return { p, s, c, pr };
+  }
+  return { p, finished: true };
+}
+
+async function viewHome() {
+  const [cat, ps] = await Promise.all([catalog(), paths()]);
+  const ns = await nextStep(ps, cat);
+  const totalLessons = cat.reduce((n, c) => n + LEVELS.reduce((m, l) => m + c.lessonIds[l].length, 0), 0);
+  const doneLessons = Object.keys(S.done).length;
+  const wrongCount = Object.keys(S.wrong).length;
+  let cont = '';
+  if (ns && !ns.finished) {
+    const nextLesson = ns.pr.ids.find(id => !S.done[id]);
+    cont = `<section class="card hero-continue">
+      <div class="muted small">${u('yourPath')}: ${ns.p.icon} ${T(ns.p.title)}</div>
+      <h2>${ns.c.icon} ${esc(ns.c.name)} ${lvl(ns.s.level)}</h2>
+      ${bar(ns.pr.done, ns.pr.total)}
+      <p class="small muted">${ns.pr.done}/${ns.pr.total} ${u('lessonsDone')}</p>
+      <div class="row">
+        <a class="btn" href="#/topic/${ns.c.id}/lesson/${nextLesson}">${u('continue')} →</a>
+        <a class="btn ghost" href="#/path/${ns.p.id}">${u('myPath')}</a>
+      </div></section>`;
+  } else if (ns && ns.finished) {
+    cont = `<section class="card hero-continue"><h2>🎉 ${T(ns.p.title)}</h2><p>${T({ en: 'You finished every lesson in this path. Do the projects and mock interviews next!', te: 'ఈ దారిలో అన్ని lessons పూర్తి చేశారు. ఇప్పుడు projects, mock interviews చేయండి!' })}</p><a class="btn" href="#/projects">${u('projects')}</a></section>`;
+  } else {
+    cont = `<section class="card hero-continue"><h2>${u('pickPath')}</h2><a class="btn" href="#/paths">${u('paths')} →</a></section>`;
+  }
+  return `
+  <section class="hero"><h1>${u('appName')}</h1><p class="lead">${u('tagline')}</p></section>
+  ${cont}
+  <section class="quick">
+    <a class="tile" href="#/paths"><span>🛤️</span><b>${u('paths')}</b><small>${T({ en: 'Step-by-step by job role', te: 'Job role వారీగా step-by-step' })}</small></a>
+    <a class="tile" href="#/topics"><span>📚</span><b>${u('topics')}</b><small>${cat.length} ${T({ en: 'tools and skills', te: 'tools, skills' })}</small></a>
+    <a class="tile" href="#/quiz"><span>✅</span><b>${u('quiz')}</b><small>${T({ en: 'Test yourself', te: 'మిమ్మల్ని మీరు test చేసుకోండి' })}</small></a>
+    <a class="tile" href="#/interview"><span>🎤</span><b>${u('interview')}</b><small>${T({ en: 'Mock interview Q&A', te: 'Mock interview Q&A' })}</small></a>
+    <a class="tile" href="#/projects"><span>🛠️</span><b>${u('projects')}</b><small>${T({ en: 'Build real things for your resume', te: 'Resume కోసం real projects' })}</small></a>
+    <a class="tile" href="#/progress"><span>📈</span><b>${u('progress')}</b><small>${doneLessons}/${totalLessons} ${u('lessonsDone')}${wrongCount ? ` · ${wrongCount} ${u('toReview')}` : ''}</small></a>
+  </section>
+  <section class="card note"><p class="small">ℹ️ ${u('accuracy')}</p><p class="small">📱 ${u('install')}</p></section>
+  ${topicGrid(cat)}`;
+}
+
+function topicGrid(cat) {
+  return GROUP_ORDER.filter(g => cat.some(c => c.group === g)).map(g => `
+    <section><h3 class="group">${T(GROUPS[g])}</h3><div class="grid">
+    ${cat.filter(c => c.group === g).map(c => {
+      const pr = lessonProgress(c, 'all');
+      return `<a class="topic-card" href="#/topic/${c.id}">
+        <span class="ticon">${c.icon}</span><b>${esc(c.name)}</b>
+        <small>${T(c.summary)}</small>
+        ${bar(pr.done, pr.total)}</a>`;
+    }).join('')}</div></section>`).join('');
+}
+
+async function viewTopics() {
+  const cat = await catalog();
+  return `<h1>${u('allTopics')}</h1>${topicGrid(cat)}`;
+}
+
+async function viewPaths() {
+  const ps = await paths();
+  return `<h1>${u('pickPath')}</h1><div class="list">
+  ${ps.map(p => `<a class="card path-card${S.path === p.id ? ' current' : ''}" href="#/path/${p.id}">
+    <h2>${p.icon} ${T(p.title)} ${S.path === p.id ? `<span class="pill">${u('yourPath')}</span>` : ''}</h2>
+    <p>${T(p.summary)}</p><p class="small muted">${p.jobs.map(esc).join(' · ')}</p></a>`).join('')}</div>`;
+}
+
+async function viewPath(id) {
+  const [ps, cat] = await Promise.all([paths(), catalog()]);
+  const p = ps.find(x => x.id === id);
+  if (!p) return '<p>Not found</p>';
+  let n = 0;
+  return `<a class="back" href="#/paths">← ${u('paths')}</a>
+  <h1>${p.icon} ${T(p.title)}</h1><p class="lead">${T(p.summary)}</p>
+  <p class="small muted">${p.jobs.map(esc).join(' · ')}</p>
+  ${S.path === p.id ? `<p><span class="pill">✓ ${u('yourPath')}</span></p>` : `<p><button class="btn" data-act="setpath" data-v="${p.id}" data-next="#/path/${p.id}">${u('choosePath')}</button></p>`}
+  <p class="small">${u('pathTopicsNote')}</p>
+  ${p.stages.map((st, si) => `<section class="stage"><h2><span class="stage-n">${u('stage')} ${si + 1}</span> ${T(st.title)}</h2>
+    <ol class="steps">${st.steps.map(s => {
+      const c = cat.find(x => x.id === s.topic);
+      const pr = lessonProgress(c, s.level, s.role);
+      const complete = pr.total && pr.done === pr.total;
+      n++;
+      const q = `level=${s.level}${s.role ? `&role=${s.role}` : ''}`;
+      return `<li class="step${complete ? ' complete' : ''}">
+        <div class="step-head"><span class="step-n">${complete ? '✓' : n}</span><b>${c.icon} ${esc(c.name)}</b> ${lvl(s.level)} ${s.role ? `<span class="pill">${u('role_' + s.role)}</span>` : ''}</div>
+        ${bar(pr.done, pr.total)}<div class="small muted">${pr.done}/${pr.total} ${u('lessonsDone')}</div>
+        <div class="row">
+          <a class="btn sm" href="#/topic/${c.id}/learn?${q}">${u('learn')}</a>
+          <a class="btn sm ghost" href="#/topic/${c.id}/practice?${q}">${u('practice')}</a>
+          <a class="btn sm ghost" href="#/quiz?topics=${c.id}&${q}&auto=1">${u('quiz')}</a>
+          <a class="btn sm ghost" href="#/interview?topics=${c.id}&${q}&auto=1">${u('interview')}</a>
+        </div></li>`;
+    }).join('')}</ol></section>`).join('')}`;
+}
+
+/* ---- topic page ---- */
+function applyQueryFilters(query) {
+  let changed = false;
+  if (query.get('level') && query.get('level') !== S.filters.level) { S.filters.level = query.get('level'); changed = true; }
+  if (query.get('role') && query.get('role') !== S.filters.role) { S.filters.role = query.get('role'); changed = true; }
+  if (changed) save();
+}
+const passLevel = x => S.filters.level === 'all' || x.level === S.filters.level;
+const passRole = x => S.filters.role === 'all' || !x.roles || x.roles.includes(S.filters.role);
+
+function filterBar(t) {
+  const hasRoles = t.lessons.some(l => l.roles);
+  return `<div class="filters">
+    <div class="chips" role="group" aria-label="${up('levelFilter')}">
+      ${['all', ...LEVELS].map(l => `<button class="chip${S.filters.level === l ? ' on' : ''}" data-act="flevel" data-v="${l}">${l === 'all' ? u('allLevels') : u(l)}</button>`).join('')}
+    </div>
+    ${hasRoles ? `<div class="chips" role="group" aria-label="${up('role')}">
+      ${['all', ...ROLES].map(r => `<button class="chip${S.filters.role === r ? ' on' : ''}" data-act="frole" data-v="${r}">${r === 'all' ? u('allRoles') : u('role_' + r)}</button>`).join('')}
+    </div>` : ''}
+  </div>`;
+}
+
+async function viewTopic(id, tab, query) {
+  applyQueryFilters(query);
+  if (query.get('open')) pendingScroll = query.get('open');
+  const [t, cat] = await Promise.all([topic(id), catalog()]);
+  const tabs = ['learn', 'practice', 'quiz', 'interview', 'cheats', 'resources'];
+  const tabLabel = { learn: 'learn', practice: 'practice', quiz: 'quiz', interview: 'interview', cheats: 'cheatsheet', resources: 'resources' };
+  const prereqs = t.prereqs.map(p => cat.find(c => c.id === p)).filter(Boolean);
+  const head = `<a class="back" href="#/topics">← ${u('topics')}</a>
+    <header class="topic-head"><span class="ticon big">${t.icon}</span><div><h1>${esc(t.name)}</h1><p>${T(t.summary)}</p></div></header>
+    ${tab === 'learn' ? `<details class="card why"><summary>💼 ${u('whyJobs')}</summary>${M(t.whyJobs)}
+      ${prereqs.length ? `<p class="small"><b>${u('learnFirst')}:</b> ${prereqs.map(c => `<a href="#/topic/${c.id}">${c.icon} ${esc(c.name)}</a>`).join(', ')}</p>` : ''}</details>` : ''}
+    <nav class="tabs" role="tablist">${tabs.map(k => `<a role="tab" class="tab${tab === k ? ' on' : ''}" aria-selected="${tab === k}" href="#/topic/${id}/${k}">${u(tabLabel[k])}</a>`).join('')}</nav>`;
+  let body = '';
+  if (tab === 'learn') {
+    const items = t.lessons.filter(passLevel).filter(passRole);
+    body = filterBar(t) + LEVELS.filter(l => items.some(x => x.level === l)).map(l => `
+      <h3 class="lvl-head">${lvl(l)}</h3><ol class="lesson-list">
+      ${items.filter(x => x.level === l).map(x => `<li><a class="lesson-row${S.done[x.id] ? ' done' : ''}" href="#/topic/${id}/lesson/${x.id}">
+        <span class="check">${S.done[x.id] ? '✓' : ''}</span><span class="lt">${T(x.title)}${x.roles ? `<small class="roles">${x.roles.map(r => P(UI['role_' + r])).join(' · ')}</small>` : ''}</span><span class="small muted">${x.minutes || ''} ${x.minutes ? u('minutes') : ''}</span></a></li>`).join('')}
+      </ol>`).join('') || `<p>${u('noItems')}</p>`;
+  } else if (tab === 'practice') {
+    const items = t.labs.filter(passLevel).filter(passRole);
+    body = filterBar(t) + (items.map(x => `<a class="card lab-row${S.labsDone[x.id] ? ' done' : ''}" href="#/topic/${id}/lab/${x.id}">
+      <div>${lvl(x.level)} ${S.labsDone[x.id] ? '<span class="pill ok">✓ ' + u('done') + '</span>' : ''} <span class="small muted">${x.minutes ? x.minutes + ' ' + u('minutes') : ''}</span></div>
+      <h3>🧪 ${T(x.title)}</h3><p class="small">${T(x.goal)}</p></a>`).join('') || `<p>${u('noItems')}</p>`);
+  } else if (tab === 'quiz') {
+    const counts = LEVELS.map(l => t.quiz.filter(q => q.level === l).length);
+    const st = S.quizStats[id];
+    body = `<section class="card"><p>${u('quizIntro')}</p>
+      ${st ? `<p class="small">${u('bestScore')}: <b>${st.best}%</b> · ${st.attempts}×</p>` : ''}
+      <div class="choices">
+      ${LEVELS.map((l, i) => `<a class="choice" href="#/quiz?topics=${id}&level=${l}&auto=1"><b>${u(l)}</b><small>${counts[i]} ${u('questions')}</small></a>`).join('')}
+      <a class="choice" href="#/quiz?topics=${id}&level=all&n=15&auto=1"><b>${u('mixed')}</b><small>15 ${u('questions')}</small></a>
+      </div></section>`;
+  } else if (tab === 'interview') {
+    const items = t.interview.filter(passLevel).filter(passRole);
+    body = filterBar(t) + `<p><a class="btn" href="#/interview?topics=${id}&level=${S.filters.level}&role=${S.filters.role}&auto=1">🎤 ${T({ en: 'Start a mock interview', te: 'Mock interview మొదలుపెట్టండి' })}</a></p>
+      <p class="small muted">${u('thinkFirst')}</p>` +
+      (LEVELS.filter(l => items.some(x => x.level === l)).map(l => `<h3 class="lvl-head">${lvl(l)}</h3>
+      ${items.filter(x => x.level === l).map(x => `<details class="qa" id="${x.id}"><summary><span class="ivmark">${S.iv[x.id] === 'known' ? '✓' : S.iv[x.id] === 'again' ? '↻' : '?'}</span> ${T(x.q)}</summary>
+        <div class="answer">${M(x.a)}<div class="row">
+        <button class="btn sm${S.iv[x.id] === 'known' ? '' : ' ghost'}" data-act="ivrate" data-id="${x.id}" data-v="known">✓ ${u('knewIt')}</button>
+        <button class="btn sm${S.iv[x.id] === 'again' ? '' : ' ghost'}" data-act="ivrate" data-id="${x.id}" data-v="again">↻ ${u('again')}</button></div></div></details>`).join('')}`).join('') || `<p>${u('noItems')}</p>`);
+  } else if (tab === 'cheats') {
+    body = `<div class="cheats">${t.cheatsheet.map(c => `<div class="cheat">${codeBlock(c.cmd)}<div class="cdesc">${T(c.desc)}</div></div>`).join('')}</div>`;
+  } else if (tab === 'resources') {
+    const items = t.resources.slice().sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+    body = `<div class="list">${items.map(r => `<a class="card res" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+      <div><span class="pill">${u('kind_' + r.kind)}</span> ${lvl(r.level)} ${r.lang === 'te' ? `<span class="pill te-pill">🗣️ ${u('teluguSource')}</span>` : ''}</div>
+      <h3>${esc(r.title)} ↗</h3><p class="small">${T(r.note)}</p><p class="tiny muted">${esc(new URL(r.url).hostname)}</p></a>`).join('')}</div>
+      ${t.credits && t.credits.length ? `<h3>${u('credits')}</h3><ul class="small">${t.credits.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.name)}</a> (${esc(c.license)}) — ${esc(c.how)}</li>`).join('')}</ul>` : ''}`;
+  }
+  return head + `<div class="tabbody">${body}</div>`;
+}
+
+async function viewLesson(tid, lid) {
+  const t = await topic(tid);
+  const list = t.lessons.filter(passRole);
+  const idx = list.findIndex(x => x.id === lid);
+  const x = list[idx] || t.lessons.find(y => y.id === lid);
+  if (!x) return '<p>Not found</p>';
+  const prev = list[idx - 1], next = list[idx + 1];
+  return `<a class="back" href="#/topic/${tid}/learn">← ${t.icon} ${esc(t.name)}</a>
+  <article class="lesson card">
+    <div class="small">${lvl(x.level)} ${x.minutes ? `<span class="muted">· ${x.minutes} ${u('minutes')}</span>` : ''}</div>
+    <h1>${T(x.title)}</h1>
+    <div class="prose">${M(x.body)}</div>
+    <div class="row center"><button class="btn${S.done[x.id] ? ' ok' : ''}" data-act="done" data-id="${x.id}">${S.done[x.id] ? '✓ ' + u('done') : u('markDone')}</button></div>
+  </article>
+  <nav class="pager">
+    ${prev ? `<a class="btn ghost" href="#/topic/${tid}/lesson/${prev.id}">← ${u('prev')}</a>` : '<span></span>'}
+    ${next ? `<a class="btn" data-act="donenext" data-id="${x.id}" href="#/topic/${tid}/lesson/${next.id}">${u('next')} →</a>` : `<a class="btn" href="#/topic/${tid}/practice">${u('practice')} →</a>`}
+  </nav>`;
+}
+
+async function viewLab(tid, lid) {
+  const t = await topic(tid);
+  const x = t.labs.find(y => y.id === lid);
+  if (!x) return '<p>Not found</p>';
+  const st = S.labSteps[lid] || [];
+  return `<a class="back" href="#/topic/${tid}/practice">← ${t.icon} ${esc(t.name)} · ${u('practice')}</a>
+  <article class="lab card">
+    <div class="small">${lvl(x.level)} ${x.minutes ? `<span class="muted">· ${x.minutes} ${u('minutes')}</span>` : ''}</div>
+    <h1>🧪 ${T(x.title)}</h1>
+    <h3>🎯 ${u('goal')}</h3>${M(x.goal)}
+    <h3>💻 ${u('where')}</h3>${M(x.where)}
+    <h3>👣 ${u('steps')}</h3>
+    <ol class="labsteps">${x.steps.map((s, i) => `<li class="${st[i] ? 'ticked' : ''}">
+      <label class="tick"><input type="checkbox" data-act="labstep" data-id="${lid}" data-i="${i}" ${st[i] ? 'checked' : ''}><span class="stepnum">${i + 1}</span></label>
+      <div class="stepbody">${M(s.text)}${s.cmd ? codeBlock(s.cmd) : ''}</div></li>`).join('')}</ol>
+    <h3>✅ ${u('check')}</h3>${M(x.check)}
+    <div class="row center"><button class="btn${S.labsDone[lid] ? ' ok' : ''}" data-act="labdone" data-id="${lid}">${S.labsDone[lid] ? '✓ ' + u('done') : u('markDone')}</button></div>
+  </article>`;
+}
+
+/* ---- quiz ---- */
+let QZ = null; // running quiz
+async function defaultTopics() {
+  const ps = await paths();
+  const p = ps.find(x => x.id === S.path);
+  return p ? [...new Set(p.stages[0].steps.map(s => s.topic))] : ['devops-basics', 'linux'];
+}
+function topicPicker(cat, selected) {
+  return `<div class="picker">${cat.map(c => `<label class="pick"><input type="checkbox" name="topic" value="${c.id}" ${selected.includes(c.id) ? 'checked' : ''}><span>${c.icon} ${esc(c.name)}</span></label>`).join('')}</div>
+  <div class="row"><button class="btn sm ghost" type="button" data-act="pickall">${u('selectAll')}</button><button class="btn sm ghost" type="button" data-act="picknone">${u('clear')}</button></div>`;
+}
+async function viewQuizSetup(query) {
+  const cat = await catalog();
+  const sel = (query.get('topics') || '').split(',').filter(Boolean);
+  const level = query.get('level') || 'all';
+  const role = query.get('role') || 'all';
+  if (query.get('auto') && sel.length) { await startQuiz(sel, level, +(query.get('n') || 10), role); history.replaceState(null, '', '#/quiz/run'); return viewQuizRun(); }
+  return `<h1>✅ ${u('quiz')}</h1><p>${u('quizIntro')}</p>
+  <form class="card" id="quizform">
+    <h3>${u('chooseTopics')}</h3>${topicPicker(cat, sel.length ? sel : await defaultTopics())}
+    <h3>${u('chooseLevel')}</h3><div class="chips">${['all', ...LEVELS].map(l => `<label class="chip radio"><input type="radio" name="level" value="${l}" ${l === level ? 'checked' : ''}><span>${l === 'all' ? u('allLevels') : u(l)}</span></label>`).join('')}</div>
+    <h3>${u('howMany')}</h3><div class="chips">${[5, 10, 20, 30].map(n => `<label class="chip radio"><input type="radio" name="n" value="${n}" ${n === 10 ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>
+    <p><button class="btn" type="submit">${u('start')} →</button></p>
+  </form>
+  ${Object.keys(S.wrong).length ? `<p><button class="btn ghost" data-act="quizwrong">↻ ${u('reviewWrong')} (${Object.keys(S.wrong).length})</button></p>` : ''}`;
+}
+async function startQuiz(topicIds, level, n, role = 'all', onlyIds = null) {
+  const ts = await Promise.all(topicIds.map(topic));
+  let pool = [];
+  ts.forEach(t => t.quiz.forEach(q => {
+    if (onlyIds && !onlyIds.includes(q.id)) return;
+    if (!onlyIds && level !== 'all' && q.level !== level) return;
+    if (!onlyIds && role !== 'all' && q.roles && !q.roles.includes(role)) return;
+    pool.push({ t: t.id, tname: t.name, icon: t.icon, q, order: q.options ? shuffle(q.options.map((_, i) => i)) : null });
+  }));
+  pool = shuffle(pool);
+  // spread across topics: round-robin
+  if (topicIds.length > 1 && !onlyIds) {
+    const by = {}; pool.forEach(p => (by[p.t] ??= []).push(p));
+    const out = []; let added = true;
+    while (added) { added = false; for (const k of Object.keys(by)) if (by[k].length) { out.push(by[k].shift()); added = true; } }
+    pool = out;
+  }
+  QZ = { items: pool.slice(0, n), i: 0, res: [], answered: false, topics: topicIds, level, n, role };
+}
+function normCmd(s) {
+  return String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\u2014/g, '--').replace(/\u2013/g, '-')
+    .replace(/\s+/g, ' ').replace(/\s*;\s*$/, '').trim();
+}
+function cmdMatches(input, item) {
+  const a = normCmd(input);
+  if (!a) return false;
+  if (item.q.accept.some(x => normCmd(x) === a)) return true;
+  // JQL keywords are not case-sensitive
+  if (item.t === 'jira') {
+    const simp = s => normCmd(s).toLowerCase().replace(/\s*(=|!=|<=|>=|<|>|~|,|\(|\))\s*/g, '$1').replace(/["']/g, '');
+    return item.q.accept.some(x => simp(x) === simp(a));
+  }
+  return false;
+}
+async function viewQuizRun() {
+  if (!QZ) return go('/quiz') || '';
+  if (!QZ.items.length) return `<p>${u('noItems')}</p><a class="btn" href="#/quiz">${u('back')}</a>`;
+  if (QZ.i >= QZ.items.length) return quizSummary();
+  const it = QZ.items[QZ.i];
+  const q = it.q;
+  const r = QZ.res[QZ.i];
+  let inner = '';
+  if (q.type === 'mcq') {
+    inner = `<div class="options">${it.order.map(oi => {
+      let cls = '';
+      if (r) { if (oi === q.answer) cls = ' right'; else if (oi === r.pick) cls = ' wrongpick'; }
+      return `<button class="opt${cls}" data-act="pick" data-v="${oi}" ${r ? 'disabled' : ''}>${T(q.options[oi])}</button>`;
+    }).join('')}</div>`;
+  } else {
+    inner = `<form id="cmdform" class="cmdform"><label class="small muted" for="cmdin">${u('typeCommand')}</label>
+      <input id="cmdin" class="cmdin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${r ? `value="${esc(r.input)}" disabled` : ''}>
+      ${r ? '' : `<div class="row"><button class="btn" type="submit">${u('checkAnswer')}</button><button class="btn ghost" type="button" data-act="giveup">${u('showAnswer')}</button></div>`}</form>`;
+  }
+  const fb = r ? `<div class="feedback ${r.ok ? 'ok' : 'bad'}"><b>${r.ok ? '🎉 ' + u('correct') : '❌ ' + u('wrong')}</b>
+      ${q.type === 'cmd' ? `<div class="small">${u('rightAnswer')}:</div>${codeBlock(q.accept[0])}` : ''}
+      ${M(q.explain)}</div>
+      <p class="row"><button class="btn" data-act="qnext">${QZ.i + 1 < QZ.items.length ? u('next') + ' →' : u('finish')}</button></p>` : '';
+  return `<div class="quizhead"><span>${u('question')} ${QZ.i + 1} ${u('of')} ${QZ.items.length}</span><span>${it.icon} ${esc(it.tname)} ${lvl(q.level)}</span></div>
+    ${bar(QZ.i, QZ.items.length)}
+    <section class="card quizcard"><h2 class="qtext">${T(q.q)}</h2>${inner}${fb}</section>`;
+}
+function recordAnswer(ok, extra) {
+  const it = QZ.items[QZ.i];
+  QZ.res[QZ.i] = Object.assign({ ok }, extra);
+  if (ok) delete S.wrong[it.q.id]; else S.wrong[it.q.id] = it.t;
+  save();
+}
+function quizSummary() {
+  const right = QZ.res.filter(r => r && r.ok).length;
+  const total = QZ.items.length;
+  const score = pct(right, total);
+  if (!QZ.saved) {
+    QZ.saved = true;
+    for (const t of new Set(QZ.items.map(x => x.t))) {
+      const mine = QZ.items.map((x, i) => [x, QZ.res[i]]).filter(([x]) => x.t === t);
+      const sc = pct(mine.filter(([, r]) => r && r.ok).length, mine.length);
+      const st = S.quizStats[t] || { best: 0, attempts: 0, last: 0 };
+      st.attempts++; st.last = sc; st.best = Math.max(st.best, sc);
+      S.quizStats[t] = st;
+    }
+    save();
+  }
+  const wrongItems = QZ.items.filter((_, i) => !(QZ.res[i] && QZ.res[i].ok));
+  const msg = score >= 80 ? { en: 'Excellent! You are ready for the next level.', te: 'అద్భుతం! మీరు next level కి ready.' }
+    : score >= 50 ? { en: 'Good progress. Read the explanations for the ones you missed and try again.', te: 'మంచి progress. తప్పినవాటి explanations చదివి మళ్ళీ ప్రయత్నించండి.' }
+      : { en: 'Keep going! Go back to the lessons for these, then try again.', te: 'ఆపకండి! వీటి lessons మళ్ళీ చదివి, తర్వాత మళ్ళీ ప్రయత్నించండి.' };
+  return `<section class="card summary"><h1>${u('score')}: ${right}/${total} (${score}%)</h1><p>${T(msg)}</p>
+    <div class="row">
+      <button class="btn" data-act="quizagain">${u('tryAgain')}</button>
+      ${wrongItems.length ? `<button class="btn ghost" data-act="quizwrongnow">↻ ${u('reviewWrong')}</button>` : ''}
+      <a class="btn ghost" href="#/quiz">${u('newQuiz')}</a>
+    </div></section>
+    ${wrongItems.length ? `<h3>${u('weakSpots')}</h3>${wrongItems.map(it => `<details class="qa"><summary>${it.icon} ${T(it.q.q)}</summary><div class="answer">
+      ${it.q.type === 'mcq' ? `<p><b>✓ ${T(it.q.options[it.q.answer])}</b></p>` : codeBlock(it.q.accept[0])}${M(it.q.explain)}</div></details>`).join('')}` : ''}`;
+}
+
+/* ---- interview ---- */
+let IV = null;
+async function viewIvSetup(query) {
+  const cat = await catalog();
+  const sel = (query.get('topics') || '').split(',').filter(Boolean);
+  const level = query.get('level') || 'all';
+  const role = query.get('role') || 'all';
+  if (query.get('auto') && sel.length) { await startIv(sel, level, +(query.get('n') || 10), role, false); history.replaceState(null, '', '#/interview/run'); return viewIvRun(); }
+  const againCount = Object.values(S.iv).filter(v => v === 'again').length;
+  return `<h1>🎤 ${u('interview')}</h1><p>${u('interviewIntro')}</p>
+  <form class="card" id="ivform">
+    <h3>${u('chooseTopics')}</h3>${topicPicker(cat, sel.length ? sel : await defaultTopics())}
+    <h3>${u('chooseLevel')}</h3><div class="chips">${['all', ...LEVELS].map(l => `<label class="chip radio"><input type="radio" name="level" value="${l}" ${l === level ? 'checked' : ''}><span>${l === 'all' ? u('allLevels') : u(l)}</span></label>`).join('')}</div>
+    <h3>${u('howMany')}</h3><div class="chips">${[5, 10, 20].map(n => `<label class="chip radio"><input type="radio" name="n" value="${n}" ${n === 10 ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>
+    <p><button class="btn" type="submit">${u('start')} →</button></p>
+  </form>
+  ${againCount ? `<p><button class="btn ghost" data-act="ivagain">↻ ${u('again')} (${againCount})</button></p>` : ''}
+  ${await tipsCard()}`;
+}
+async function tipsCard() {
+  const t = await topic('devops-basics');
+  const hr = t.lessons.filter(l => /resume|interview|star|portfolio|job/i.test(l.title.en));
+  if (!hr.length) return '';
+  return `<section class="card"><h3>💡 ${u('interviewTips')}</h3><ul>${hr.map(l => `<li><a href="#/topic/devops-basics/lesson/${l.id}">${T(l.title)}</a></li>`).join('')}</ul></section>`;
+}
+async function startIv(topicIds, level, n, role, onlyAgain) {
+  const ts = await Promise.all(topicIds.map(topic));
+  let pool = [];
+  ts.forEach(t => t.interview.forEach(q => {
+    if (onlyAgain) { if (S.iv[q.id] !== 'again') return; }
+    else {
+      if (level !== 'all' && q.level !== level) return;
+      if (role !== 'all' && q.roles && !q.roles.includes(role)) return;
+    }
+    pool.push({ t: t.id, tname: t.name, icon: t.icon, q });
+  }));
+  pool = shuffle(pool);
+  if (topicIds.length > 1) {
+    const by = {}; pool.forEach(p => (by[p.t] ??= []).push(p));
+    const out = []; let added = true;
+    while (added) { added = false; for (const k of Object.keys(by)) if (by[k].length) { out.push(by[k].shift()); added = true; } }
+    pool = out;
+  }
+  IV = { items: pool.slice(0, n), i: 0, shown: false };
+}
+async function viewIvRun() {
+  if (!IV) return go('/interview') || '';
+  if (!IV.items.length) return `<p>${u('noItems')}</p><a class="btn" href="#/interview">${u('back')}</a>`;
+  if (IV.i >= IV.items.length) {
+    const known = IV.items.filter(x => S.iv[x.q.id] === 'known').length;
+    return `<section class="card summary"><h1>🎤 ${known}/${IV.items.length} ${u('knewIt')}</h1>
+      <p>${T({ en: 'Practise the "again" ones tomorrow. Saying answers out loud every day is the fastest way to get confident.', te: '"మళ్ళీ" అని mark చేసినవి రేపు practice చేయండి. రోజూ answers బయటకు చెప్పడమే confidence రావడానికి fastest మార్గం.' })}</p>
+      <div class="row"><a class="btn" href="#/interview">${u('newQuiz')}</a><a class="btn ghost" href="#/progress">${u('progress')}</a></div></section>`;
+  }
+  const it = IV.items[IV.i];
+  return `<div class="quizhead"><span>${u('question')} ${IV.i + 1} ${u('of')} ${IV.items.length}</span><span>${it.icon} ${esc(it.tname)} ${lvl(it.q.level)}</span></div>
+    ${bar(IV.i, IV.items.length)}
+    <section class="card quizcard"><h2 class="qtext">🎤 ${T(it.q.q)}</h2>
+    ${IV.shown ? `<div class="answer">${M(it.q.a)}</div>
+      <div class="row"><button class="btn" data-act="ivnext" data-v="known">✓ ${u('knewIt')}</button><button class="btn ghost" data-act="ivnext" data-v="again">↻ ${u('again')}</button></div>`
+      : `<p class="small muted">${u('thinkFirst')}</p><button class="btn" data-act="ivshow">${u('showAnswer')}</button>`}
+    </section>`;
+}
+
+/* ---- projects ---- */
+async function viewProjects() {
+  const ps = await projects();
+  return `<h1>🛠️ ${u('projects')}</h1>
+  <p>${T({ en: 'Projects prove you can do the job. Build at least two, put them on GitHub, and talk about them in interviews.', te: 'Projects మీరు పని చేయగలరని prove చేస్తాయి. కనీసం రెండు build చేసి, GitHub లో పెట్టి, interviews లో వాటి గురించి చెప్పండి.' })}</p>
+  <div class="list">${ps.map(p => `<a class="card" href="#/project/${p.id}"><div>${lvl(p.level)}</div><h2>${p.icon} ${T(p.title)}</h2><p class="small">${T(p.goal)}</p></a>`).join('')}</div>`;
+}
+async function viewProject(id) {
+  const [ps, cat] = await Promise.all([projects(), catalog()]);
+  const p = ps.find(x => x.id === id);
+  if (!p) return '<p>Not found</p>';
+  const labTopic = lid => cat.find(c => c.labIds.includes(lid));
+  const labTitles = await Promise.all(p.labs.map(async lid => { const c = labTopic(lid); const t = await topic(c.id); return { c, l: t.labs.find(x => x.id === lid) }; }));
+  return `<a class="back" href="#/projects">← ${u('projects')}</a>
+  <article class="card"><div>${lvl(p.level)}</div><h1>${p.icon} ${T(p.title)}</h1>${M(p.goal)}
+  <h3>${u('skills')}</h3><p>${p.skills.map(s => { const c = cat.find(x => x.id === s); return `<a class="pill link" href="#/topic/${s}">${c.icon} ${esc(c.name)}</a>`; }).join(' ')}</p>
+  <h3>👣 ${u('steps')}</h3><ol class="psteps">${p.steps.map(s => `<li>${T(s)}</li>`).join('')}</ol>
+  <h3>🧪 ${u('relatedLabs')}</h3><ul>${labTitles.map(({ c, l }) => `<li><a href="#/topic/${c.id}/lab/${l.id}">${c.icon} ${T(l.title)}</a></li>`).join('')}</ul>
+  <h3>🎤 ${u('showInInterview')}</h3><blockquote>${T(p.interview)}</blockquote>
+  <h3>🚀 ${u('stretch')}</h3>${M(p.stretch)}</article>`;
+}
+
+/* ---- progress ---- */
+async function viewProgress() {
+  const cat = await catalog();
+  const rows = cat.map(c => {
+    const pr = lessonProgress(c, 'all');
+    const labs = c.labIds.filter(id => S.labsDone[id]).length;
+    const qs = S.quizStats[c.id];
+    return `<a class="prow" href="#/topic/${c.id}"><span>${c.icon} ${esc(c.name)}</span>${bar(pr.done, pr.total)}
+      <span class="small muted">${pr.done}/${pr.total} ${u('lessons')} · ${labs}/${c.labIds.length} ${u('labs')}${qs ? ` · ${u('quiz')} ${qs.best}%` : ''}</span></a>`;
+  }).join('');
+  const wrong = Object.keys(S.wrong).length;
+  const again = Object.values(S.iv).filter(v => v === 'again').length;
+  return `<h1>📈 ${u('progress')}</h1>
+  <div class="row">${wrong ? `<button class="btn" data-act="quizwrong">↻ ${u('reviewWrong')} (${wrong})</button>` : ''}
+  ${again ? `<button class="btn ghost" data-act="ivagain">🎤 ${u('again')} (${again})</button>` : ''}</div>
+  <section class="card progress-list">${rows}</section>
+  <section class="card"><p class="small">${u('savedLocal')}</p><div class="row">
+    <button class="btn ghost" data-act="backup">⬇️ ${u('backup')}</button>
+    <label class="btn ghost">⬆️ ${u('restore')}<input type="file" accept="application/json,.json" data-act="restore" hidden></label>
+    <button class="btn danger" data-act="reset">${u('reset')}</button></div></section>`;
+}
+
+/* ---- search ---- */
+async function viewSearch(query) {
+  const q = (query.get('q') || '').trim();
+  const box = `<form id="searchform" class="searchform"><input id="q2" type="search" value="${esc(q)}" placeholder="${up('searchHint')}" autocapitalize="off" autocorrect="off"><button class="btn" type="submit">${u('search')}</button></form>`;
+  if (q.length < 2) return `<h1>🔎 ${u('search')}</h1>${box}`;
+  const [idx, cat] = await Promise.all([getJSON('data/search.json'), catalog()]);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const scored = [];
+  for (const e of idx) {
+    const hay = (e.en + ' ' + e.te + ' ' + (e.x || '')).toLowerCase();
+    if (!words.every(w => hay.includes(w))) continue;
+    const title = (e.en + ' ' + e.te).toLowerCase();
+    const s = words.reduce((n, w) => n + (title.includes(w) ? 3 : 1), 0) + (e.k === 'lesson' ? 1 : 0);
+    scored.push([s, e]);
+  }
+  scored.sort((a, b) => b[0] - a[0]);
+  const kindIcon = { lesson: '📘', lab: '🧪', interview: '🎤', quiz: '✅', cheat: '⌨️' };
+  const link = e => e.k === 'lesson' ? `#/topic/${e.t}/lesson/${e.id}` : e.k === 'lab' ? `#/topic/${e.t}/lab/${e.id}` : e.k === 'interview' ? `#/topic/${e.t}/interview?level=all&role=all&open=${e.id}` : e.k === 'quiz' ? `#/topic/${e.t}/quiz` : `#/topic/${e.t}/cheats`;
+  const res = scored.slice(0, 80).map(([, e]) => {
+    const c = cat.find(x => x.id === e.t);
+    const title = e.k === 'cheat' ? `<code>${esc(e.en)}</code> — ${T({ en: e.x, te: e.te })}` : T({ en: e.en, te: e.te });
+    return `<a class="sres" href="${link(e)}"><span>${kindIcon[e.k]}</span><span>${title}<small class="muted"> · ${c.icon} ${esc(c.name)}${e.lv ? ' · ' + P(UI[e.lv]) : ''}</small></span></a>`;
+  }).join('');
+  return `<h1>🔎 ${u('search')}</h1>${box}<p class="small muted">${scored.length} ${u('results')}</p><div class="card">${res || u('noItems')}</div>`;
+}
+
+async function viewAbout() {
+  const cat = await catalog();
+  return `<h1>${u('about')}</h1>
+  <section class="card prose">${M({
+    en: `DevOps Dari ("dari" means "path" in Telugu) is a free learning app for people preparing for DevOps, cloud and Jira jobs. Everything is in English and Telugu.\n\n### How to use it\n1. Pick a **path** for the job you want.\n2. In each step, read the lessons for that level, then do a **lab** on your own laptop or a free playground. Doing is how you learn.\n3. Take the **quiz** for the topic. Wrong answers are saved so you can practise them again.\n4. Practise **interview** answers out loud.\n5. Build at least two **projects** and put them on GitHub.\n\n### Where the content comes from\nAll lessons, questions and answers are written fresh in simple words for this app, based on the official documentation of each tool. Each topic's "Best free sources" tab lists the official docs, free courses, playgrounds and Telugu videos we found, with links. Ideas from open-licence repositories are credited on each topic's sources tab. The popular devops-exercises repository is linked as a resource but nothing is copied from it, because its licence does not allow changes.\n\n### Accuracy\nThis is iteration 1. The content was researched and checked against current docs (December 2026), but no native Telugu speaker has reviewed the Telugu yet, and tools change fast. Always confirm commands with the official docs before using them at work. Cloud labs can cost money: set a budget alert first and delete what you create.\n\n### Your data\nProgress is saved only in your browser on this device. Nothing is sent anywhere.`,
+    te: `DevOps దారి — DevOps, cloud, Jira jobs కోసం prepare అవుతున్నవాళ్ళ కోసం free learning app. అంతా English లో, తెలుగు లో ఉంటుంది.\n\n### ఎలా వాడాలి\n1. మీకు కావలసిన job కి ఒక **దారి (path)** ఎంచుకోండి.\n2. ప్రతి step లో ఆ level lessons చదివి, తర్వాత మీ laptop లో లేదా free playground లో ఒక **lab** చేయండి. చేసి చూస్తేనే నేర్చుకుంటాం.\n3. ఆ topic **quiz** రాయండి. తప్పు answers save అవుతాయి, మళ్ళీ practice చేయవచ్చు.\n4. **Interview** answers బయటకు చెప్పి practice చేయండి.\n5. కనీసం రెండు **projects** build చేసి GitHub లో పెట్టండి.\n\n### Content ఎక్కడి నుండి\nLessons, ప్రశ్నలు, answers అన్నీ ఈ app కోసం ప్రతి tool official documentation ఆధారంగా simple మాటల్లో కొత్తగా రాశాం. ప్రతి topic లో "మంచి free sources" tab లో official docs, free courses, playgrounds, తెలుగు videos links ఉన్నాయి. Open licence repositories నుండి తీసుకున్న ideas కి ఆ tab లో credit ఇచ్చాం. Popular devops-exercises repository ని resource గా link చేశాం కానీ దాని licence మార్పులు allow చేయదు కాబట్టి దాని నుండి ఏమీ copy చేయలేదు.\n\n### Accuracy\nఇది మొదటి version (iteration 1). Content ని current docs (December 2026) తో check చేశాం, కానీ తెలుగు ను ఇంకా native speaker review చేయలేదు, tools త్వరగా మారుతాయి. Work లో వాడే ముందు commands ని official docs తో confirm చేసుకోండి. Cloud labs కి డబ్బు ఖర్చు కావచ్చు: ముందు budget alert set చేసి, create చేసినవి delete చేయండి.\n\n### మీ data\nProgress మీ device లో, మీ browser లోనే save అవుతుంది. ఎక్కడికీ పంపబడదు.`
+  })}</section>
+  <section class="card"><h3>${u('topics')}</h3><p class="small">${cat.map(c => `${c.icon} ${esc(c.name)}`).join(' · ')}</p></section>
+  <p class="small"><button class="btn ghost sm" data-act="rewelcome">${u('welcome')}</button></p>`;
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', async e => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    const code = cp.parentElement.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(code); } catch {
+      const ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    cp.textContent = '✓'; cp.classList.add('ok'); setTimeout(() => { cp.textContent = '⧉'; cp.classList.remove('ok'); }, 1200);
+    return;
+  }
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act, v = el.dataset.v, id = el.dataset.id;
+  const next = el.dataset.next;
+  switch (act) {
+    case 'lang': S.lang = v; save(); render(); break;
+    case 'setlang': S.lang = v; save(); go(next.slice(1)); break;
+    case 'setlevel': S.level = v; S.filters.level = 'all'; save(); go(next.slice(1)); break;
+    case 'setpath': S.path = v; S.onboarded = true; save(); if (location.hash === next) render(); else go(next.slice(1)); break;
+    case 'finishwelcome': S.onboarded = true; save(); go('/'); break;
+    case 'rewelcome': S.onboarded = false; save(); go('/welcome'); break;
+    case 'flevel': S.filters.level = v; save(); keepScroll(render); break;
+    case 'frole': S.filters.role = v; save(); keepScroll(render); break;
+    case 'done': S.done[id] ? delete S.done[id] : (S.done[id] = Date.now()); save(); keepScroll(render); break;
+    case 'donenext': S.done[id] = S.done[id] || Date.now(); save(); break;
+    case 'labdone': S.labsDone[id] ? delete S.labsDone[id] : (S.labsDone[id] = Date.now()); save(); keepScroll(render); break;
+    case 'ivrate': S.iv[id] = v; save(); { const d = el.closest('details'); keepScroll(render); setTimeout(() => { const nd = document.getElementById(d.id); if (nd) nd.open = true; }); } break;
+    case 'pick': {
+      if (!QZ || QZ.res[QZ.i]) return;
+      const it = QZ.items[QZ.i];
+      recordAnswer(+v === it.q.answer, { pick: +v });
+      keepScroll(render); break;
+    }
+    case 'giveup': recordAnswer(false, { input: '' }); keepScroll(render); break;
+    case 'qnext': QZ.i++; render(); break;
+    case 'quizagain': await startQuiz(QZ.topics, QZ.level, QZ.n, QZ.role); render(); break;
+    case 'quizwrongnow': {
+      const ids = QZ.items.filter((_, i) => !(QZ.res[i] && QZ.res[i].ok)).map(x => x.q.id);
+      await startQuiz([...new Set(QZ.items.map(x => x.t))], 'all', ids.length, 'all', ids); render(); break;
+    }
+    case 'quizwrong': {
+      const ids = Object.keys(S.wrong);
+      await startQuiz([...new Set(Object.values(S.wrong))], 'all', 30, 'all', ids);
+      if (location.hash === '#/quiz/run') render(); else go('/quiz/run'); break;
+    }
+    case 'ivshow': IV.shown = true; render(); break;
+    case 'ivnext': S.iv[IV.items[IV.i].q.id] = v; save(); IV.i++; IV.shown = false; render(); break;
+    case 'ivagain': {
+      const cat = await catalog();
+      await startIv(cat.map(c => c.id), 'all', 50, 'all', true);
+      if (location.hash === '#/interview/run') render(); else go('/interview/run'); break;
+    }
+    case 'pickall': document.querySelectorAll('input[name=topic]').forEach(i => { i.checked = true; }); break;
+    case 'picknone': document.querySelectorAll('input[name=topic]').forEach(i => { i.checked = false; }); break;
+    case 'backup': {
+      const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `devops-dari-progress-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); break;
+    }
+    case 'reset': if (confirm(up('resetConfirm'))) { const lang = S.lang; S = defaults(); S.lang = lang; save(); go('/welcome'); } break;
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.act === 'labstep') {
+    const arr = S.labSteps[el.dataset.id] || [];
+    arr[+el.dataset.i] = el.checked;
+    S.labSteps[el.dataset.id] = arr; save();
+    el.closest('li').classList.toggle('ticked', el.checked);
+  }
+  if (el.dataset.act === 'restore' && el.files[0]) {
+    const r = new FileReader();
+    r.onload = () => {
+      try { const data = JSON.parse(r.result); if (typeof data !== 'object' || !data.done) throw new Error('bad'); S = Object.assign(defaults(), data); save(); render(); }
+      catch { alert('This file is not a DevOps Dari backup.'); }
+    };
+    r.readAsText(el.files[0]);
+  }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  if (f.id === 'cmdform') {
+    e.preventDefault();
+    const val = f.querySelector('input').value;
+    if (!val.trim()) return;
+    recordAnswer(cmdMatches(val, QZ.items[QZ.i]), { input: val });
+    keepScroll(render);
+  } else if (f.id === 'quizform' || f.id === 'ivform') {
+    e.preventDefault();
+    const fd = new FormData(f);
+    const topics = fd.getAll('topic');
+    if (!topics.length) { alert(up('chooseTopics')); return; }
+    if (f.id === 'quizform') { await startQuiz(topics, fd.get('level'), +fd.get('n')); go('/quiz/run'); }
+    else { await startIv(topics, fd.get('level'), +fd.get('n'), 'all', false); go('/interview/run'); }
+  } else if (f.id === 'searchform' || f.id === 'topsearch') {
+    e.preventDefault();
+    const q = f.querySelector('input').value.trim();
+    go('/search?q=' + encodeURIComponent(q));
+  }
+});
+function keepScroll(fn) { const y = window.scrollY; const r = fn(); Promise.resolve(r).then(() => window.scrollTo(0, y)); }
+// keepScroll needs render to not reset scroll; render resets in afterRender, then we restore.
+
+window.addEventListener('hashchange', render);
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { S.lang = b.dataset.lang; save(); keepScroll(render); }));
+render();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

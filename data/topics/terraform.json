@@ -1,0 +1,1601 @@
+{
+ "id": "terraform",
+ "name": "Terraform",
+ "icon": "🟪",
+ "group": "iac",
+ "summary": {
+  "en": "Terraform is an Infrastructure as Code (IaC) tool: you describe servers, networks, buckets and even GitHub repos in text files, and Terraform creates, changes or deletes them to match. The same workflow works for AWS, Google Cloud, Azure, Kubernetes, Docker and hundreds of other platforms.",
+  "te": "Terraform ఒక Infrastructure as Code (IaC) tool: servers, networks, buckets, GitHub repos కూడా text files లో describe చేస్తారు, Terraform వాటిని ఆ files కి match అయ్యేలా create, change లేదా delete చేస్తుంది. AWS, Google Cloud, Azure, Kubernetes, Docker, ఇంకా వందల platforms కి ఇదే workflow పని చేస్తుంది."
+ },
+ "whyJobs": {
+  "en": "Almost every DevOps and cloud job post asks for Terraform (or its open-source fork OpenTofu). Teams no longer click in consoles; they review infrastructure changes in pull requests and apply them from pipelines. Interviewers check that you understand state, modules, `plan` vs `apply`, remote backends with locking, `count` vs `for_each`, and how to import or refactor safely — and that you can debug a failed apply calmly.",
+  "te": "దాదాపు ప్రతి DevOps, cloud job post Terraform (లేదా దాని open-source fork OpenTofu) అడుగుతుంది. Teams ఇప్పుడు consoles లో click చేయవు; infrastructure changes ని pull requests లో review చేసి, pipelines నుంచి apply చేస్తాయి. State, modules, `plan` vs `apply`, locking తో remote backends, `count` vs `for_each`, safe గా import లేదా refactor ఎలా చేయాలి — ఇవి మీకు అర్థమయ్యాయా, fail అయిన apply ని ప్రశాంతంగా debug చేయగలరా అని interviewers check చేస్తారు."
+ },
+ "prereqs": [
+  "cloud-fundamentals"
+ ],
+ "lessons": [
+  {
+   "id": "tf-b1",
+   "level": "beginner",
+   "minutes": 6,
+   "title": {
+    "en": "What is Infrastructure as Code, and why Terraform?",
+    "te": "Infrastructure as Code అంటే ఏంటి? Terraform ఎందుకు?"
+   },
+   "body": {
+    "en": "Imagine building a house. You could tell the workers each brick to place, one by one, every time. Or you could give them a **blueprint** and say \"build this\". If you later change the blueprint (add a room), the builder adds only that room. **Terraform is the blueprint approach for cloud infrastructure.**\n\n### Infrastructure as Code (IaC)\nIaC means writing your infrastructure — networks, servers, databases, DNS, permissions — as code files kept in Git. Benefits:\n- **Repeatable**: create identical dev, staging and prod environments.\n- **Reviewable**: changes go through pull requests like application code.\n- **Auditable**: Git history shows who changed what and why.\n- **Fast recovery**: rebuild an environment from code after a disaster.\n- **No snowflakes**: no \"that server someone configured by hand in 2021\".\n\n### Declarative, not step-by-step\nTerraform is **declarative**. You write the **desired end state** (\"I want 2 servers and 1 bucket\"). Terraform compares it with what exists and works out the steps itself. Ansible playbooks, by contrast, are mostly **procedural** steps and are best at configuring software **inside** servers. Many teams use both: Terraform builds the infrastructure, Ansible configures it.\n\n### How Terraform talks to platforms\nTerraform itself knows nothing about AWS or GCP. **Providers** (plugins) do the talking: `hashicorp/aws`, `hashicorp/google`, `hashicorp/azurerm`, `kreuzwerker/docker`, `integrations/github` and many more, downloaded from the Terraform Registry.\n\n### The core workflow\n1. **Write** `.tf` files.\n2. `terraform init` — download providers and set up the backend.\n3. `terraform plan` — preview what will change.\n4. `terraform apply` — make the changes.\n5. `terraform destroy` — remove everything when finished.\n\n### Terraform and OpenTofu\nIn 2023 HashiCorp moved Terraform from an open-source licence to the **Business Source License (BSL)**. The community created **OpenTofu**, an open-source fork now under the Linux Foundation and the CNCF. Both use the same HCL language and commands (`tofu` instead of `terraform`). What you learn here works in both; job posts mostly still say \"Terraform\".",
+    "te": "ఇల్లు కట్టడం ఊహించుకోండి. ప్రతిసారీ పనివాళ్ళకి ఒక్కో ఇటుక ఎక్కడ పెట్టాలో ఒక్కొక్కటిగా చెప్పొచ్చు. లేదా ఒక **blueprint** ఇచ్చి \"ఇది కట్టండి\" అనొచ్చు. తర్వాత blueprint మారిస్తే (ఒక room add చేస్తే), builder ఆ room మాత్రమే add చేస్తారు. **Cloud infrastructure కి blueprint పద్ధతే Terraform.**\n\n### Infrastructure as Code (IaC)\nIaC అంటే మీ infrastructure — networks, servers, databases, DNS, permissions — ని Git లో ఉంచే code files గా రాయడం. లాభాలు:\n- **Repeatable**: ఒకేలాంటి dev, staging, prod environments create చేయొచ్చు.\n- **Reviewable**: application code లాగానే changes pull requests ద్వారా వెళ్తాయి.\n- **Auditable**: ఎవరు, ఏం, ఎందుకు మార్చారో Git history చూపిస్తుంది.\n- **Fast recovery**: disaster తర్వాత code నుంచి environment మళ్ళీ build చేయొచ్చు.\n- **Snowflakes ఉండవు**: \"2021 లో ఎవరో చేతితో configure చేసిన ఆ server\" లాంటివి ఉండవు.\n\n### Step-by-step కాదు, declarative\nTerraform **declarative**. మీరు **కావాల్సిన చివరి state** రాస్తారు (\"నాకు 2 servers, 1 bucket కావాలి\"). ఇప్పుడు ఉన్నదానితో compare చేసి, steps అది సొంతంగా కనిపెడుతుంది. దానికి భిన్నంగా Ansible playbooks ఎక్కువగా **procedural** steps, servers **లోపల** software configure చేయడంలో బెస్ట్. చాలా teams రెండూ వాడతాయి: Terraform infrastructure build చేస్తుంది, Ansible దాన్ని configure చేస్తుంది.\n\n### Terraform platforms తో ఎలా మాట్లాడుతుంది\nTerraform కి సొంతంగా AWS లేదా GCP గురించి ఏమీ తెలియదు. **Providers** (plugins) మాట్లాడతాయి: `hashicorp/aws`, `hashicorp/google`, `hashicorp/azurerm`, `kreuzwerker/docker`, `integrations/github` ఇంకా చాలా, Terraform Registry నుంచి download అవుతాయి.\n\n### Core workflow\n1. `.tf` files **రాయడం**.\n2. `terraform init` — providers download చేసి backend set up చేయడం.\n3. `terraform plan` — ఏం మారుతుందో preview.\n4. `terraform apply` — changes చేయడం.\n5. `terraform destroy` — పని అయిపోయాక అన్నీ తీసేయడం.\n\n### Terraform, OpenTofu\n2023 లో HashiCorp Terraform ని open-source licence నుంచి **Business Source License (BSL)** కి మార్చింది. Community **OpenTofu** అనే open-source fork తయారు చేసింది, అది ఇప్పుడు Linux Foundation, CNCF కింద ఉంది. రెండూ అదే HCL language, commands వాడతాయి (`terraform` బదులు `tofu`). ఇక్కడ నేర్చుకునేది రెండిట్లో పని చేస్తుంది; job posts ఎక్కువగా ఇంకా \"Terraform\" అనే అంటాయి."
+   }
+  },
+  {
+   "id": "tf-b2",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Your first configuration: providers, resources, init, plan, apply, destroy",
+    "te": "మీ మొదటి configuration: providers, resources, init, plan, apply, destroy"
+   },
+   "body": {
+    "en": "You can learn Terraform with **no cloud account at all**, using providers that work on your own machine: `local` (files), `random` (random names/passwords) and `docker` (containers).\n\n### A complete first example\nCreate a folder and a file named `main.tf`:\n```\nterraform {\n  required_version = \">= 1.6\"\n  required_providers {\n    local  = { source = \"hashicorp/local\" }\n    random = { source = \"hashicorp/random\" }\n  }\n}\n\nresource \"random_pet\" \"name\" {\n  length = 2\n}\n\nresource \"local_file\" \"hello\" {\n  filename = \"${path.module}/hello.txt\"\n  content  = \"Namaste from ${random_pet.name.id}!\"\n}\n```\n- The `terraform` block pins the Terraform version and lists providers.\n- A **resource** block has a **type** (`local_file`) and a **local name** (`hello`). Together, `local_file.hello` is its address.\n- `random_pet.name.id` is a **reference**. It also tells Terraform the order: create the pet name first, then the file.\n\n### Run it\n```\nterraform init      # downloads providers, creates .terraform/ and .terraform.lock.hcl\nterraform fmt       # formats files neatly\nterraform validate  # checks syntax and references\nterraform plan      # shows: + create 2 resources\nterraform apply     # asks \"yes\", then creates them\ncat hello.txt\nterraform destroy   # removes both\n```\n\n### Reading a plan\n- `+` create, `-` destroy, `~` update in place, `-/+` destroy and re-create (replacement).\n- \"**forces replacement**\" means that argument cannot be changed in place. On a real database this means data loss — always read the plan before typing `yes`.\n\n### Files Terraform creates\n- `.terraform/` — downloaded providers and modules (do not commit).\n- `.terraform.lock.hcl` — exact provider versions and checksums (**commit it**, so everyone uses the same versions).\n- `terraform.tfstate` — the **state** file (never commit; may contain secrets). We will learn remote state soon.\n\nA good `.gitignore` contains `.terraform/`, `*.tfstate`, `*.tfstate.*` and `*.tfvars` files that hold secrets.",
+    "te": "మీకు **cloud account అసలు లేకపోయినా** Terraform నేర్చుకోవచ్చు, మీ సొంత machine మీద పని చేసే providers తో: `local` (files), `random` (random names/passwords), `docker` (containers).\n\n### పూర్తి మొదటి example\nఒక folder, అందులో `main.tf` అనే file create చేయండి:\n```\nterraform {\n  required_version = \">= 1.6\"\n  required_providers {\n    local  = { source = \"hashicorp/local\" }\n    random = { source = \"hashicorp/random\" }\n  }\n}\n\nresource \"random_pet\" \"name\" {\n  length = 2\n}\n\nresource \"local_file\" \"hello\" {\n  filename = \"${path.module}/hello.txt\"\n  content  = \"Namaste from ${random_pet.name.id}!\"\n}\n```\n- `terraform` block Terraform version ని pin చేసి, providers list చేస్తుంది.\n- **Resource** block కి ఒక **type** (`local_file`), ఒక **local name** (`hello`) ఉంటాయి. రెండూ కలిపి `local_file.hello` దాని address.\n- `random_pet.name.id` ఒక **reference**. Order కూడా Terraform కి ఇదే చెప్తుంది: ముందు pet name, తర్వాత file create.\n\n### Run చేయండి\n```\nterraform init      # downloads providers, creates .terraform/ and .terraform.lock.hcl\nterraform fmt       # formats files neatly\nterraform validate  # checks syntax and references\nterraform plan      # shows: + create 2 resources\nterraform apply     # asks \"yes\", then creates them\ncat hello.txt\nterraform destroy   # removes both\n```\n\n### Plan ని చదవడం\n- `+` create, `-` destroy, `~` update in place, `-/+` destroy చేసి మళ్ళీ create (replacement).\n- \"**forces replacement**\" అంటే ఆ argument ని in place మార్చలేం. నిజమైన database మీద అంటే data loss — `yes` type చేసే ముందు ఎప్పుడూ plan చదవండి.\n\n### Terraform create చేసే files\n- `.terraform/` — download చేసిన providers, modules (commit చేయకండి).\n- `.terraform.lock.hcl` — exact provider versions, checksums (**commit చేయండి**, అందరూ అవే versions వాడతారు).\n- `terraform.tfstate` — **state** file (ఎప్పుడూ commit చేయకండి; secrets ఉండొచ్చు). Remote state త్వరలో నేర్చుకుంటాం.\n\nమంచి `.gitignore` లో `.terraform/`, `*.tfstate`, `*.tfstate.*`, secrets ఉన్న `*.tfvars` files ఉంటాయి."
+   }
+  },
+  {
+   "id": "tf-b3",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "HCL basics: blocks, arguments, types and expressions",
+    "te": "HCL basics: blocks, arguments, types, expressions నేర్చుకుందాం"
+   },
+   "body": {
+    "en": "Terraform files use **HCL (HashiCorp Configuration Language)**. It is designed to be easy to read, a bit like JSON for humans.\n\n### Blocks and arguments\n```\nresource \"aws_s3_bucket\" \"logs\" {   # block type, labels\n  bucket = \"dari-logs-123\"           # argument = value\n  tags = {                           # a map\n    team = \"devops\"\n    env  = \"dev\"\n  }\n}\n```\nCommon block types: `terraform`, `provider`, `resource`, `data`, `variable`, `output`, `locals`, `module`, plus helpers like `import`, `moved` and `removed`.\n\nAll `.tf` files in a folder are read together as one **root module**. File names are only for humans; a common layout is `main.tf`, `variables.tf`, `outputs.tf`, `providers.tf`, `versions.tf`.\n\n### Types\n- Primitive: `string`, `number`, `bool`\n- Collections: `list(string)`, `set(string)`, `map(number)`\n- Structural: `object({ name = string, size = number })`, `tuple([...])`\n\n### Expressions you will use daily\n- **References**: `var.region`, `local.prefix`, `aws_instance.web.id`, `module.vpc.vpc_id`, `data.aws_ami.al2023.id`\n- **String templates**: `\"${var.env}-web\"`\n- **Conditionals**: `var.env == \"prod\" ? 3 : 1`\n- **for expressions**: `[for s in var.subnets : upper(s)]`, `{ for k, v in var.ports : k => v * 2 }`\n- **Splat**: `aws_instance.web[*].id`\n- **Built-in functions**: `length()`, `lookup()`, `merge()`, `join()`, `format()`, `cidrsubnet()`, `file()`, `jsonencode()`, `try()`, `coalesce()`. You cannot write your own functions in plain HCL.\n\n### Try expressions safely\n`terraform console` opens an interactive prompt where you can test expressions:\n```\n> cidrsubnet(\"10.0.0.0/16\", 8, 1)\n\"10.0.1.0/24\"\n> merge({a = 1}, {b = 2})\n```\n\n### Comments and formatting\n`#` or `//` for one line, `/* */` for many. Run `terraform fmt -recursive` before every commit; CI often fails on unformatted code (`terraform fmt -check`).\n\n> Remember: HCL is declarative. The **order of blocks in files does not matter**; Terraform builds a dependency graph from the references.",
+    "te": "Terraform files **HCL (HashiCorp Configuration Language)** వాడతాయి. చదవడానికి easy గా design చేశారు, మనుషుల కోసం JSON లాగా.\n\n### Blocks, arguments\n```\nresource \"aws_s3_bucket\" \"logs\" {   # block type, labels\n  bucket = \"dari-logs-123\"           # argument = value\n  tags = {                           # a map\n    team = \"devops\"\n    env  = \"dev\"\n  }\n}\n```\nCommon block types: `terraform`, `provider`, `resource`, `data`, `variable`, `output`, `locals`, `module`, ఇంకా `import`, `moved`, `removed` లాంటి helpers.\n\nఒక folder లోని అన్ని `.tf` files కలిపి ఒకే **root module** గా చదవబడతాయి. File names మనుషుల కోసం మాత్రమే; common layout: `main.tf`, `variables.tf`, `outputs.tf`, `providers.tf`, `versions.tf`.\n\n### Types\n- Primitive: `string`, `number`, `bool`\n- Collections: `list(string)`, `set(string)`, `map(number)`\n- Structural: `object({ name = string, size = number })`, `tuple([...])`\n\n### రోజూ వాడే expressions\n- **References**: `var.region`, `local.prefix`, `aws_instance.web.id`, `module.vpc.vpc_id`, `data.aws_ami.al2023.id`\n- **String templates**: `\"${var.env}-web\"`\n- **Conditionals**: `var.env == \"prod\" ? 3 : 1`\n- **for expressions**: `[for s in var.subnets : upper(s)]`, `{ for k, v in var.ports : k => v * 2 }`\n- **Splat**: `aws_instance.web[*].id`\n- **Built-in functions**: `length()`, `lookup()`, `merge()`, `join()`, `format()`, `cidrsubnet()`, `file()`, `jsonencode()`, `try()`, `coalesce()`. Plain HCL లో మీ సొంత functions రాయలేరు.\n\n### Expressions ని safe గా try చేయండి\n`terraform console` interactive prompt open చేస్తుంది, అక్కడ expressions test చేయొచ్చు:\n```\n> cidrsubnet(\"10.0.0.0/16\", 8, 1)\n\"10.0.1.0/24\"\n> merge({a = 1}, {b = 2})\n```\n\n### Comments, formatting\nఒక line కి `#` లేదా `//`, చాలా lines కి `/* */`. ప్రతి commit ముందు `terraform fmt -recursive` run చేయండి; unformatted code మీద CI తరచూ fail అవుతుంది (`terraform fmt -check`).\n\n> గుర్తుంచుకోండి: HCL declarative. **Files లో blocks order ముఖ్యం కాదు**; references నుంచి Terraform dependency graph build చేస్తుంది."
+   }
+  },
+  {
+   "id": "tf-b4",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "Variables, outputs, locals and tfvars files",
+    "te": "Variables, outputs, locals, tfvars files వాడటం"
+   },
+   "body": {
+    "en": "Hard-coded values make code impossible to reuse. Terraform has three tools for values.\n\n### Input variables — the \"settings\" of your code\n```\nvariable \"env\" {\n  type        = string\n  description = \"Environment name\"\n  default     = \"dev\"\n  validation {\n    condition     = contains([\"dev\", \"staging\", \"prod\"], var.env)\n    error_message = \"env must be dev, staging or prod.\"\n  }\n}\n\nvariable \"db_password\" {\n  type      = string\n  sensitive = true      # hidden in plan/apply output\n}\n```\nUse them as `var.env`. A variable without a default is **required**.\n\nWays to set values, from lowest to highest priority:\n1. `default` in the block\n2. environment variables `TF_VAR_env=prod`\n3. `terraform.tfvars`, then `*.auto.tfvars` files (loaded automatically)\n4. `-var-file=prod.tfvars` and `-var=\"env=prod\"` on the command line (later ones win)\n\nA common pattern: one code base, one tfvars file per environment:\n```\nterraform plan -var-file=dev.tfvars\nterraform plan -var-file=prod.tfvars\n```\n\n### Locals — named expressions inside the module\n```\nlocals {\n  name_prefix = \"dari-${var.env}\"\n  common_tags = {\n    env     = var.env\n    managed = \"terraform\"\n  }\n}\n```\nUse as `local.name_prefix`. Locals avoid repeating the same expression and cannot be set from outside.\n\n### Outputs — values you want to see or pass on\n```\noutput \"bucket_name\" {\n  value       = aws_s3_bucket.logs.bucket\n  description = \"Name of the log bucket\"\n}\n```\nAfter apply, `terraform output` or `terraform output -raw bucket_name` prints them. Outputs of a child module are how it shares values with its caller (`module.network.vpc_id`). Mark an output `sensitive = true` if it contains a secret.\n\n### Watch out\n- `sensitive = true` only hides values on screen. **They are still stored in plain text in the state file**, which is why state must be protected.\n- Never commit tfvars files with passwords. Prefer secret managers or CI secrets passed as `TF_VAR_` environment variables.",
+    "te": "Hard-code చేసిన values వల్ల code ని మళ్ళీ వాడలేం. Values కోసం Terraform లో మూడు tools ఉన్నాయి.\n\n### Input variables — మీ code \"settings\"\n```\nvariable \"env\" {\n  type        = string\n  description = \"Environment name\"\n  default     = \"dev\"\n  validation {\n    condition     = contains([\"dev\", \"staging\", \"prod\"], var.env)\n    error_message = \"env must be dev, staging or prod.\"\n  }\n}\n\nvariable \"db_password\" {\n  type      = string\n  sensitive = true      # hidden in plan/apply output\n}\n```\n`var.env` గా వాడండి. Default లేని variable **required**.\n\nValues set చేసే దారులు, తక్కువ priority నుంచి ఎక్కువ వరకు:\n1. Block లో `default`\n2. Environment variables `TF_VAR_env=prod`\n3. `terraform.tfvars`, తర్వాత `*.auto.tfvars` files (automatic గా load అవుతాయి)\n4. Command line లో `-var-file=prod.tfvars`, `-var=\"env=prod\"` (తర్వాత ఇచ్చినవి గెలుస్తాయి)\n\nCommon pattern: ఒకే code base, ప్రతి environment కి ఒక tfvars file:\n```\nterraform plan -var-file=dev.tfvars\nterraform plan -var-file=prod.tfvars\n```\n\n### Locals — module లోపల పేరు పెట్టిన expressions\n```\nlocals {\n  name_prefix = \"dari-${var.env}\"\n  common_tags = {\n    env     = var.env\n    managed = \"terraform\"\n  }\n}\n```\n`local.name_prefix` గా వాడండి. Locals ఒకే expression మళ్ళీ మళ్ళీ రాయకుండా చేస్తాయి, బయట నుంచి set చేయలేం.\n\n### Outputs — చూడాలనుకునే లేదా పంపాలనుకునే values\n```\noutput \"bucket_name\" {\n  value       = aws_s3_bucket.logs.bucket\n  description = \"Name of the log bucket\"\n}\n```\nApply తర్వాత `terraform output` లేదా `terraform output -raw bucket_name` వాటిని print చేస్తాయి. Child module తన caller తో values share చేసేది outputs ద్వారానే (`module.network.vpc_id`). Output లో secret ఉంటే `sensitive = true` పెట్టండి.\n\n### జాగ్రత్త\n- `sensitive = true` screen మీద మాత్రమే values దాచుతుంది. **State file లో అవి ఇంకా plain text లోనే store అవుతాయి**, అందుకే state ని protect చేయాలి.\n- Passwords ఉన్న tfvars files ని ఎప్పుడూ commit చేయకండి. Secret managers లేదా `TF_VAR_` environment variables గా పంపే CI secrets వాడండి."
+   }
+  },
+  {
+   "id": "tf-m1",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "State: what it is, remote backends and locking",
+    "te": "State: అది ఏంటి, remote backends, locking"
+   },
+   "body": {
+    "en": "### What is state?\nTerraform keeps a **state file** (`terraform.tfstate`, JSON) that maps each resource address in your code (`aws_instance.web`) to the real object in the cloud (`i-0abc123`), with all its attributes. Terraform uses it to:\n- know which real objects it manages,\n- calculate the difference between code and reality during `plan`,\n- understand dependencies when destroying,\n- speed up planning for big setups.\n\nThink of state as the **builder's register**: which house on the street was built by them, and what was built. Without it, Terraform would try to build everything again.\n\n### Rules\n- **Never edit the state file by hand.** Use `terraform state` commands: `list`, `show`, `mv`, `rm`, plus `import`/`moved`/`removed` blocks.\n- **Never commit state to Git.** It can contain passwords and keys in plain text.\n- **Protect it**: encrypt, restrict access, keep versions so you can roll back a corrupted state.\n\n### Remote backends for teams\nA local state file on one laptop does not work for a team. Use a **remote backend**:\n- **AWS S3**:\n```\nterraform {\n  backend \"s3\" {\n    bucket       = \"acme-tf-state\"\n    key          = \"prod/network/terraform.tfstate\"\n    region       = \"ap-south-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}\n```\n- **Google Cloud Storage**: `backend \"gcs\" { bucket = \"acme-tf-state\"  prefix = \"prod/network\" }` (locks natively).\n- **Azure Storage**, and **HCP Terraform** (HashiCorp's hosted service), which stores state and runs plans for you.\n\nTurn on **bucket versioning** on the state bucket.\n\n### Locking\nIf two people run `apply` at the same time, the state can be corrupted. Backends **lock** the state during operations. For S3, Terraform 1.10 added **S3-native locking** (`use_lockfile = true`, using a `.tflock` object), and since 1.11 it is generally available and the old **DynamoDB table** locking (`dynamodb_table`) is deprecated. You will still see DynamoDB locking in older projects and interview questions, so know both.\n\nIf a run crashes, a lock can be left behind: \"Error acquiring the state lock\". First confirm nobody is running Terraform (check CI), then `terraform force-unlock LOCK_ID`.\n\n### Splitting state\nDo not keep a whole company in one state. Split by **environment** and **component** (network, database, app) to reduce blast radius, speed up plans and allow separate permissions. Read another state's outputs with `terraform_remote_state` data source, or better, with data sources that look up real resources.\n\nChanging backends: edit the block and run `terraform init -migrate-state`.",
+    "te": "### State అంటే ఏంటి?\nTerraform ఒక **state file** (`terraform.tfstate`, JSON) ఉంచుతుంది. మీ code లో ప్రతి resource address (`aws_instance.web`) ని cloud లోని నిజమైన object (`i-0abc123`) కి, దాని అన్ని attributes తో map చేస్తుంది. Terraform దీన్ని వాడి:\n- ఏ నిజమైన objects ని తను manage చేస్తుందో తెలుసుకుంటుంది,\n- `plan` లో code కి reality కి తేడా లెక్కిస్తుంది,\n- destroy చేసేటప్పుడు dependencies అర్థం చేసుకుంటుంది,\n- పెద్ద setups లో planning fast చేస్తుంది.\n\nState ని **builder register** లాగా ఆలోచించండి: వీధిలో ఏ ఇల్లు వాళ్ళు కట్టారు, ఏం కట్టారు. అది లేకపోతే Terraform అన్నీ మళ్ళీ కట్టడానికి try చేస్తుంది.\n\n### Rules\n- **State file ని ఎప్పుడూ చేతితో edit చేయకండి.** `terraform state` commands వాడండి: `list`, `show`, `mv`, `rm`, ఇంకా `import`/`moved`/`removed` blocks.\n- **State ని ఎప్పుడూ Git కి commit చేయకండి.** అందులో passwords, keys plain text లో ఉండొచ్చు.\n- **Protect చేయండి**: encrypt, access restrict, corrupt అయిన state ని rollback చేయడానికి versions ఉంచండి.\n\n### Teams కోసం remote backends\nఒక laptop లో local state file team కి పని చేయదు. **Remote backend** వాడండి:\n- **AWS S3**:\n```\nterraform {\n  backend \"s3\" {\n    bucket       = \"acme-tf-state\"\n    key          = \"prod/network/terraform.tfstate\"\n    region       = \"ap-south-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}\n```\n- **Google Cloud Storage**: `backend \"gcs\" { bucket = \"acme-tf-state\"  prefix = \"prod/network\" }` (natively lock చేస్తుంది).\n- **Azure Storage**, **HCP Terraform** (HashiCorp hosted service), అది state store చేసి మీ కోసం plans run చేస్తుంది.\n\nState bucket మీద **bucket versioning** on చేయండి.\n\n### Locking\nఇద్దరు ఒకేసారి `apply` run చేస్తే state corrupt అవ్వొచ్చు. Operations జరిగేటప్పుడు backends state ని **lock** చేస్తాయి. S3 కి Terraform 1.10 **S3-native locking** (`use_lockfile = true`, `.tflock` object వాడి) add చేసింది, 1.11 నుంచి అది generally available, పాత **DynamoDB table** locking (`dynamodb_table`) deprecated. పాత projects లో, interview questions లో DynamoDB locking ఇంకా కనిపిస్తుంది, కాబట్టి రెండూ తెలుసుకోండి.\n\nRun crash అయితే lock మిగిలిపోవచ్చు: \"Error acquiring the state lock\". ముందు ఎవరూ Terraform run చేయట్లేదని confirm చేయండి (CI check చేయండి), తర్వాత `terraform force-unlock LOCK_ID`.\n\n### State ని split చేయడం\nమొత్తం company ని ఒకే state లో ఉంచకండి. **Environment**, **component** (network, database, app) వారీగా split చేయండి — blast radius తగ్గుతుంది, plans fast అవుతాయి, వేరే permissions ఇవ్వొచ్చు. వేరే state outputs ని `terraform_remote_state` data source తో, లేదా ఇంకా మంచిది, నిజమైన resources ని వెతికే data sources తో చదవండి.\n\nBackend మార్చడం: block edit చేసి `terraform init -migrate-state` run చేయండి."
+   }
+  },
+  {
+   "id": "tf-m2",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Modules: writing, using and versioning",
+    "te": "Modules: రాయడం, వాడటం, versioning"
+   },
+   "body": {
+    "en": "A **module** is a folder of `.tf` files used as a reusable building block — like a function in programming, or a standard flat design that a builder repeats in every tower. Every configuration is already the **root module**; the modules it calls are **child modules**.\n\n### Calling a module\n```\nmodule \"network\" {\n  source = \"./modules/network\"        # local path\n  cidr   = \"10.0.0.0/16\"\n  env    = var.env\n}\n\nmodule \"vpc\" {\n  source  = \"terraform-aws-modules/vpc/aws\"   # public registry\n  version = \"~> 6.0\"\n  name    = \"dari-${var.env}\"\n  cidr    = \"10.10.0.0/16\"\n}\n```\nAfter adding or changing a module source, run `terraform init` (or `init -upgrade`) to download it. Use its outputs as `module.network.vpc_id`.\n\n### Writing a module\nA typical layout:\n```\nmodules/network/\n  main.tf        # resources\n  variables.tf   # inputs (with types, descriptions, validation)\n  outputs.tf     # what callers can use\n  versions.tf    # required providers and versions\n  README.md\n```\nGood module rules:\n- **Small and focused**: \"network\", \"database\", \"service\" — not \"everything\".\n- **Inputs typed and documented**, sensible defaults, validation for risky values.\n- **No provider blocks inside reusable modules**; let the root module configure providers and pass them in.\n- **Outputs for everything callers might need** (IDs, ARNs, names).\n- Do not wrap a single resource in a module without adding real value.\n\n### Sources and versions\n- Local paths (`./modules/x`) inside one repo.\n- **Terraform Registry** (`namespace/name/provider`) with `version` constraints.\n- Git: `source = \"git::https://github.com/acme/tf-modules.git//network?ref=v1.4.0\"` — always pin a tag.\n- Private registries in HCP Terraform or other platforms.\n\nVersion constraints: `= 1.2.0` exact, `>= 1.2` minimum, `~> 1.2` means \">= 1.2 and < 2.0\" (allows new minor versions), `~> 1.2.0` allows only patch updates.\n\n### Module patterns in companies\n- A platform team publishes versioned modules (\"golden paths\"); app teams consume them.\n- **Semantic versioning** and a changelog; breaking changes only in major versions.\n- Automated tests (`terraform test`) and examples folder for each module.\n\n> Interview tip: be able to explain how you would refactor copy-pasted resources into a module **without destroying them** — with `moved` blocks (covered in the advanced lessons).",
+    "te": "**Module** అంటే మళ్ళీ మళ్ళీ వాడే building block గా ఉపయోగించే `.tf` files folder — programming లో function లాగా, లేదా ప్రతి tower లో builder repeat చేసే standard flat design లాగా. ప్రతి configuration ఇప్పటికే **root module**; అది call చేసే modules **child modules**.\n\n### Module ని call చేయడం\n```\nmodule \"network\" {\n  source = \"./modules/network\"        # local path\n  cidr   = \"10.0.0.0/16\"\n  env    = var.env\n}\n\nmodule \"vpc\" {\n  source  = \"terraform-aws-modules/vpc/aws\"   # public registry\n  version = \"~> 6.0\"\n  name    = \"dari-${var.env}\"\n  cidr    = \"10.10.0.0/16\"\n}\n```\nModule source add లేదా change చేసిన తర్వాత download చేయడానికి `terraform init` (లేదా `init -upgrade`) run చేయండి. దాని outputs ని `module.network.vpc_id` గా వాడండి.\n\n### Module రాయడం\nTypical layout:\n```\nmodules/network/\n  main.tf        # resources\n  variables.tf   # inputs (with types, descriptions, validation)\n  outputs.tf     # what callers can use\n  versions.tf    # required providers and versions\n  README.md\n```\nమంచి module rules:\n- **చిన్నగా, focused గా**: \"network\", \"database\", \"service\" — \"అన్నీ\" కాదు.\n- **Inputs కి types, documentation**, sensible defaults, risky values కి validation.\n- **Reusable modules లోపల provider blocks వద్దు**; root module providers configure చేసి pass చేయాలి.\n- **Callers కి కావాల్సిన అన్నిటికీ outputs** (IDs, ARNs, names).\n- నిజమైన value add చేయకుండా ఒక్క resource ని module లో wrap చేయకండి.\n\n### Sources, versions\n- ఒకే repo లో local paths (`./modules/x`).\n- `version` constraints తో **Terraform Registry** (`namespace/name/provider`).\n- Git: `source = \"git::https://github.com/acme/tf-modules.git//network?ref=v1.4.0\"` — ఎప్పుడూ tag pin చేయండి.\n- HCP Terraform లేదా ఇతర platforms లో private registries.\n\nVersion constraints: `= 1.2.0` exact, `>= 1.2` minimum, `~> 1.2` అంటే \">= 1.2, < 2.0\" (కొత్త minor versions allow), `~> 1.2.0` patch updates మాత్రమే allow.\n\n### Companies లో module patterns\n- Platform team versioned modules (\"golden paths\") publish చేస్తుంది; app teams వాటిని వాడతాయి.\n- **Semantic versioning**, changelog; breaking changes major versions లో మాత్రమే.\n- ప్రతి module కి automated tests (`terraform test`), examples folder.\n\n> Interview tip: copy-paste చేసిన resources ని **destroy చేయకుండా** module లోకి ఎలా refactor చేస్తారో explain చేయగలగాలి — `moved` blocks తో (advanced lessons లో ఉంది)."
+   }
+  },
+  {
+   "id": "tf-m3",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Many copies: count, for_each, dynamic blocks and for expressions",
+    "te": "చాలా copies: count, for_each, dynamic blocks, for expressions"
+   },
+   "body": {
+    "en": "### count — \"make N copies\"\n```\nresource \"aws_instance\" \"web\" {\n  count         = 3\n  ami           = data.aws_ami.al2023.id\n  instance_type = \"t3.micro\"\n  tags = { Name = \"web-${count.index}\" }\n}\n```\nAddresses are `aws_instance.web[0]`, `[1]`, `[2]`. Great for \"N identical things\" or an on/off switch: `count = var.create_bucket ? 1 : 0`.\n\n**The trap:** copies are identified by **position**. If you build users from a list `[\"asha\", \"bala\", \"chitra\"]` with `count` and remove `bala`, then `chitra` moves from index 2 to 1, and Terraform wants to **destroy and recreate** her. On real resources that can mean downtime or data loss.\n\n### for_each — \"one per key\"\n```\nvariable \"users\" {\n  type    = set(string)\n  default = [\"asha\", \"bala\", \"chitra\"]\n}\n\nresource \"aws_iam_user\" \"team\" {\n  for_each = var.users\n  name     = each.value\n}\n```\nAddresses are `aws_iam_user.team[\"asha\"]` etc. Removing `bala` removes only `bala`. With a map, use `each.key` and `each.value`:\n```\nvariable \"buckets\" {\n  default = {\n    logs    = \"STANDARD\"\n    archive = \"GLACIER\"\n  }\n}\n```\n**Rule of thumb:** use `for_each` whenever the items have a natural, stable name; use `count` for identical copies or a 0/1 switch. `for_each` keys must be known at plan time (not values computed during apply).\n\n### dynamic blocks — repeat a nested block\n```\nresource \"aws_security_group\" \"web\" {\n  name = \"web\"\n  dynamic \"ingress\" {\n    for_each = var.open_ports\n    content {\n      from_port   = ingress.value\n      to_port     = ingress.value\n      protocol    = \"tcp\"\n      cidr_blocks = [\"0.0.0.0/0\"]\n    }\n  }\n}\n```\nUse dynamic blocks sparingly; too many make code hard to read.\n\n### for expressions — transform collections\n```\nlocals {\n  upper_names = [for n in var.users : upper(n)]\n  bucket_arns = { for k, b in aws_s3_bucket.this : k => b.arn }\n  prod_only   = [for s in var.services : s.name if s.env == \"prod\"]\n}\n```\n\n### Switching from count to for_each\nChanging an existing resource from `count` to `for_each` changes its addresses. Add `moved` blocks (`from = aws_iam_user.team[0]`, `to = aws_iam_user.team[\"asha\"]`) so Terraform renames in state instead of recreating.",
+    "te": "### count — \"N copies తయారు చేయి\"\n```\nresource \"aws_instance\" \"web\" {\n  count         = 3\n  ami           = data.aws_ami.al2023.id\n  instance_type = \"t3.micro\"\n  tags = { Name = \"web-${count.index}\" }\n}\n```\nAddresses `aws_instance.web[0]`, `[1]`, `[2]`. \"N ఒకేలాంటివి\" కి లేదా on/off switch కి బాగుంటుంది: `count = var.create_bucket ? 1 : 0`.\n\n**Trap:** copies ని **position** తో గుర్తిస్తారు. `[\"asha\", \"bala\", \"chitra\"]` list నుంచి `count` తో users build చేసి `bala` ని తీసేస్తే, `chitra` index 2 నుంచి 1 కి జరుగుతుంది, Terraform ఆమెని **destroy చేసి మళ్ళీ create** చేయాలనుకుంటుంది. నిజమైన resources మీద అంటే downtime లేదా data loss.\n\n### for_each — \"ప్రతి key కి ఒకటి\"\n```\nvariable \"users\" {\n  type    = set(string)\n  default = [\"asha\", \"bala\", \"chitra\"]\n}\n\nresource \"aws_iam_user\" \"team\" {\n  for_each = var.users\n  name     = each.value\n}\n```\nAddresses `aws_iam_user.team[\"asha\"]` మొదలైనవి. `bala` ని తీసేస్తే `bala` మాత్రమే పోతుంది. Map తో అయితే `each.key`, `each.value` వాడండి:\n```\nvariable \"buckets\" {\n  default = {\n    logs    = \"STANDARD\"\n    archive = \"GLACIER\"\n  }\n}\n```\n**Rule of thumb:** items కి natural, stable పేరు ఉంటే `for_each`; ఒకేలాంటి copies కి లేదా 0/1 switch కి `count`. `for_each` keys plan time లోనే తెలియాలి (apply లో calculate అయ్యే values కాకూడదు).\n\n### dynamic blocks — nested block ని repeat చేయడం\n```\nresource \"aws_security_group\" \"web\" {\n  name = \"web\"\n  dynamic \"ingress\" {\n    for_each = var.open_ports\n    content {\n      from_port   = ingress.value\n      to_port     = ingress.value\n      protocol    = \"tcp\"\n      cidr_blocks = [\"0.0.0.0/0\"]\n    }\n  }\n}\n```\nDynamic blocks తక్కువగా వాడండి; ఎక్కువైతే code చదవడం కష్టం.\n\n### for expressions — collections ని మార్చడం\n```\nlocals {\n  upper_names = [for n in var.users : upper(n)]\n  bucket_arns = { for k, b in aws_s3_bucket.this : k => b.arn }\n  prod_only   = [for s in var.services : s.name if s.env == \"prod\"]\n}\n```\n\n### count నుంచి for_each కి మారడం\nఉన్న resource ని `count` నుంచి `for_each` కి మారిస్తే దాని addresses మారతాయి. `moved` blocks (`from = aws_iam_user.team[0]`, `to = aws_iam_user.team[\"asha\"]`) add చేయండి, అప్పుడు Terraform recreate చేయకుండా state లో rename చేస్తుంది."
+   }
+  },
+  {
+   "id": "tf-m4",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Data sources, dependencies and lifecycle rules",
+    "te": "Data sources, dependencies, lifecycle rules గురించి"
+   },
+   "body": {
+    "en": "### Data sources — read what already exists\nA `data` block **reads** information without managing it:\n```\ndata \"aws_ami\" \"al2023\" {\n  most_recent = true\n  owners      = [\"amazon\"]\n  filter {\n    name   = \"name\"\n    values = [\"al2023-ami-*-x86_64\"]\n  }\n}\n\ndata \"aws_vpc\" \"shared\" {\n  tags = { Name = \"shared-vpc\" }\n}\n```\nUse them as `data.aws_ami.al2023.id`. Typical uses: latest image IDs, an existing VPC made by another team, the current account ID (`aws_caller_identity`), availability zones, a secret's value.\n\n### Dependencies\nTerraform builds a **graph** from references and creates independent resources **in parallel**.\n- **Implicit dependency**: `subnet_id = aws_subnet.app.id` — Terraform knows the subnet must exist first. Prefer this.\n- **Explicit dependency**: `depends_on = [aws_iam_role_policy.app]` when there is a hidden dependency that no argument shows (for example, an app needs a policy attached before it starts). Use it rarely; it makes plans more conservative.\n- A **cycle** error (\"Cycle: A, B\") means two resources reference each other. Fix by splitting one resource (for example separate security-group rule resources instead of inline rules).\n\n### lifecycle — change how Terraform replaces or ignores things\n```\nresource \"aws_db_instance\" \"main\" {\n  # ...\n  lifecycle {\n    prevent_destroy       = true\n    create_before_destroy = false\n    ignore_changes        = [tags[\"LastBackup\"]]\n  }\n}\n```\n- `create_before_destroy = true`: build the replacement first, then delete the old one — avoids downtime for things like launch templates or certificates (names must not clash).\n- `prevent_destroy = true`: any plan that would destroy this resource fails. Protects databases and state buckets from accidents.\n- `ignore_changes = [...]`: ignore attributes changed outside Terraform on purpose (for example an Auto Scaling group's `desired_capacity` changed by autoscaling).\n- `replace_triggered_by = [...]`: force replacement when another resource or attribute changes.\n- `precondition` / `postcondition` blocks: custom checks that fail the plan or apply with a clear message.\n\nThere is also a `check` block for assertions that warn without blocking.\n\n> Real-world pairing: put `prevent_destroy` on stateful resources, plus provider-level protections such as RDS `deletion_protection = true` or GCS bucket retention.",
+    "te": "### Data sources — ఇప్పటికే ఉన్నది చదవడం\n`data` block information ని manage చేయకుండా **read** చేస్తుంది:\n```\ndata \"aws_ami\" \"al2023\" {\n  most_recent = true\n  owners      = [\"amazon\"]\n  filter {\n    name   = \"name\"\n    values = [\"al2023-ami-*-x86_64\"]\n  }\n}\n\ndata \"aws_vpc\" \"shared\" {\n  tags = { Name = \"shared-vpc\" }\n}\n```\n`data.aws_ami.al2023.id` గా వాడండి. Typical uses: latest image IDs, వేరే team తయారు చేసిన VPC, current account ID (`aws_caller_identity`), availability zones, ఒక secret value.\n\n### Dependencies\nTerraform references నుంచి ఒక **graph** build చేసి, independent resources ని **parallel** గా create చేస్తుంది.\n- **Implicit dependency**: `subnet_id = aws_subnet.app.id` — subnet ముందు ఉండాలి అని Terraform కి తెలుస్తుంది. దీనికే ప్రాధాన్యత ఇవ్వండి.\n- **Explicit dependency**: ఏ argument చూపించని దాగి ఉన్న dependency ఉన్నప్పుడు `depends_on = [aws_iam_role_policy.app]` (ఉదా: app start అయ్యే ముందు policy attach అయి ఉండాలి). అరుదుగా వాడండి; plans ని ఎక్కువ conservative చేస్తుంది.\n- **Cycle** error (\"Cycle: A, B\") అంటే రెండు resources ఒకదాన్ని ఒకటి refer చేస్తున్నాయి. ఒక resource ని split చేసి fix చేయండి (ఉదా: inline rules బదులు వేరే security-group rule resources).\n\n### lifecycle — Terraform replace లేదా ignore ఎలా చేయాలో మార్చడం\n```\nresource \"aws_db_instance\" \"main\" {\n  # ...\n  lifecycle {\n    prevent_destroy       = true\n    create_before_destroy = false\n    ignore_changes        = [tags[\"LastBackup\"]]\n  }\n}\n```\n- `create_before_destroy = true`: ముందు replacement build చేసి, తర్వాత పాతది delete — launch templates, certificates లాంటి వాటికి downtime avoid అవుతుంది (names clash అవ్వకూడదు).\n- `prevent_destroy = true`: ఈ resource ని destroy చేసే ఏ plan అయినా fail అవుతుంది. Databases, state buckets ని accidents నుంచి కాపాడుతుంది.\n- `ignore_changes = [...]`: Terraform బయట కావాలనే మారే attributes ని ignore చేయడం (ఉదా: autoscaling మార్చే Auto Scaling group `desired_capacity`).\n- `replace_triggered_by = [...]`: వేరే resource లేదా attribute మారితే replacement force చేయడం.\n- `precondition` / `postcondition` blocks: clear message తో plan లేదా apply ని fail చేసే custom checks.\n\nBlock చేయకుండా warn మాత్రమే చేసే assertions కి `check` block కూడా ఉంది.\n\n> Real-world pairing: stateful resources మీద `prevent_destroy`, దానితో పాటు RDS `deletion_protection = true` లేదా GCS bucket retention లాంటి provider-level protections."
+   }
+  },
+  {
+   "id": "tf-m5",
+   "level": "intermediate",
+   "minutes": 7,
+   "title": {
+    "en": "Environments, workspaces and provider versions",
+    "te": "Environments, workspaces, provider versions ఎలా manage చేయాలి"
+   },
+   "body": {
+    "en": "### How do you run dev, staging and prod?\nThere are three common patterns:\n\n1. **Separate folders (directory per environment)**, each with its own backend and tfvars, calling shared modules:\n```\nenvs/\n  dev/main.tf      -> module \"app\" { source = \"../../modules/app\" ... }\n  staging/main.tf\n  prod/main.tf\nmodules/\n  app/\n```\nClear, separate state and permissions per environment, and prod can pin a different module version. Most widely used.\n\n2. **CLI workspaces**: one folder, several states.\n```\nterraform workspace new dev\nterraform workspace select prod\nterraform workspace list\n```\nInside code, `terraform.workspace` gives the name, for example `count = terraform.workspace == \"prod\" ? 3 : 1`. Easy, but all workspaces share the same backend and credentials, and it is easy to apply to the wrong one. HashiCorp itself says CLI workspaces are not a good fit when environments need strong separation. Good for short-lived copies, like one per feature branch.\n\n3. **Tools on top**: Terragrunt or HCP Terraform workspaces/stacks to keep configuration DRY across many environments.\n\nWhatever you choose: different state per environment, different credentials for prod, and changes promoted dev → staging → prod.\n\n### Provider configuration\n```\nprovider \"aws\" {\n  region = \"ap-south-1\"\n  default_tags {\n    tags = { managed_by = \"terraform\" }\n  }\n}\n\nprovider \"aws\" {\n  alias  = \"us\"\n  region = \"us-east-1\"          # for example, ACM certificates for CloudFront\n}\n\nresource \"aws_acm_certificate\" \"cdn\" {\n  provider = aws.us\n  # ...\n}\n```\n**Aliases** let one configuration use several regions or accounts.\n\nCredentials never go in the provider block. Use environment variables, SSO profiles, instance/workload roles, or OIDC in CI.\n\n### Version constraints and the lock file\n```\nterraform {\n  required_version = \">= 1.6\"\n  required_providers {\n    aws = { source = \"hashicorp/aws\", version = \"~> 6.0\" }\n  }\n}\n```\n- Pin providers with `~>` so major versions (which may break things) only arrive when you choose.\n- `.terraform.lock.hcl` records the exact versions chosen; commit it.\n- `terraform init -upgrade` moves to the newest versions allowed by your constraints — do it on purpose, in a branch, and read the provider's changelog/upgrade guide.",
+    "te": "### dev, staging, prod ఎలా run చేస్తారు?\nమూడు common patterns:\n\n1. **వేరే folders (ప్రతి environment కి directory)**, ప్రతి దానికి సొంత backend, tfvars, shared modules ని call చేస్తాయి:\n```\nenvs/\n  dev/main.tf      -> module \"app\" { source = \"../../modules/app\" ... }\n  staging/main.tf\n  prod/main.tf\nmodules/\n  app/\n```\nClear గా, ప్రతి environment కి వేరే state, permissions, prod వేరే module version pin చేయొచ్చు. ఎక్కువగా వాడేది ఇదే.\n\n2. **CLI workspaces**: ఒకే folder, చాలా states.\n```\nterraform workspace new dev\nterraform workspace select prod\nterraform workspace list\n```\nCode లోపల `terraform.workspace` పేరు ఇస్తుంది, ఉదా: `count = terraform.workspace == \"prod\" ? 3 : 1`. Easy, కానీ అన్ని workspaces ఒకే backend, credentials share చేస్తాయి, తప్పు workspace కి apply చేయడం easy. Environments కి strong separation కావాలంటే CLI workspaces సరిపోవు అని HashiCorp కూడా చెప్తుంది. కొంచెం సేపు ఉండే copies కి బాగుంటాయి, ఉదా: feature branch కి ఒకటి.\n\n3. **పైన tools**: చాలా environments మధ్య configuration DRY గా ఉంచడానికి Terragrunt లేదా HCP Terraform workspaces/stacks.\n\nఏది ఎంచుకున్నా: ప్రతి environment కి వేరే state, prod కి వేరే credentials, changes dev → staging → prod గా promote.\n\n### Provider configuration\n```\nprovider \"aws\" {\n  region = \"ap-south-1\"\n  default_tags {\n    tags = { managed_by = \"terraform\" }\n  }\n}\n\nprovider \"aws\" {\n  alias  = \"us\"\n  region = \"us-east-1\"          # for example, ACM certificates for CloudFront\n}\n\nresource \"aws_acm_certificate\" \"cdn\" {\n  provider = aws.us\n  # ...\n}\n```\n**Aliases** వల్ల ఒకే configuration చాలా regions లేదా accounts వాడొచ్చు.\n\nCredentials ఎప్పుడూ provider block లో పెట్టకూడదు. Environment variables, SSO profiles, instance/workload roles, CI లో OIDC వాడండి.\n\n### Version constraints, lock file\n```\nterraform {\n  required_version = \">= 1.6\"\n  required_providers {\n    aws = { source = \"hashicorp/aws\", version = \"~> 6.0\" }\n  }\n}\n```\n- `~>` తో providers pin చేయండి, అప్పుడు major versions (విషయాలు break చేయొచ్చు) మీరు ఎంచుకున్నప్పుడే వస్తాయి.\n- `.terraform.lock.hcl` ఎంచుకున్న exact versions record చేస్తుంది; commit చేయండి.\n- `terraform init -upgrade` మీ constraints allow చేసే కొత్త versions కి move చేస్తుంది — కావాలనే, ఒక branch లో, provider changelog/upgrade guide చదివి చేయండి."
+   }
+  },
+  {
+   "id": "tf-a1",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Import, moved, removed and drift: changing real infrastructure safely",
+    "te": "Import, moved, removed, drift: నిజమైన infrastructure ని safe గా మార్చడం"
+   },
+   "body": {
+    "en": "In real jobs you rarely start from an empty account. You inherit \"click-ops\" resources, rename things, split states and fight drift. These tools let you do it **without destroying anything**.\n\n### Import existing resources\n**Import blocks** (Terraform 1.5+) are the modern, reviewable way:\n```\nimport {\n  to = aws_s3_bucket.legacy\n  id = \"acme-legacy-reports\"\n}\n\nresource \"aws_s3_bucket\" \"legacy\" {\n  bucket = \"acme-legacy-reports\"\n}\n```\n`terraform plan` shows \"1 to import\". You can even let Terraform draft the code: `terraform plan -generate-config-out=generated.tf`, then clean it up. The older command `terraform import aws_s3_bucket.legacy acme-legacy-reports` changes state immediately without a plan, so import blocks are preferred in teams. After importing, the plan should show **no changes**; if it shows changes, adjust your code to match reality first.\n\n### Rename or move with moved blocks\nRenaming a resource or moving it into a module changes its address. Without help, Terraform would destroy the old and create the new. Use:\n```\nmoved {\n  from = aws_instance.web\n  to   = module.app.aws_instance.web\n}\n```\nThe plan shows \"has moved to\" and no destroy. Keep `moved` blocks for a while (especially in shared modules) so every caller's state gets updated. `terraform state mv` does the same from the CLI, but it is not reviewable.\n\n### Stop managing without deleting: removed blocks\n```\nremoved {\n  from = aws_s3_bucket.old_logs\n  lifecycle {\n    destroy = false\n  }\n}\n```\nTerraform forgets the bucket but leaves it in the cloud (Terraform 1.7+). The CLI equivalent is `terraform state rm`.\n\n### Drift\n**Drift** is when reality differs from code, because someone changed something in the console or another tool did.\n- `terraform plan` shows drift as changes it would revert.\n- `terraform plan -refresh-only` shows **only** what changed outside Terraform; `terraform apply -refresh-only` accepts reality into state without changing infrastructure.\n- Decide each time: revert the manual change (apply), or update the code to match (then plan shows no changes).\n- Prevent: scheduled drift-detection plans in CI, read-only console access in prod, and policies that block manual changes.\n\n### Replace one broken thing\n`terraform apply -replace=\"aws_instance.web\"` destroys and recreates one resource (the old `taint` command is deprecated in favour of this). Use `-target` only in emergencies; it skips parts of the graph and can leave state inconsistent.",
+    "te": "నిజమైన jobs లో empty account నుంచి మొదలుపెట్టడం అరుదు. \"Click-ops\" resources వారసత్వంగా వస్తాయి, పేర్లు మార్చాలి, states split చేయాలి, drift తో పోరాడాలి. ఈ tools తో **ఏదీ destroy చేయకుండా** ఇవన్నీ చేయొచ్చు.\n\n### ఇప్పటికే ఉన్న resources ని import చేయడం\n**Import blocks** (Terraform 1.5+) modern, review చేయగలిగే దారి:\n```\nimport {\n  to = aws_s3_bucket.legacy\n  id = \"acme-legacy-reports\"\n}\n\nresource \"aws_s3_bucket\" \"legacy\" {\n  bucket = \"acme-legacy-reports\"\n}\n```\n`terraform plan` \"1 to import\" అని చూపిస్తుంది. Code draft చేయమని Terraform నే అడగొచ్చు: `terraform plan -generate-config-out=generated.tf`, తర్వాత clean up చేయండి. పాత command `terraform import aws_s3_bucket.legacy acme-legacy-reports` plan లేకుండానే వెంటనే state మారుస్తుంది, అందుకే teams లో import blocks కి ప్రాధాన్యత. Import తర్వాత plan **no changes** చూపించాలి; changes చూపిస్తే ముందు మీ code ని reality కి match చేయండి.\n\n### moved blocks తో rename లేదా move\nResource పేరు మార్చినా లేదా module లోకి move చేసినా దాని address మారుతుంది. Help లేకపోతే Terraform పాతది destroy చేసి కొత్తది create చేస్తుంది. ఇది వాడండి:\n```\nmoved {\n  from = aws_instance.web\n  to   = module.app.aws_instance.web\n}\n```\nPlan \"has moved to\" చూపిస్తుంది, destroy ఉండదు. `moved` blocks కొంతకాలం ఉంచండి (ముఖ్యంగా shared modules లో), అప్పుడు ప్రతి caller state update అవుతుంది. `terraform state mv` CLI నుంచి అదే చేస్తుంది, కానీ review చేయలేం.\n\n### Delete చేయకుండా manage చేయడం ఆపడం: removed blocks\n```\nremoved {\n  from = aws_s3_bucket.old_logs\n  lifecycle {\n    destroy = false\n  }\n}\n```\nTerraform bucket ని మర్చిపోతుంది కానీ cloud లో అలాగే ఉంచుతుంది (Terraform 1.7+). CLI equivalent `terraform state rm`.\n\n### Drift\n**Drift** అంటే reality code కి భిన్నంగా ఉండటం, ఎవరో console లో ఏదో మార్చడం వల్ల లేదా వేరే tool మార్చడం వల్ల.\n- `terraform plan` drift ని తను revert చేసే changes గా చూపిస్తుంది.\n- `terraform plan -refresh-only` Terraform బయట మారినవి **మాత్రమే** చూపిస్తుంది; `terraform apply -refresh-only` infrastructure మార్చకుండా reality ని state లోకి accept చేస్తుంది.\n- ప్రతిసారీ decide చేయండి: manual change ని revert చేయడం (apply), లేదా code ని match అయ్యేలా update చేయడం (తర్వాత plan no changes చూపిస్తుంది).\n- Prevent: CI లో scheduled drift-detection plans, prod లో read-only console access, manual changes ని block చేసే policies.\n\n### పాడైన ఒక్కదాన్ని replace చేయడం\n`terraform apply -replace=\"aws_instance.web\"` ఒక resource ని destroy చేసి మళ్ళీ create చేస్తుంది (పాత `taint` command బదులు ఇదే). `-target` emergencies లో మాత్రమే వాడండి; graph లో భాగాలు skip చేస్తుంది, state inconsistent గా ఉండిపోవచ్చు."
+   }
+  },
+  {
+   "id": "tf-a2",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Testing, CI/CD, policy as code and secrets",
+    "te": "Testing, CI/CD, policy as code, secrets తో safe గా deliver చేయడం"
+   },
+   "body": {
+    "en": "### Checks before anything reaches a cloud\n- `terraform fmt -check -recursive` — formatting.\n- `terraform validate` — syntax and internal consistency.\n- **tflint** — provider-aware linting (invalid instance types, deprecated arguments, naming rules).\n- **Security scanners**: Checkov, Trivy (which absorbed tfsec), KICS — catch public buckets, open security groups, unencrypted disks.\n\n### terraform test\nSince Terraform 1.6, `*.tftest.hcl` files let you test modules:\n```\nrun \"bucket_name_has_prefix\" {\n  command = plan\n  variables {\n    env = \"dev\"\n  }\n  assert {\n    condition     = startswith(aws_s3_bucket.logs.bucket, \"dari-dev-\")\n    error_message = \"Bucket name must start with dari-dev-\"\n  }\n}\n```\n`command = plan` tests logic without creating anything; `command = apply` creates real (temporary) resources and destroys them after the test. Newer versions also support **mocked providers** so tests run with no cloud credentials. Run with `terraform test`.\n\n### A typical pipeline\n1. **On pull request**: fmt, validate, tflint, security scan, `terraform plan -out=tfplan`, and post the plan summary as a PR comment. Tools like Atlantis, HCP Terraform, Spacelift or plain GitHub Actions/Jenkins do this.\n2. **Review**: a human reads the plan, especially anything with `-/+` or destroy.\n3. **On merge**: `terraform apply tfplan` using the **saved plan**, so what was reviewed is exactly what is applied.\n4. **Auth**: OIDC federation (GitHub Actions → AWS IAM role / GCP Workload Identity Federation). No static cloud keys in CI.\n5. **Separate permissions**: plan jobs get read-only roles; only the apply job on the main branch gets write access; prod applies need an approval gate.\n6. **Concurrency**: one apply per state at a time (the backend lock helps; pipelines should also queue).\n\n### Policy as code\nRules enforced automatically on every plan:\n- **OPA / Rego** with `conftest` on `terraform show -json tfplan`, or **Sentinel** in HCP Terraform / Terraform Enterprise.\n- Examples: \"every resource must have an `owner` tag\", \"no `0.0.0.0/0` on port 22\", \"only approved instance types\", \"no public buckets\".\n\n### Secrets in Terraform\n- Never hard-code secrets in `.tf` or committed tfvars.\n- Read them at plan time from Vault, AWS Secrets Manager or GCP Secret Manager (data sources), or let the service generate and store them (for example RDS `manage_master_user_password = true`).\n- Remember that secrets read or created by Terraform usually end up in **state**: encrypt the backend, restrict access, and avoid outputs of secrets. Newer Terraform versions add **ephemeral** values and write-only arguments that are never stored in state — use them where your providers support them.",
+    "te": "### Cloud కి చేరక ముందే checks\n- `terraform fmt -check -recursive` — formatting.\n- `terraform validate` — syntax, internal consistency.\n- **tflint** — provider-aware linting (invalid instance types, deprecated arguments, naming rules).\n- **Security scanners**: Checkov, Trivy (tfsec ని తనలో కలుపుకుంది), KICS — public buckets, open security groups, unencrypted disks ని పట్టుకుంటాయి.\n\n### terraform test\nTerraform 1.6 నుంచి `*.tftest.hcl` files తో modules ని test చేయొచ్చు:\n```\nrun \"bucket_name_has_prefix\" {\n  command = plan\n  variables {\n    env = \"dev\"\n  }\n  assert {\n    condition     = startswith(aws_s3_bucket.logs.bucket, \"dari-dev-\")\n    error_message = \"Bucket name must start with dari-dev-\"\n  }\n}\n```\n`command = plan` ఏదీ create చేయకుండా logic test చేస్తుంది; `command = apply` నిజమైన (temporary) resources create చేసి, test తర్వాత destroy చేస్తుంది. కొత్త versions **mocked providers** కూడా support చేస్తాయి, అప్పుడు cloud credentials లేకుండానే tests run అవుతాయి. `terraform test` తో run చేయండి.\n\n### Typical pipeline\n1. **Pull request మీద**: fmt, validate, tflint, security scan, `terraform plan -out=tfplan`, plan summary ని PR comment గా post. Atlantis, HCP Terraform, Spacelift లేదా plain GitHub Actions/Jenkins ఇది చేస్తాయి.\n2. **Review**: ఒక మనిషి plan చదువుతారు, ముఖ్యంగా `-/+` లేదా destroy ఉన్నవి.\n3. **Merge మీద**: **saved plan** వాడి `terraform apply tfplan`, అప్పుడు review చేసిందే exact గా apply అవుతుంది.\n4. **Auth**: OIDC federation (GitHub Actions → AWS IAM role / GCP Workload Identity Federation). CI లో static cloud keys వద్దు.\n5. **వేరే permissions**: plan jobs కి read-only roles; main branch మీద apply job కి మాత్రమే write access; prod applies కి approval gate.\n6. **Concurrency**: ఒక state కి ఒకేసారి ఒక apply (backend lock help చేస్తుంది; pipelines కూడా queue చేయాలి).\n\n### Policy as code\nప్రతి plan మీద automatic గా enforce అయ్యే rules:\n- `terraform show -json tfplan` మీద `conftest` తో **OPA / Rego**, లేదా HCP Terraform / Terraform Enterprise లో **Sentinel**.\n- Examples: \"ప్రతి resource కి `owner` tag ఉండాలి\", \"port 22 మీద `0.0.0.0/0` వద్దు\", \"approved instance types మాత్రమే\", \"public buckets వద్దు\".\n\n### Terraform లో secrets\n- `.tf` లో లేదా commit చేసిన tfvars లో secrets ఎప్పుడూ hard-code చేయకండి.\n- Plan time లో Vault, AWS Secrets Manager లేదా GCP Secret Manager నుంచి చదవండి (data sources), లేదా service నే generate చేసి store చేయనివ్వండి (ఉదా: RDS `manage_master_user_password = true`).\n- Terraform చదివిన లేదా create చేసిన secrets సాధారణంగా **state** లో చేరతాయి అని గుర్తుంచుకోండి: backend encrypt చేయండి, access restrict చేయండి, secrets ని output చేయకండి. కొత్త Terraform versions state లో ఎప్పుడూ store అవ్వని **ephemeral** values, write-only arguments add చేశాయి — మీ providers support చేసే చోట వాడండి."
+   }
+  },
+  {
+   "id": "tf-a3",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Team best practices, OpenTofu and troubleshooting",
+    "te": "Team కి best practices, OpenTofu, troubleshooting"
+   },
+   "body": {
+    "en": "### Best practices for teams\n- **Repository layout**: `modules/` for reusable pieces, `envs/` or `live/` per environment; one state per environment per component.\n- **Naming**: snake_case for resource and variable names, no resource type repeated in the name (`aws_s3_bucket.logs`, not `aws_s3_bucket.logs_bucket`).\n- **Tags/labels everywhere** with `default_tags` (AWS) or a `labels` local (GCP): owner, env, cost centre, `managed_by = \"terraform\"`.\n- **Pin versions** of Terraform, providers and modules; upgrade deliberately.\n- **Small, frequent changes**; never mix a refactor and a feature in one PR.\n- **No manual changes** in environments managed by Terraform; if an emergency fix is made by hand, bring the code back in line the same day.\n- **Protect stateful resources** with `prevent_destroy` and provider deletion protection.\n\n### Licence change and OpenTofu (neutral facts)\n- In August 2023 HashiCorp changed new Terraform releases from the open-source MPL 2.0 to the **Business Source License 1.1**. Using Terraform to manage your own infrastructure is allowed; the licence restricts offering it inside products that compete with HashiCorp.\n- In response, the community forked the last open-source version as **OpenTofu**, hosted by the Linux Foundation (it became a CNCF sandbox project in 2025). It uses the `tofu` command, the same HCL, and most providers; it has added some features of its own, such as client-side state encryption.\n- IBM completed its acquisition of HashiCorp in February 2025.\n- For a learner: the concepts are the same. Check which tool a company uses; switching between them is usually simple for standard setups, but feature differences are growing, so test before migrating.\n\n### Troubleshooting\n- **\"Error acquiring the state lock\"**: someone or a crashed job holds the lock. Check CI and colleagues; then `terraform force-unlock LOCK_ID`. Never delete lock objects blindly while a run is active.\n- **\"Cycle\"** errors: two resources reference each other; break the loop (separate rule resources, or use a data source).\n- **\"Provider produced inconsistent final plan\" / \"Inconsistent result after apply\"**: often a provider bug or values unknown until apply; upgrade the provider or restructure (avoid `for_each` keys from apply-time values).\n- **\"Resource already exists\"**: it was created outside Terraform or in another state — import it, don't delete it.\n- **Permission errors**: run with the same identity as CI (`aws sts get-caller-identity`, `gcloud auth list`) and read which action was denied.\n- **Plan shows replacement you didn't expect**: look for \"forces replacement\" in the plan; maybe a name or immutable field changed; use `moved` if it is only an address change.\n- **Debug logs**: `TF_LOG=DEBUG terraform plan` (and `TF_LOG_PATH=tf.log`) show provider API calls.\n- **State recovery**: restore an earlier version of the state object from the versioned bucket, after making sure no one is applying.",
+    "te": "### Teams కి best practices\n- **Repository layout**: reusable pieces కి `modules/`, ప్రతి environment కి `envs/` లేదా `live/`; ప్రతి environment కి ప్రతి component కి ఒక state.\n- **Naming**: resource, variable names కి snake_case, పేరులో resource type మళ్ళీ రాయకూడదు (`aws_s3_bucket.logs`, `aws_s3_bucket.logs_bucket` కాదు).\n- **అన్నిటికీ tags/labels**, `default_tags` (AWS) లేదా `labels` local (GCP) తో: owner, env, cost centre, `managed_by = \"terraform\"`.\n- Terraform, providers, modules **versions pin** చేయండి; కావాలనే upgrade చేయండి.\n- **చిన్న, తరచూ changes**; ఒకే PR లో refactor, feature కలపకండి.\n- Terraform manage చేసే environments లో **manual changes వద్దు**; emergency fix చేతితో చేస్తే, అదే రోజు code ని దానికి సరిపడేలా తెచ్చుకోండి.\n- `prevent_destroy`, provider deletion protection తో **stateful resources ని protect** చేయండి.\n\n### Licence change, OpenTofu (neutral facts)\n- August 2023 లో HashiCorp కొత్త Terraform releases ని open-source MPL 2.0 నుంచి **Business Source License 1.1** కి మార్చింది. మీ సొంత infrastructure manage చేయడానికి Terraform వాడటం allow; HashiCorp తో compete చేసే products లోపల offer చేయడాన్ని licence restrict చేస్తుంది.\n- దానికి response గా community చివరి open-source version ని **OpenTofu** గా fork చేసింది, Linux Foundation host చేస్తుంది (2025 లో CNCF sandbox project అయింది). ఇది `tofu` command, అదే HCL, ఎక్కువ providers వాడుతుంది; client-side state encryption లాంటి సొంత features కూడా add చేసింది.\n- February 2025 లో IBM HashiCorp acquisition పూర్తి చేసింది.\n- నేర్చుకునే వాళ్ళకి: concepts ఒక్కటే. Company ఏ tool వాడుతుందో check చేయండి; standard setups కి వాటి మధ్య switch అవ్వడం సాధారణంగా simple, కానీ feature తేడాలు పెరుగుతున్నాయి, migrate చేసే ముందు test చేయండి.\n\n### Troubleshooting\n- **\"Error acquiring the state lock\"**: ఎవరో లేదా crash అయిన job lock పట్టుకుని ఉంది. CI, colleagues check చేయండి; తర్వాత `terraform force-unlock LOCK_ID`. Run active గా ఉన్నప్పుడు lock objects ని గుడ్డిగా delete చేయకండి.\n- **\"Cycle\"** errors: రెండు resources ఒకదాన్ని ఒకటి refer చేస్తున్నాయి; loop break చేయండి (వేరే rule resources, లేదా data source).\n- **\"Provider produced inconsistent final plan\" / \"Inconsistent result after apply\"**: తరచూ provider bug లేదా apply వరకు తెలియని values; provider upgrade చేయండి లేదా restructure చేయండి (apply-time values నుంచి `for_each` keys avoid చేయండి).\n- **\"Resource already exists\"**: Terraform బయట లేదా వేరే state లో create అయింది — import చేయండి, delete చేయకండి.\n- **Permission errors**: CI identity తోనే run చేయండి (`aws sts get-caller-identity`, `gcloud auth list`), ఏ action deny అయిందో చదవండి.\n- **ఊహించని replacement plan లో**: plan లో \"forces replacement\" వెతకండి; name లేదా immutable field మారి ఉండొచ్చు; address మాత్రమే మారితే `moved` వాడండి.\n- **Debug logs**: `TF_LOG=DEBUG terraform plan` (`TF_LOG_PATH=tf.log` తో) provider API calls చూపిస్తాయి.\n- **State recovery**: ఎవరూ apply చేయట్లేదని confirm చేసుకుని, versioned bucket నుంచి state object పాత version restore చేయండి."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "tf-lab1",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Install Terraform and run your first init, plan, apply and destroy",
+    "te": "Terraform install చేసి, మొదటి init, plan, apply, destroy run చేయండి"
+   },
+   "goal": {
+    "en": "Install Terraform, create a file and a random name with the `local` and `random` providers, read a plan with a replacement, and destroy everything — no cloud account needed.",
+    "te": "Terraform install చేసి, `local`, `random` providers తో ఒక file, ఒక random name create చేసి, replacement ఉన్న plan చదివి, అన్నీ destroy చేయడం — cloud account అవసరం లేదు."
+   },
+   "where": {
+    "en": "Your own Linux/WSL/macOS laptop, or Google Cloud Shell (Terraform is pre-installed there). Completely free; nothing leaves your machine except provider downloads.",
+    "te": "మీ సొంత Linux/WSL/macOS laptop, లేదా Google Cloud Shell (అక్కడ Terraform ముందే install అయి ఉంటుంది). పూర్తిగా free; provider downloads తప్ప మీ machine నుంచి ఏదీ బయటకి వెళ్ళదు."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Install Terraform. On Ubuntu/Debian or WSL use HashiCorp's apt repository (on macOS: `brew tap hashicorp/tap && brew install hashicorp/tap/terraform`; other systems: the official install page). Skip this step in Cloud Shell.",
+      "te": "Terraform install చేయండి. Ubuntu/Debian లేదా WSL లో HashiCorp apt repository వాడండి (macOS లో: `brew tap hashicorp/tap && brew install hashicorp/tap/terraform`; ఇతర systems: official install page). Cloud Shell లో ఈ step skip చేయండి."
+     },
+     "cmd": "wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg\necho \"deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main\" | sudo tee /etc/apt/sources.list.d/hashicorp.list\nsudo apt update && sudo apt install -y terraform\nterraform -version"
+    },
+    {
+     "text": {
+      "en": "Create a project folder and `main.tf`.",
+      "te": "Project folder, `main.tf` create చేయండి."
+     },
+     "cmd": "mkdir -p ~/tf-lab1 && cd ~/tf-lab1\ncat > main.tf << 'EOF'\nterraform {\n  required_providers {\n    local  = { source = \"hashicorp/local\" }\n    random = { source = \"hashicorp/random\" }\n  }\n}\n\nresource \"random_pet\" \"name\" {\n  length = 2\n}\n\nresource \"local_file\" \"hello\" {\n  filename = \"${path.module}/hello.txt\"\n  content  = \"Namaste from ${random_pet.name.id}!\\n\"\n}\n\noutput \"file_path\" {\n  value = local_file.hello.filename\n}\nEOF"
+    },
+    {
+     "text": {
+      "en": "Initialise, format, validate and plan. Read the plan: it should say `2 to add`.",
+      "te": "Initialise, format, validate, plan చేయండి. Plan చదవండి: `2 to add` అని ఉండాలి."
+     },
+     "cmd": "terraform init\nterraform fmt\nterraform validate\nterraform plan"
+    },
+    {
+     "text": {
+      "en": "Apply, type `yes`, and check the result and the state.",
+      "te": "Apply చేసి, `yes` type చేసి, result, state check చేయండి."
+     },
+     "cmd": "terraform apply\ncat hello.txt\nterraform state list\nterraform state show local_file.hello\nterraform output"
+    },
+    {
+     "text": {
+      "en": "Change the content in `main.tf` (for example replace `Namaste` with `Vanakkam`) and run plan again. Notice `-/+` and \"forces replacement\": the `local_file` resource cannot be edited in place. Apply it.",
+      "te": "`main.tf` లో content మార్చండి (ఉదా: `Namaste` బదులు `Vanakkam`), మళ్ళీ plan run చేయండి. `-/+`, \"forces replacement\" గమనించండి: `local_file` resource ని in place edit చేయలేం. Apply చేయండి."
+     },
+     "cmd": "sed -i 's/Namaste/Vanakkam/' main.tf\nterraform plan\nterraform apply -auto-approve\ncat hello.txt"
+    },
+    {
+     "text": {
+      "en": "Delete the file by hand, then run plan. Terraform notices the real object is missing (drift) and plans to create it again.",
+      "te": "File ని చేతితో delete చేసి, plan run చేయండి. నిజమైన object లేదని Terraform గమనిస్తుంది (drift), మళ్ళీ create చేయడానికి plan చేస్తుంది."
+     },
+     "cmd": "rm hello.txt\nterraform plan"
+    },
+    {
+     "text": {
+      "en": "Clean-up: destroy everything Terraform manages here and confirm the state is empty.",
+      "te": "Clean-up: ఇక్కడ Terraform manage చేస్తున్నవన్నీ destroy చేసి, state empty అని confirm చేయండి."
+     },
+     "cmd": "terraform destroy -auto-approve\nterraform state list"
+    }
+   ],
+   "check": {
+    "en": "`hello.txt` contained \"Namaste from some-name!\", then \"Vanakkam from …\" after the replacement; the plan after deleting the file showed `1 to add`; after destroy, `terraform state list` printed nothing.",
+    "te": "`hello.txt` లో \"Namaste from some-name!\", replacement తర్వాత \"Vanakkam from …\" ఉండాలి; file delete చేశాక plan `1 to add` చూపించాలి; destroy తర్వాత `terraform state list` ఏమీ print చేయకూడదు."
+   }
+  },
+  {
+   "id": "tf-lab2",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Variables, validation, locals, outputs and tfvars per environment",
+    "te": "Variables, validation, locals, outputs, ప్రతి environment కి tfvars"
+   },
+   "goal": {
+    "en": "Make one configuration produce different results for dev and prod using tfvars files, see a validation error stop a bad value, and use locals and outputs.",
+    "te": "tfvars files వాడి ఒకే configuration dev కి, prod కి వేరే results ఇచ్చేలా చేయడం, validation error తప్పు value ని ఆపడం చూడటం, locals, outputs వాడటం."
+   },
+   "where": {
+    "en": "Your laptop or Cloud Shell. Free; uses only the `local` provider.",
+    "te": "మీ laptop లేదా Cloud Shell. Free; `local` provider మాత్రమే వాడుతుంది."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the folder with `variables.tf`.",
+      "te": "`variables.tf` తో folder create చేయండి."
+     },
+     "cmd": "mkdir -p ~/tf-lab2 && cd ~/tf-lab2\ncat > variables.tf << 'EOF'\nvariable \"env\" {\n  type        = string\n  description = \"Environment name\"\n  validation {\n    condition     = contains([\"dev\", \"staging\", \"prod\"], var.env)\n    error_message = \"env must be dev, staging or prod.\"\n  }\n}\n\nvariable \"team\" {\n  type    = string\n  default = \"platform\"\n}\n\nvariable \"replicas\" {\n  type    = number\n  default = 1\n}\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create `main.tf` with locals, a resource and outputs.",
+      "te": "Locals, ఒక resource, outputs తో `main.tf` create చేయండి."
+     },
+     "cmd": "cat > main.tf << 'EOF'\nlocals {\n  prefix = \"dari-${var.env}\"\n  config = {\n    env      = var.env\n    team     = var.team\n    replicas = var.replicas\n  }\n}\n\nresource \"local_file\" \"app_config\" {\n  filename = \"${path.module}/out/${local.prefix}.json\"\n  content  = jsonencode(local.config)\n}\n\noutput \"config_file\" {\n  value = local_file.app_config.filename\n}\n\noutput \"is_prod\" {\n  value = var.env == \"prod\"\n}\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create one tfvars file per environment.",
+      "te": "ప్రతి environment కి ఒక tfvars file create చేయండి."
+     },
+     "cmd": "printf 'env = \"dev\"\\nreplicas = 1\\n' > dev.tfvars\nprintf 'env = \"prod\"\\nreplicas = 3\\nteam = \"payments\"\\n' > prod.tfvars"
+    },
+    {
+     "text": {
+      "en": "Run with the dev values, then look at the output file.",
+      "te": "Dev values తో run చేసి, output file చూడండి."
+     },
+     "cmd": "terraform init\nterraform apply -var-file=dev.tfvars -auto-approve\ncat out/dari-dev.json\nterraform output"
+    },
+    {
+     "text": {
+      "en": "Try an invalid value. The validation rule stops it before anything changes.",
+      "te": "Invalid value try చేయండి. ఏదీ మారక ముందే validation rule దాన్ని ఆపుతుంది."
+     },
+     "cmd": "terraform plan -var=\"env=test\""
+    },
+    {
+     "text": {
+      "en": "Plan with prod values. Because the file name depends on `env`, Terraform plans to replace the dev file with a prod file. (In real projects each environment has its own state, so dev and prod never replace each other — that is why teams use separate folders or workspaces.)",
+      "te": "Prod values తో plan చేయండి. File name `env` మీద ఆధారపడి ఉంది కాబట్టి, dev file ని prod file తో replace చేయడానికి Terraform plan చేస్తుంది. (నిజమైన projects లో ప్రతి environment కి సొంత state ఉంటుంది, అందుకే dev, prod ఒకదాన్ని ఒకటి replace చేయవు — teams వేరే folders లేదా workspaces వాడేది అందుకే.)"
+     },
+     "cmd": "terraform plan -var-file=prod.tfvars"
+    },
+    {
+     "text": {
+      "en": "Override a single value from the environment, the way CI pipelines pass secrets and settings.",
+      "te": "Environment నుంచి ఒక value override చేయండి, CI pipelines secrets, settings పంపే విధంగానే."
+     },
+     "cmd": "TF_VAR_team=search terraform plan -var-file=dev.tfvars"
+    },
+    {
+     "text": {
+      "en": "Clean-up.",
+      "te": "Clean-up చేయండి."
+     },
+     "cmd": "terraform destroy -var-file=dev.tfvars -auto-approve"
+    }
+   ],
+   "check": {
+    "en": "`out/dari-dev.json` contained `{\"env\":\"dev\",\"replicas\":1,\"team\":\"platform\"}`; `-var=\"env=test\"` failed with \"env must be dev, staging or prod.\"; the `TF_VAR_team` plan showed the team changing to `search`; destroy removed the file.",
+    "te": "`out/dari-dev.json` లో `{\"env\":\"dev\",\"replicas\":1,\"team\":\"platform\"}` ఉండాలి; `-var=\"env=test\"` \"env must be dev, staging or prod.\" తో fail అవ్వాలి; `TF_VAR_team` plan team `search` కి మారుతుందని చూపించాలి; destroy file ని తీసేయాలి."
+   }
+  },
+  {
+   "id": "tf-lab3",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Docker provider: containers with for_each, and why for_each beats count",
+    "te": "Docker provider: for_each తో containers, count కంటే for_each ఎందుకు మంచిది"
+   },
+   "goal": {
+    "en": "Run two nginx containers from one resource block using `for_each`, reach them in a browser or with curl, remove one key and see that only that container is destroyed.",
+    "te": "`for_each` వాడి ఒకే resource block నుంచి రెండు nginx containers run చేసి, browser లేదా curl తో reach అయ్యి, ఒక key తీసేసి ఆ container మాత్రమే destroy అవుతుందని చూడటం."
+   },
+   "where": {
+    "en": "A laptop with Docker running, or Google Cloud Shell (Docker and Terraform are pre-installed; use the Web Preview button for ports). Free.",
+    "te": "Docker run అవుతున్న laptop, లేదా Google Cloud Shell (Docker, Terraform ముందే install అయి ఉంటాయి; ports కి Web Preview button వాడండి). Free."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Check Docker works, then create the configuration.",
+      "te": "Docker పని చేస్తోందో check చేసి, configuration create చేయండి."
+     },
+     "cmd": "docker ps\nmkdir -p ~/tf-lab3 && cd ~/tf-lab3\ncat > main.tf << 'EOF'\nterraform {\n  required_providers {\n    docker = {\n      source  = \"kreuzwerker/docker\"\n      version = \"~> 4.0\"\n    }\n  }\n}\n\nprovider \"docker\" {}\n\nvariable \"sites\" {\n  type = map(number)\n  default = {\n    blue  = 8081\n    green = 8082\n  }\n}\n\nresource \"docker_image\" \"nginx\" {\n  name         = \"nginx:alpine\"\n  keep_locally = false\n}\n\nresource \"docker_container\" \"web\" {\n  for_each = var.sites\n  name     = \"dari-${each.key}\"\n  image    = docker_image.nginx.image_id\n  ports {\n    internal = 80\n    external = each.value\n  }\n}\n\noutput \"urls\" {\n  value = { for name, port in var.sites : name => \"http://localhost:${port}\" }\n}\nEOF"
+    },
+    {
+     "text": {
+      "en": "Init, plan and apply. Notice the addresses `docker_container.web[\"blue\"]` and `docker_container.web[\"green\"]`.",
+      "te": "Init, plan, apply చేయండి. `docker_container.web[\"blue\"]`, `docker_container.web[\"green\"]` addresses గమనించండి."
+     },
+     "cmd": "terraform init\nterraform apply -auto-approve\nterraform state list\ndocker ps --format 'table {{.Names}}\\t{{.Ports}}'\ncurl -s localhost:8081 | grep -i title"
+    },
+    {
+     "text": {
+      "en": "Add a third site `red = 8083` by passing a new map, and see the plan add only one container.",
+      "te": "కొత్త map pass చేసి మూడో site `red = 8083` add చేయండి, plan ఒక container మాత్రమే add చేస్తుందని చూడండి."
+     },
+     "cmd": "terraform apply -auto-approve -var='sites={blue=8081,green=8082,red=8083}'"
+    },
+    {
+     "text": {
+      "en": "Now remove `green` from the middle. With `for_each`, only `dari-green` is destroyed; `blue` and `red` are untouched. (With `count` and a list, removing the middle item would shift indexes and recreate the items after it.)",
+      "te": "ఇప్పుడు మధ్యలో ఉన్న `green` తీసేయండి. `for_each` తో `dari-green` మాత్రమే destroy అవుతుంది; `blue`, `red` ని ముట్టుకోదు. (`count`, list తో అయితే మధ్య item తీసేస్తే indexes జరిగి, దాని తర్వాత ఉన్నవి recreate అవుతాయి.)"
+     },
+     "cmd": "terraform plan -var='sites={blue=8081,red=8083}'\nterraform apply -auto-approve -var='sites={blue=8081,red=8083}'\ndocker ps --format '{{.Names}}'"
+    },
+    {
+     "text": {
+      "en": "Simulate drift: stop a container by hand and plan. Terraform wants to start/recreate it to match the code.",
+      "te": "Drift simulate చేయండి: ఒక container ని చేతితో stop చేసి plan చేయండి. Code కి match అవ్వడానికి Terraform దాన్ని start/recreate చేయాలనుకుంటుంది."
+     },
+     "cmd": "docker stop dari-blue\nterraform plan -var='sites={blue=8081,red=8083}'"
+    },
+    {
+     "text": {
+      "en": "Clean-up: destroy everything and confirm no `dari-` containers remain.",
+      "te": "Clean-up: అన్నీ destroy చేసి, `dari-` containers ఏవీ మిగల్లేదని confirm చేయండి."
+     },
+     "cmd": "terraform destroy -auto-approve -var='sites={blue=8081,red=8083}'\ndocker ps -a --format '{{.Names}}' | grep dari- || echo \"all clean\""
+    }
+   ],
+   "check": {
+    "en": "`curl localhost:8081` returned the nginx welcome page title; the plan that removed `green` said `0 to add, 0 to change, 1 to destroy`; the drift plan showed a change for `dari-blue`; the final command printed \"all clean\".",
+    "te": "`curl localhost:8081` nginx welcome page title ఇవ్వాలి; `green` తీసేసిన plan `0 to add, 0 to change, 1 to destroy` అని చెప్పాలి; drift plan `dari-blue` కి change చూపించాలి; చివరి command \"all clean\" print చేయాలి."
+   }
+  },
+  {
+   "id": "tf-lab4",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Write a module, call it twice, and refactor safely with a moved block",
+    "te": "Module రాసి, రెండు సార్లు call చేసి, moved block తో safe గా refactor చేయండి"
+   },
+   "goal": {
+    "en": "Build a small local module with inputs and outputs, call it with `for_each`, then rename the module call and prove with a `moved` block that nothing is destroyed.",
+    "te": "Inputs, outputs తో చిన్న local module build చేసి, `for_each` తో call చేసి, తర్వాత module call పేరు మార్చి, `moved` block తో ఏదీ destroy అవ్వదని prove చేయడం."
+   },
+   "where": {
+    "en": "Your laptop or Cloud Shell. Free; uses the `local` provider.",
+    "te": "మీ laptop లేదా Cloud Shell. Free; `local` provider వాడుతుంది."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the module: inputs, one resource, one output.",
+      "te": "Module create చేయండి: inputs, ఒక resource, ఒక output."
+     },
+     "cmd": "mkdir -p ~/tf-lab4/modules/greeting && cd ~/tf-lab4\ncat > modules/greeting/main.tf << 'EOF'\nvariable \"name\" {\n  type = string\n}\n\nvariable \"language\" {\n  type    = string\n  default = \"English\"\n}\n\nlocals {\n  words = {\n    English = \"Hello\"\n    Telugu  = \"Namaskaram\"\n    Hindi   = \"Namaste\"\n  }\n}\n\nresource \"local_file\" \"card\" {\n  filename = \"${path.root}/cards/${var.name}.txt\"\n  content  = \"${lookup(local.words, var.language, \"Hello\")}, ${var.name}!\\n\"\n}\n\noutput \"path\" {\n  value = local_file.card.filename\n}\nEOF"
+    },
+    {
+     "text": {
+      "en": "Call the module once per person with `for_each`, and collect its outputs.",
+      "te": "`for_each` తో ప్రతి వ్యక్తికి ఒకసారి module call చేసి, outputs collect చేయండి."
+     },
+     "cmd": "cat > main.tf << 'EOF'\nlocals {\n  people = {\n    ravi  = \"Telugu\"\n    priya = \"Hindi\"\n  }\n}\n\nmodule \"greetings\" {\n  source   = \"./modules/greeting\"\n  for_each = local.people\n  name     = each.key\n  language = each.value\n}\n\noutput \"cards\" {\n  value = { for k, m in module.greetings : k => m.path }\n}\nEOF\nterraform init\nterraform apply -auto-approve\ncat cards/*.txt\nterraform state list"
+    },
+    {
+     "text": {
+      "en": "Refactor: rename the module call from `greetings` to `cards` in `main.tf`. First see what happens **without** a moved block — the plan wants to destroy 2 and create 2.",
+      "te": "Refactor: `main.tf` లో module call పేరు `greetings` నుంచి `cards` కి మార్చండి. ముందు moved block **లేకుండా** ఏమవుతుందో చూడండి — plan 2 destroy, 2 create చేయాలనుకుంటుంది."
+     },
+     "cmd": "sed -i 's/module \"greetings\"/module \"cards\"/; s/module.greetings/module.cards/' main.tf\nterraform plan"
+    },
+    {
+     "text": {
+      "en": "Now add a `moved` block and plan again. Expect \"has moved to\" and `0 to add, 0 to change, 0 to destroy`. Apply to update the state addresses.",
+      "te": "ఇప్పుడు `moved` block add చేసి మళ్ళీ plan చేయండి. \"has moved to\", `0 to add, 0 to change, 0 to destroy` రావాలి. State addresses update చేయడానికి apply చేయండి."
+     },
+     "cmd": "cat > moved.tf << 'EOF'\nmoved {\n  from = module.greetings\n  to   = module.cards\n}\nEOF\nterraform plan\nterraform apply -auto-approve\nterraform state list"
+    },
+    {
+     "text": {
+      "en": "Clean-up.",
+      "te": "Clean-up చేయండి."
+     },
+     "cmd": "terraform destroy -auto-approve\nls cards 2>/dev/null || echo \"cards removed\""
+    }
+   ],
+   "check": {
+    "en": "`cards/ravi.txt` said \"Namaskaram, ravi!\" and `cards/priya.txt` said \"Namaste, priya!\"; without `moved` the plan showed 2 to destroy; with `moved` it showed 0 to destroy and the state addresses changed to `module.cards[\"…\"]`.",
+    "te": "`cards/ravi.txt` లో \"Namaskaram, ravi!\", `cards/priya.txt` లో \"Namaste, priya!\" ఉండాలి; `moved` లేకుండా plan 2 to destroy చూపించాలి; `moved` తో 0 to destroy చూపించి, state addresses `module.cards[\"…\"]` గా మారాలి."
+   }
+  },
+  {
+   "id": "tf-lab5",
+   "level": "advanced",
+   "minutes": 45,
+   "title": {
+    "en": "Real cloud: remote state in GCS, import a click-ops bucket, detect drift",
+    "te": "నిజమైన cloud: GCS లో remote state, click-ops bucket import, drift కనిపెట్టడం"
+   },
+   "goal": {
+    "en": "Store state in a versioned Cloud Storage bucket with native locking, bring a hand-made bucket under Terraform with an `import` block, add a new managed bucket, catch a manual change as drift, and destroy everything including the state bucket.",
+    "te": "Native locking తో versioned Cloud Storage bucket లో state store చేసి, చేతితో చేసిన bucket ని `import` block తో Terraform కిందకి తెచ్చి, కొత్త managed bucket add చేసి, manual change ని drift గా పట్టుకుని, state bucket తో సహా అన్నీ destroy చేయడం."
+   },
+   "where": {
+    "en": "Google Cloud Shell in your GCP lab project (Terraform is pre-installed and uses your Cloud Shell login). Do the GCP \"Safe start\" lab first so a budget alert exists. Three tiny buckets in `us-central1` stay inside the always-free storage; delete them at the end.",
+    "te": "మీ GCP lab project లో Google Cloud Shell (Terraform ముందే install అయి, మీ Cloud Shell login వాడుతుంది). Budget alert ఉండేలా ముందు GCP \"Safe start\" lab చేయండి. `us-central1` లో మూడు చిన్న buckets always-free storage లోనే ఉంటాయి; చివర్లో delete చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Set variables and create the **state bucket** with versioning (state buckets are usually created once, outside the configuration that uses them).",
+      "te": "Variables set చేసి, versioning తో **state bucket** create చేయండి (state buckets సాధారణంగా ఒకసారి, వాటిని వాడే configuration బయట create చేస్తారు)."
+     },
+     "cmd": "PROJECT_ID=$(gcloud config get-value project)\nSTATE_BUCKET=$PROJECT_ID-tfstate\ngcloud services enable storage.googleapis.com\ngcloud storage buckets create gs://$STATE_BUCKET --location=us-central1 --uniform-bucket-level-access\ngcloud storage buckets update gs://$STATE_BUCKET --versioning"
+    },
+    {
+     "text": {
+      "en": "Simulate \"click-ops\": a colleague created a bucket by hand.",
+      "te": "\"Click-ops\" simulate చేయండి: ఒక colleague చేతితో bucket create చేశారు."
+     },
+     "cmd": "gcloud storage buckets create gs://$PROJECT_ID-clickops --location=us-central1 --uniform-bucket-level-access"
+    },
+    {
+     "text": {
+      "en": "Write the configuration. The backend block is **partial**: the bucket name is passed at `init`, because backend blocks cannot use variables. The `import` block (Terraform 1.6+ allows a variable in `id`) adopts the click-ops bucket.",
+      "te": "Configuration రాయండి. Backend block **partial**: bucket name `init` దగ్గర pass చేస్తాం, ఎందుకంటే backend blocks variables వాడలేవు. `import` block (Terraform 1.6+ `id` లో variable allow చేస్తుంది) click-ops bucket ని దత్తత తీసుకుంటుంది."
+     },
+     "cmd": "mkdir -p ~/tf-lab5 && cd ~/tf-lab5\ncat > main.tf << 'EOF'\nterraform {\n  required_providers {\n    google = { source = \"hashicorp/google\" }\n  }\n  backend \"gcs\" {\n    prefix = \"dari/lab5\"\n  }\n}\n\nvariable \"project_id\" {\n  type = string\n}\n\nprovider \"google\" {\n  project = var.project_id\n  region  = \"us-central1\"\n}\n\nimport {\n  to = google_storage_bucket.clickops\n  id = \"${var.project_id}-clickops\"\n}\n\nresource \"google_storage_bucket\" \"clickops\" {\n  name                        = \"${var.project_id}-clickops\"\n  location                    = \"US-CENTRAL1\"\n  uniform_bucket_level_access = true\n  force_destroy               = true\n}\n\nresource \"google_storage_bucket\" \"reports\" {\n  name                        = \"${var.project_id}-reports\"\n  location                    = \"US-CENTRAL1\"\n  uniform_bucket_level_access = true\n  force_destroy               = true\n  labels = {\n    managed_by = \"terraform\"\n    team       = \"devops-dari\"\n  }\n  lifecycle_rule {\n    condition {\n      age = 30\n    }\n    action {\n      type = \"Delete\"\n    }\n  }\n}\nEOF\necho \"project_id = \\\"$PROJECT_ID\\\"\" > terraform.tfvars"
+    },
+    {
+     "text": {
+      "en": "Initialise with the backend bucket, then plan. Expect `1 to import, 1 to add`. A small in-place change for `force_destroy` on the imported bucket is normal: it is a Terraform-only setting.",
+      "te": "Backend bucket తో initialise చేసి, plan చేయండి. `1 to import, 1 to add` రావాలి. Import చేసిన bucket మీద `force_destroy` కి చిన్న in-place change normal: అది Terraform-only setting."
+     },
+     "cmd": "terraform init -backend-config=\"bucket=$STATE_BUCKET\"\nterraform plan"
+    },
+    {
+     "text": {
+      "en": "Apply, then look at the state **in the bucket**, not on disk. During every plan/apply Terraform also writes a short-lived lock object next to it.",
+      "te": "Apply చేసి, state ని disk లో కాదు, **bucket లో** చూడండి. ప్రతి plan/apply లో Terraform దాని పక్కనే కొంచెం సేపు ఉండే lock object కూడా రాస్తుంది."
+     },
+     "cmd": "terraform apply -auto-approve\nterraform state list\ngcloud storage ls -r gs://$STATE_BUCKET/\nls *.tfstate 2>/dev/null || echo \"no local state file - good\""
+    },
+    {
+     "text": {
+      "en": "Create drift: someone changes a label by hand. `plan -refresh-only` shows exactly what changed outside Terraform; a normal plan shows Terraform will change it back.",
+      "te": "Drift create చేయండి: ఎవరో చేతితో label మార్చారు. `plan -refresh-only` Terraform బయట exact గా ఏం మారిందో చూపిస్తుంది; normal plan Terraform దాన్ని వెనక్కి మారుస్తుందని చూపిస్తుంది."
+     },
+     "cmd": "gcloud storage buckets update gs://$PROJECT_ID-reports --update-labels=team=manual-change\nterraform plan -refresh-only\nterraform plan\nterraform apply -auto-approve"
+    },
+    {
+     "text": {
+      "en": "Clean-up: destroy the managed buckets (including the imported one), then delete the state bucket with all its versions. Finally remove the import block's leftovers by deleting the folder.",
+      "te": "Clean-up: managed buckets (import చేసిన దానితో సహా) destroy చేసి, తర్వాత state bucket ని దాని అన్ని versions తో delete చేయండి. చివరగా folder delete చేయండి."
+     },
+     "cmd": "terraform destroy -auto-approve\ngcloud storage rm --recursive --all-versions gs://$STATE_BUCKET\ngcloud storage buckets list --format=\"value(name)\" | grep -E \"clickops|reports|tfstate\" || echo \"all buckets deleted\"\ncd ~ && rm -rf ~/tf-lab5"
+    }
+   ],
+   "check": {
+    "en": "The first plan said `1 to import, 1 to add`; `gcloud storage ls` showed `dari/lab5/default.tfstate` in the state bucket and no local state file; `plan -refresh-only` showed the label `team` changing to `manual-change`, and the normal plan changed it back to `devops-dari`; the final check printed \"all buckets deleted\".",
+    "te": "మొదటి plan `1 to import, 1 to add` చెప్పాలి; `gcloud storage ls` state bucket లో `dari/lab5/default.tfstate` చూపించాలి, local state file ఉండకూడదు; `plan -refresh-only` label `team` `manual-change` కి మారిందని చూపించాలి, normal plan దాన్ని `devops-dari` కి వెనక్కి మార్చాలి; చివరి check \"all buckets deleted\" print చేయాలి."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "tf-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does \"declarative\" mean in Terraform?",
+    "te": "Terraform లో \"declarative\" అంటే ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "You write every step in order, like a shell script",
+     "te": "Shell script లాగా ప్రతి step order లో రాస్తారు"
+    },
+    {
+     "en": "You describe the desired end state and Terraform works out the steps",
+     "te": "కావాల్సిన చివరి state describe చేస్తారు, steps Terraform కనిపెడుతుంది"
+    },
+    {
+     "en": "Terraform only reads infrastructure and never changes it",
+     "te": "Terraform infrastructure ని చదువుతుంది మాత్రమే, ఎప్పుడూ మార్చదు"
+    },
+    {
+     "en": "You must click in the console first",
+     "te": "ముందు console లో click చేయాలి"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "You declare what should exist. Terraform compares it with the state and reality and plans the creates, updates and deletes needed.",
+    "te": "ఏం ఉండాలో మీరు declare చేస్తారు. Terraform దాన్ని state, reality తో compare చేసి, కావాల్సిన creates, updates, deletes plan చేస్తుంది."
+   }
+  },
+  {
+   "id": "tf-q2",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that downloads providers and prepares a new Terraform working directory.",
+    "te": "Providers download చేసి, కొత్త Terraform working directory ని prepare చేసే command type చేయండి."
+   },
+   "accept": [
+    "terraform init"
+   ],
+   "explain": {
+    "en": "`terraform init` installs providers and modules, configures the backend and writes the dependency lock file. Run it first, and again after changing providers, modules or the backend.",
+    "te": "`terraform init` providers, modules install చేసి, backend configure చేసి, dependency lock file రాస్తుంది. మొదట ఇదే run చేయాలి, providers, modules లేదా backend మారిస్తే మళ్ళీ run చేయాలి."
+   }
+  },
+  {
+   "id": "tf-q3",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "In a plan, what does the symbol `-/+` mean?",
+    "te": "Plan లో `-/+` symbol అంటే ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "Update in place",
+     "te": "In place update"
+    },
+    {
+     "en": "Read a data source",
+     "te": "Data source చదవడం"
+    },
+    {
+     "en": "Create a new resource",
+     "te": "కొత్త resource create"
+    },
+    {
+     "en": "Destroy and re-create (replacement)",
+     "te": "Destroy చేసి మళ్ళీ create (replacement)"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "`-/+` means the resource will be replaced, usually because an argument \"forces replacement\". On databases or disks this can mean data loss, so read it carefully.",
+    "te": "`-/+` అంటే resource replace అవుతుంది, సాధారణంగా ఒక argument \"forces replacement\" వల్ల. Databases లేదా disks మీద అంటే data loss అవ్వొచ్చు, జాగ్రత్తగా చదవండి."
+   }
+  },
+  {
+   "id": "tf-q4",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which file should you commit to Git?",
+    "te": "ఏ file ని Git కి commit చేయాలి?"
+   },
+   "options": [
+    {
+     "en": ".terraform.lock.hcl",
+     "te": ".terraform.lock.hcl"
+    },
+    {
+     "en": "terraform.tfstate",
+     "te": "terraform.tfstate"
+    },
+    {
+     "en": "The .terraform/ folder",
+     "te": ".terraform/ folder"
+    },
+    {
+     "en": "A tfvars file containing passwords",
+     "te": "Passwords ఉన్న tfvars file"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "The lock file records exact provider versions so everyone gets the same ones. State and `.terraform/` must not be committed, and secrets never.",
+    "te": "Lock file exact provider versions record చేస్తుంది, అందరికీ అవే వస్తాయి. State, `.terraform/` commit చేయకూడదు, secrets ఎప్పుడూ కాదు."
+   }
+  },
+  {
+   "id": "tf-q5",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that shows what Terraform would change, without changing anything.",
+    "te": "ఏదీ మార్చకుండా, Terraform ఏం మారుస్తుందో చూపించే command type చేయండి."
+   },
+   "accept": [
+    "terraform plan"
+   ],
+   "explain": {
+    "en": "`terraform plan` compares code, state and real infrastructure and prints the proposed changes. Save it with `-out=tfplan` to apply exactly that plan later.",
+    "te": "`terraform plan` code, state, నిజమైన infrastructure ని compare చేసి, proposed changes print చేస్తుంది. తర్వాత exact గా అదే plan apply చేయడానికి `-out=tfplan` తో save చేయండి."
+   }
+  },
+  {
+   "id": "tf-q6",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "A variable is set in `terraform.tfvars` as `env = \"dev\"` and on the command line with `-var=\"env=prod\"`. Which value wins?",
+    "te": "ఒక variable `terraform.tfvars` లో `env = \"dev\"` గా, command line లో `-var=\"env=prod\"` గా set అయింది. ఏ value గెలుస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "dev, because files always win",
+     "te": "dev, ఎందుకంటే files ఎప్పుడూ గెలుస్తాయి"
+    },
+    {
+     "en": "Terraform raises an error",
+     "te": "Terraform error ఇస్తుంది"
+    },
+    {
+     "en": "prod, because command-line -var has higher priority",
+     "te": "prod, ఎందుకంటే command-line -var కి priority ఎక్కువ"
+    },
+    {
+     "en": "The default value in the variable block",
+     "te": "Variable block లోని default value"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Precedence (low → high): default, TF_VAR_ environment variables, terraform.tfvars, *.auto.tfvars, then -var and -var-file in command-line order.",
+    "te": "Precedence (తక్కువ → ఎక్కువ): default, TF_VAR_ environment variables, terraform.tfvars, *.auto.tfvars, తర్వాత command-line order లో -var, -var-file."
+   }
+  },
+  {
+   "id": "tf-q7",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that rewrites all .tf files in the current folder and sub-folders into the standard style.",
+    "te": "Current folder, sub-folders లోని అన్ని .tf files ని standard style లోకి తిరిగి రాసే command type చేయండి."
+   },
+   "accept": [
+    "terraform fmt -recursive",
+    "terraform fmt --recursive"
+   ],
+   "explain": {
+    "en": "`terraform fmt` formats code; `-recursive` includes sub-folders such as modules. In CI use `terraform fmt -check -recursive` to fail on unformatted code.",
+    "te": "`terraform fmt` code ని format చేస్తుంది; `-recursive` modules లాంటి sub-folders ని కూడా include చేస్తుంది. CI లో unformatted code మీద fail అవ్వడానికి `terraform fmt -check -recursive` వాడండి."
+   }
+  },
+  {
+   "id": "tf-q8",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Why should a team use a remote backend with locking instead of a local state file?",
+    "te": "Team local state file బదులు locking తో remote backend ఎందుకు వాడాలి?"
+   },
+   "options": [
+    {
+     "en": "Remote state makes Terraform run faster on every laptop",
+     "te": "Remote state ప్రతి laptop లో Terraform ని fast చేస్తుంది"
+    },
+    {
+     "en": "So everyone shares one state and two applies cannot run at the same time",
+     "te": "అందరూ ఒకే state share చేయడానికి, రెండు applies ఒకేసారి run అవ్వకుండా"
+    },
+    {
+     "en": "Local state files are not supported any more",
+     "te": "Local state files ఇక support కావు"
+    },
+    {
+     "en": "Remote backends remove the need for providers",
+     "te": "Remote backends providers అవసరాన్ని తీసేస్తాయి"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "A shared, versioned, access-controlled state plus locking prevents lost updates and corruption when several people or pipelines run Terraform.",
+    "te": "Shared, versioned, access-controlled state, locking తో కలిపి, చాలా మంది లేదా pipelines Terraform run చేసినప్పుడు lost updates, corruption ని ఆపుతుంది."
+   }
+  },
+  {
+   "id": "tf-q9",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "In recent Terraform versions, how is state locking done with the S3 backend?",
+    "te": "Recent Terraform versions లో S3 backend తో state locking ఎలా జరుగుతుంది?"
+   },
+   "options": [
+    {
+     "en": "It is impossible; S3 cannot lock",
+     "te": "అసాధ్యం; S3 lock చేయలేదు"
+    },
+    {
+     "en": "Only with a DynamoDB table, which is required",
+     "te": "DynamoDB table తో మాత్రమే, అది తప్పనిసరి"
+    },
+    {
+     "en": "By committing the state to Git",
+     "te": "State ని Git కి commit చేయడం ద్వారా"
+    },
+    {
+     "en": "With use_lockfile = true (S3-native lock file); the DynamoDB option is deprecated",
+     "te": "use_lockfile = true (S3-native lock file) తో; DynamoDB option deprecated"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Terraform 1.10 introduced S3-native locking and 1.11 made it generally available while deprecating the dynamodb_table arguments. Older projects still use DynamoDB, so know both.",
+    "te": "Terraform 1.10 S3-native locking తెచ్చింది, 1.11 దాన్ని generally available చేసి dynamodb_table arguments ని deprecate చేసింది. పాత projects ఇంకా DynamoDB వాడుతున్నాయి, రెండూ తెలుసుకోండి."
+   }
+  },
+  {
+   "id": "tf-q10",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "You create IAM users from a list with `count`. You remove the second name. What happens?",
+    "te": "`count` తో ఒక list నుంచి IAM users create చేశారు. రెండో పేరు తీసేశారు. ఏమవుతుంది?"
+   },
+   "options": [
+    {
+     "en": "Indexes shift, so Terraform plans to change or recreate users after the removed one",
+     "te": "Indexes జరుగుతాయి, అందుకే తీసేసిన దాని తర్వాత users ని Terraform change లేదా recreate చేయాలని plan చేస్తుంది"
+    },
+    {
+     "en": "Only the removed user is deleted, nothing else changes",
+     "te": "తీసేసిన user మాత్రమే delete అవుతారు, ఇంకేమీ మారదు"
+    },
+    {
+     "en": "Terraform refuses to plan",
+     "te": "Terraform plan చేయడానికి ఒప్పుకోదు"
+    },
+    {
+     "en": "All users are deleted",
+     "te": "అందరు users delete అవుతారు"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "With count, items are tracked by position. Use for_each with a set or map so each item is tracked by a stable key.",
+    "te": "count తో items position తో track అవుతాయి. ప్రతి item stable key తో track అవ్వాలంటే set లేదా map తో for_each వాడండి."
+   }
+  },
+  {
+   "id": "tf-q11",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Which lifecycle setting makes any plan fail if it would delete a production database?",
+    "te": "Production database ని delete చేసే ఏ plan అయినా fail అయ్యేలా చేసే lifecycle setting ఏది?"
+   },
+   "options": [
+    {
+     "en": "create_before_destroy = true",
+     "te": "create_before_destroy = true"
+    },
+    {
+     "en": "ignore_changes = all",
+     "te": "ignore_changes = all"
+    },
+    {
+     "en": "prevent_destroy = true",
+     "te": "prevent_destroy = true"
+    },
+    {
+     "en": "replace_triggered_by",
+     "te": "replace_triggered_by"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "prevent_destroy blocks destruction in plans. Combine it with the provider's own deletion protection (for example RDS deletion_protection).",
+    "te": "prevent_destroy plans లో destruction ని block చేస్తుంది. Provider సొంత deletion protection (ఉదా: RDS deletion_protection) తో కలిపి వాడండి."
+   }
+  },
+  {
+   "id": "tf-q12",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that lists all resource addresses in the current state.",
+    "te": "Current state లోని అన్ని resource addresses ని list చేసే command type చేయండి."
+   },
+   "accept": [
+    "terraform state list"
+   ],
+   "explain": {
+    "en": "`terraform state list` prints every address; `terraform state show ADDRESS` prints one resource's attributes.",
+    "te": "`terraform state list` ప్రతి address print చేస్తుంది; `terraform state show ADDRESS` ఒక resource attributes print చేస్తుంది."
+   }
+  },
+  {
+   "id": "tf-q13",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What is a data source used for?",
+    "te": "Data source దేనికి వాడతారు?"
+   },
+   "options": [
+    {
+     "en": "To create and manage a new resource",
+     "te": "కొత్త resource create చేసి manage చేయడానికి"
+    },
+    {
+     "en": "To read information about something that exists, without managing it",
+     "te": "ఇప్పటికే ఉన్న దాని గురించి, manage చేయకుండా, information చదవడానికి"
+    },
+    {
+     "en": "To store the state file",
+     "te": "State file store చేయడానికి"
+    },
+    {
+     "en": "To define input variables",
+     "te": "Input variables define చేయడానికి"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Data sources look up things like the latest AMI, an existing VPC or the current account ID. Terraform never creates or deletes what a data source reads.",
+    "te": "Data sources latest AMI, ఉన్న VPC, current account ID లాంటివి వెతుకుతాయి. Data source చదివేదాన్ని Terraform ఎప్పుడూ create లేదా delete చేయదు."
+   }
+  },
+  {
+   "id": "tf-q14",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that creates a new CLI workspace named `dev`.",
+    "te": "`dev` అనే కొత్త CLI workspace create చేసే command type చేయండి."
+   },
+   "accept": [
+    "terraform workspace new dev"
+   ],
+   "explain": {
+    "en": "`terraform workspace new NAME` creates and switches to it; `select`, `list` and `show` manage workspaces. Each workspace has its own state in the same backend.",
+    "te": "`terraform workspace new NAME` create చేసి దానికి switch అవుతుంది; `select`, `list`, `show` workspaces manage చేస్తాయి. ప్రతి workspace కి అదే backend లో సొంత state ఉంటుంది."
+   }
+  },
+  {
+   "id": "tf-q15",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You moved `aws_instance.web` into `module.app`. How do you avoid Terraform destroying and recreating it?",
+    "te": "`aws_instance.web` ని `module.app` లోకి move చేశారు. Terraform దాన్ని destroy చేసి recreate చేయకుండా ఎలా ఆపుతారు?"
+   },
+   "options": [
+    {
+     "en": "Delete the state file and run apply",
+     "te": "State file delete చేసి apply run చేయడం"
+    },
+    {
+     "en": "Use -target on apply",
+     "te": "Apply మీద -target వాడటం"
+    },
+    {
+     "en": "Add a moved block from aws_instance.web to module.app.aws_instance.web",
+     "te": "aws_instance.web నుంచి module.app.aws_instance.web కి moved block add చేయడం"
+    },
+    {
+     "en": "Add depends_on to the module",
+     "te": "Module కి depends_on add చేయడం"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "A moved block tells Terraform the object's address changed, so it updates the state instead of replacing the resource. It is reviewable in a PR, unlike terraform state mv.",
+    "te": "Object address మారిందని moved block Terraform కి చెప్తుంది, అప్పుడు resource replace చేయకుండా state update చేస్తుంది. terraform state mv లాగా కాకుండా, ఇది PR లో review చేయొచ్చు."
+   }
+  },
+  {
+   "id": "tf-q16",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A bucket was created by hand in the console. What is the recommended way to bring it under Terraform today?",
+    "te": "Console లో చేతితో ఒక bucket create చేశారు. ఈ రోజు దాన్ని Terraform కిందకి తేవడానికి recommended దారి ఏది?"
+   },
+   "options": [
+    {
+     "en": "Delete it and let Terraform create a new one",
+     "te": "దాన్ని delete చేసి, Terraform కొత్తది create చేయనివ్వడం"
+    },
+    {
+     "en": "Copy its JSON into the state file by hand",
+     "te": "దాని JSON ని చేతితో state file లోకి copy చేయడం"
+    },
+    {
+     "en": "Add depends_on to the provider",
+     "te": "Provider కి depends_on add చేయడం"
+    },
+    {
+     "en": "Write the resource block plus an import block, check the plan, then apply",
+     "te": "Resource block తో పాటు import block రాసి, plan check చేసి, apply చేయడం"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Import blocks (Terraform 1.5+) are planned and reviewed like any change, and plan -generate-config-out can draft the resource code for you.",
+    "te": "Import blocks (Terraform 1.5+) ఏ change లాగానే plan, review అవుతాయి, plan -generate-config-out resource code ని మీ కోసం draft చేయగలదు."
+   }
+  },
+  {
+   "id": "tf-q17",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "A crashed pipeline left the state locked with lock ID `1234-abcd`. After confirming nobody is running Terraform, type the command that releases the lock.",
+    "te": "Crash అయిన pipeline state ని lock ID `1234-abcd` తో lock చేసి వదిలేసింది. ఎవరూ Terraform run చేయట్లేదని confirm చేసుకున్నాక, lock release చేసే command type చేయండి."
+   },
+   "accept": [
+    "terraform force-unlock 1234-abcd",
+    "terraform force-unlock -force 1234-abcd"
+   ],
+   "explain": {
+    "en": "`terraform force-unlock LOCK_ID` removes a stale lock. Running it while another apply is really in progress can corrupt state, so check first.",
+    "te": "`terraform force-unlock LOCK_ID` పాత lock తీసేస్తుంది. వేరే apply నిజంగా జరుగుతున్నప్పుడు run చేస్తే state corrupt అవ్వొచ్చు, ముందు check చేయండి."
+   }
+  },
+  {
+   "id": "tf-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Which statement about secrets and Terraform state is true?",
+    "te": "Secrets, Terraform state గురించి ఏ statement నిజం?"
+   },
+   "options": [
+    {
+     "en": "Values marked sensitive are hidden in output but can still be stored in plain text in state",
+     "te": "Sensitive అని mark చేసిన values output లో దాగి ఉంటాయి, కానీ state లో plain text గా store అవ్వొచ్చు"
+    },
+    {
+     "en": "Marking a variable sensitive encrypts it inside the state file",
+     "te": "Variable ని sensitive గా mark చేస్తే state file లోపల encrypt అవుతుంది"
+    },
+    {
+     "en": "Terraform never stores passwords in state",
+     "te": "Terraform ఎప్పుడూ passwords ని state లో store చేయదు"
+    },
+    {
+     "en": "State files are safe to commit if the repo is private",
+     "te": "Repo private అయితే state files commit చేయడం safe"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Protect state like a secret: encrypted remote backend, tight access, no Git. Ephemeral values and write-only arguments in newer versions avoid storing some secrets at all.",
+    "te": "State ని secret లాగా protect చేయండి: encrypted remote backend, tight access, Git వద్దు. కొత్త versions లో ephemeral values, write-only arguments కొన్ని secrets ని అసలు store చేయకుండా చేస్తాయి."
+   }
+  },
+  {
+   "id": "tf-q19",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that shows only what changed outside Terraform (drift), without proposing to change infrastructure.",
+    "te": "Infrastructure మార్చడానికి propose చేయకుండా, Terraform బయట ఏం మారిందో (drift) మాత్రమే చూపించే command type చేయండి."
+   },
+   "accept": [
+    "terraform plan -refresh-only"
+   ],
+   "explain": {
+    "en": "`plan -refresh-only` compares state with reality. `apply -refresh-only` accepts those changes into state; a normal plan would instead try to revert them.",
+    "te": "`plan -refresh-only` state ని reality తో compare చేస్తుంది. `apply -refresh-only` ఆ changes ని state లోకి accept చేస్తుంది; normal plan బదులుగా వాటిని revert చేయడానికి try చేస్తుంది."
+   }
+  },
+  {
+   "id": "tf-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What happened to Terraform's licence in 2023?",
+    "te": "2023 లో Terraform licence కి ఏం జరిగింది?"
+   },
+   "options": [
+    {
+     "en": "It became fully closed source and paid only",
+     "te": "పూర్తిగా closed source, paid only అయింది"
+    },
+    {
+     "en": "HashiCorp moved new releases to the Business Source License, and the community forked OpenTofu",
+     "te": "HashiCorp కొత్త releases ని Business Source License కి మార్చింది, community OpenTofu fork చేసింది"
+    },
+    {
+     "en": "It moved to the Apache 2.0 licence",
+     "te": "Apache 2.0 licence కి మారింది"
+    },
+    {
+     "en": "Nothing changed",
+     "te": "ఏమీ మారలేదు"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Terraform remains free to use for managing your own infrastructure; the BSL restricts competing commercial offerings. OpenTofu is the open-source fork under the Linux Foundation.",
+    "te": "మీ సొంత infrastructure manage చేయడానికి Terraform ఇంకా free; BSL competing commercial offerings ని restrict చేస్తుంది. OpenTofu Linux Foundation కింద open-source fork."
+   }
+  },
+  {
+   "id": "tf-q21",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "In a CI/CD pipeline, why apply a saved plan file (`terraform apply tfplan`) instead of running a fresh apply?",
+    "te": "CI/CD pipeline లో fresh apply బదులు saved plan file (`terraform apply tfplan`) ఎందుకు apply చేయాలి?"
+   },
+   "options": [
+    {
+     "en": "Saved plans skip state locking",
+     "te": "Saved plans state locking skip చేస్తాయి"
+    },
+    {
+     "en": "Saved plans are faster because they skip providers",
+     "te": "Saved plans providers skip చేస్తాయి కాబట్టి fast"
+    },
+    {
+     "en": "So that exactly the changes that were reviewed are the ones applied",
+     "te": "Review చేసిన changes నే exact గా apply చేయడానికి"
+    },
+    {
+     "en": "Because fresh applies cannot use remote state",
+     "te": "Fresh applies remote state వాడలేవు కాబట్టి"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "A saved plan freezes the reviewed changes. If the state changed since the plan, Terraform refuses to apply the stale plan, which is also a safety net.",
+    "te": "Saved plan review చేసిన changes ని freeze చేస్తుంది. Plan తర్వాత state మారితే, పాత plan apply చేయడానికి Terraform ఒప్పుకోదు, అది కూడా ఒక safety net."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "tf-i1",
+   "level": "beginner",
+   "q": {
+    "en": "What is Terraform and why do companies use Infrastructure as Code?",
+    "te": "Terraform అంటే ఏంటి? Companies Infrastructure as Code ఎందుకు వాడతాయి?"
+   },
+   "a": {
+    "en": "Terraform is a declarative Infrastructure as Code tool. I describe the infrastructure I want in HCL files — networks, VMs, databases, DNS, IAM — and Terraform uses providers to call the cloud APIs and make reality match the code.\n\nCompanies use IaC because:\n- environments are **repeatable** (dev, staging and prod built from the same code),\n- changes are **reviewed** in pull requests and tested in CI,\n- Git gives a full **audit trail**,\n- disaster recovery is faster because everything can be rebuilt,\n- it removes manual \"snowflake\" setups and human error.\n\nTerraform in particular is popular because one workflow (`init`, `plan`, `apply`) works across AWS, Azure, GCP, Kubernetes and many SaaS tools, and `plan` shows exactly what will change before anything happens.",
+    "te": "Terraform ఒక declarative Infrastructure as Code tool. నాకు కావాల్సిన infrastructure ని — networks, VMs, databases, DNS, IAM — HCL files లో describe చేస్తాను, Terraform providers వాడి cloud APIs ని call చేసి reality ని code కి match చేస్తుంది.\n\nCompanies IaC ఎందుకు వాడతాయంటే:\n- environments **repeatable** (dev, staging, prod ఒకే code నుంచి build),\n- changes pull requests లో **review**, CI లో test అవుతాయి,\n- Git పూర్తి **audit trail** ఇస్తుంది,\n- అంతా మళ్ళీ build చేయొచ్చు కాబట్టి disaster recovery fast,\n- manual \"snowflake\" setups, human error తగ్గుతాయి.\n\nముఖ్యంగా Terraform popular ఎందుకంటే ఒకే workflow (`init`, `plan`, `apply`) AWS, Azure, GCP, Kubernetes, చాలా SaaS tools మీద పని చేస్తుంది, ఏదైనా జరగక ముందే `plan` exact గా ఏం మారుతుందో చూపిస్తుంది."
+   }
+  },
+  {
+   "id": "tf-i2",
+   "level": "beginner",
+   "q": {
+    "en": "Explain the Terraform workflow: init, plan, apply, destroy.",
+    "te": "Terraform workflow explain చేయండి: init, plan, apply, destroy."
+   },
+   "a": {
+    "en": "- `terraform init`: prepares the working directory — downloads providers and modules, configures the backend for state, and creates or updates `.terraform.lock.hcl`. Needed at the start and after changing providers, modules or backend.\n- `terraform plan`: refreshes the state against real infrastructure, compares it with the code, and shows what will be created (`+`), updated (`~`), replaced (`-/+`) or destroyed (`-`). Nothing changes. In pipelines I save it with `-out=tfplan`.\n- `terraform apply`: performs the changes after confirmation (or applies a saved plan exactly) and updates the state.\n- `terraform destroy`: removes everything managed by this configuration — useful for temporary environments and labs.\n\nAround them I also use `fmt` and `validate` before committing, and `output`, `state list` and `show` to inspect results.",
+    "te": "- `terraform init`: working directory ని prepare చేస్తుంది — providers, modules download చేసి, state కోసం backend configure చేసి, `.terraform.lock.hcl` create లేదా update చేస్తుంది. మొదట్లో, providers, modules లేదా backend మార్చిన తర్వాత అవసరం.\n- `terraform plan`: నిజమైన infrastructure తో state refresh చేసి, code తో compare చేసి, ఏం create (`+`), update (`~`), replace (`-/+`) లేదా destroy (`-`) అవుతుందో చూపిస్తుంది. ఏదీ మారదు. Pipelines లో `-out=tfplan` తో save చేస్తాను.\n- `terraform apply`: confirmation తర్వాత changes చేస్తుంది (లేదా saved plan ని exact గా apply చేస్తుంది), state update చేస్తుంది.\n- `terraform destroy`: ఈ configuration manage చేసేవన్నీ తీసేస్తుంది — temporary environments, labs కి ఉపయోగం.\n\nవీటితో పాటు commit ముందు `fmt`, `validate`, results చూడటానికి `output`, `state list`, `show` వాడతాను."
+   }
+  },
+  {
+   "id": "tf-i3",
+   "level": "beginner",
+   "q": {
+    "en": "What is a provider and what is a resource?",
+    "te": "Provider అంటే ఏంటి, resource అంటే ఏంటి?"
+   },
+   "a": {
+    "en": "A **provider** is a plugin that lets Terraform talk to one platform's API — `hashicorp/aws`, `hashicorp/google`, `kreuzwerker/docker`, `integrations/github` and so on. It is declared in `required_providers` with a source and version constraint, configured in a `provider` block (region, project, aliases), and downloaded by `terraform init` from the registry.\n\nA **resource** is one infrastructure object that Terraform creates and manages through a provider, written as `resource \"TYPE\" \"NAME\" { ... }`, for example `resource \"aws_s3_bucket\" \"logs\"`. Its address `aws_s3_bucket.logs` is used for references and in state.\n\nThere are also **data sources** (`data` blocks), which only read existing objects, and **modules**, which group resources for reuse.",
+    "te": "**Provider** అంటే ఒక platform API తో Terraform మాట్లాడనిచ్చే plugin — `hashicorp/aws`, `hashicorp/google`, `kreuzwerker/docker`, `integrations/github` మొదలైనవి. దాన్ని `required_providers` లో source, version constraint తో declare చేసి, `provider` block లో configure చేసి (region, project, aliases), `terraform init` registry నుంచి download చేస్తుంది.\n\n**Resource** అంటే provider ద్వారా Terraform create చేసి manage చేసే ఒక infrastructure object, `resource \"TYPE\" \"NAME\" { ... }` గా రాస్తారు, ఉదా: `resource \"aws_s3_bucket\" \"logs\"`. దాని address `aws_s3_bucket.logs` references కి, state లో వాడతారు.\n\nవీటితో పాటు ఉన్న objects ని చదవడం మాత్రమే చేసే **data sources** (`data` blocks), reuse కోసం resources ని group చేసే **modules** కూడా ఉన్నాయి."
+   }
+  },
+  {
+   "id": "tf-i4",
+   "level": "beginner",
+   "q": {
+    "en": "What is the Terraform state file and why is it important?",
+    "te": "Terraform state file అంటే ఏంటి, అది ఎందుకు ముఖ్యం?"
+   },
+   "a": {
+    "en": "The state file is Terraform's record of what it manages: it maps each resource address in the code to the real object's ID and stores its attributes. Terraform uses it to work out the difference between code and reality, to know dependencies when destroying, and to track metadata.\n\nWhy it matters:\n- Without state, Terraform would not know which real objects belong to it and would try to create everything again.\n- It may contain **secrets** in plain text, so it must never go to Git and must be stored securely.\n- If two people write it at the same time it can be corrupted, so teams use a **remote backend with locking** (S3 with native locking, GCS, Azure Storage, HCP Terraform) and versioning.\n- It should only be changed through Terraform commands or `import`/`moved`/`removed` blocks, never edited by hand.",
+    "te": "State file అంటే Terraform తను manage చేసేవాటి record: code లోని ప్రతి resource address ని నిజమైన object ID కి map చేసి, దాని attributes store చేస్తుంది. Code కి reality కి తేడా కనిపెట్టడానికి, destroy చేసేటప్పుడు dependencies తెలుసుకోవడానికి, metadata track చేయడానికి Terraform దీన్ని వాడుతుంది.\n\nఎందుకు ముఖ్యం:\n- State లేకపోతే ఏ నిజమైన objects తనవో Terraform కి తెలియదు, అన్నీ మళ్ళీ create చేయడానికి try చేస్తుంది.\n- అందులో **secrets** plain text లో ఉండొచ్చు, కాబట్టి ఎప్పుడూ Git కి వెళ్ళకూడదు, secure గా store చేయాలి.\n- ఇద్దరు ఒకేసారి రాస్తే corrupt అవ్వొచ్చు, అందుకే teams versioning తో **locking ఉన్న remote backend** (native locking తో S3, GCS, Azure Storage, HCP Terraform) వాడతాయి.\n- Terraform commands లేదా `import`/`moved`/`removed` blocks ద్వారా మాత్రమే మార్చాలి, చేతితో ఎప్పుడూ edit చేయకూడదు."
+   }
+  },
+  {
+   "id": "tf-i5",
+   "level": "beginner",
+   "q": {
+    "en": "What are variables, locals and outputs? When do you use each?",
+    "te": "Variables, locals, outputs అంటే ఏంటి? ఒక్కొక్కటి ఎప్పుడు వాడతారు?"
+   },
+   "a": {
+    "en": "- **Input variables** are the parameters of a module: values that change between uses or environments, like `env`, `region` or `instance_type`. They have types, descriptions, defaults, `validation` rules and can be marked `sensitive`. Values come from tfvars files, `-var`, or `TF_VAR_` environment variables.\n- **Locals** are named expressions computed inside a module, used to avoid repetition — for example `name_prefix = \"${var.project}-${var.env}\"` or a common tags map. They cannot be set from outside.\n- **Outputs** expose values after apply: printed for humans (`terraform output`), used by scripts (`-raw`, `-json`), and — most importantly — how a child module passes values like IDs to its caller (`module.network.vpc_id`).\n\nSimple rule: if a caller should decide it, use a variable; if it is derived, use a local; if someone else needs it, use an output.",
+    "te": "- **Input variables** module parameters: వాడే చోటు లేదా environment ని బట్టి మారే values, ఉదా: `env`, `region`, `instance_type`. వాటికి types, descriptions, defaults, `validation` rules ఉంటాయి, `sensitive` గా mark చేయొచ్చు. Values tfvars files, `-var`, లేదా `TF_VAR_` environment variables నుంచి వస్తాయి.\n- **Locals** module లోపల calculate చేసే named expressions, repetition avoid చేయడానికి — ఉదా: `name_prefix = \"${var.project}-${var.env}\"` లేదా common tags map. బయట నుంచి set చేయలేం.\n- **Outputs** apply తర్వాత values expose చేస్తాయి: మనుషుల కోసం print (`terraform output`), scripts కోసం (`-raw`, `-json`), ముఖ్యంగా — child module IDs లాంటి values ని caller కి పంపే దారి (`module.network.vpc_id`).\n\nSimple rule: caller decide చేయాలంటే variable; derive చేసేదైతే local; ఇంకెవరికైనా కావాలంటే output."
+   }
+  },
+  {
+   "id": "tf-i6",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between `terraform plan` and `terraform apply`, and why should you always read the plan?",
+    "te": "`terraform plan`, `terraform apply` మధ్య తేడా ఏంటి? ఎప్పుడూ plan ఎందుకు చదవాలి?"
+   },
+   "a": {
+    "en": "`plan` is a dry run: it refreshes state, compares code with real infrastructure and prints proposed changes without touching anything. `apply` executes changes — either after showing a fresh plan and asking for `yes`, or by applying a saved plan file exactly.\n\nReading the plan is the main safety check in Terraform:\n- `-/+` with \"forces replacement\" on a database, disk or bucket can mean **data loss**.\n- An unexpected destroy can reveal a renamed resource (fix with a `moved` block), a wrong workspace or tfvars file, or someone's manual change (drift).\n- The summary line \"X to add, Y to change, Z to destroy\" should match what you intended.\n\nIn teams, the plan is posted on the pull request so reviewers approve the actual change, and CI applies that saved plan.",
+    "te": "`plan` ఒక dry run: state refresh చేసి, code ని నిజమైన infrastructure తో compare చేసి, ఏదీ ముట్టుకోకుండా proposed changes print చేస్తుంది. `apply` changes చేస్తుంది — fresh plan చూపించి `yes` అడిగిన తర్వాత, లేదా saved plan file ని exact గా apply చేసి.\n\nTerraform లో plan చదవడమే ముఖ్యమైన safety check:\n- Database, disk లేదా bucket మీద \"forces replacement\" తో `-/+` అంటే **data loss** అవ్వొచ్చు.\n- ఊహించని destroy వల్ల rename అయిన resource (`moved` block తో fix), తప్పు workspace లేదా tfvars file, లేదా ఎవరో చేసిన manual change (drift) బయటపడొచ్చు.\n- \"X to add, Y to change, Z to destroy\" summary line మీరు అనుకున్నదానికి match అవ్వాలి.\n\nTeams లో plan ని pull request మీద post చేస్తారు, reviewers అసలైన change ని approve చేస్తారు, CI ఆ saved plan ని apply చేస్తుంది."
+   }
+  },
+  {
+   "id": "tf-i7",
+   "level": "beginner",
+   "q": {
+    "en": "How do you structure a small Terraform project and what goes into .gitignore?",
+    "te": "చిన్న Terraform project ని ఎలా structure చేస్తారు, .gitignore లో ఏం పెడతారు?"
+   },
+   "a": {
+    "en": "A clean small project:\n```\nversions.tf    # terraform block: required_version, required_providers, backend\nproviders.tf   # provider configuration\nvariables.tf   # input variables with types and descriptions\nmain.tf        # resources (or split by area: network.tf, compute.tf)\noutputs.tf     # outputs\ndev.tfvars, prod.tfvars   # non-secret values per environment\nmodules/       # local reusable modules\nREADME.md\n```\n`.gitignore` should contain `.terraform/`, `*.tfstate`, `*.tfstate.*`, crash logs (`crash.log`), saved plan files, and any `*.tfvars` that hold secrets. Commit `.terraform.lock.hcl`.\n\nI also add a pre-commit hook or CI step for `terraform fmt -check`, `validate` and tflint, and keep a README explaining how to init (backend config) and apply.",
+    "te": "Clean చిన్న project:\n```\nversions.tf    # terraform block: required_version, required_providers, backend\nproviders.tf   # provider configuration\nvariables.tf   # input variables with types and descriptions\nmain.tf        # resources (or split by area: network.tf, compute.tf)\noutputs.tf     # outputs\ndev.tfvars, prod.tfvars   # non-secret values per environment\nmodules/       # local reusable modules\nREADME.md\n```\n`.gitignore` లో `.terraform/`, `*.tfstate`, `*.tfstate.*`, crash logs (`crash.log`), saved plan files, secrets ఉన్న ఏ `*.tfvars` అయినా ఉండాలి. `.terraform.lock.hcl` commit చేయాలి.\n\n`terraform fmt -check`, `validate`, tflint కోసం pre-commit hook లేదా CI step add చేస్తాను, init (backend config), apply ఎలా చేయాలో explain చేసే README ఉంచుతాను."
+   }
+  },
+  {
+   "id": "tf-i8",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you set up remote state on AWS, and how does locking work?",
+    "te": "AWS మీద remote state ఎలా set up చేస్తారు, locking ఎలా పని చేస్తుంది?"
+   },
+   "a": {
+    "en": "I create (once, separately — often with a small bootstrap config) an S3 bucket for state with **versioning**, default encryption (SSE-S3 or KMS), Block Public Access, and a bucket policy limiting access to the CI roles and admins. Then:\n```\nterraform {\n  backend \"s3\" {\n    bucket       = \"acme-tf-state\"\n    key          = \"prod/network/terraform.tfstate\"\n    region       = \"ap-south-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}\n```\n**Locking**: during plan/apply Terraform writes a lock; a second run fails with \"Error acquiring the state lock\" instead of corrupting state. Modern Terraform (1.10+, GA in 1.11) uses **S3-native locking** via `use_lockfile`, creating a `.tflock` object with a conditional write. Older setups use a **DynamoDB table** with a `LockID` partition key through `dynamodb_table`, which is now deprecated; both can be enabled together while migrating.\n\nI use one key per environment and component, and `terraform init -migrate-state` when moving existing state.",
+    "te": "State కోసం (ఒకసారి, వేరేగా — తరచూ చిన్న bootstrap config తో) **versioning**, default encryption (SSE-S3 లేదా KMS), Block Public Access, CI roles, admins కి మాత్రమే access ఇచ్చే bucket policy తో S3 bucket create చేస్తాను. తర్వాత:\n```\nterraform {\n  backend \"s3\" {\n    bucket       = \"acme-tf-state\"\n    key          = \"prod/network/terraform.tfstate\"\n    region       = \"ap-south-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}\n```\n**Locking**: plan/apply సమయంలో Terraform ఒక lock రాస్తుంది; రెండో run state ని corrupt చేయకుండా \"Error acquiring the state lock\" తో fail అవుతుంది. Modern Terraform (1.10+, 1.11 లో GA) `use_lockfile` ద్వారా **S3-native locking** వాడుతుంది, conditional write తో `.tflock` object create చేస్తుంది. పాత setups `dynamodb_table` ద్వారా `LockID` partition key ఉన్న **DynamoDB table** వాడతాయి, అది ఇప్పుడు deprecated; migrate చేసేటప్పుడు రెండూ కలిపి enable చేయొచ్చు.\n\nప్రతి environment, component కి ఒక key వాడతాను, ఉన్న state ని move చేసేటప్పుడు `terraform init -migrate-state`."
+   }
+  },
+  {
+   "id": "tf-i9",
+   "level": "intermediate",
+   "q": {
+    "en": "count vs for_each — what is the difference and which do you prefer?",
+    "te": "count vs for_each — తేడా ఏంటి, మీరు దేనికి ప్రాధాన్యత ఇస్తారు?"
+   },
+   "a": {
+    "en": "Both create multiple instances of a resource or module.\n- **count** takes a number; instances are addressed by **index** (`web[0]`, `web[1]`). Good for N identical copies or a conditional 0/1 switch (`count = var.enabled ? 1 : 0`).\n- **for_each** takes a map or a set of strings; instances are addressed by **key** (`user[\"asha\"]`), with `each.key` and `each.value` available.\n\nI prefer **for_each** whenever items have a meaningful identity, because with count, removing an item from the middle of a list shifts the indexes and Terraform plans to modify or recreate the following items — dangerous for real resources. With for_each only the removed key is affected.\n\nLimitations: for_each keys must be known at plan time, and you cannot use both on one block. When migrating from count to for_each, I add `moved` blocks to map old indexes to new keys.",
+    "te": "రెండూ resource లేదా module కి చాలా instances create చేస్తాయి.\n- **count** ఒక number తీసుకుంటుంది; instances **index** తో address అవుతాయి (`web[0]`, `web[1]`). N ఒకేలాంటి copies కి లేదా conditional 0/1 switch కి (`count = var.enabled ? 1 : 0`) బాగుంటుంది.\n- **for_each** map లేదా strings set తీసుకుంటుంది; instances **key** తో address అవుతాయి (`user[\"asha\"]`), `each.key`, `each.value` వాడొచ్చు.\n\nItems కి అర్థమున్న identity ఉంటే నేను **for_each** కి ప్రాధాన్యత ఇస్తాను, ఎందుకంటే count తో list మధ్య నుంచి item తీసేస్తే indexes జరుగుతాయి, తర్వాత items ని Terraform modify లేదా recreate చేయాలని plan చేస్తుంది — నిజమైన resources కి ప్రమాదం. for_each తో తీసేసిన key మాత్రమే ప్రభావితం అవుతుంది.\n\nLimitations: for_each keys plan time లోనే తెలియాలి, ఒకే block మీద రెండూ వాడలేం. count నుంచి for_each కి migrate చేసేటప్పుడు, పాత indexes ని కొత్త keys కి map చేయడానికి `moved` blocks add చేస్తాను."
+   }
+  },
+  {
+   "id": "tf-i10",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you design and version a reusable Terraform module?",
+    "te": "Reusable Terraform module ని ఎలా design చేసి version చేస్తారు?"
+   },
+   "a": {
+    "en": "Design:\n- **One clear purpose** (for example \"a private S3 bucket with our standards\"), not a giant everything-module.\n- **Typed, documented inputs** with safe defaults and `validation`; secure by default (encryption on, public access off).\n- **Outputs** for everything callers may need (IDs, ARNs, names).\n- **No provider configuration inside**; declare `required_providers` with minimum versions and let the root module pass providers.\n- Standard files: `main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `README.md`, an `examples/` folder, and `tests/` with `terraform test`.\n\nVersioning:\n- Keep modules in a repo or registry with **semantic version tags** (`v1.4.0`); callers pin `version = \"~> 1.4\"` or `?ref=v1.4.0`.\n- Breaking changes (renamed inputs, replaced resources) only in a new **major** version, with an upgrade note — and `moved` blocks inside the module so callers' resources are not recreated.\n- CI runs fmt, validate, tflint, security scans and tests on every change.",
+    "te": "Design:\n- **ఒకే clear purpose** (ఉదా: \"మా standards తో private S3 bucket\"), అన్నీ ఉన్న పెద్ద module కాదు.\n- Safe defaults, `validation` తో **types, documentation ఉన్న inputs**; default గానే secure (encryption on, public access off).\n- Callers కి కావాల్సిన అన్నిటికీ **outputs** (IDs, ARNs, names).\n- **లోపల provider configuration వద్దు**; minimum versions తో `required_providers` declare చేసి, root module providers pass చేయనివ్వాలి.\n- Standard files: `main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `README.md`, `examples/` folder, `terraform test` తో `tests/`.\n\nVersioning:\n- Modules ని **semantic version tags** (`v1.4.0`) తో repo లేదా registry లో ఉంచాలి; callers `version = \"~> 1.4\"` లేదా `?ref=v1.4.0` pin చేస్తారు.\n- Breaking changes (rename అయిన inputs, replace అయ్యే resources) కొత్త **major** version లో మాత్రమే, upgrade note తో — callers resources recreate అవ్వకుండా module లోపల `moved` blocks.\n- ప్రతి change మీద CI fmt, validate, tflint, security scans, tests run చేస్తుంది."
+   }
+  },
+  {
+   "id": "tf-i11",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you manage multiple environments (dev, staging, prod) with Terraform?",
+    "te": "Terraform తో చాలా environments (dev, staging, prod) ఎలా manage చేస్తారు?"
+   },
+   "a": {
+    "en": "My preferred approach is **a directory per environment** that calls shared, versioned modules:\n- `envs/dev`, `envs/staging`, `envs/prod`, each with its own backend key/bucket, its own tfvars and its own provider credentials (often separate cloud accounts or projects).\n- Prod can pin an older module version until staging proves the new one.\n- Pipelines promote the same module version through environments, with approval gates for prod.\n\n**CLI workspaces** are an alternative — same code, separate state per workspace — but they share the backend and credentials, and it is easy to apply to the wrong one, so I use them for short-lived copies (for example per feature branch), not for prod isolation.\n\nTools like **Terragrunt** or **HCP Terraform** workspaces help remove duplication across many environments. Whatever the method, the rules are: separate state, separate permissions, and no manual changes in prod.",
+    "te": "నా preferred approach **ప్రతి environment కి ఒక directory**, అది shared, versioned modules ని call చేస్తుంది:\n- `envs/dev`, `envs/staging`, `envs/prod`, ప్రతి దానికి సొంత backend key/bucket, సొంత tfvars, సొంత provider credentials (తరచూ వేరే cloud accounts లేదా projects).\n- Staging కొత్త version ని prove చేసే వరకు prod పాత module version pin చేసి ఉంచొచ్చు.\n- Pipelines అదే module version ని environments ద్వారా promote చేస్తాయి, prod కి approval gates తో.\n\n**CLI workspaces** ఒక alternative — అదే code, ప్రతి workspace కి వేరే state — కానీ అవి backend, credentials share చేస్తాయి, తప్పు దాంట్లో apply చేయడం easy, అందుకే వాటిని కొంచెం సేపు ఉండే copies కి (ఉదా: feature branch కి) వాడతాను, prod isolation కి కాదు.\n\nచాలా environments మధ్య duplication తీసేయడానికి **Terragrunt** లేదా **HCP Terraform** workspaces help చేస్తాయి. ఏ పద్ధతి అయినా rules: వేరే state, వేరే permissions, prod లో manual changes వద్దు."
+   }
+  },
+  {
+   "id": "tf-i12",
+   "level": "intermediate",
+   "q": {
+    "en": "What are lifecycle meta-arguments? Give real examples.",
+    "te": "Lifecycle meta-arguments అంటే ఏంటి? నిజమైన examples ఇవ్వండి."
+   },
+   "a": {
+    "en": "The `lifecycle` block changes how Terraform handles a resource's creation, update and deletion:\n- `create_before_destroy = true` — build the replacement before deleting the old one. Example: an ACM certificate or launch template referenced by a load balancer or Auto Scaling group, so there is no gap.\n- `prevent_destroy = true` — any plan that would destroy the resource fails. Example: production RDS instance, KMS key, state bucket.\n- `ignore_changes = [...]` — ignore attributes managed elsewhere. Example: `desired_capacity` of an Auto Scaling group that autoscaling changes, or tags added by a cost tool.\n- `replace_triggered_by = [...]` — replace this resource when another changes. Example: recreate an instance when its user-data template resource changes.\n- `precondition` / `postcondition` — custom checks with clear errors, for example \"the AMI must be x86_64\".\n\nI use them carefully: `ignore_changes` can hide real drift, and `prevent_destroy` needs to be removed deliberately when a resource really must go.",
+    "te": "`lifecycle` block resource creation, update, deletion ని Terraform ఎలా handle చేయాలో మారుస్తుంది:\n- `create_before_destroy = true` — పాతది delete చేసే ముందు replacement build చేయడం. Example: load balancer లేదా Auto Scaling group refer చేసే ACM certificate లేదా launch template, gap ఉండదు.\n- `prevent_destroy = true` — resource ని destroy చేసే ఏ plan అయినా fail అవుతుంది. Example: production RDS instance, KMS key, state bucket.\n- `ignore_changes = [...]` — వేరే చోట manage అయ్యే attributes ignore చేయడం. Example: autoscaling మార్చే Auto Scaling group `desired_capacity`, లేదా cost tool add చేసే tags.\n- `replace_triggered_by = [...]` — వేరేది మారితే ఈ resource replace చేయడం. Example: user-data template resource మారితే instance recreate.\n- `precondition` / `postcondition` — clear errors తో custom checks, ఉదా: \"AMI x86_64 అయి ఉండాలి\".\n\nవీటిని జాగ్రత్తగా వాడతాను: `ignore_changes` నిజమైన drift ని దాచొచ్చు, resource నిజంగా పోవాల్సి వచ్చినప్పుడు `prevent_destroy` ని కావాలనే తీసేయాలి."
+   }
+  },
+  {
+   "id": "tf-i13",
+   "level": "intermediate",
+   "q": {
+    "en": "When would you use `depends_on`, and what is a dependency cycle?",
+    "te": "`depends_on` ఎప్పుడు వాడతారు, dependency cycle అంటే ఏంటి?"
+   },
+   "a": {
+    "en": "Terraform builds a dependency graph from references: if a subnet uses `aws_vpc.main.id`, Terraform creates the VPC first and destroys it last. Independent resources run in parallel. These **implicit dependencies** are preferred.\n\n`depends_on` adds an **explicit** dependency when Terraform cannot see it from arguments. Examples: an EC2 instance whose software needs an IAM policy attachment to exist before boot; a module that must wait for an API to be enabled (`google_project_service`). Overusing it makes plans slower and can make more values \"known after apply\".\n\nA **cycle** happens when A depends on B and B depends on A — for example two security groups with inline rules referencing each other. Terraform reports \"Cycle: …\". Fix it by breaking the loop: use separate rule resources (`aws_vpc_security_group_ingress_rule`), move a value to a variable or data source, or split the configuration.",
+    "te": "Terraform references నుంచి dependency graph build చేస్తుంది: subnet `aws_vpc.main.id` వాడితే, Terraform ముందు VPC create చేసి, చివర్లో destroy చేస్తుంది. Independent resources parallel గా run అవుతాయి. ఈ **implicit dependencies** కే ప్రాధాన్యత.\n\nArguments నుంచి Terraform చూడలేనప్పుడు `depends_on` **explicit** dependency add చేస్తుంది. Examples: boot అయ్యే ముందే IAM policy attachment ఉండాల్సిన software ఉన్న EC2 instance; API enable అయ్యే వరకు (`google_project_service`) wait చేయాల్సిన module. ఎక్కువగా వాడితే plans slow అవుతాయి, ఎక్కువ values \"known after apply\" అవ్వొచ్చు.\n\nA, B మీద, B, A మీద depend అయితే **cycle** వస్తుంది — ఉదా: ఒకదాన్ని ఒకటి refer చేసే inline rules ఉన్న రెండు security groups. Terraform \"Cycle: …\" అని report చేస్తుంది. Loop break చేసి fix చేయండి: వేరే rule resources (`aws_vpc_security_group_ingress_rule`) వాడటం, ఒక value ని variable లేదా data source కి move చేయడం, లేదా configuration split చేయడం."
+   }
+  },
+  {
+   "id": "tf-i14",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you handle secrets such as database passwords in Terraform?",
+    "te": "Database passwords లాంటి secrets ని Terraform లో ఎలా handle చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Never in code or committed tfvars.** Pass them through CI secrets as `TF_VAR_` environment variables if they must be inputs, and mark variables `sensitive = true` (this hides them in output only).\n- Better, **don't handle the secret at all**: let the service create and store it (RDS `manage_master_user_password = true` puts it in Secrets Manager; Cloud SQL with IAM authentication needs no password).\n- Or read it at runtime from a secret manager in the **application**, and only manage the secret's container (name, policy, rotation) in Terraform.\n- Where a secret must flow through Terraform, read it from Vault/Secrets Manager/Secret Manager with a data source — and remember it can end up in **state**. Newer Terraform versions support **ephemeral** values and **write-only** arguments that are not persisted; I use them where providers support them.\n- Protect state: encrypted backend, least-privilege access, versioning, no Git.\n- Scan repos for secrets (gitleaks, GitHub secret scanning) and review plans for unexpected sensitive outputs.",
+    "te": "- **Code లో లేదా commit చేసిన tfvars లో ఎప్పుడూ వద్దు.** Inputs గా తప్పనిసరి అయితే CI secrets ద్వారా `TF_VAR_` environment variables గా pass చేసి, variables ని `sensitive = true` గా mark చేయాలి (ఇది output లో మాత్రమే దాచుతుంది).\n- ఇంకా మంచిది, **secret ని అసలు handle చేయకపోవడం**: service నే create చేసి store చేయనివ్వాలి (RDS `manage_master_user_password = true` దాన్ని Secrets Manager లో పెడుతుంది; IAM authentication తో Cloud SQL కి password అవసరం లేదు).\n- లేదా **application** లో runtime లో secret manager నుంచి చదవాలి, Terraform లో secret container (name, policy, rotation) మాత్రమే manage చేయాలి.\n- Secret Terraform ద్వారా వెళ్ళాల్సి వస్తే, data source తో Vault/Secrets Manager/Secret Manager నుంచి చదవాలి — అది **state** లో చేరొచ్చని గుర్తుంచుకోవాలి. కొత్త Terraform versions persist అవ్వని **ephemeral** values, **write-only** arguments support చేస్తాయి; providers support చేసే చోట వాడతాను.\n- State protect: encrypted backend, least-privilege access, versioning, Git వద్దు.\n- Secrets కోసం repos scan (gitleaks, GitHub secret scanning), ఊహించని sensitive outputs కోసం plans review."
+   }
+  },
+  {
+   "id": "tf-i15",
+   "level": "advanced",
+   "q": {
+    "en": "A colleague created resources manually in the console. How do you bring them under Terraform without downtime?",
+    "te": "ఒక colleague console లో resources ని చేతితో create చేశారు. Downtime లేకుండా వాటిని Terraform కిందకి ఎలా తెస్తారు?"
+   },
+   "a": {
+    "en": "1. **Inventory**: list what exists and decide which state/module it belongs to.\n2. **Write import blocks** for each object with its ID, for example `import { to = aws_s3_bucket.reports  id = \"acme-reports\" }`.\n3. **Generate a draft**: `terraform plan -generate-config-out=generated.tf` writes resource blocks from the real settings. I clean them up — remove computed/default noise, use variables and our module conventions.\n4. **Plan until clean**: the goal is \"N to import, 0 to add, 0 to change, 0 to destroy\". Any change means my code differs from reality; I adjust the code, not the resource, unless the difference is a known fix.\n5. **Review in a PR, apply** — the import only updates state; nothing in the cloud changes.\n6. Remove the import blocks later (they are harmless after success), and prevent recurrence with read-only console access and drift-detection plans.\n\nThe old `terraform import` CLI works too, but it changes state immediately without review, so I avoid it in shared projects.",
+    "te": "1. **Inventory**: ఏమేం ఉన్నాయో list చేసి, ఏ state/module కి చెందాలో decide చేయడం.\n2. ప్రతి object కి దాని ID తో **import blocks రాయడం**, ఉదా: `import { to = aws_s3_bucket.reports  id = \"acme-reports\" }`.\n3. **Draft generate**: `terraform plan -generate-config-out=generated.tf` నిజమైన settings నుంచి resource blocks రాస్తుంది. వాటిని clean up చేస్తాను — computed/default noise తీసేసి, variables, మా module conventions వాడతాను.\n4. **Clean అయ్యే వరకు plan**: goal \"N to import, 0 to add, 0 to change, 0 to destroy\". ఏ change అయినా నా code reality కి భిన్నంగా ఉంది అని అర్థం; తెలిసిన fix అయితే తప్ప, resource ని కాదు, code ని adjust చేస్తాను.\n5. **PR లో review, apply** — import state ని మాత్రమే update చేస్తుంది; cloud లో ఏదీ మారదు.\n6. తర్వాత import blocks తీసేయొచ్చు (success తర్వాత అవి harmless), read-only console access, drift-detection plans తో మళ్ళీ జరగకుండా ఆపాలి.\n\nపాత `terraform import` CLI కూడా పని చేస్తుంది, కానీ review లేకుండా వెంటనే state మారుస్తుంది, అందుకే shared projects లో avoid చేస్తాను."
+   }
+  },
+  {
+   "id": "tf-i16",
+   "level": "advanced",
+   "q": {
+    "en": "`terraform apply` fails with \"Error acquiring the state lock\". What do you do?",
+    "te": "`terraform apply` \"Error acquiring the state lock\" తో fail అయింది. మీరు ఏం చేస్తారు?"
+   },
+   "a": {
+    "en": "The message shows the lock ID, who holds it, the operation and when it started.\n1. **Don't force anything yet.** Check whether a real run is in progress: CI pipelines for that state, colleagues, Atlantis/HCP Terraform runs.\n2. If a run is active, **wait** for it to finish (or cancel it properly) and retry.\n3. If the holder crashed (killed CI job, laptop closed mid-apply), confirm no process is still running, then `terraform force-unlock LOCK_ID`.\n4. Run `terraform plan` immediately afterwards to see whether the interrupted apply left partial changes, and reconcile.\n5. If state looks corrupted, restore the previous **version** of the state object from the versioned bucket — only when no one is writing.\n\nPrevention: pipelines that queue runs per state (concurrency groups), timeouts with proper cancellation, and not running applies from laptops against shared state.",
+    "te": "Message lock ID, దాన్ని ఎవరు పట్టుకున్నారు, operation, ఎప్పుడు మొదలైంది చూపిస్తుంది.\n1. **ఇంకా ఏదీ force చేయకూడదు.** నిజమైన run జరుగుతోందా check చేయాలి: ఆ state కి CI pipelines, colleagues, Atlantis/HCP Terraform runs.\n2. Run active గా ఉంటే, అది పూర్తయ్యే వరకు **wait** చేయాలి (లేదా సరిగ్గా cancel చేయాలి), తర్వాత retry.\n3. Holder crash అయితే (kill అయిన CI job, apply మధ్యలో laptop close), ఏ process ఇంకా run అవ్వట్లేదని confirm చేసి, `terraform force-unlock LOCK_ID`.\n4. ఆగిపోయిన apply partial changes వదిలేసిందేమో చూడటానికి వెంటనే `terraform plan` run చేసి reconcile చేయాలి.\n5. State corrupt అయినట్టు కనిపిస్తే, versioned bucket నుంచి state object పాత **version** restore చేయాలి — ఎవరూ రాయనప్పుడు మాత్రమే.\n\nPrevention: ప్రతి state కి runs ని queue చేసే pipelines (concurrency groups), సరైన cancellation తో timeouts, shared state మీద laptops నుంచి applies run చేయకపోవడం."
+   }
+  },
+  {
+   "id": "tf-i17",
+   "level": "advanced",
+   "q": {
+    "en": "Describe a production-grade CI/CD pipeline for Terraform.",
+    "te": "Terraform కి production-grade CI/CD pipeline describe చేయండి."
+   },
+   "a": {
+    "en": "**On every pull request**\n1. `terraform fmt -check -recursive`, `terraform validate`, tflint.\n2. Security and policy checks: Checkov/Trivy, plus OPA/conftest or Sentinel policies (tags required, no public buckets, approved regions and instance types).\n3. `terraform test` for changed modules.\n4. `terraform plan -out=tfplan` per affected environment/stack, using a **read-only** role obtained via **OIDC** (no static keys). Post a readable plan summary and cost estimate (for example Infracost) on the PR.\n\n**On merge to main**\n5. Apply the **saved plan** for dev automatically; staging and prod require an approval gate (GitHub environments, Jenkins input, HCP Terraform run approval). The apply job uses a separate write role.\n6. Concurrency control so only one run per state happens at a time.\n\n**Continuously**\n7. Scheduled `plan -refresh-only` jobs to detect drift and alert.\n8. Notifications on failures, and plan/apply logs kept for audit.\n\nTools: GitHub Actions, GitLab CI, Jenkins, Atlantis, HCP Terraform or Spacelift — the principles are the same.",
+    "te": "**ప్రతి pull request మీద**\n1. `terraform fmt -check -recursive`, `terraform validate`, tflint.\n2. Security, policy checks: Checkov/Trivy, OPA/conftest లేదా Sentinel policies (tags తప్పనిసరి, public buckets వద్దు, approved regions, instance types).\n3. మారిన modules కి `terraform test`.\n4. ప్రభావితమైన ప్రతి environment/stack కి `terraform plan -out=tfplan`, **OIDC** ద్వారా వచ్చే **read-only** role తో (static keys వద్దు). PR మీద చదవగలిగే plan summary, cost estimate (ఉదా: Infracost) post.\n\n**Main కి merge అయినప్పుడు**\n5. Dev కి **saved plan** automatic గా apply; staging, prod కి approval gate (GitHub environments, Jenkins input, HCP Terraform run approval). Apply job వేరే write role వాడుతుంది.\n6. ఒక state కి ఒకేసారి ఒక run మాత్రమే జరిగేలా concurrency control.\n\n**నిరంతరం**\n7. Drift కనిపెట్టి alert చేయడానికి scheduled `plan -refresh-only` jobs.\n8. Failures మీద notifications, audit కోసం plan/apply logs ఉంచడం.\n\nTools: GitHub Actions, GitLab CI, Jenkins, Atlantis, HCP Terraform లేదా Spacelift — principles ఒక్కటే."
+   }
+  },
+  {
+   "id": "tf-i18",
+   "level": "advanced",
+   "q": {
+    "en": "How do you refactor a large Terraform configuration (for example split one state into several) safely?",
+    "te": "పెద్ద Terraform configuration ని (ఉదా: ఒక state ని చాలాగా split చేయడం) safe గా ఎలా refactor చేస్తారు?"
+   },
+   "a": {
+    "en": "1. **Plan the target layout**: which resources go to which new stack (network, data, app) and how they will share values (outputs + data sources or `terraform_remote_state`).\n2. **Freeze changes** to the affected state during the migration and take a backup (versioned bucket, plus `terraform state pull > backup.tfstate`).\n3. **Within one state**, use `moved` blocks for renames and moves into modules — the plan must show only moves.\n4. **Across states**, use `removed` blocks with `destroy = false` in the old configuration (or `terraform state rm`), and `import` blocks in the new configuration for the same objects. Apply the new side's import first, then the old side's removal, so nothing is unmanaged or doubly managed for long.\n5. After each step the goal is the same: **no creates, no destroys**, only imports, moves and forgets.\n6. Update pipelines, permissions and documentation, then unfreeze.\n\nSmall, reviewable steps beat one big-bang migration; I test the whole sequence first in a non-production environment.",
+    "te": "1. **Target layout plan**: ఏ resources ఏ కొత్త stack (network, data, app) కి వెళ్తాయి, values ఎలా share చేసుకుంటాయి (outputs + data sources లేదా `terraform_remote_state`).\n2. Migration సమయంలో ప్రభావితమైన state కి **changes freeze** చేసి backup తీసుకోవడం (versioned bucket, దానితో పాటు `terraform state pull > backup.tfstate`).\n3. **ఒకే state లోపల**, renames, modules లోకి moves కి `moved` blocks — plan moves మాత్రమే చూపించాలి.\n4. **States మధ్య**, పాత configuration లో `destroy = false` తో `removed` blocks (లేదా `terraform state rm`), కొత్త configuration లో అవే objects కి `import` blocks. ముందు కొత్త వైపు import apply చేసి, తర్వాత పాత వైపు removal, అప్పుడు ఏదీ ఎక్కువ సేపు unmanaged లేదా రెండు సార్లు managed గా ఉండదు.\n5. ప్రతి step తర్వాత goal ఒక్కటే: **creates లేవు, destroys లేవు**, imports, moves, forgets మాత్రమే.\n6. Pipelines, permissions, documentation update చేసి, తర్వాత unfreeze.\n\nఒక పెద్ద big-bang migration కంటే చిన్న, review చేయగలిగే steps మేలు; మొత్తం sequence ని ముందు non-production environment లో test చేస్తాను."
+   }
+  },
+  {
+   "id": "tf-i19",
+   "level": "advanced",
+   "q": {
+    "en": "What is drift, how do you detect it, and how do you prevent it?",
+    "te": "Drift అంటే ఏంటి, ఎలా detect చేస్తారు, ఎలా prevent చేస్తారు?"
+   },
+   "a": {
+    "en": "**Drift** is any difference between the real infrastructure and what the Terraform code and state describe — caused by console clicks, scripts, other tools, or the cloud provider changing defaults.\n\n**Detect**:\n- `terraform plan` shows drift as changes it would make to revert it.\n- `terraform plan -refresh-only` shows only what changed outside Terraform.\n- Scheduled drift-detection jobs in CI (or HCP Terraform health assessments) that alert when a plan is not empty.\n- Cloud-side signals: CloudTrail/Audit Logs events by humans, AWS Config or Security Command Center findings.\n\n**Respond** case by case: revert by applying the code, or accept the change by updating the code (and `apply -refresh-only` if needed). Use `ignore_changes` only for attributes that are meant to be managed elsewhere.\n\n**Prevent**: read-only console access in prod, break-glass procedures that require a follow-up PR, policies/SCPs that block changes outside pipelines, and a culture where \"fix it in code\" is the norm.",
+    "te": "**Drift** అంటే నిజమైన infrastructure కి, Terraform code, state describe చేసేదానికి మధ్య ఏ తేడా అయినా — console clicks, scripts, ఇతర tools, లేదా cloud provider defaults మార్చడం వల్ల.\n\n**Detect**:\n- `terraform plan` drift ని revert చేయడానికి చేసే changes గా చూపిస్తుంది.\n- `terraform plan -refresh-only` Terraform బయట మారినవి మాత్రమే చూపిస్తుంది.\n- Plan empty కాకపోతే alert చేసే CI scheduled drift-detection jobs (లేదా HCP Terraform health assessments).\n- Cloud వైపు signals: మనుషులు చేసిన CloudTrail/Audit Logs events, AWS Config లేదా Security Command Center findings.\n\nప్రతి case ని బట్టి **respond**: code apply చేసి revert చేయడం, లేదా code update చేసి change ని accept చేయడం (అవసరమైతే `apply -refresh-only`). వేరే చోట manage అవ్వాల్సిన attributes కి మాత్రమే `ignore_changes`.\n\n**Prevent**: prod లో read-only console access, follow-up PR తప్పనిసరి చేసే break-glass procedures, pipelines బయట changes ని block చేసే policies/SCPs, \"code లో fix చేయి\" అనేది normal అయిన culture."
+   }
+  },
+  {
+   "id": "tf-i20",
+   "level": "advanced",
+   "q": {
+    "en": "Terraform or OpenTofu — how would you explain the difference to a manager, and does it change how you work?",
+    "te": "Terraform లేదా OpenTofu — తేడా manager కి ఎలా explain చేస్తారు, మీ పని విధానం మారుతుందా?"
+   },
+   "a": {
+    "en": "Neutral summary:\n- In 2023 HashiCorp changed Terraform's licence for new releases from MPL 2.0 (open source) to the **Business Source License**. Using it to manage your own infrastructure is permitted; the restriction targets products that compete with HashiCorp. HashiCorp is now part of IBM (acquisition completed in 2025).\n- **OpenTofu** is a community fork of the last MPL version, governed under the Linux Foundation and accepted into the CNCF sandbox. It keeps the same HCL language, workflow and provider ecosystem, with its own additions (for example client-side state encryption).\n\nFor daily work, little changes: same concepts, same code for most cases, `tofu` instead of `terraform`. Decision factors for a company: licence policy, need for vendor support and HCP Terraform features, specific features each tool has added, and tooling compatibility. Before migrating, I would pin versions, test plans for \"no changes\" in a non-prod environment, and check that CI tools and modules support the target.",
+    "te": "Neutral summary:\n- 2023 లో HashiCorp కొత్త releases కి Terraform licence ని MPL 2.0 (open source) నుంచి **Business Source License** కి మార్చింది. మీ సొంత infrastructure manage చేయడానికి వాడటం permitted; restriction HashiCorp తో compete చేసే products మీద. HashiCorp ఇప్పుడు IBM లో భాగం (acquisition 2025 లో పూర్తయింది).\n- **OpenTofu** చివరి MPL version నుంచి community fork, Linux Foundation కింద govern అవుతుంది, CNCF sandbox లోకి accept అయింది. అదే HCL language, workflow, provider ecosystem ఉంచుతుంది, సొంత additions తో (ఉదా: client-side state encryption).\n\nరోజువారీ పనిలో పెద్దగా ఏమీ మారదు: అవే concepts, చాలా cases లో అదే code, `terraform` బదులు `tofu`. Company కి decision factors: licence policy, vendor support, HCP Terraform features అవసరం, ప్రతి tool add చేసిన specific features, tooling compatibility. Migrate చేసే ముందు versions pin చేసి, non-prod environment లో \"no changes\" కోసం plans test చేసి, CI tools, modules target ని support చేస్తాయో check చేస్తాను."
+   }
+  },
+  {
+   "id": "tf-i21",
+   "level": "advanced",
+   "q": {
+    "en": "A plan unexpectedly wants to replace a production database. How do you investigate?",
+    "te": "ఒక plan ఊహించకుండా production database ని replace చేయాలనుకుంటోంది. ఎలా investigate చేస్తారు?"
+   },
+   "a": {
+    "en": "First, **do not apply**. Then:\n1. Find the line marked **\"# forces replacement\"** in the plan — it names the attribute causing it.\n2. Ask what changed: a code change (a renamed identifier, engine version, subnet group, encryption setting, `name`), a **provider upgrade** that changed defaults or schemas, a changed variable/tfvars or workspace, or **drift** made outside Terraform.\n3. If it is only an **address change** (resource renamed or moved into a module), add a `moved` block — the replacement disappears.\n4. If a value changed by mistake, revert it. If the change is intended but destructive (for example enabling encryption on an existing RDS), plan a proper migration: snapshot, restore to a new encrypted instance, switch the application, then remove the old one.\n5. If drift caused it, decide whether to update the code to match reality.\n6. Add protection so this can never apply silently: `prevent_destroy`, provider deletion protection, and policy checks in CI that block plans destroying stateful resources without an explicit approval.",
+    "te": "ముందు, **apply చేయకూడదు**. తర్వాత:\n1. Plan లో **\"# forces replacement\"** అని ఉన్న line వెతకాలి — దానికి కారణమైన attribute పేరు అది చెప్తుంది.\n2. ఏం మారిందో అడగాలి: code change (rename అయిన identifier, engine version, subnet group, encryption setting, `name`), defaults లేదా schemas మార్చిన **provider upgrade**, మారిన variable/tfvars లేదా workspace, లేదా Terraform బయట జరిగిన **drift**.\n3. కేవలం **address change** అయితే (resource rename లేదా module లోకి move), `moved` block add చేయాలి — replacement పోతుంది.\n4. పొరపాటున value మారితే revert చేయాలి. Change కావాలనే కానీ destructive అయితే (ఉదా: ఉన్న RDS కి encryption on చేయడం), సరైన migration plan చేయాలి: snapshot, కొత్త encrypted instance కి restore, application switch, తర్వాత పాతది తీసేయడం.\n5. Drift వల్ల అయితే, code ని reality కి match చేయాలా decide చేయాలి.\n6. ఇది ఎప్పుడూ silent గా apply అవ్వకుండా protection add చేయాలి: `prevent_destroy`, provider deletion protection, explicit approval లేకుండా stateful resources ని destroy చేసే plans ని block చేసే CI policy checks."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "terraform init",
+   "desc": {
+    "en": "Download providers/modules and set up the backend. Add `-upgrade` to move to newer allowed versions, `-migrate-state` when changing backends.",
+    "te": "Providers/modules download చేసి backend set up చేయడం. అనుమతించిన కొత్త versions కి `-upgrade`, backend మార్చేటప్పుడు `-migrate-state`."
+   }
+  },
+  {
+   "cmd": "terraform fmt -recursive",
+   "desc": {
+    "en": "Format all .tf files; use `-check` in CI to fail on unformatted code.",
+    "te": "అన్ని .tf files format చేయడం; unformatted code మీద CI fail అవ్వడానికి `-check`."
+   }
+  },
+  {
+   "cmd": "terraform validate",
+   "desc": {
+    "en": "Check syntax and references without contacting the cloud.",
+    "te": "Cloud ని contact చేయకుండా syntax, references check చేయడం."
+   }
+  },
+  {
+   "cmd": "terraform plan -out=tfplan",
+   "desc": {
+    "en": "Preview changes and save the exact plan for review and apply.",
+    "te": "Changes preview చేసి, review, apply కోసం exact plan save చేయడం."
+   }
+  },
+  {
+   "cmd": "terraform apply tfplan",
+   "desc": {
+    "en": "Apply exactly the saved plan (no new prompt).",
+    "te": "Saved plan ని exact గా apply చేయడం (కొత్త prompt ఉండదు)."
+   }
+  },
+  {
+   "cmd": "terraform plan -var-file=prod.tfvars -var=\"replicas=3\"",
+   "desc": {
+    "en": "Plan with an environment's tfvars file and one extra override.",
+    "te": "ఒక environment tfvars file, ఒక extra override తో plan."
+   }
+  },
+  {
+   "cmd": "terraform destroy",
+   "desc": {
+    "en": "Delete everything this configuration manages (asks for confirmation).",
+    "te": "ఈ configuration manage చేసేవన్నీ delete చేయడం (confirmation అడుగుతుంది)."
+   }
+  },
+  {
+   "cmd": "terraform output -raw bucket_name",
+   "desc": {
+    "en": "Print one output value without quotes, handy in scripts.",
+    "te": "Quotes లేకుండా ఒక output value print, scripts లో ఉపయోగం."
+   }
+  },
+  {
+   "cmd": "terraform state list / terraform state show ADDRESS",
+   "desc": {
+    "en": "List resources in state; show one resource's attributes.",
+    "te": "State లో resources list; ఒక resource attributes చూపించడం."
+   }
+  },
+  {
+   "cmd": "terraform state mv OLD_ADDRESS NEW_ADDRESS",
+   "desc": {
+    "en": "Rename an address in state from the CLI (prefer a `moved` block in shared code).",
+    "te": "CLI నుంచి state లో address rename (shared code లో `moved` block మంచిది)."
+   }
+  },
+  {
+   "cmd": "terraform state rm ADDRESS",
+   "desc": {
+    "en": "Stop managing a resource without deleting it (prefer a `removed` block).",
+    "te": "Delete చేయకుండా resource manage చేయడం ఆపడం (`removed` block మంచిది)."
+   }
+  },
+  {
+   "cmd": "terraform plan -generate-config-out=generated.tf",
+   "desc": {
+    "en": "With import blocks present, draft resource code for the objects being imported.",
+    "te": "Import blocks ఉన్నప్పుడు, import అవుతున్న objects కి resource code draft చేయడం."
+   }
+  },
+  {
+   "cmd": "terraform plan -refresh-only",
+   "desc": {
+    "en": "Show only drift (changes made outside Terraform).",
+    "te": "Drift (Terraform బయట చేసిన changes) మాత్రమే చూపించడం."
+   }
+  },
+  {
+   "cmd": "terraform apply -replace=\"aws_instance.web\"",
+   "desc": {
+    "en": "Force one resource to be destroyed and re-created (replaces the old `taint`).",
+    "te": "ఒక resource ని destroy చేసి మళ్ళీ create చేయమని force చేయడం (పాత `taint` బదులు)."
+   }
+  },
+  {
+   "cmd": "terraform force-unlock LOCK_ID",
+   "desc": {
+    "en": "Release a stale state lock — only after confirming no run is active.",
+    "te": "పాత state lock release — ఏ run active గా లేదని confirm చేసుకున్న తర్వాతే."
+   }
+  },
+  {
+   "cmd": "terraform workspace new dev / select prod / list",
+   "desc": {
+    "en": "Create, switch and list CLI workspaces (separate state per workspace).",
+    "te": "CLI workspaces create, switch, list (ప్రతి workspace కి వేరే state)."
+   }
+  },
+  {
+   "cmd": "terraform console",
+   "desc": {
+    "en": "Interactive prompt to test expressions and functions.",
+    "te": "Expressions, functions test చేయడానికి interactive prompt."
+   }
+  },
+  {
+   "cmd": "terraform test",
+   "desc": {
+    "en": "Run the `*.tftest.hcl` tests in the current module.",
+    "te": "Current module లో `*.tftest.hcl` tests run చేయడం."
+   }
+  },
+  {
+   "cmd": "terraform graph | dot -Tsvg > graph.svg",
+   "desc": {
+    "en": "Draw the dependency graph (needs Graphviz installed).",
+    "te": "Dependency graph draw చేయడం (Graphviz install అయి ఉండాలి)."
+   }
+  },
+  {
+   "cmd": "TF_LOG=DEBUG TF_LOG_PATH=tf.log terraform plan",
+   "desc": {
+    "en": "Write detailed debug logs (provider API calls) to a file.",
+    "te": "Detailed debug logs (provider API calls) ని file లోకి రాయడం."
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "Terraform Tutorials – Get Started (Docker, no cloud needed)",
+   "url": "https://developer.hashicorp.com/terraform/tutorials/docker-get-started",
+   "kind": "course",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official step-by-step tutorials that build Docker containers on your own machine; the safest first course.",
+    "te": "మీ సొంత machine మీద Docker containers build చేసే official step-by-step tutorials; అతి safe మొదటి course."
+   }
+  },
+  {
+   "title": "Terraform Tutorials (all collections)",
+   "url": "https://developer.hashicorp.com/terraform/tutorials",
+   "kind": "course",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free official tutorials for AWS, GCP, Azure, modules, state, testing and automation. Pick your cloud after the Docker track.",
+    "te": "AWS, GCP, Azure, modules, state, testing, automation కి free official tutorials. Docker track తర్వాత మీ cloud ఎంచుకోండి."
+   }
+  },
+  {
+   "title": "Terraform S3 backend documentation",
+   "url": "https://developer.hashicorp.com/terraform/docs/backends/types/s3",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Exact settings for S3 remote state, including `use_lockfile` (S3-native locking) and the deprecated DynamoDB option.",
+    "te": "S3 remote state కి exact settings, `use_lockfile` (S3-native locking), deprecated DynamoDB option తో సహా."
+   }
+  },
+  {
+   "title": "Terraform Best Practices (free online book by Anton Babenko)",
+   "url": "https://www.terraform-best-practices.com/",
+   "kind": "book",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Practical advice on structure, naming and code styling used in many companies (Apache-2.0).",
+    "te": "చాలా companies వాడే structure, naming, code styling మీద practical advice (Apache-2.0)."
+   }
+  },
+  {
+   "title": "Terraform Tutorial for beginners in Telugu – Telugu DevOps Guru (YouTube playlist)",
+   "url": "https://www.youtube.com/playlist?list=PLuJTeEt6HH9fvaABkfxZgTXzr6tm-G46M",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "A long, free Terraform course taught in Telugu. Watch alongside the labs here.",
+    "te": "Telugu లో చెప్పిన పెద్ద free Terraform course. ఇక్కడి labs తో పాటు చూడండి."
+   }
+  },
+  {
+   "title": "OpenTofu documentation",
+   "url": "https://opentofu.org/docs/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Docs for the open-source fork; useful if your company uses `tofu`, and for comparing features.",
+    "te": "Open-source fork docs; మీ company `tofu` వాడితే, features compare చేయడానికి ఉపయోగం."
+   }
+  },
+  {
+   "title": "HashiCorp Certified: Terraform Associate",
+   "url": "https://developer.hashicorp.com/certifications/terraform-associate",
+   "kind": "cert",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The most requested Terraform certification (current exam version 004). The exam is paid; the study guide is free.",
+    "te": "ఎక్కువగా అడిగే Terraform certification (current exam version 004). Exam కి fee ఉంటుంది; study guide free."
+   }
+  },
+  {
+   "title": "Learning Path – Terraform Associate (004)",
+   "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "kind": "course",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free official study path that maps each exam objective to a tutorial.",
+    "te": "ప్రతి exam objective ని ఒక tutorial కి map చేసే free official study path."
+   }
+  },
+  {
+   "title": "Terraform on Google Cloud documentation",
+   "url": "https://docs.cloud.google.com/docs/terraform",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Google's guides for Terraform on GCP: GCS backend, best practices and many samples.",
+    "te": "GCP మీద Terraform కి Google guides: GCS backend, best practices, చాలా samples."
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "antonbabenko/terraform-best-practices",
+   "url": "https://github.com/antonbabenko/terraform-best-practices",
+   "license": "Apache-2.0",
+   "how": "Ideas for repository layout and naming conventions (rewritten in our own words)"
+  }
+ ]
+}

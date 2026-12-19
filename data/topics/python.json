@@ -1,0 +1,1857 @@
+{
+ "id": "python",
+ "name": "Python for DevOps",
+ "icon": "🐍",
+ "group": "code",
+ "summary": {
+  "en": "Python is an easy-to-read programming language that DevOps engineers use to automate boring, repeated work: checking servers, parsing logs, calling APIs, and managing cloud resources with code.",
+  "te": "Python అనేది చదవడానికి easy గా ఉండే programming language. DevOps engineers దీన్ని boring గా, మళ్ళీ మళ్ళీ చేసే పనులను automate చేయడానికి వాడతారు: servers check చేయడం, logs parse చేయడం, APIs call చేయడం, code తో cloud resources manage చేయడం."
+ },
+ "whyJobs": {
+  "en": "Almost every DevOps and cloud job post lists 'scripting in Python or Bash'. Teams use Python for automation scripts, AWS automation with boto3, custom monitoring checks, and small internal tools. Many interviews include a short coding round — parse a log file, count things, call an API — so being comfortable with Python basics directly helps you get hired.",
+  "te": "దాదాపు ప్రతి DevOps, cloud job post లో 'Python లేదా Bash scripting' అని ఉంటుంది. Teams Python ని automation scripts, boto3 తో AWS automation, custom monitoring checks, చిన్న internal tools కోసం వాడతాయి. చాలా interviews లో చిన్న coding round ఉంటుంది — log file parse చేయడం, లెక్కపెట్టడం, API call చేయడం — కాబట్టి Python basics మీద confidence ఉంటే job రావడానికి direct గా help అవుతుంది."
+ },
+ "prereqs": [
+  "linux"
+ ],
+ "lessons": [
+  {
+   "id": "py-b1",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Why Python for DevOps, and your first script",
+    "te": "DevOps కి Python ఎందుకు, మీ మొదటి script"
+   },
+   "body": {
+    "en": "Think of Python as a helper who never gets bored. If you check 50 servers by hand every morning, Python can do it in seconds, every day, without mistakes.\n\n### Why not just Bash?\nBash is great for short command chains. Python is better when the logic grows: lists of servers, JSON from APIs, error handling, reports. Most DevOps engineers use **both**.\n\n### Install\n- **Ubuntu/Debian**: Python 3 is usually already there. Add the extras: `sudo apt install -y python3 python3-pip python3-venv`\n- **Windows**: install from python.org (tick *Add python.exe to PATH*), or use WSL.\n- **Mac**: `brew install python` or the python.org installer.\n\nCheck it:\n```\npython3 --version\n```\nOn Windows the command is often `python` or `py`.\n\n### Two ways to run Python\n1. **Interactive** (REPL) — type `python3`, then try `2 + 3` or `print(\"hello\")`. Exit with `exit()`.\n2. **Script file** — save code in a `.py` file and run it.\n\n`hello.py`:\n```\n#!/usr/bin/env python3\nname = \"DevOps Dari\"\nprint(f\"Hello from {name}!\")\n```\nRun it:\n```\npython3 hello.py\n```\nThe first line (the *shebang*) lets Linux run it directly after `chmod +x hello.py` → `./hello.py`.\n\n### Indentation matters\nPython uses spaces (normally 4) instead of `{ }` to group code. Wrong indentation = error. Use an editor like VS Code with the Python extension so it handles this for you.\n\n> Always use Python 3. Python 2 reached end of life years ago; old blog posts with `print \"hi\"` (no brackets) are Python 2.",
+    "te": "Python ని ఎప్పుడూ bore కాని helper లా అనుకోండి. మీరు ప్రతి ఉదయం 50 servers ని చేతితో check చేస్తుంటే, Python ఆ పని seconds లో, ప్రతి రోజూ, తప్పులు లేకుండా చేస్తుంది.\n\n### Bash సరిపోదా?\nచిన్న command chains కి Bash బాగుంటుంది. Logic పెరిగితే — servers list, APIs నుండి JSON, error handling, reports — Python better. చాలా మంది DevOps engineers **రెండూ** వాడతారు.\n\n### Install\n- **Ubuntu/Debian**: Python 3 సాధారణంగా already ఉంటుంది. Extras add చేయండి: `sudo apt install -y python3 python3-pip python3-venv`\n- **Windows**: python.org నుండి install చేయండి (*Add python.exe to PATH* tick చేయండి), లేదా WSL వాడండి.\n- **Mac**: `brew install python` లేదా python.org installer.\n\nCheck చేయండి:\n```\npython3 --version\n```\nWindows లో command తరచుగా `python` లేదా `py`.\n\n### Python run చేయడానికి రెండు మార్గాలు\n1. **Interactive** (REPL) — `python3` type చేసి, `2 + 3` లేదా `print(\"hello\")` try చేయండి. `exit()` తో బయటకు రండి.\n2. **Script file** — code ని `.py` file లో save చేసి run చేయండి.\n\n`hello.py`:\n```\n#!/usr/bin/env python3\nname = \"DevOps Dari\"\nprint(f\"Hello from {name}!\")\n```\nRun చేయండి:\n```\npython3 hello.py\n```\nమొదటి line (*shebang*) వల్ల `chmod +x hello.py` చేశాక Linux దాన్ని direct గా `./hello.py` తో run చేయగలదు.\n\n### Indentation చాలా ముఖ్యం\nCode ని group చేయడానికి Python `{ }` బదులు spaces (సాధారణంగా 4) వాడుతుంది. Indentation తప్పితే = error. Python extension ఉన్న VS Code లాంటి editor వాడండి, ఇది మీ కోసం చూసుకుంటుంది.\n\n> ఎప్పుడూ Python 3 వాడండి. Python 2 చాలా ఏళ్ళ క్రితమే end of life అయింది; `print \"hi\"` (brackets లేకుండా) ఉన్న పాత blog posts Python 2 వి."
+   }
+  },
+  {
+   "id": "py-b2",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Virtual environments and pip",
+    "te": "Virtual environments, pip — ప్రతి project కి వేరే tiffin box"
+   },
+   "body": {
+    "en": "Python's power comes from **packages** — ready-made code other people wrote, like `requests` (talk to websites) or `boto3` (talk to AWS). You install them with **pip**.\n\n### The problem\nProject A needs version 1 of a package, project B needs version 2. If you install everything into one shared place, they fight. Also, on newer Ubuntu/Debian, `pip install` outside a virtual environment is blocked with an **externally-managed-environment** error, to protect the system's own Python.\n\n### The fix: a virtual environment (venv)\nThink of a venv as a separate tiffin box for each project — the curries don't mix.\n```\ncd my-project\npython3 -m venv .venv          # create it (once)\nsource .venv/bin/activate      # Linux/Mac: switch it on\n# .venv\\Scripts\\activate       # Windows PowerShell\npip install requests pyyaml    # installs only inside .venv\ndeactivate                     # switch it off\n```\nWhen active, your prompt shows `(.venv)`.\n\n### requirements.txt — the shopping list\nSave what your project needs so anyone (or a CI server) can recreate it:\n```\npip freeze > requirements.txt\npip install -r requirements.txt\n```\nA cleaner habit is to write only your direct packages with versions, e.g. `requests>=2.31`.\n\n### Useful pip commands\n- `pip list` — what's installed\n- `pip show requests` — details of one package\n- `pip install --upgrade requests` — upgrade\n- `pip uninstall requests` — remove\n\n### Rules to remember\n- One venv per project. Add `.venv/` to `.gitignore` — never commit it.\n- Commit `requirements.txt` (or `pyproject.toml`).\n- Never use `sudo pip install`.\n\n> Newer tools like `uv` and `pipx` are popular too. Learn plain `venv` + `pip` first — every company understands them.",
+    "te": "Python power అంతా **packages** లో ఉంది — వేరే వాళ్ళు రాసిన ready-made code, ఉదాహరణకు `requests` (websites తో మాట్లాడటానికి) లేదా `boto3` (AWS తో మాట్లాడటానికి). వీటిని **pip** తో install చేస్తారు.\n\n### Problem\nProject A కి ఒక package version 1 కావాలి, project B కి version 2 కావాలి. అన్నీ ఒకే shared place లో install చేస్తే, అవి గొడవ పడతాయి. అలాగే కొత్త Ubuntu/Debian లో, system Python ని protect చేయడానికి virtual environment బయట `pip install` చేస్తే **externally-managed-environment** error తో block చేస్తుంది.\n\n### Fix: virtual environment (venv)\nvenv ని ప్రతి project కి separate tiffin box లా అనుకోండి — కూరలు కలవవు.\n```\ncd my-project\npython3 -m venv .venv          # create (ఒక్కసారి)\nsource .venv/bin/activate      # Linux/Mac: on చేయడం\n# .venv\\Scripts\\activate       # Windows PowerShell\npip install requests pyyaml    # .venv లోపల మాత్రమే install అవుతాయి\ndeactivate                     # off చేయడం\n```\nActive గా ఉన్నప్పుడు prompt లో `(.venv)` కనిపిస్తుంది.\n\n### requirements.txt — shopping list\nమీ project కి ఏమి కావాలో save చేయండి, ఎవరైనా (లేదా CI server) మళ్ళీ create చేయగలగాలి:\n```\npip freeze > requirements.txt\npip install -r requirements.txt\n```\nఇంకా clean habit: మీ direct packages ని మాత్రమే versions తో రాయడం, ఉదా. `requests>=2.31`.\n\n### ఉపయోగపడే pip commands\n- `pip list` — ఏమి install అయ్యాయి\n- `pip show requests` — ఒక package details\n- `pip install --upgrade requests` — upgrade\n- `pip uninstall requests` — remove\n\n### గుర్తుపెట్టుకోవాల్సిన rules\n- ఒక project కి ఒక venv. `.venv/` ని `.gitignore` లో పెట్టండి — ఎప్పుడూ commit చేయకండి.\n- `requirements.txt` (లేదా `pyproject.toml`) commit చేయండి.\n- ఎప్పుడూ `sudo pip install` వాడకండి.\n\n> `uv`, `pipx` లాంటి కొత్త tools కూడా popular. ముందు plain `venv` + `pip` నేర్చుకోండి — ప్రతి company కి అవి అర్థమవుతాయి."
+   }
+  },
+  {
+   "id": "py-b3",
+   "level": "beginner",
+   "minutes": 9,
+   "title": {
+    "en": "Variables, data types, lists and dictionaries",
+    "te": "Variables, data types, lists, dictionaries — data ని దాచుకోవడం"
+   },
+   "body": {
+    "en": "### Variables\nA variable is a labelled box that holds a value.\n```\nserver = \"web-01\"        # str (text)\ncpu_cores = 4            # int (whole number)\ncpu_load = 72.5          # float (decimal)\nis_healthy = True        # bool (True/False)\n```\n`type(cpu_load)` tells you the type. Convert with `int(\"8080\")`, `str(4)`, `float(\"1.5\")`.\n\n### Strings\n```\nenv = \"prod\"\nprint(f\"Deploying to {env}\")   # f-string: the easiest way to build text\n\"web-01\".upper()               # 'WEB-01'\n\"a,b,c\".split(\",\")             # ['a', 'b', 'c']\n\"  hi \\n\".strip()              # 'hi'\n\"error\" in \"disk error found\"  # True\n```\n\n### Lists — an ordered row of items\nLike a bus queue: order matters, duplicates allowed.\n```\nservers = [\"web-01\", \"web-02\", \"db-01\"]\nservers.append(\"cache-01\")\nservers[0]          # 'web-01'  (counting starts at 0)\nservers[-1]         # last item\nlen(servers)        # 4\nservers[1:3]        # slice: ['web-02', 'db-01']\n```\n\n### Dictionaries — key → value pairs\nLike a phone contact list: look up by name, not by position. JSON from APIs becomes dictionaries.\n```\nserver = {\"name\": \"web-01\", \"ip\": \"10.0.0.5\", \"port\": 443}\nserver[\"ip\"]                 # '10.0.0.5'\nserver.get(\"region\", \"n/a\")  # safe: returns 'n/a' if missing\nserver[\"env\"] = \"prod\"       # add a key\nfor key, value in server.items():\n    print(key, value)\n```\n\n### Two more\n- **tuple** `(\"10.0.0.5\", 443)` — like a list but cannot change.\n- **set** `{\"10.0.0.5\", \"10.0.0.6\"}` — unique items only; perfect for removing duplicate IPs: `set(ip_list)`.\n\n### A real shape you'll see everywhere\nA list of dictionaries — exactly what most APIs return:\n```\ninventory = [\n    {\"name\": \"web-01\", \"status\": \"running\"},\n    {\"name\": \"db-01\", \"status\": \"stopped\"},\n]\n```",
+    "te": "### Variables\nVariable అంటే ఒక value ని పట్టుకునే label ఉన్న box.\n```\nserver = \"web-01\"        # str (text)\ncpu_cores = 4            # int (పూర్ణ సంఖ్య)\ncpu_load = 72.5          # float (decimal)\nis_healthy = True        # bool (True/False)\n```\n`type(cpu_load)` type ని చెబుతుంది. `int(\"8080\")`, `str(4)`, `float(\"1.5\")` తో convert చేయొచ్చు.\n\n### Strings\n```\nenv = \"prod\"\nprint(f\"Deploying to {env}\")   # f-string: text build చేయడానికి easiest మార్గం\n\"web-01\".upper()               # 'WEB-01'\n\"a,b,c\".split(\",\")             # ['a', 'b', 'c']\n\"  hi \\n\".strip()              # 'hi'\n\"error\" in \"disk error found\"  # True\n```\n\n### Lists — items యొక్క ordered వరుస\nBus queue లాంటిది: order ముఖ్యం, duplicates ఉండొచ్చు.\n```\nservers = [\"web-01\", \"web-02\", \"db-01\"]\nservers.append(\"cache-01\")\nservers[0]          # 'web-01'  (లెక్క 0 నుండి మొదలవుతుంది)\nservers[-1]         # చివరి item\nlen(servers)        # 4\nservers[1:3]        # slice: ['web-02', 'db-01']\n```\n\n### Dictionaries — key → value pairs\nPhone contact list లాంటిది: position తో కాదు, పేరుతో వెతుకుతాం. APIs నుండి వచ్చే JSON dictionaries గా మారుతుంది.\n```\nserver = {\"name\": \"web-01\", \"ip\": \"10.0.0.5\", \"port\": 443}\nserver[\"ip\"]                 # '10.0.0.5'\nserver.get(\"region\", \"n/a\")  # safe: లేకపోతే 'n/a' ఇస్తుంది\nserver[\"env\"] = \"prod\"       # కొత్త key add\nfor key, value in server.items():\n    print(key, value)\n```\n\n### ఇంకా రెండు\n- **tuple** `(\"10.0.0.5\", 443)` — list లాంటిదే, కానీ మార్చలేం.\n- **set** `{\"10.0.0.5\", \"10.0.0.6\"}` — unique items మాత్రమే; duplicate IPs తీసేయడానికి perfect: `set(ip_list)`.\n\n### ప్రతిచోటా కనిపించే real shape\nDictionaries యొక్క list — చాలా APIs సరిగ్గా ఇదే return చేస్తాయి:\n```\ninventory = [\n    {\"name\": \"web-01\", \"status\": \"running\"},\n    {\"name\": \"db-01\", \"status\": \"stopped\"},\n]\n```"
+   }
+  },
+  {
+   "id": "py-b4",
+   "level": "beginner",
+   "minutes": 9,
+   "title": {
+    "en": "Conditions, loops and functions",
+    "te": "Conditions, loops, functions — నిర్ణయాలు, repeat, recipes"
+   },
+   "body": {
+    "en": "### if / elif / else — making decisions\n```\ndisk_used = 91\nif disk_used >= 90:\n    print(\"CRITICAL: disk almost full\")\nelif disk_used >= 75:\n    print(\"WARNING: disk filling up\")\nelse:\n    print(\"OK\")\n```\nComparison: `==`, `!=`, `>`, `<`, `>=`, `<=`. Combine with `and`, `or`, `not`.\n\n### for loops — do something for each item\n```\nservers = [\"web-01\", \"web-02\", \"db-01\"]\nfor s in servers:\n    print(f\"Checking {s}...\")\n\nfor i in range(3):        # 0, 1, 2\n    print(\"attempt\", i + 1)\n```\nLoop through a list of dictionaries and filter:\n```\ninventory = [{\"name\": \"web-01\", \"status\": \"running\"},\n             {\"name\": \"db-01\", \"status\": \"stopped\"}]\nfor server in inventory:\n    if server[\"status\"] != \"running\":\n        print(\"Needs attention:\", server[\"name\"])\n```\n\n### while loops — repeat until something is true\nA simple retry, very common in DevOps:\n```\nimport time\nattempt = 1\nwhile attempt <= 5:\n    print(\"Trying to connect, attempt\", attempt)\n    # if it works: break\n    attempt += 1\n    time.sleep(2)\n```\n`break` leaves a loop; `continue` skips to the next round.\n\n### Comprehensions — short loops\n```\nstopped = [s[\"name\"] for s in inventory if s[\"status\"] == \"stopped\"]\n```\n\n### Functions — reusable recipes\nWrite the steps once, use them many times. Like a recipe card: inputs (ingredients) → output (dish).\n```\ndef disk_status(percent, warn=75, crit=90):\n    if percent >= crit:\n        return \"CRITICAL\"\n    if percent >= warn:\n        return \"WARNING\"\n    return \"OK\"\n\nprint(disk_status(80))            # WARNING\nprint(disk_status(80, warn=85))   # OK\n```\n- `def` starts a function; `return` sends a value back.\n- `warn=75` is a default value you can override.\n- Keep functions small and give them clear names — interviewers notice.\n\n> Avoid copy-pasting the same 10 lines three times. If you repeat yourself, make a function.",
+    "te": "### if / elif / else — decisions తీసుకోవడం\n```\ndisk_used = 91\nif disk_used >= 90:\n    print(\"CRITICAL: disk almost full\")\nelif disk_used >= 75:\n    print(\"WARNING: disk filling up\")\nelse:\n    print(\"OK\")\n```\nComparison: `==`, `!=`, `>`, `<`, `>=`, `<=`. `and`, `or`, `not` తో కలపొచ్చు.\n\n### for loops — ప్రతి item కి ఏదో ఒకటి చేయడం\n```\nservers = [\"web-01\", \"web-02\", \"db-01\"]\nfor s in servers:\n    print(f\"Checking {s}...\")\n\nfor i in range(3):        # 0, 1, 2\n    print(\"attempt\", i + 1)\n```\nDictionaries list మీద loop చేసి filter చేయడం:\n```\ninventory = [{\"name\": \"web-01\", \"status\": \"running\"},\n             {\"name\": \"db-01\", \"status\": \"stopped\"}]\nfor server in inventory:\n    if server[\"status\"] != \"running\":\n        print(\"Needs attention:\", server[\"name\"])\n```\n\n### while loops — ఏదైనా true అయ్యే వరకు repeat\nSimple retry, DevOps లో చాలా common:\n```\nimport time\nattempt = 1\nwhile attempt <= 5:\n    print(\"Trying to connect, attempt\", attempt)\n    # పని చేస్తే: break\n    attempt += 1\n    time.sleep(2)\n```\n`break` loop నుండి బయటకు వస్తుంది; `continue` next round కి skip చేస్తుంది.\n\n### Comprehensions — చిన్న loops\n```\nstopped = [s[\"name\"] for s in inventory if s[\"status\"] == \"stopped\"]\n```\n\n### Functions — మళ్ళీ మళ్ళీ వాడే recipes\nSteps ని ఒక్కసారి రాసి, చాలాసార్లు వాడండి. Recipe card లాంటిది: inputs (పదార్థాలు) → output (వంటకం).\n```\ndef disk_status(percent, warn=75, crit=90):\n    if percent >= crit:\n        return \"CRITICAL\"\n    if percent >= warn:\n        return \"WARNING\"\n    return \"OK\"\n\nprint(disk_status(80))            # WARNING\nprint(disk_status(80, warn=85))   # OK\n```\n- `def` function start చేస్తుంది; `return` value ని తిరిగి పంపుతుంది.\n- `warn=75` default value, override చేయొచ్చు.\n- Functions చిన్నగా, clear names తో ఉంచండి — interviewers గమనిస్తారు.\n\n> ఒకే 10 lines ని మూడు సార్లు copy-paste చేయకండి. Repeat అవుతుంటే, function చేయండి."
+   }
+  },
+  {
+   "id": "py-b5",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "Files and error handling",
+    "te": "Files చదవడం, రాయడం, error handling"
+   },
+   "body": {
+    "en": "### Reading a file\nUse `with` — it closes the file automatically, even if something fails.\n```\nwith open(\"servers.txt\") as f:\n    for line in f:\n        name = line.strip()\n        if name:                     # skip empty lines\n            print(\"Server:\", name)\n```\nReading line by line works even for huge log files, because it doesn't load everything into memory.\n\nOther ways: `f.read()` (whole file as one string), `f.readlines()` (list of lines).\n\n### Writing a file\n```\nwith open(\"report.txt\", \"w\") as f:   # \"w\" = overwrite\n    f.write(\"All checks passed\\n\")\n\nwith open(\"audit.log\", \"a\") as f:    # \"a\" = append at the end\n    f.write(\"deploy done\\n\")\n```\n\n### Errors happen — handle them\nWithout handling, one missing file crashes the whole script. Use `try` / `except`:\n```\ntry:\n    with open(\"config.txt\") as f:\n        config = f.read()\nexcept FileNotFoundError:\n    print(\"config.txt missing, using defaults\")\n    config = \"\"\nexcept PermissionError:\n    print(\"No permission to read config.txt\")\n    raise                       # re-raise: stop the script\nfinally:\n    print(\"config step finished\")\n```\n- Catch **specific** errors (`FileNotFoundError`, `ValueError`, `KeyError`), not a bare `except:` that hides bugs.\n- `finally` always runs — good for cleanup.\n- Read the error's last line first: it names the error type and the cause.\n\n### Exit codes\nScripts in CI/CD and cron must tell the caller if they succeeded:\n```\nimport sys\nif errors:\n    sys.exit(1)     # non-zero = failure; Jenkins marks the stage red\n```\n`sys.exit(0)` (or just finishing normally) means success.\n\n> A good ops script fails loudly and clearly: a clear message plus a non-zero exit code — never a silent failure.",
+    "te": "### File చదవడం\n`with` వాడండి — ఏదైనా fail అయినా file ని automatic గా close చేస్తుంది.\n```\nwith open(\"servers.txt\") as f:\n    for line in f:\n        name = line.strip()\n        if name:                     # empty lines skip\n            print(\"Server:\", name)\n```\nLine by line చదవడం పెద్ద log files కి కూడా పని చేస్తుంది, ఎందుకంటే అంతా memory లోకి load చేయదు.\n\nఇతర మార్గాలు: `f.read()` (మొత్తం file ఒక string గా), `f.readlines()` (lines list).\n\n### File రాయడం\n```\nwith open(\"report.txt\", \"w\") as f:   # \"w\" = overwrite\n    f.write(\"All checks passed\\n\")\n\nwith open(\"audit.log\", \"a\") as f:    # \"a\" = చివర append\n    f.write(\"deploy done\\n\")\n```\n\n### Errors వస్తాయి — handle చేయండి\nHandle చేయకపోతే, ఒక్క missing file మొత్తం script ని crash చేస్తుంది. `try` / `except` వాడండి:\n```\ntry:\n    with open(\"config.txt\") as f:\n        config = f.read()\nexcept FileNotFoundError:\n    print(\"config.txt missing, using defaults\")\n    config = \"\"\nexcept PermissionError:\n    print(\"No permission to read config.txt\")\n    raise                       # re-raise: script ఆపేయండి\nfinally:\n    print(\"config step finished\")\n```\n- **Specific** errors (`FileNotFoundError`, `ValueError`, `KeyError`) catch చేయండి, bugs ని దాచేసే bare `except:` కాదు.\n- `finally` ఎప్పుడూ run అవుతుంది — cleanup కి మంచిది.\n- Error లో చివరి line ముందు చదవండి: error type, cause అక్కడే ఉంటాయి.\n\n### Exit codes\nCI/CD, cron లో run అయ్యే scripts success అయ్యాయో లేదో caller కి చెప్పాలి:\n```\nimport sys\nif errors:\n    sys.exit(1)     # non-zero = failure; Jenkins stage ని red చేస్తుంది\n```\n`sys.exit(0)` (లేదా normal గా పూర్తవడం) అంటే success.\n\n> మంచి ops script fail అయితే గట్టిగా, clear గా fail అవుతుంది: clear message + non-zero exit code — silent failure ఎప్పుడూ కాదు."
+   }
+  },
+  {
+   "id": "py-i1",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "The standard library for ops: os, pathlib, shutil and subprocess",
+    "te": "Ops కోసం standard library: os, pathlib, shutil, subprocess"
+   },
+   "body": {
+    "en": "Python ships with a big **standard library** — no pip needed. These modules cover most server chores.\n\n### os — environment and processes\n```\nimport os\nos.environ.get(\"APP_ENV\", \"dev\")   # read an environment variable safely\nos.getcwd()                        # current folder\nos.cpu_count()\n```\nReading config and secrets from environment variables is how containers and CI pass settings to your script.\n\n### pathlib — paths the modern way\n```\nfrom pathlib import Path\nlogs = Path(\"/var/log/myapp\")\nfor p in logs.glob(\"*.log\"):\n    size_mb = p.stat().st_size / 1_000_000\n    print(p.name, round(size_mb, 1), \"MB\")\n(Path.home() / \"backups\").mkdir(parents=True, exist_ok=True)\nPath(\"out.txt\").write_text(\"done\\n\")\n```\nThe `/` operator joins paths correctly on Linux and Windows.\n\n### shutil — copy, move, disk space\n```\nimport shutil\nshutil.copy2(\"app.conf\", \"app.conf.bak\")      # keeps timestamps\nshutil.make_archive(\"backup-2026-12-01\", \"gztar\", \"/etc/myapp\")\ntotal, used, free = shutil.disk_usage(\"/\")\nprint(f\"Disk used: {used / total:.0%}\")\nshutil.which(\"docker\")                        # path of a command, or None\n```\n\n### subprocess — run shell commands safely\n```\nimport subprocess\nresult = subprocess.run(\n    [\"systemctl\", \"is-active\", \"nginx\"],\n    capture_output=True, text=True, timeout=10,\n)\nprint(result.returncode, result.stdout.strip())\n\nsubprocess.run([\"git\", \"pull\"], check=True)   # raises an error if it fails\n```\n- Pass commands as a **list**, not one string. Avoid `shell=True` with user input — it allows command injection.\n- `check=True` turns a failed command into a Python exception.\n- `timeout=` stops a hung command from hanging your script.\n\n### Also handy\n`datetime` (timestamps), `time` (sleep, timing), `glob`, `socket` (check if a port is open), `tempfile`, `hashlib` (checksums), `platform` (OS info).",
+    "te": "Python తో పాటే పెద్ద **standard library** వస్తుంది — pip అవసరం లేదు. చాలా server పనులకు ఈ modules సరిపోతాయి.\n\n### os — environment, processes\n```\nimport os\nos.environ.get(\"APP_ENV\", \"dev\")   # environment variable ని safe గా చదవడం\nos.getcwd()                        # current folder\nos.cpu_count()\n```\nContainers, CI మీ script కి settings pass చేసేది environment variables ద్వారానే — config, secrets ని అక్కడి నుండి చదవండి.\n\n### pathlib — modern గా paths\n```\nfrom pathlib import Path\nlogs = Path(\"/var/log/myapp\")\nfor p in logs.glob(\"*.log\"):\n    size_mb = p.stat().st_size / 1_000_000\n    print(p.name, round(size_mb, 1), \"MB\")\n(Path.home() / \"backups\").mkdir(parents=True, exist_ok=True)\nPath(\"out.txt\").write_text(\"done\\n\")\n```\n`/` operator Linux, Windows రెండింటిలోనూ paths ని సరిగ్గా join చేస్తుంది.\n\n### shutil — copy, move, disk space\n```\nimport shutil\nshutil.copy2(\"app.conf\", \"app.conf.bak\")      # timestamps కూడా ఉంచుతుంది\nshutil.make_archive(\"backup-2026-12-01\", \"gztar\", \"/etc/myapp\")\ntotal, used, free = shutil.disk_usage(\"/\")\nprint(f\"Disk used: {used / total:.0%}\")\nshutil.which(\"docker\")                        # command path, లేకపోతే None\n```\n\n### subprocess — shell commands ని safe గా run చేయడం\n```\nimport subprocess\nresult = subprocess.run(\n    [\"systemctl\", \"is-active\", \"nginx\"],\n    capture_output=True, text=True, timeout=10,\n)\nprint(result.returncode, result.stdout.strip())\n\nsubprocess.run([\"git\", \"pull\"], check=True)   # fail అయితే error raise చేస్తుంది\n```\n- Commands ని ఒక string గా కాకుండా **list** గా pass చేయండి. User input తో `shell=True` avoid చేయండి — command injection కి అవకాశం ఇస్తుంది.\n- `check=True` fail అయిన command ని Python exception గా మారుస్తుంది.\n- `timeout=` hang అయిన command మీ script ని hang చేయకుండా ఆపుతుంది.\n\n### ఇంకా useful\n`datetime` (timestamps), `time` (sleep, timing), `glob`, `socket` (port open గా ఉందా check), `tempfile`, `hashlib` (checksums), `platform` (OS info)."
+   }
+  },
+  {
+   "id": "py-i2",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "JSON and YAML: the languages of config and APIs",
+    "te": "JSON, YAML: config, APIs మాట్లాడే భాషలు"
+   },
+   "body": {
+    "en": "DevOps runs on two text formats: **JSON** (APIs, AWS outputs, Terraform output) and **YAML** (Kubernetes, Ansible, GitHub Actions, Docker Compose). Python turns both into normal lists and dictionaries.\n\n### JSON — built in\n```\nimport json\n\ntext = '{\"name\": \"web-01\", \"ports\": [80, 443], \"healthy\": true}'\ndata = json.loads(text)          # string -> dict\nprint(data[\"ports\"][1])          # 443\n\nwith open(\"inventory.json\") as f:\n    inventory = json.load(f)     # file -> Python\n\nreport = {\"checked\": 12, \"failed\": [\"db-01\"]}\nwith open(\"report.json\", \"w\") as f:\n    json.dump(report, f, indent=2)   # Python -> file (pretty)\nprint(json.dumps(report))            # Python -> string\n```\nRemember: `load`/`dump` work with **files**, `loads`/`dumps` (with *s*) work with **strings**. JSON `true/false/null` become Python `True/False/None`.\n\n### YAML — install PyYAML\n```\npip install pyyaml\n```\n```\nimport yaml\n\nwith open(\"deployment.yaml\") as f:\n    doc = yaml.safe_load(f)\nprint(doc[\"spec\"][\"replicas\"])\n\ndoc[\"spec\"][\"replicas\"] = 3\nwith open(\"deployment.yaml\", \"w\") as f:\n    yaml.safe_dump(doc, f, sort_keys=False)\n```\nMany Kubernetes files hold several documents separated by `---`. Read them all with `yaml.safe_load_all(f)`.\n\n### Always use safe_load\n`yaml.load` with the full loader can create arbitrary Python objects from a file — a security risk. `safe_load` only creates plain data. Interviewers like this point.\n\n### Navigating nested data safely\nAPI answers are deeply nested. Use `.get()` with defaults so a missing key doesn't crash your script:\n```\nregion = data.get(\"metadata\", {}).get(\"region\", \"unknown\")\n```\n\n### Common gotchas\n- YAML is indentation-sensitive and uses spaces, never tabs.\n- In YAML, unquoted `yes`, `no`, `on`, `off` may be read as booleans by some parsers — quote values like `\"no\"` when you mean text.\n- Use `python3 -m json.tool file.json` to check and pretty-print a JSON file from the shell.",
+    "te": "DevOps రెండు text formats మీద నడుస్తుంది: **JSON** (APIs, AWS outputs, Terraform output), **YAML** (Kubernetes, Ansible, GitHub Actions, Docker Compose). Python రెండింటినీ normal lists, dictionaries గా మారుస్తుంది.\n\n### JSON — built in\n```\nimport json\n\ntext = '{\"name\": \"web-01\", \"ports\": [80, 443], \"healthy\": true}'\ndata = json.loads(text)          # string -> dict\nprint(data[\"ports\"][1])          # 443\n\nwith open(\"inventory.json\") as f:\n    inventory = json.load(f)     # file -> Python\n\nreport = {\"checked\": 12, \"failed\": [\"db-01\"]}\nwith open(\"report.json\", \"w\") as f:\n    json.dump(report, f, indent=2)   # Python -> file (pretty)\nprint(json.dumps(report))            # Python -> string\n```\nగుర్తుపెట్టుకోండి: `load`/`dump` **files** తో, `loads`/`dumps` (*s* తో) **strings** తో పని చేస్తాయి. JSON `true/false/null` Python లో `True/False/None` అవుతాయి.\n\n### YAML — PyYAML install చేయండి\n```\npip install pyyaml\n```\n```\nimport yaml\n\nwith open(\"deployment.yaml\") as f:\n    doc = yaml.safe_load(f)\nprint(doc[\"spec\"][\"replicas\"])\n\ndoc[\"spec\"][\"replicas\"] = 3\nwith open(\"deployment.yaml\", \"w\") as f:\n    yaml.safe_dump(doc, f, sort_keys=False)\n```\nచాలా Kubernetes files లో `---` తో వేరు చేసిన చాలా documents ఉంటాయి. అన్నింటినీ `yaml.safe_load_all(f)` తో చదవండి.\n\n### ఎప్పుడూ safe_load వాడండి\nFull loader తో `yaml.load` file నుండి ఏ Python object అయినా create చేయగలదు — security risk. `safe_load` plain data మాత్రమే create చేస్తుంది. ఈ point interviewers కి ఇష్టం.\n\n### Nested data ని safe గా navigate చేయడం\nAPI answers చాలా nested గా ఉంటాయి. Key లేకపోయినా script crash అవ్వకుండా defaults తో `.get()` వాడండి:\n```\nregion = data.get(\"metadata\", {}).get(\"region\", \"unknown\")\n```\n\n### Common gotchas\n- YAML indentation-sensitive, spaces వాడాలి, tabs ఎప్పుడూ కాదు.\n- YAML లో quotes లేని `yes`, `no`, `on`, `off` ని కొన్ని parsers booleans గా చదవొచ్చు — text అనుకుంటే `\"no\"` లా quote చేయండి.\n- Shell నుండి JSON file ని check చేసి pretty-print చేయడానికి `python3 -m json.tool file.json` వాడండి."
+   }
+  },
+  {
+   "id": "py-i3",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Calling REST APIs with requests (and tokens)",
+    "te": "requests తో REST APIs call చేయడం (tokens తో)"
+   },
+   "body": {
+    "en": "Almost every tool you'll automate — GitHub, Jenkins, Jira, Grafana, cloud providers — has a **REST API**: you send an HTTP request to a URL and get JSON back.\n\n### HTTP in one minute\n- **Methods**: `GET` (read), `POST` (create), `PUT`/`PATCH` (update), `DELETE` (remove).\n- **Status codes**: `2xx` success, `4xx` your mistake (`401` not logged in, `403` not allowed, `404` not found, `429` too many requests), `5xx` server problem.\n\n### GET with requests\n```\npip install requests\n```\n```\nimport requests\n\nr = requests.get(\"https://api.github.com/repos/python/cpython\", timeout=10)\nr.raise_for_status()            # raise an error for 4xx/5xx\nrepo = r.json()                 # JSON -> dict\nprint(repo[\"stargazers_count\"])\n```\n**Always set `timeout=`.** Without it, a dead server can hang your script forever.\n\n### Authentication with a token\nNever hard-code tokens. Read them from an environment variable (set by you, Jenkins credentials, or GitHub Actions secrets):\n```\nimport os\ntoken = os.environ[\"GITHUB_TOKEN\"]\nheaders = {\"Authorization\": f\"Bearer {token}\",\n           \"Accept\": \"application/vnd.github+json\"}\nr = requests.get(\"https://api.github.com/user/repos\",\n                 headers=headers, params={\"per_page\": 50}, timeout=10)\n```\n\n### POST with a JSON body\n```\nr = requests.post(url, json={\"title\": \"Disk full on web-01\"},\n                  headers=headers, timeout=10)\nprint(r.status_code)      # 201 = created\n```\n`json=` converts your dict and sets the right header for you.\n\n### Pagination and rate limits\nAPIs return results in pages. Loop until there's no next page (GitHub puts it in `r.links.get(\"next\")`). If you get `429`, slow down — respect the `Retry-After` header.\n\n### Retries for flaky networks\n```\nfrom requests.adapters import HTTPAdapter\nfrom urllib3.util.retry import Retry\n\ns = requests.Session()\ns.mount(\"https://\", HTTPAdapter(max_retries=Retry(\n    total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504])))\nr = s.get(url, timeout=10)\n```\nA `Session` also reuses connections, which is faster for many calls.\n\n> Don't print tokens or full headers in logs. Treat them like passwords.",
+    "te": "మీరు automate చేసే దాదాపు ప్రతి tool కి — GitHub, Jenkins, Jira, Grafana, cloud providers — **REST API** ఉంటుంది: ఒక URL కి HTTP request పంపితే JSON తిరిగి వస్తుంది.\n\n### ఒక్క నిమిషంలో HTTP\n- **Methods**: `GET` (చదవడం), `POST` (create), `PUT`/`PATCH` (update), `DELETE` (తీసేయడం).\n- **Status codes**: `2xx` success, `4xx` మీ తప్పు (`401` login కాలేదు, `403` permission లేదు, `404` దొరకలేదు, `429` too many requests), `5xx` server problem.\n\n### requests తో GET\n```\npip install requests\n```\n```\nimport requests\n\nr = requests.get(\"https://api.github.com/repos/python/cpython\", timeout=10)\nr.raise_for_status()            # 4xx/5xx కి error raise చేస్తుంది\nrepo = r.json()                 # JSON -> dict\nprint(repo[\"stargazers_count\"])\n```\n**ఎప్పుడూ `timeout=` set చేయండి.** లేకపోతే, dead server మీ script ని ఎప్పటికీ hang చేయగలదు.\n\n### Token తో authentication\nTokens ని code లో ఎప్పుడూ రాయకండి. Environment variable నుండి చదవండి (మీరు set చేసినది, Jenkins credentials, లేదా GitHub Actions secrets):\n```\nimport os\ntoken = os.environ[\"GITHUB_TOKEN\"]\nheaders = {\"Authorization\": f\"Bearer {token}\",\n           \"Accept\": \"application/vnd.github+json\"}\nr = requests.get(\"https://api.github.com/user/repos\",\n                 headers=headers, params={\"per_page\": 50}, timeout=10)\n```\n\n### JSON body తో POST\n```\nr = requests.post(url, json={\"title\": \"Disk full on web-01\"},\n                  headers=headers, timeout=10)\nprint(r.status_code)      # 201 = created\n```\n`json=` మీ dict ని convert చేసి, సరైన header కూడా set చేస్తుంది.\n\n### Pagination, rate limits\nAPIs results ని pages లో ఇస్తాయి. Next page లేనంత వరకు loop చేయండి (GitHub దాన్ని `r.links.get(\"next\")` లో పెడుతుంది). `429` వస్తే slow అవ్వండి — `Retry-After` header ని respect చేయండి.\n\n### Flaky networks కోసం retries\n```\nfrom requests.adapters import HTTPAdapter\nfrom urllib3.util.retry import Retry\n\ns = requests.Session()\ns.mount(\"https://\", HTTPAdapter(max_retries=Retry(\n    total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504])))\nr = s.get(url, timeout=10)\n```\n`Session` connections ని reuse చేస్తుంది, చాలా calls కి fast గా ఉంటుంది.\n\n> Tokens ని, full headers ని logs లో print చేయకండి. వాటిని passwords లా చూసుకోండి."
+   }
+  },
+  {
+   "id": "py-i4",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Real command-line tools: argparse, logging and exit codes",
+    "te": "నిజమైన command-line tools: argparse, logging, exit codes"
+   },
+   "body": {
+    "en": "A script your team can trust behaves like a proper Linux command: it has `--help`, options, clear logs, and correct exit codes.\n\n### argparse — options and help for free\n```\nimport argparse\n\nparser = argparse.ArgumentParser(description=\"Clean old log files\")\nparser.add_argument(\"folder\", help=\"folder to clean\")\nparser.add_argument(\"--days\", type=int, default=7, help=\"delete files older than this\")\nparser.add_argument(\"--dry-run\", action=\"store_true\", help=\"only show what would be deleted\")\nargs = parser.parse_args()\n\nprint(args.folder, args.days, args.dry_run)\n```\nNow `python3 clean.py --help` prints usage automatically, and wrong input (like `--days abc`) gives a clean error with exit code 2.\n\n### logging — better than print\n```\nimport logging\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s %(levelname)s %(name)s: %(message)s\",\n)\nlog = logging.getLogger(\"cleaner\")\n\nlog.debug(\"details for troubleshooting\")   # hidden at INFO level\nlog.info(\"deleted %d files\", 12)\nlog.warning(\"folder is 85%% full\")\nlog.error(\"cannot delete %s\", \"/var/log/app.log\")\n```\nWhy logging?\n- **Levels** — switch to `DEBUG` with a `--verbose` flag without editing code.\n- **Timestamps** — essential when reading cron or Jenkins output later.\n- **Handlers** — send logs to a file, stderr, or a central system.\n- Use `%s` style arguments (as above) so the message is built only if it's actually logged.\n\n### Exit codes — the contract with Jenkins, cron and shell\n- `0` = success, anything else = failure.\n- Pick meanings and document them, e.g. `1` = checks failed, `2` = bad usage (argparse already uses 2).\n```\nimport sys\nsys.exit(0 if not failed else 1)\n```\nIn Bash you can then do `python3 check.py && echo deploy`.\n\n### The main guard\n```\ndef main():\n    ...\n\nif __name__ == \"__main__\":\n    main()\n```\nThis lets other scripts and tests `import` your functions without running the whole tool.\n\n> A `--dry-run` option is a sign of a careful engineer. Always offer one for scripts that delete or change things.",
+    "te": "Team నమ్మగలిగే script ఒక proper Linux command లా ఉంటుంది: `--help`, options, clear logs, సరైన exit codes.\n\n### argparse — options, help free గా\n```\nimport argparse\n\nparser = argparse.ArgumentParser(description=\"Clean old log files\")\nparser.add_argument(\"folder\", help=\"folder to clean\")\nparser.add_argument(\"--days\", type=int, default=7, help=\"delete files older than this\")\nparser.add_argument(\"--dry-run\", action=\"store_true\", help=\"only show what would be deleted\")\nargs = parser.parse_args()\n\nprint(args.folder, args.days, args.dry_run)\n```\nఇప్పుడు `python3 clean.py --help` usage ని automatic గా print చేస్తుంది, తప్పు input (`--days abc` లాంటిది) exit code 2 తో clean error ఇస్తుంది.\n\n### logging — print కంటే better\n```\nimport logging\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s %(levelname)s %(name)s: %(message)s\",\n)\nlog = logging.getLogger(\"cleaner\")\n\nlog.debug(\"details for troubleshooting\")   # INFO level లో కనిపించదు\nlog.info(\"deleted %d files\", 12)\nlog.warning(\"folder is 85%% full\")\nlog.error(\"cannot delete %s\", \"/var/log/app.log\")\n```\nLogging ఎందుకు?\n- **Levels** — code edit చేయకుండా `--verbose` flag తో `DEBUG` కి మారొచ్చు.\n- **Timestamps** — తర్వాత cron లేదా Jenkins output చదివేటప్పుడు చాలా అవసరం.\n- **Handlers** — logs ని file కి, stderr కి, లేదా central system కి పంపొచ్చు.\n- పైన చూపినట్టు `%s` style arguments వాడండి — message నిజంగా log అయితేనే build అవుతుంది.\n\n### Exit codes — Jenkins, cron, shell తో contract\n- `0` = success, మిగతావన్నీ = failure.\n- అర్థాలు fix చేసి document చేయండి, ఉదా. `1` = checks fail, `2` = తప్పు usage (argparse already 2 వాడుతుంది).\n```\nimport sys\nsys.exit(0 if not failed else 1)\n```\nఅప్పుడు Bash లో `python3 check.py && echo deploy` చేయొచ్చు.\n\n### Main guard\n```\ndef main():\n    ...\n\nif __name__ == \"__main__\":\n    main()\n```\nదీంతో వేరే scripts, tests మొత్తం tool ని run చేయకుండానే మీ functions ని `import` చేయగలవు.\n\n> `--dry-run` option careful engineer కి గుర్తు. Delete చేసే లేదా మార్చే scripts కి ఎప్పుడూ ఒకటి ఇవ్వండి."
+   }
+  },
+  {
+   "id": "py-i5",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Regular expressions and log parsing",
+    "te": "Regular expressions తో log parsing"
+   },
+   "body": {
+    "en": "Logs are text. **Regular expressions (regex)** are patterns that find pieces of text — IPs, status codes, timestamps — inside messy lines.\n\n### The basics\n- `\\d` digit, `\\w` letter/digit/underscore, `\\s` space, `.` any character\n- `+` one or more, `*` zero or more, `?` optional, `{1,3}` between 1 and 3\n- `( )` capture a group, `(?P<name> )` a named group\n- `^` start of line, `$` end of line\n\nWrite patterns as **raw strings** `r\"...\"` so backslashes stay as they are.\n\n### re functions you'll use\n```\nimport re\n\nline = '10.0.0.7 - - [01/Dec/2026:10:00:02 +0000] \"GET /pay HTTP/1.1\" 500 512'\n\nre.search(r\"\\s(\\d{3})\\s\\d+$\", line).group(1)     # '500'\nre.findall(r\"\\d{1,3}(?:\\.\\d{1,3}){3}\", line)      # ['10.0.0.7']\n```\n- `re.search` — first match anywhere in the line (returns `None` if no match — check it!).\n- `re.findall` — all matches as a list.\n- `re.compile` — prepare a pattern once, reuse it in a loop (faster).\n\n### Parse an access log into fields\n```\nimport re\nfrom collections import Counter\n\nPATTERN = re.compile(\n    r'(?P<ip>\\S+) \\S+ \\S+ \\[(?P<time>[^\\]]+)\\] '\n    r'\"(?P<method>\\w+) (?P<path>\\S+) [^\"]*\" (?P<status>\\d{3})'\n)\n\nstatus_counts = Counter()\nerror_ips = Counter()\nwith open(\"access.log\") as f:\n    for line in f:\n        m = PATTERN.search(line)\n        if not m:\n            continue\n        status_counts[m[\"status\"]] += 1\n        if m[\"status\"].startswith(\"5\"):\n            error_ips[m[\"ip\"]] += 1\n\nprint(status_counts.most_common())\nprint(\"Top error IPs:\", error_ips.most_common(5))\n```\n`collections.Counter` is the perfect partner for log work: it counts things and `most_common(n)` gives the top N.\n\n### Tips\n- Often `line.split()` is enough and easier to read than a regex. Use regex when the format is irregular.\n- Test patterns on sample lines first (sites like regex101 help, using the Python flavour).\n- Don't try to parse JSON or YAML with regex — use `json` / `yaml`.",
+    "te": "Logs అంటే text. **Regular expressions (regex)** అనేవి patterns — గందరగోళంగా ఉన్న lines లో నుండి IPs, status codes, timestamps లాంటి ముక్కలను కనుక్కుంటాయి.\n\n### Basics\n- `\\d` digit, `\\w` letter/digit/underscore, `\\s` space, `.` ఏ character అయినా\n- `+` ఒకటి లేదా ఎక్కువ, `*` సున్నా లేదా ఎక్కువ, `?` optional, `{1,3}` 1 నుండి 3 వరకు\n- `( )` group capture, `(?P<name> )` named group\n- `^` line మొదలు, `$` line చివర\n\nBackslashes అలాగే ఉండటానికి patterns ని **raw strings** `r\"...\"` గా రాయండి.\n\n### మీరు వాడే re functions\n```\nimport re\n\nline = '10.0.0.7 - - [01/Dec/2026:10:00:02 +0000] \"GET /pay HTTP/1.1\" 500 512'\n\nre.search(r\"\\s(\\d{3})\\s\\d+$\", line).group(1)     # '500'\nre.findall(r\"\\d{1,3}(?:\\.\\d{1,3}){3}\", line)      # ['10.0.0.7']\n```\n- `re.search` — line లో ఎక్కడైనా మొదటి match (match లేకపోతే `None` ఇస్తుంది — check చేయండి!).\n- `re.findall` — అన్ని matches list గా.\n- `re.compile` — pattern ని ఒక్కసారి prepare చేసి loop లో reuse చేయడం (fast).\n\n### Access log ని fields గా parse చేయడం\n```\nimport re\nfrom collections import Counter\n\nPATTERN = re.compile(\n    r'(?P<ip>\\S+) \\S+ \\S+ \\[(?P<time>[^\\]]+)\\] '\n    r'\"(?P<method>\\w+) (?P<path>\\S+) [^\"]*\" (?P<status>\\d{3})'\n)\n\nstatus_counts = Counter()\nerror_ips = Counter()\nwith open(\"access.log\") as f:\n    for line in f:\n        m = PATTERN.search(line)\n        if not m:\n            continue\n        status_counts[m[\"status\"]] += 1\n        if m[\"status\"].startswith(\"5\"):\n            error_ips[m[\"ip\"]] += 1\n\nprint(status_counts.most_common())\nprint(\"Top error IPs:\", error_ips.most_common(5))\n```\nLog పనికి `collections.Counter` perfect partner: విషయాలను లెక్కపెడుతుంది, `most_common(n)` top N ఇస్తుంది.\n\n### Tips\n- చాలా సార్లు `line.split()` సరిపోతుంది, regex కంటే చదవడం easy. Format irregular గా ఉన్నప్పుడు regex వాడండి.\n- Patterns ని ముందు sample lines మీద test చేయండి (regex101 లాంటి sites, Python flavour తో, help చేస్తాయి).\n- JSON లేదా YAML ని regex తో parse చేయకండి — `json` / `yaml` వాడండి."
+   }
+  },
+  {
+   "id": "py-i6",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Coding round practice: the questions DevOps interviews ask",
+    "te": "Coding round practice: DevOps interviews లో అడిగే questions"
+   },
+   "body": {
+    "en": "DevOps coding rounds are usually practical, not tricky puzzles. Here are the classics with clean answers. Type them yourself — don't just read.\n\n### 1. Reverse a string\n```\ns = \"devops\"\nprint(s[::-1])          # 'spoved'\n```\nSlicing with step `-1` walks backwards. If asked \"without slicing\": `\"\".join(reversed(s))`.\n\n### 2. Count words in a file, show the top 5\n```\nfrom collections import Counter\nwith open(\"app.log\") as f:\n    words = f.read().lower().split()\nprint(Counter(words).most_common(5))\n```\n\n### 3. Find duplicate IPs in a log\n```\nimport re\nfrom collections import Counter\nwith open(\"access.log\") as f:\n    ips = re.findall(r\"\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b\", f.read())\ndups = [ip for ip, n in Counter(ips).items() if n > 1]\nprint(sorted(dups))\n```\nWithout Counter, use two sets: `seen` and `dups` — add to `dups` if already in `seen`.\n\n### 4. Parse JSON and filter\n```\nimport json\ndata = json.loads('{\"servers\": [{\"name\": \"web1\", \"status\": \"running\"},'\n                  ' {\"name\": \"db1\", \"status\": \"stopped\"}]}')\ndown = [s[\"name\"] for s in data[\"servers\"] if s[\"status\"] != \"running\"]\nprint(down)             # ['db1']\n```\n\n### 5. Check if ports are open\n```\nimport socket\ndef port_open(host, port, timeout=2):\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            return True\n    except OSError:\n        return False\n```\n\n### 6. Find files bigger than 100 MB\n```\nfrom pathlib import Path\nbig = [p for p in Path(\"/var/log\").rglob(\"*\") if p.is_file() and p.stat().st_size > 100_000_000]\n```\n\n### How to answer well\n1. Repeat the problem and ask about input size and format.\n2. Say your plan in one sentence before typing.\n3. Write small functions with clear names; handle the empty file / missing key case.\n4. Mention complexity simply: \"one pass through the file, O(n)\".\n5. Test with a tiny example out loud.\n\n> Interviewers care more about clear, working, safe code than clever one-liners.",
+    "te": "DevOps coding rounds సాధారణంగా practical గా ఉంటాయి, tricky puzzles కాదు. Classic questions, clean answers ఇక్కడ ఉన్నాయి. చదవడం మాత్రమే కాదు — మీరే type చేయండి.\n\n### 1. String reverse చేయడం\n```\ns = \"devops\"\nprint(s[::-1])          # 'spoved'\n```\nStep `-1` తో slicing వెనక్కి నడుస్తుంది. \"slicing లేకుండా\" అంటే: `\"\".join(reversed(s))`.\n\n### 2. File లో words లెక్కపెట్టి, top 5 చూపించడం\n```\nfrom collections import Counter\nwith open(\"app.log\") as f:\n    words = f.read().lower().split()\nprint(Counter(words).most_common(5))\n```\n\n### 3. Log లో duplicate IPs కనుక్కోవడం\n```\nimport re\nfrom collections import Counter\nwith open(\"access.log\") as f:\n    ips = re.findall(r\"\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b\", f.read())\ndups = [ip for ip, n in Counter(ips).items() if n > 1]\nprint(sorted(dups))\n```\nCounter లేకుండా అయితే రెండు sets వాడండి: `seen`, `dups` — already `seen` లో ఉంటే `dups` కి add చేయండి.\n\n### 4. JSON parse చేసి filter చేయడం\n```\nimport json\ndata = json.loads('{\"servers\": [{\"name\": \"web1\", \"status\": \"running\"},'\n                  ' {\"name\": \"db1\", \"status\": \"stopped\"}]}')\ndown = [s[\"name\"] for s in data[\"servers\"] if s[\"status\"] != \"running\"]\nprint(down)             # ['db1']\n```\n\n### 5. Ports open గా ఉన్నాయా check చేయడం\n```\nimport socket\ndef port_open(host, port, timeout=2):\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            return True\n    except OSError:\n        return False\n```\n\n### 6. 100 MB కంటే పెద్ద files కనుక్కోవడం\n```\nfrom pathlib import Path\nbig = [p for p in Path(\"/var/log\").rglob(\"*\") if p.is_file() and p.stat().st_size > 100_000_000]\n```\n\n### బాగా answer చేయడం ఎలా\n1. Problem ని మళ్ళీ చెప్పి, input size, format గురించి అడగండి.\n2. Type చేసే ముందు మీ plan ని ఒక sentence లో చెప్పండి.\n3. Clear names తో చిన్న functions రాయండి; empty file / missing key case handle చేయండి.\n4. Complexity simple గా చెప్పండి: \"file మీద ఒక్క pass, O(n)\".\n5. చిన్న example తో బయటకు చెబుతూ test చేయండి.\n\n> Clever one-liners కంటే clear గా, పని చేసే, safe code కే interviewers ఎక్కువ విలువ ఇస్తారు."
+   }
+  },
+  {
+   "id": "py-a1",
+   "level": "advanced",
+   "minutes": 11,
+   "title": {
+    "en": "AWS automation with boto3",
+    "te": "boto3 తో AWS automation"
+   },
+   "body": {
+    "en": "**boto3** is the official AWS SDK for Python. Anything you can click in the AWS console, you can script.\n\n### Credentials — never in code\nboto3 finds credentials automatically, in this order of common use: environment variables (`AWS_ACCESS_KEY_ID`...), the shared files from `aws configure` (`~/.aws/credentials`, with `--profile`), and **IAM roles** on EC2, ECS, Lambda or CI (OIDC). In production prefer roles — no long-lived keys at all.\n```\nimport boto3\nsession = boto3.Session(profile_name=\"dev\", region_name=\"ap-south-1\")\nec2 = session.client(\"ec2\")\n```\n\n### Clients vs resources\n- **client** — low-level, one method per API call, returns dictionaries. Covers every service. Most new code uses clients.\n- **resource** — older object-style interface for some services (S3, EC2, DynamoDB). AWS has said resources won't get new features, so prefer clients for new work.\n\n### Example: find running instances without an Owner tag\n```\nec2 = boto3.client(\"ec2\", region_name=\"ap-south-1\")\npaginator = ec2.get_paginator(\"describe_instances\")\npages = paginator.paginate(\n    Filters=[{\"Name\": \"instance-state-name\", \"Values\": [\"running\"]}])\nfor page in pages:\n    for reservation in page[\"Reservations\"]:\n        for inst in reservation[\"Instances\"]:\n            tags = {t[\"Key\"]: t[\"Value\"] for t in inst.get(\"Tags\", [])}\n            if \"Owner\" not in tags:\n                print(inst[\"InstanceId\"], inst[\"InstanceType\"])\n```\n- **Paginators** — AWS returns results in pages; a paginator loops for you. Forgetting pagination is a classic bug (\"my script only sees 50 buckets\").\n- Use **filters** server-side instead of downloading everything.\n\n### Handling errors\n```\nfrom botocore.exceptions import ClientError\ntry:\n    s3.head_bucket(Bucket=\"my-bucket\")\nexcept ClientError as e:\n    code = e.response[\"Error\"][\"Code\"]   # e.g. '404', '403', 'AccessDenied'\n```\nThrottling errors are retried by botocore's built-in retry modes; you can tune them with `botocore.config.Config(retries={\"mode\": \"standard\", \"max_attempts\": 10})`.\n\n### Safety habits\n- Least-privilege IAM policy for the script's role.\n- `--dry-run` options, and EC2's own `DryRun=True` parameter to test permissions.\n- Tag everything you create; log what you change.\n\n### Test without an AWS bill\nThe **moto** library fakes AWS inside your tests (`from moto import mock_aws`), so you can unit-test boto3 code with no account and no cost. You'll do this in the lab.",
+    "te": "**boto3** అనేది Python కోసం official AWS SDK. AWS console లో click చేయగలిగే ఏదైనా, script చేయొచ్చు.\n\n### Credentials — code లో ఎప్పుడూ కాదు\nboto3 credentials ని automatic గా కనుక్కుంటుంది, సాధారణంగా ఈ order లో: environment variables (`AWS_ACCESS_KEY_ID`...), `aws configure` తో వచ్చే shared files (`~/.aws/credentials`, `--profile` తో), EC2, ECS, Lambda లేదా CI (OIDC) మీద **IAM roles**. Production లో roles better — long-lived keys అసలు ఉండవు.\n```\nimport boto3\nsession = boto3.Session(profile_name=\"dev\", region_name=\"ap-south-1\")\nec2 = session.client(\"ec2\")\n```\n\n### Clients vs resources\n- **client** — low-level, ప్రతి API call కి ఒక method, dictionaries return చేస్తుంది. ప్రతి service ని cover చేస్తుంది. కొత్త code ఎక్కువగా clients వాడుతుంది.\n- **resource** — కొన్ని services (S3, EC2, DynamoDB) కి పాత object-style interface. Resources కి కొత్త features రావని AWS చెప్పింది, కాబట్టి కొత్త పనికి clients better.\n\n### Example: Owner tag లేని running instances కనుక్కోవడం\n```\nec2 = boto3.client(\"ec2\", region_name=\"ap-south-1\")\npaginator = ec2.get_paginator(\"describe_instances\")\npages = paginator.paginate(\n    Filters=[{\"Name\": \"instance-state-name\", \"Values\": [\"running\"]}])\nfor page in pages:\n    for reservation in page[\"Reservations\"]:\n        for inst in reservation[\"Instances\"]:\n            tags = {t[\"Key\"]: t[\"Value\"] for t in inst.get(\"Tags\", [])}\n            if \"Owner\" not in tags:\n                print(inst[\"InstanceId\"], inst[\"InstanceType\"])\n```\n- **Paginators** — AWS results ని pages లో ఇస్తుంది; paginator మీ కోసం loop చేస్తుంది. Pagination మర్చిపోవడం classic bug (\"నా script కి 50 buckets మాత్రమే కనిపిస్తున్నాయి\").\n- అన్నీ download చేయకుండా server-side **filters** వాడండి.\n\n### Errors handle చేయడం\n```\nfrom botocore.exceptions import ClientError\ntry:\n    s3.head_bucket(Bucket=\"my-bucket\")\nexcept ClientError as e:\n    code = e.response[\"Error\"][\"Code\"]   # ఉదా. '404', '403', 'AccessDenied'\n```\nThrottling errors ని botocore built-in retry modes retry చేస్తాయి; `botocore.config.Config(retries={\"mode\": \"standard\", \"max_attempts\": 10})` తో tune చేయొచ్చు.\n\n### Safety habits\n- Script role కి least-privilege IAM policy.\n- `--dry-run` options, permissions test చేయడానికి EC2 సొంత `DryRun=True` parameter.\n- Create చేసే ప్రతిదానికీ tag పెట్టండి; ఏమి మార్చారో log చేయండి.\n\n### AWS bill లేకుండా test చేయడం\n**moto** library మీ tests లోపల AWS ని fake చేస్తుంది (`from moto import mock_aws`) — account లేకుండా, ఖర్చు లేకుండా boto3 code ని unit-test చేయొచ్చు. Lab లో ఇదే చేస్తారు."
+   }
+  },
+  {
+   "id": "py-a2",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Testing with pytest, type hints, linting and packaging",
+    "te": "pytest తో testing, type hints, linting, packaging"
+   },
+   "body": {
+    "en": "Scripts become team tools. Team tools need tests, readable types, consistent style and a clean way to install.\n\n### pytest\n```\npip install pytest\n```\n`test_disk.py`:\n```\nfrom disk import disk_status\n\ndef test_critical():\n    assert disk_status(95) == \"CRITICAL\"\n\ndef test_custom_warning():\n    assert disk_status(80, warn=85) == \"OK\"\n```\nRun `pytest -q`. pytest finds files named `test_*.py` and functions named `test_*`.\n\nKey features:\n- **fixtures** — reusable setup, e.g. `tmp_path` gives a temporary folder.\n- **monkeypatch** — replace `requests.get` or environment variables during a test, so tests never call real servers.\n- **parametrize** — run one test with many inputs:\n```\nimport pytest\n@pytest.mark.parametrize(\"pct,expected\", [(10, \"OK\"), (80, \"WARNING\"), (95, \"CRITICAL\")])\ndef test_levels(pct, expected):\n    assert disk_status(pct) == expected\n```\nRun tests in CI (Jenkins or GitHub Actions) on every pull request.\n\n### Type hints\n```\ndef disk_status(percent: float, warn: int = 75, crit: int = 90) -> str:\n    ...\ndef load_hosts(path: str) -> list[str]:\n    ...\n```\nHints don't change how Python runs, but editors and checkers like **mypy** catch bugs before runtime (\"you passed a list where a string was expected\").\n\n### Linting and formatting\n- **ruff** — very fast linter (finds unused imports, bugs, style issues) and formatter.\n- **black** — popular formatter. Teams pick one style and enforce it in CI or pre-commit hooks.\n\n### Packaging with pyproject.toml\nTo share a tool as `pip install`-able:\n```\n[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"ops-tools\"\nversion = \"0.1.0\"\nrequires-python = \">=3.10\"\ndependencies = [\"requests>=2.31\", \"pyyaml>=6\"]\n\n[project.scripts]\nhealthcheck = \"ops_tools.healthcheck:main\"\n```\n`pip install .` installs it, and `[project.scripts]` creates a `healthcheck` command. Build wheels with `python -m build` and publish to PyPI, or to a private index in **Nexus** or **JFrog Artifactory**.\n\n> In interviews, saying \"I wrote pytest tests with mocked AWS calls and ran them in CI\" sets you apart from candidates who only wrote scripts.",
+    "te": "Scripts team tools అవుతాయి. Team tools కి tests, readable types, consistent style, install చేయడానికి clean మార్గం కావాలి.\n\n### pytest\n```\npip install pytest\n```\n`test_disk.py`:\n```\nfrom disk import disk_status\n\ndef test_critical():\n    assert disk_status(95) == \"CRITICAL\"\n\ndef test_custom_warning():\n    assert disk_status(80, warn=85) == \"OK\"\n```\n`pytest -q` run చేయండి. pytest `test_*.py` పేరుతో ఉన్న files ని, `test_*` పేరుతో ఉన్న functions ని కనుక్కుంటుంది.\n\nKey features:\n- **fixtures** — మళ్ళీ వాడే setup, ఉదా. `tmp_path` temporary folder ఇస్తుంది.\n- **monkeypatch** — test సమయంలో `requests.get` లేదా environment variables ని replace చేయడం, tests ఎప్పుడూ real servers ని call చేయకుండా.\n- **parametrize** — ఒక test ని చాలా inputs తో run చేయడం:\n```\nimport pytest\n@pytest.mark.parametrize(\"pct,expected\", [(10, \"OK\"), (80, \"WARNING\"), (95, \"CRITICAL\")])\ndef test_levels(pct, expected):\n    assert disk_status(pct) == expected\n```\nప్రతి pull request కి CI (Jenkins లేదా GitHub Actions) లో tests run చేయండి.\n\n### Type hints\n```\ndef disk_status(percent: float, warn: int = 75, crit: int = 90) -> str:\n    ...\ndef load_hosts(path: str) -> list[str]:\n    ...\n```\nHints Python run అయ్యే విధానాన్ని మార్చవు, కానీ editors, **mypy** లాంటి checkers runtime కి ముందే bugs పట్టుకుంటాయి (\"string expect చేసిన చోట list pass చేశారు\").\n\n### Linting, formatting\n- **ruff** — చాలా fast linter (unused imports, bugs, style issues కనుక్కుంటుంది), formatter కూడా.\n- **black** — popular formatter. Teams ఒక style ఎంచుకుని CI లో లేదా pre-commit hooks తో enforce చేస్తాయి.\n\n### pyproject.toml తో packaging\nTool ని `pip install` చేసేలా share చేయడానికి:\n```\n[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"ops-tools\"\nversion = \"0.1.0\"\nrequires-python = \">=3.10\"\ndependencies = [\"requests>=2.31\", \"pyyaml>=6\"]\n\n[project.scripts]\nhealthcheck = \"ops_tools.healthcheck:main\"\n```\n`pip install .` దాన్ని install చేస్తుంది, `[project.scripts]` ఒక `healthcheck` command create చేస్తుంది. `python -m build` తో wheels build చేసి PyPI కి, లేదా **Nexus** / **JFrog Artifactory** లోని private index కి publish చేయండి.\n\n> Interview లో \"mocked AWS calls తో pytest tests రాసి CI లో run చేశాను\" అని చెబితే, కేవలం scripts రాసిన candidates కంటే మీరు ముందుంటారు."
+   }
+  },
+  {
+   "id": "py-a3",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Concurrency: threads, processes and asyncio",
+    "te": "Concurrency: ఒకేసారి చాలా పనులు — threads, processes, asyncio"
+   },
+   "body": {
+    "en": "Checking 500 servers one by one, at 1 second each, takes over 8 minutes. Doing many at once can take seconds. That's **concurrency**.\n\n### First, what kind of work is it?\n- **I/O-bound** — waiting on network, disk or APIs (health checks, API calls, SSH). Most DevOps work is this.\n- **CPU-bound** — heavy calculation (compressing, hashing big files, parsing huge data).\n\n### The GIL in one paragraph\nIn standard CPython, the **Global Interpreter Lock** lets only one thread run Python bytecode at a time. Threads still help a lot for I/O-bound work, because the lock is released while waiting on the network. For CPU-bound work, use multiple **processes**. (Newer Python versions also offer an optional free-threaded build without the GIL, but most production systems still use the standard build.)\n\n### ThreadPoolExecutor — the easiest win for I/O\n```\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\nimport requests\n\ndef check(url):\n    try:\n        return url, requests.get(url, timeout=5).status_code\n    except requests.RequestException as e:\n        return url, type(e).__name__\n\nurls = [f\"https://service-{i}.example.com/health\" for i in range(50)]\nwith ThreadPoolExecutor(max_workers=20) as pool:\n    futures = [pool.submit(check, u) for u in urls]\n    for fut in as_completed(futures):\n        print(*fut.result())\n```\n`max_workers` limits how many run at once — don't flood a server or hit API rate limits.\n\n### ProcessPoolExecutor — for CPU work\nSame interface; just swap the class. Each worker is a separate Python process with its own memory.\n\n### asyncio — thousands of connections\n`async`/`await` runs many network tasks in one thread, with very low overhead. It needs async-aware libraries (like `aiohttp` or `httpx`).\n```\nimport asyncio\n\nasync def ping(host):\n    await asyncio.sleep(1)          # pretend network call\n    return host\n\nasync def main():\n    results = await asyncio.gather(*(ping(f\"h{i}\") for i in range(100)))\n    print(len(results), \"done\")     # ~1 second, not 100\n\nasyncio.run(main())\n```\n\n### Choosing\n- A few hundred API/SSH calls → threads (simple, works with `requests`, `boto3`, `paramiko`).\n- Thousands of concurrent connections → asyncio.\n- Heavy CPU → processes.\n\n> Watch out for shared state: if threads update the same list or counter, protect it with a `threading.Lock`, or better, collect results from futures as above.",
+    "te": "500 servers ని ఒక్కొక్కటిగా, ఒక్కోదానికి 1 second తో check చేస్తే 8 నిమిషాలకు పైగా పడుతుంది. చాలా ఒకేసారి చేస్తే seconds లో అవుతుంది. అదే **concurrency**.\n\n### ముందు, ఇది ఏ రకమైన పని?\n- **I/O-bound** — network, disk, APIs కోసం wait చేయడం (health checks, API calls, SSH). చాలా DevOps పని ఇదే.\n- **CPU-bound** — heavy calculation (compress చేయడం, పెద్ద files hash చేయడం, పెద్ద data parse చేయడం).\n\n### ఒక్క paragraph లో GIL\nStandard CPython లో **Global Interpreter Lock** ఒకేసారి ఒక thread మాత్రమే Python bytecode run చేసేలా చేస్తుంది. Network కోసం wait చేసేటప్పుడు lock release అవుతుంది కాబట్టి I/O-bound పనికి threads ఇంకా బాగా help చేస్తాయి. CPU-bound పనికి multiple **processes** వాడండి. (కొత్త Python versions GIL లేని optional free-threaded build కూడా ఇస్తున్నాయి, కానీ చాలా production systems ఇంకా standard build నే వాడుతున్నాయి.)\n\n### ThreadPoolExecutor — I/O కి easiest win\n```\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\nimport requests\n\ndef check(url):\n    try:\n        return url, requests.get(url, timeout=5).status_code\n    except requests.RequestException as e:\n        return url, type(e).__name__\n\nurls = [f\"https://service-{i}.example.com/health\" for i in range(50)]\nwith ThreadPoolExecutor(max_workers=20) as pool:\n    futures = [pool.submit(check, u) for u in urls]\n    for fut in as_completed(futures):\n        print(*fut.result())\n```\n`max_workers` ఒకేసారి ఎన్ని run అవ్వాలో limit చేస్తుంది — server ని flood చేయకండి, API rate limits దాటకండి.\n\n### ProcessPoolExecutor — CPU పనికి\nఅదే interface; class మాత్రమే మార్చండి. ప్రతి worker సొంత memory ఉన్న separate Python process.\n\n### asyncio — వేల connections\n`async`/`await` చాలా network tasks ని ఒకే thread లో, చాలా తక్కువ overhead తో run చేస్తుంది. Async-aware libraries (`aiohttp` లేదా `httpx` లాంటివి) కావాలి.\n```\nimport asyncio\n\nasync def ping(host):\n    await asyncio.sleep(1)          # network call లా నటించడం\n    return host\n\nasync def main():\n    results = await asyncio.gather(*(ping(f\"h{i}\") for i in range(100)))\n    print(len(results), \"done\")     # ~1 second, 100 కాదు\n\nasyncio.run(main())\n```\n\n### ఎంచుకోవడం\n- కొన్ని వందల API/SSH calls → threads (simple, `requests`, `boto3`, `paramiko` తో పని చేస్తాయి).\n- వేల concurrent connections → asyncio.\n- Heavy CPU → processes.\n\n> Shared state జాగ్రత్త: threads ఒకే list లేదా counter ని update చేస్తే, `threading.Lock` తో protect చేయండి, లేదా ఇంకా better — పైన చూపినట్టు futures నుండి results collect చేయండి."
+   }
+  },
+  {
+   "id": "py-a4",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Production-grade ops scripts: monitoring checks, scheduling and safety",
+    "te": "Production-grade ops scripts: monitoring checks, scheduling, జాగ్రత్తలు"
+   },
+   "body": {
+    "en": "A script that runs on your laptop once is easy. A script that runs every 5 minutes on production for a year must be designed.\n\n### Design checklist\n- **Idempotent** — running it twice does no harm (check before you create or delete).\n- **Configurable** — settings from arguments, environment variables or a YAML file; no hard-coded hosts.\n- **Secrets** from environment variables or a secret manager (AWS Secrets Manager, Vault) — never in code or Git.\n- **Timeouts and retries** on every network call.\n- **Clear exit codes and logs** with timestamps.\n- **Dry-run mode** for anything destructive.\n- **Pinned dependencies** in a venv or container image.\n\n### A health check that monitoring can read\nMonitoring systems understand simple contracts. Two common ones:\n1. **Exit codes** — the Nagios-style convention: `0` OK, `1` WARNING, `2` CRITICAL, `3` UNKNOWN.\n2. **Metrics** — expose numbers for Prometheus. The `prometheus_client` library can serve a `/metrics` endpoint, or push batch-job results to a Pushgateway.\n```\nfrom prometheus_client import Gauge, start_http_server\nimport shutil, time\n\ndisk_used = Gauge(\"disk_used_ratio\", \"Disk used ratio\", [\"mount\"])\nstart_http_server(9105)              # http://host:9105/metrics\nwhile True:\n    t, u, _ = shutil.disk_usage(\"/\")\n    disk_used.labels(mount=\"/\").set(u / t)\n    time.sleep(30)\n```\nGrafana can then graph it and alert.\n\n### Scheduling\n- **cron** — the classic. Use full paths and log output:\n```\n*/5 * * * * /opt/ops/.venv/bin/python /opt/ops/check.py >> /var/log/ops/check.log 2>&1\n```\n- **systemd timers** — better logging (`journalctl`), retries, and dependencies.\n- **Kubernetes CronJob**, **Jenkins** scheduled jobs (`cron` trigger), or **AWS EventBridge** + Lambda for cloud-native scheduling.\n- Prevent overlapping runs (a lock file, or `flock` in cron).\n\n### Packaging for delivery\nShip scripts as a container image or an installable package, versioned in Git and built by CI, so every server runs the same tested version.\n\n### Typical interview scenario\n\"Write a script that checks 200 URLs every 5 minutes and alerts if any fail twice in a row.\" Talk through: config file of URLs, threaded checks with timeouts, state stored between runs (a small JSON file or a metric), alert via a webhook to Slack/Teams/PagerDuty, exit codes, logs, and a test suite.",
+    "te": "Laptop లో ఒక్కసారి run అయ్యే script easy. ఒక సంవత్సరం పాటు production లో ప్రతి 5 నిమిషాలకు run అయ్యే script ని design చేయాలి.\n\n### Design checklist\n- **Idempotent** — రెండుసార్లు run చేసినా నష్టం లేదు (create లేదా delete చేసే ముందు check చేయండి).\n- **Configurable** — settings arguments, environment variables లేదా YAML file నుండి; hosts ని hard-code చేయకూడదు.\n- **Secrets** environment variables లేదా secret manager (AWS Secrets Manager, Vault) నుండి — code లో, Git లో ఎప్పుడూ కాదు.\n- ప్రతి network call కి **timeouts, retries**.\n- Timestamps తో **clear exit codes, logs**.\n- Destructive పనులన్నిటికీ **dry-run mode**.\n- venv లేదా container image లో **pinned dependencies**.\n\n### Monitoring చదవగలిగే health check\nMonitoring systems కి simple contracts అర్థమవుతాయి. రెండు common వి:\n1. **Exit codes** — Nagios-style convention: `0` OK, `1` WARNING, `2` CRITICAL, `3` UNKNOWN.\n2. **Metrics** — Prometheus కోసం numbers expose చేయడం. `prometheus_client` library `/metrics` endpoint serve చేయగలదు, లేదా batch-job results ని Pushgateway కి push చేయొచ్చు.\n```\nfrom prometheus_client import Gauge, start_http_server\nimport shutil, time\n\ndisk_used = Gauge(\"disk_used_ratio\", \"Disk used ratio\", [\"mount\"])\nstart_http_server(9105)              # http://host:9105/metrics\nwhile True:\n    t, u, _ = shutil.disk_usage(\"/\")\n    disk_used.labels(mount=\"/\").set(u / t)\n    time.sleep(30)\n```\nతర్వాత Grafana దాన్ని graph చేసి alert చేయగలదు.\n\n### Scheduling\n- **cron** — classic. Full paths వాడి output ని log చేయండి:\n```\n*/5 * * * * /opt/ops/.venv/bin/python /opt/ops/check.py >> /var/log/ops/check.log 2>&1\n```\n- **systemd timers** — better logging (`journalctl`), retries, dependencies.\n- Cloud-native scheduling కి **Kubernetes CronJob**, **Jenkins** scheduled jobs (`cron` trigger), లేదా **AWS EventBridge** + Lambda.\n- Runs ఒకదాని మీద ఒకటి overlap అవ్వకుండా చూడండి (lock file, లేదా cron లో `flock`).\n\n### Delivery కోసం packaging\nScripts ని container image గా లేదా installable package గా ship చేయండి, Git లో version చేసి CI తో build చేయండి — అప్పుడు ప్రతి server అదే tested version run చేస్తుంది.\n\n### Typical interview scenario\n\"200 URLs ని ప్రతి 5 నిమిషాలకు check చేసి, ఏదైనా వరుసగా రెండుసార్లు fail అయితే alert చేసే script రాయండి.\" ఇలా explain చేయండి: URLs config file, timeouts తో threaded checks, runs మధ్య state store చేయడం (చిన్న JSON file లేదా metric), Slack/Teams/PagerDuty కి webhook ద్వారా alert, exit codes, logs, test suite."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "py-lab1",
+   "level": "beginner",
+   "minutes": 20,
+   "title": {
+    "en": "Set up a project with a virtual environment",
+    "te": "Virtual environment తో project setup"
+   },
+   "goal": {
+    "en": "Create a clean Python project with its own venv, install a package, save requirements, and write a small server-info script.",
+    "te": "సొంత venv తో clean Python project create చేసి, ఒక package install చేసి, requirements save చేసి, చిన్న server-info script రాయడం."
+   },
+   "where": {
+    "en": "Your own laptop (Linux, Mac, or Windows with WSL) or the free Killercoda Ubuntu playground in your browser (free account, 1-hour sessions). Check `python3 --version` first; on Ubuntu install venv support with `sudo apt install -y python3-venv` if needed.",
+    "te": "మీ సొంత laptop (Linux, Mac, లేదా WSL తో Windows) లేదా browser లో free Killercoda Ubuntu playground (free account, 1-గంట sessions). ముందు `python3 --version` check చేయండి; Ubuntu లో అవసరమైతే `sudo apt install -y python3-venv` తో venv support install చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create the project folder and a virtual environment, then activate it.",
+      "te": "Project folder, virtual environment create చేసి activate చేయండి."
+     },
+     "cmd": "mkdir ops-scripts && cd ops-scripts\npython3 -m venv .venv\nsource .venv/bin/activate\nwhich python"
+    },
+    {
+     "text": {
+      "en": "Install packages into the venv and save the list.",
+      "te": "venv లోకి packages install చేసి list save చేయండి."
+     },
+     "cmd": "pip install requests pyyaml\npip freeze > requirements.txt\ncat requirements.txt"
+    },
+    {
+     "text": {
+      "en": "Write a script that prints basic facts about this machine.",
+      "te": "ఈ machine గురించి basic facts print చేసే script రాయండి."
+     },
+     "cmd": "cat > server_info.py <<'EOF'\nimport os\nimport platform\nimport shutil\n\ntotal, used, free = shutil.disk_usage(\"/\")\nprint(f\"Host:     {platform.node()}\")\nprint(f\"OS:       {platform.system()} {platform.release()}\")\nprint(f\"Python:   {platform.python_version()}\")\nprint(f\"CPUs:     {os.cpu_count()}\")\nprint(f\"Disk /:   {used / total:.0%} used, {free // 1_000_000_000} GB free\")\nprint(f\"APP_ENV:  {os.environ.get('APP_ENV', 'not set')}\")\nEOF\npython server_info.py"
+    },
+    {
+     "text": {
+      "en": "Pass a setting through an environment variable, the way CI and containers do.",
+      "te": "CI, containers చేసినట్టు environment variable ద్వారా ఒక setting pass చేయండి."
+     },
+     "cmd": "APP_ENV=staging python server_info.py"
+    },
+    {
+     "text": {
+      "en": "Add a .gitignore so the venv is never committed, then deactivate.",
+      "te": "venv ఎప్పుడూ commit అవ్వకుండా .gitignore add చేసి, deactivate చేయండి."
+     },
+     "cmd": "printf '.venv/\\n__pycache__/\\n' > .gitignore\ndeactivate"
+    }
+   ],
+   "check": {
+    "en": "`which python` pointed inside `ops-scripts/.venv`, the script printed your host details, and the second run showed `APP_ENV:  staging`.",
+    "te": "`which python` `ops-scripts/.venv` లోపలికి point చేయాలి, script మీ host details print చేయాలి, రెండో run లో `APP_ENV:  staging` కనిపించాలి."
+   }
+  },
+  {
+   "id": "py-lab2",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Log file analyser",
+    "te": "Log file analyser — logs నుండి సమాచారం తీయడం"
+   },
+   "goal": {
+    "en": "Read a log file line by line, count lines per level, and find which IPs cause the most errors — a classic interview task.",
+    "te": "Log file ని line by line చదివి, ప్రతి level కి lines లెక్కపెట్టి, ఎక్కువ errors కి కారణమైన IPs కనుక్కోవడం — classic interview task."
+   },
+   "where": {
+    "en": "Your own laptop (Linux, Mac, or Windows with WSL) or the free Killercoda Ubuntu playground in your browser (free account, 1-hour sessions). Check `python3 --version` first; on Ubuntu install venv support with `sudo apt install -y python3-venv` if needed.",
+    "te": "మీ సొంత laptop (Linux, Mac, లేదా WSL తో Windows) లేదా browser లో free Killercoda Ubuntu playground (free account, 1-గంట sessions). ముందు `python3 --version` check చేయండి; Ubuntu లో అవసరమైతే `sudo apt install -y python3-venv` తో venv support install చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a sample log file.",
+      "te": "Sample log file create చేయండి."
+     },
+     "cmd": "cat > app.log <<'EOF'\n2026-12-01 10:00:01 INFO 10.0.0.5 GET /home 200\n2026-12-01 10:00:02 ERROR 10.0.0.7 GET /pay 500\n2026-12-01 10:00:03 INFO 10.0.0.5 GET /cart 200\n2026-12-01 10:00:04 WARNING 10.0.0.9 GET /search 429\n2026-12-01 10:00:05 ERROR 10.0.0.7 POST /pay 500\n2026-12-01 10:00:06 ERROR 10.0.0.8 GET /login 502\n2026-12-01 10:00:07 INFO 10.0.0.6 GET /home 200\nEOF"
+    },
+    {
+     "text": {
+      "en": "Write the analyser script.",
+      "te": "Analyser script రాయండి."
+     },
+     "cmd": "cat > log_report.py <<'EOF'\nimport sys\nfrom collections import Counter\n\n\ndef analyse(path):\n    levels = Counter()\n    error_ips = Counter()\n    with open(path) as f:\n        for line in f:\n            parts = line.split()\n            if len(parts) < 7:\n                continue  # skip broken lines\n            level, ip = parts[2], parts[3]\n            levels[level] += 1\n            if level == \"ERROR\":\n                error_ips[ip] += 1\n    return levels, error_ips\n\n\nif __name__ == \"__main__\":\n    path = sys.argv[1] if len(sys.argv) > 1 else \"app.log\"\n    levels, error_ips = analyse(path)\n    print(\"Lines per level:\")\n    for level, count in levels.most_common():\n        print(f\"  {level}: {count}\")\n    print(\"Top IPs causing errors:\")\n    for ip, count in error_ips.most_common(3):\n        print(f\"  {ip}: {count}\")\nEOF"
+    },
+    {
+     "text": {
+      "en": "Run it.",
+      "te": "Run చేయండి."
+     },
+     "cmd": "python3 log_report.py app.log"
+    },
+    {
+     "text": {
+      "en": "Add a broken line and confirm the script skips it instead of crashing.",
+      "te": "ఒక broken line add చేసి, script crash అవ్వకుండా దాన్ని skip చేస్తుందని confirm చేయండి."
+     },
+     "cmd": "echo \"garbage line\" >> app.log\npython3 log_report.py app.log"
+    },
+    {
+     "text": {
+      "en": "Challenge: change the script to also print how many requests each path got (hint: parts[5] and another Counter).",
+      "te": "Challenge: ప్రతి path కి ఎన్ని requests వచ్చాయో కూడా print చేసేలా script మార్చండి (hint: parts[5], ఇంకో Counter)."
+     }
+    }
+   ],
+   "check": {
+    "en": "The output shows `INFO: 3`, `ERROR: 3`, `WARNING: 1`, and the top error IP is `10.0.0.7: 2`. The broken line causes no crash.",
+    "te": "Output లో `INFO: 3`, `ERROR: 3`, `WARNING: 1` కనిపించాలి, top error IP `10.0.0.7: 2` అవ్వాలి. Broken line వల్ల crash అవ్వకూడదు."
+   }
+  },
+  {
+   "id": "py-lab3",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Build a website health-check CLI",
+    "te": "Website health-check CLI build చేయడం"
+   },
+   "goal": {
+    "en": "Write a real command-line tool with argparse, logging, timeouts and exit codes that checks a list of URLs.",
+    "te": "URLs list ని check చేసే, argparse, logging, timeouts, exit codes ఉన్న నిజమైన command-line tool రాయడం."
+   },
+   "where": {
+    "en": "Your own laptop (Linux, Mac, or Windows with WSL) or the free Killercoda Ubuntu playground in your browser (free account, 1-hour sessions). Check `python3 --version` first; on Ubuntu install venv support with `sudo apt install -y python3-venv` if needed.",
+    "te": "మీ సొంత laptop (Linux, Mac, లేదా WSL తో Windows) లేదా browser లో free Killercoda Ubuntu playground (free account, 1-గంట sessions). ముందు `python3 --version` check చేయండి; Ubuntu లో అవసరమైతే `sudo apt install -y python3-venv` తో venv support install చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "In your venv from Lab 1 (activate it again), make sure requests is installed.",
+      "te": "Lab 1 venv లో (మళ్ళీ activate చేసి), requests install అయి ఉందని చూసుకోండి."
+     },
+     "cmd": "cd ops-scripts && source .venv/bin/activate\npip install requests"
+    },
+    {
+     "text": {
+      "en": "Create the tool.",
+      "te": "Tool create చేయండి."
+     },
+     "cmd": "cat > healthcheck.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Check that websites answer with HTTP 200.\"\"\"\nimport argparse\nimport logging\nimport sys\nimport time\n\nimport requests\n\nlog = logging.getLogger(\"healthcheck\")\n\n\ndef check(url, timeout):\n    start = time.monotonic()\n    try:\n        r = requests.get(url, timeout=timeout)\n    except requests.RequestException as e:\n        log.error(\"%s -> FAILED (%s)\", url, type(e).__name__)\n        return False\n    ms = int((time.monotonic() - start) * 1000)\n    log.info(\"%s -> %s in %d ms\", url, r.status_code, ms)\n    return r.status_code == 200\n\n\ndef main():\n    p = argparse.ArgumentParser(description=__doc__)\n    p.add_argument(\"urls\", nargs=\"*\", help=\"URLs to check\")\n    p.add_argument(\"-f\", \"--file\", help=\"file with one URL per line\")\n    p.add_argument(\"-t\", \"--timeout\", type=float, default=5.0)\n    args = p.parse_args()\n    logging.basicConfig(level=logging.INFO,\n                        format=\"%(asctime)s %(levelname)s %(message)s\")\n    urls = list(args.urls)\n    if args.file:\n        with open(args.file) as f:\n            urls += [ln.strip() for ln in f if ln.strip() and not ln.startswith(\"#\")]\n    if not urls:\n        p.error(\"give at least one URL or --file\")\n    failed = [u for u in urls if not check(u, args.timeout)]\n    if failed:\n        log.error(\"%d of %d checks failed\", len(failed), len(urls))\n        sys.exit(1)\n    log.info(\"all %d checks passed\", len(urls))\n\n\nif __name__ == \"__main__\":\n    main()\nEOF"
+    },
+    {
+     "text": {
+      "en": "Read the automatic help text.",
+      "te": "Automatic help text చదవండి."
+     },
+     "cmd": "python healthcheck.py --help"
+    },
+    {
+     "text": {
+      "en": "Create a URL list file and run the check. Then print the exit code.",
+      "te": "URL list file create చేసి check run చేయండి. తర్వాత exit code print చేయండి."
+     },
+     "cmd": "printf 'https://www.python.org\\n# comments are ignored\\nhttps://pypi.org\\n' > urls.txt\npython healthcheck.py -f urls.txt\necho \"exit code: $?\""
+    },
+    {
+     "text": {
+      "en": "Add a URL that cannot work and see the failure and the non-zero exit code.",
+      "te": "పని చేయని URL add చేసి failure, non-zero exit code చూడండి."
+     },
+     "cmd": "python healthcheck.py https://pypi.org https://does-not-exist.invalid -t 3\necho \"exit code: $?\""
+    },
+    {
+     "text": {
+      "en": "Run it with no URLs at all and see argparse's usage error.",
+      "te": "URLs ఏవీ లేకుండా run చేసి argparse usage error చూడండి."
+     },
+     "cmd": "python healthcheck.py\necho \"exit code: $?\""
+    },
+    {
+     "text": {
+      "en": "Use the exit code in a shell chain, the way a deploy script would.",
+      "te": "Deploy script చేసినట్టు shell chain లో exit code వాడండి."
+     },
+     "cmd": "python healthcheck.py -f urls.txt && echo \"Safe to deploy\" || echo \"Stop: something is down\""
+    }
+   ],
+   "check": {
+    "en": "Healthy URLs log `-> 200 in N ms` and give exit code 0; the `.invalid` URL logs `FAILED (ConnectionError)` and gives exit code 1; running with no URLs gives a usage error (exit code 2).",
+    "te": "Healthy URLs `-> 200 in N ms` log చేసి exit code 0 ఇవ్వాలి; `.invalid` URL `FAILED (ConnectionError)` log చేసి exit code 1 ఇవ్వాలి; URLs లేకుండా run చేస్తే usage error (exit code 2) రావాలి."
+   }
+  },
+  {
+   "id": "py-lab4",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Config-driven disk alert with YAML, JSON and cron",
+    "te": "YAML, JSON, cron తో config-driven disk alert"
+   },
+   "goal": {
+    "en": "Read thresholds from YAML, check disk usage, run a shell command with subprocess, write a JSON report, exit with an alert code, and schedule it with cron.",
+    "te": "YAML నుండి thresholds చదివి, disk usage check చేసి, subprocess తో shell command run చేసి, JSON report రాసి, alert code తో exit అయ్యి, cron తో schedule చేయడం."
+   },
+   "where": {
+    "en": "Your own laptop (Linux, Mac, or Windows with WSL) or the free Killercoda Ubuntu playground in your browser (free account, 1-hour sessions). Check `python3 --version` first; on Ubuntu install venv support with `sudo apt install -y python3-venv` if needed.",
+    "te": "మీ సొంత laptop (Linux, Mac, లేదా WSL తో Windows) లేదా browser లో free Killercoda Ubuntu playground (free account, 1-గంట sessions). ముందు `python3 --version` check చేయండి; Ubuntu లో అవసరమైతే `sudo apt install -y python3-venv` తో venv support install చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "In your venv, install PyYAML and create the config file.",
+      "te": "మీ venv లో PyYAML install చేసి config file create చేయండి."
+     },
+     "cmd": "source .venv/bin/activate\npip install pyyaml\ncat > config.yaml <<'EOF'\nthreshold_percent: 80\npaths:\n  - /\n  - /tmp\nreport_file: disk_report.json\nEOF"
+    },
+    {
+     "text": {
+      "en": "Create the checker script.",
+      "te": "Checker script create చేయండి."
+     },
+     "cmd": "cat > disk_check.py <<'EOF'\nimport json\nimport shutil\nimport subprocess\nimport sys\nfrom datetime import datetime, timezone\n\nimport yaml\n\n\ndef used_percent(path):\n    total, used, _free = shutil.disk_usage(path)\n    return round(used / total * 100, 1)\n\n\ndef main():\n    with open(\"config.yaml\") as f:\n        cfg = yaml.safe_load(f)\n    results = []\n    for path in cfg[\"paths\"]:\n        pct = used_percent(path)\n        results.append({\"path\": path, \"used_percent\": pct,\n                        \"alert\": pct >= cfg[\"threshold_percent\"]})\n    host = subprocess.run([\"hostname\"], capture_output=True, text=True,\n                          check=True).stdout.strip()\n    report = {\"host\": host,\n              \"time\": datetime.now(timezone.utc).isoformat(timespec=\"seconds\"),\n              \"results\": results}\n    with open(cfg[\"report_file\"], \"w\") as f:\n        json.dump(report, f, indent=2)\n    print(json.dumps(report, indent=2))\n    if any(r[\"alert\"] for r in results):\n        sys.exit(2)\n\n\nif __name__ == \"__main__\":\n    main()\nEOF"
+    },
+    {
+     "text": {
+      "en": "Run it. Look at the printed JSON and the saved report file.",
+      "te": "Run చేయండి. Print అయిన JSON, save అయిన report file చూడండి."
+     },
+     "cmd": "python disk_check.py\necho \"exit code: $?\"\ncat disk_report.json"
+    },
+    {
+     "text": {
+      "en": "Force an alert by lowering the threshold to 1%, and see exit code 2.",
+      "te": "Threshold ని 1% కి తగ్గించి alert force చేసి, exit code 2 చూడండి."
+     },
+     "cmd": "sed -i 's/threshold_percent: 80/threshold_percent: 1/' config.yaml\npython disk_check.py > /dev/null\necho \"exit code: $?\""
+    },
+    {
+     "text": {
+      "en": "Schedule it every 15 minutes with cron (on your own Linux machine or WSL). Use full paths. Replace /home/you with your real path (`pwd` shows it).",
+      "te": "cron తో ప్రతి 15 నిమిషాలకు schedule చేయండి (మీ సొంత Linux machine లేదా WSL లో). Full paths వాడండి. /home/you ని మీ real path తో మార్చండి (`pwd` చూపిస్తుంది)."
+     },
+     "cmd": "crontab -e\n# add this line, then save:\n*/15 * * * * cd /home/you/ops-scripts && /home/you/ops-scripts/.venv/bin/python disk_check.py >> disk_check.log 2>&1"
+    },
+    {
+     "text": {
+      "en": "Confirm the cron entry is saved.",
+      "te": "cron entry save అయిందని confirm చేయండి."
+     },
+     "cmd": "crontab -l"
+    }
+   ],
+   "check": {
+    "en": "`disk_report.json` contains your host name, a UTC time and one result per path; the normal run exits 0, the 1% run exits 2, and `crontab -l` shows your line.",
+    "te": "`disk_report.json` లో మీ host name, UTC time, ప్రతి path కి ఒక result ఉండాలి; normal run 0 తో, 1% run 2 తో exit అవ్వాలి, `crontab -l` మీ line ని చూపించాలి."
+   }
+  },
+  {
+   "id": "py-lab5",
+   "level": "advanced",
+   "minutes": 35,
+   "title": {
+    "en": "AWS automation with boto3, tested with moto (no AWS account needed)",
+    "te": "boto3 తో AWS automation, moto తో test (AWS account అవసరం లేదు)"
+   },
+   "goal": {
+    "en": "Write a compliance check that finds S3 buckets missing an Owner tag, and prove it works with pytest tests that use a fake AWS.",
+    "te": "Owner tag లేని S3 buckets ని కనుక్కునే compliance check రాసి, fake AWS వాడే pytest tests తో అది పని చేస్తుందని prove చేయడం."
+   },
+   "where": {
+    "en": "Your laptop or Killercoda Ubuntu, with internet for pip. moto fakes AWS locally, so there is no AWS account, no keys and no bill.",
+    "te": "మీ laptop లేదా Killercoda Ubuntu, pip కోసం internet తో. moto AWS ని local గా fake చేస్తుంది — AWS account, keys, bill ఏవీ అవసరం లేదు."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a fresh project and install boto3, moto and pytest.",
+      "te": "కొత్త project create చేసి boto3, moto, pytest install చేయండి."
+     },
+     "cmd": "mkdir aws-audit && cd aws-audit\npython3 -m venv .venv && source .venv/bin/activate\npip install boto3 'moto[s3]' pytest"
+    },
+    {
+     "text": {
+      "en": "Write the audit function. Note the ClientError handling: S3 raises NoSuchTagSet when a bucket has no tags.",
+      "te": "Audit function రాయండి. ClientError handling గమనించండి: bucket కి tags లేకపోతే S3 NoSuchTagSet raise చేస్తుంది."
+     },
+     "cmd": "cat > s3_audit.py <<'EOF'\nimport boto3\nfrom botocore.exceptions import ClientError\n\n\ndef untagged_buckets(s3, required_tag=\"Owner\"):\n    \"\"\"Return names of buckets that do not have the required tag.\"\"\"\n    missing = []\n    for bucket in s3.list_buckets()[\"Buckets\"]:\n        name = bucket[\"Name\"]\n        try:\n            tags = s3.get_bucket_tagging(Bucket=name)[\"TagSet\"]\n        except ClientError as e:\n            if e.response[\"Error\"][\"Code\"] == \"NoSuchTagSet\":\n                tags = []\n            else:\n                raise\n        if required_tag not in {t[\"Key\"] for t in tags}:\n            missing.append(name)\n    return sorted(missing)\n\n\nif __name__ == \"__main__\":\n    print(untagged_buckets(boto3.client(\"s3\")))\nEOF"
+    },
+    {
+     "text": {
+      "en": "Write tests. The fixture sets fake credentials and starts the AWS mock before creating the client.",
+      "te": "Tests రాయండి. Fixture fake credentials set చేసి, client create చేసే ముందు AWS mock start చేస్తుంది."
+     },
+     "cmd": "cat > test_s3_audit.py <<'EOF'\nimport boto3\nimport pytest\nfrom moto import mock_aws\n\nfrom s3_audit import untagged_buckets\n\n\n@pytest.fixture\ndef s3(monkeypatch):\n    # fake credentials so the test can never touch a real AWS account\n    monkeypatch.setenv(\"AWS_ACCESS_KEY_ID\", \"testing\")\n    monkeypatch.setenv(\"AWS_SECRET_ACCESS_KEY\", \"testing\")\n    monkeypatch.setenv(\"AWS_DEFAULT_REGION\", \"us-east-1\")\n    with mock_aws():\n        yield boto3.client(\"s3\", region_name=\"us-east-1\")\n\n\ndef test_finds_bucket_without_owner_tag(s3):\n    s3.create_bucket(Bucket=\"team-a-logs\")\n    s3.create_bucket(Bucket=\"old-backup\")\n    s3.put_bucket_tagging(\n        Bucket=\"team-a-logs\",\n        Tagging={\"TagSet\": [{\"Key\": \"Owner\", \"Value\": \"team-a\"}]},\n    )\n    assert untagged_buckets(s3) == [\"old-backup\"]\n\n\ndef test_no_buckets_means_nothing_missing(s3):\n    assert untagged_buckets(s3) == []\nEOF"
+    },
+    {
+     "text": {
+      "en": "Run the tests.",
+      "te": "Tests run చేయండి."
+     },
+     "cmd": "pytest -v"
+    },
+    {
+     "text": {
+      "en": "Break it on purpose: change `required_tag not in` to `required_tag in` in s3_audit.py, run pytest again and read the failure. Then change it back.",
+      "te": "కావాలనే break చేయండి: s3_audit.py లో `required_tag not in` ని `required_tag in` గా మార్చి, మళ్ళీ pytest run చేసి failure చదవండి. తర్వాత వెనక్కి మార్చండి."
+     },
+     "cmd": "sed -i 's/required_tag not in/required_tag in/' s3_audit.py\npytest -q\nsed -i 's/required_tag in {/required_tag not in {/' s3_audit.py\npytest -q"
+    },
+    {
+     "text": {
+      "en": "Optional, only if you have your own AWS account with credentials configured: run it for real. It only reads bucket names and tags.",
+      "te": "Optional, మీకు సొంత AWS account, credentials configure అయి ఉంటేనే: నిజంగా run చేయండి. ఇది bucket names, tags మాత్రమే చదువుతుంది."
+     },
+     "cmd": "python s3_audit.py"
+    }
+   ],
+   "check": {
+    "en": "`pytest -v` shows `2 passed`; the broken version shows a failing assertion listing the wrong buckets; after fixing it is green again.",
+    "te": "`pytest -v` లో `2 passed` కనిపించాలి; break చేసిన version తప్పు buckets చూపించే failing assertion ఇవ్వాలి; fix చేశాక మళ్ళీ green అవ్వాలి."
+   }
+  },
+  {
+   "id": "py-lab6",
+   "level": "advanced",
+   "minutes": 30,
+   "title": {
+    "en": "Speed up checks with concurrency",
+    "te": "Concurrency తో checks ని fast చేయడం"
+   },
+   "goal": {
+    "en": "Measure how threads turn a 10-second sequential check of slow services into about 1 second.",
+    "te": "Slow services యొక్క 10-second sequential check ని threads సుమారు 1 second కి ఎలా తగ్గిస్తాయో measure చేయడం."
+   },
+   "where": {
+    "en": "Your own laptop (Linux, Mac, or Windows with WSL) or the free Killercoda Ubuntu playground in your browser (free account, 1-hour sessions). Check `python3 --version` first; on Ubuntu install venv support with `sudo apt install -y python3-venv` if needed.",
+    "te": "మీ సొంత laptop (Linux, Mac, లేదా WSL తో Windows) లేదా browser లో free Killercoda Ubuntu playground (free account, 1-గంట sessions). ముందు `python3 --version` check చేయండి; Ubuntu లో అవసరమైతే `sudo apt install -y python3-venv` తో venv support install చేయండి."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a tiny local web server where every request takes 1 second.",
+      "te": "ప్రతి request కి 1 second పట్టే చిన్న local web server create చేయండి."
+     },
+     "cmd": "cat > slow_server.py <<'EOF'\nimport time\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\n\n\nclass Slow(BaseHTTPRequestHandler):\n    def do_GET(self):\n        time.sleep(1)  # pretend every request takes 1 second\n        self.send_response(200)\n        self.end_headers()\n        self.wfile.write(b\"ok\\n\")\n\n    def log_message(self, *args):\n        pass  # keep the terminal quiet\n\n\nThreadingHTTPServer((\"127.0.0.1\", 8000), Slow).serve_forever()\nEOF"
+    },
+    {
+     "text": {
+      "en": "Start it in the background.",
+      "te": "దాన్ని background లో start చేయండి."
+     },
+     "cmd": "python3 slow_server.py &\nsleep 1"
+    },
+    {
+     "text": {
+      "en": "Write a checker that calls 10 'services' sequentially and then with a thread pool. (Use the venv from Lab 1 or `pip install requests`.)",
+      "te": "10 'services' ని ముందు sequential గా, తర్వాత thread pool తో call చేసే checker రాయండి. (Lab 1 venv వాడండి లేదా `pip install requests`.)"
+     },
+     "cmd": "cat > fast_checker.py <<'EOF'\nimport time\nfrom concurrent.futures import ThreadPoolExecutor\n\nimport requests\n\nURLS = [f\"http://127.0.0.1:8000/service/{i}\" for i in range(10)]\n\n\ndef status(url):\n    try:\n        return url, requests.get(url, timeout=5).status_code\n    except requests.RequestException as e:\n        return url, type(e).__name__\n\n\ndef sequential(urls):\n    return [status(u) for u in urls]\n\n\ndef threaded(urls, workers=10):\n    with ThreadPoolExecutor(max_workers=workers) as pool:\n        return list(pool.map(status, urls))\n\n\nif __name__ == \"__main__\":\n    for fn in (sequential, threaded):\n        start = time.perf_counter()\n        results = fn(URLS)\n        ok = sum(1 for _, code in results if code == 200)\n        print(f\"{fn.__name__:<10} {ok}/{len(results)} OK in {time.perf_counter() - start:.1f}s\")\nEOF"
+    },
+    {
+     "text": {
+      "en": "Run it and compare the times.",
+      "te": "Run చేసి times compare చేయండి."
+     },
+     "cmd": "python3 fast_checker.py"
+    },
+    {
+     "text": {
+      "en": "Experiment: set workers=2 and workers=5 in threaded() and run again. Explain the times you see.",
+      "te": "Experiment: threaded() లో workers=2, workers=5 పెట్టి మళ్ళీ run చేయండి. వచ్చిన times ని explain చేయండి."
+     },
+     "cmd": "sed -i 's/workers=10/workers=2/' fast_checker.py\npython3 fast_checker.py"
+    },
+    {
+     "text": {
+      "en": "Stop the background server.",
+      "te": "Background server ని ఆపేయండి."
+     },
+     "cmd": "kill %1"
+    }
+   ],
+   "check": {
+    "en": "You see about `sequential 10/10 OK in 10.0s` and `threaded 10/10 OK in 1.0s`; with 2 workers the threaded run takes about 5 seconds (10 requests ÷ 2 at a time).",
+    "te": "సుమారు `sequential 10/10 OK in 10.0s`, `threaded 10/10 OK in 1.0s` కనిపించాలి; 2 workers తో threaded run సుమారు 5 seconds పడుతుంది (10 requests ÷ ఒకేసారి 2)."
+   }
+  },
+  {
+   "id": "py-lab7",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Test your tool and run the tests in GitHub Actions",
+    "te": "మీ tool ని test చేసి, tests ని GitHub Actions లో run చేయడం"
+   },
+   "goal": {
+    "en": "Add pytest tests (with a mocked network) to the health-check tool from Lab 3 and run them automatically on every push.",
+    "te": "Lab 3 health-check tool కి pytest tests (mocked network తో) add చేసి, ప్రతి push కి automatic గా run చేయడం."
+   },
+   "where": {
+    "en": "Your laptop plus a free GitHub account (Actions on public repos use standard runners for free).",
+    "te": "మీ laptop, free GitHub account (public repos లో Actions standard runners free)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "In the ops-scripts folder (with healthcheck.py from Lab 3), install pytest and write tests that replace requests.get with fakes.",
+      "te": "ops-scripts folder లో (Lab 3 healthcheck.py తో), pytest install చేసి requests.get ని fakes తో replace చేసే tests రాయండి."
+     },
+     "cmd": "source .venv/bin/activate\npip install pytest\ncat > test_healthcheck.py <<'EOF'\nimport requests\n\nimport healthcheck\n\n\nclass FakeResponse:\n    def __init__(self, code):\n        self.status_code = code\n\n\ndef test_200_is_healthy(monkeypatch):\n    monkeypatch.setattr(healthcheck.requests, \"get\", lambda url, timeout: FakeResponse(200))\n    assert healthcheck.check(\"https://example.com\", 1) is True\n\n\ndef test_500_is_unhealthy(monkeypatch):\n    monkeypatch.setattr(healthcheck.requests, \"get\", lambda url, timeout: FakeResponse(500))\n    assert healthcheck.check(\"https://example.com\", 1) is False\n\n\ndef test_network_error_is_unhealthy(monkeypatch):\n    def boom(url, timeout):\n        raise requests.ConnectionError(\"down\")\n    monkeypatch.setattr(healthcheck.requests, \"get\", boom)\n    assert healthcheck.check(\"https://example.com\", 1) is False\nEOF"
+    },
+    {
+     "text": {
+      "en": "Run them locally.",
+      "te": "Local గా run చేయండి."
+     },
+     "cmd": "pytest -q"
+    },
+    {
+     "text": {
+      "en": "Add a workflow that installs Python and runs the tests.",
+      "te": "Python install చేసి tests run చేసే workflow add చేయండి."
+     },
+     "cmd": "pip freeze > requirements.txt\nmkdir -p .github/workflows\ncat > .github/workflows/tests.yml <<'EOF'\nname: tests\non: [push, pull_request]\njobs:\n  pytest:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - uses: actions/setup-python@v6\n        with:\n          python-version: \"3.12\"\n      - run: pip install -r requirements.txt\n      - run: pytest -q\nEOF"
+    },
+    {
+     "text": {
+      "en": "Put the folder in a new public GitHub repo and push (create an empty repo called ops-scripts on GitHub first; replace YOUR-USER).",
+      "te": "Folder ని కొత్త public GitHub repo లో పెట్టి push చేయండి (ముందు GitHub లో ops-scripts అనే empty repo create చేయండి; YOUR-USER మార్చండి)."
+     },
+     "cmd": "git init -b main\ngit add .\ngit commit -m \"Health check tool with tests and CI\"\ngit remote add origin git@github.com:YOUR-USER/ops-scripts.git\ngit push -u origin main"
+    },
+    {
+     "text": {
+      "en": "Open the Actions tab on GitHub and watch the run.",
+      "te": "GitHub లో Actions tab open చేసి run చూడండి."
+     }
+    }
+   ],
+   "check": {
+    "en": "Locally `pytest -q` shows `3 passed`, and the GitHub Actions run for your push is green ✅ with the same 3 tests passing.",
+    "te": "Local గా `pytest -q` లో `3 passed` కనిపించాలి, మీ push కోసం GitHub Actions run green ✅ అయి అవే 3 tests pass అవ్వాలి."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "py-q1",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that creates a virtual environment in a folder named `.venv`.",
+    "te": "`.venv` అనే folder లో virtual environment create చేసే command type చేయండి."
+   },
+   "accept": [
+    "python3 -m venv .venv",
+    "python -m venv .venv",
+    "py -m venv .venv"
+   ],
+   "explain": {
+    "en": "`python3 -m venv .venv` creates it; then activate with `source .venv/bin/activate`.",
+    "te": "`python3 -m venv .venv` create చేస్తుంది; తర్వాత `source .venv/bin/activate` తో activate చేయండి."
+   }
+  },
+  {
+   "id": "py-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "`servers = [\"web-01\", \"web-02\", \"db-01\"]`. What is `servers[0]`?",
+    "te": "`servers = [\"web-01\", \"web-02\", \"db-01\"]`. `servers[0]` ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "\"web-02\"",
+     "te": "\"web-02\""
+    },
+    {
+     "en": "\"db-01\"",
+     "te": "\"db-01\""
+    },
+    {
+     "en": "\"web-01\"",
+     "te": "\"web-01\""
+    },
+    {
+     "en": "An error",
+     "te": "Error"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Python counts from 0, so index 0 is the first item.",
+    "te": "Python 0 నుండి లెక్కపెడుతుంది, కాబట్టి index 0 మొదటి item."
+   }
+  },
+  {
+   "id": "py-q3",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which type stores key → value pairs, like `{\"ip\": \"10.0.0.5\"}`?",
+    "te": "`{\"ip\": \"10.0.0.5\"}` లాంటి key → value pairs ని ఏ type store చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "dict",
+     "te": "dict"
+    },
+    {
+     "en": "list",
+     "te": "list"
+    },
+    {
+     "en": "tuple",
+     "te": "tuple"
+    },
+    {
+     "en": "set",
+     "te": "set"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Dictionaries map keys to values. JSON objects become dicts in Python.",
+    "te": "Dictionaries keys ని values కి map చేస్తాయి. JSON objects Python లో dicts అవుతాయి."
+   }
+  },
+  {
+   "id": "py-q4",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the pip command that installs every package listed in `requirements.txt`.",
+    "te": "`requirements.txt` లో ఉన్న అన్ని packages ని install చేసే pip command type చేయండి."
+   },
+   "accept": [
+    "pip install -r requirements.txt",
+    "pip3 install -r requirements.txt",
+    "python3 -m pip install -r requirements.txt",
+    "python -m pip install -r requirements.txt"
+   ],
+   "explain": {
+    "en": "`-r` means 'read the list from this file'. CI servers use this to recreate the same environment.",
+    "te": "`-r` అంటే 'ఈ file నుండి list చదువు'. అదే environment ని మళ్ళీ create చేయడానికి CI servers ఇది వాడతాయి."
+   }
+  },
+  {
+   "id": "py-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Why use `with open(\"file.txt\") as f:`?",
+    "te": "`with open(\"file.txt\") as f:` ఎందుకు వాడాలి?"
+   },
+   "options": [
+    {
+     "en": "It makes reading faster",
+     "te": "చదవడం fast అవుతుంది"
+    },
+    {
+     "en": "It encrypts the file",
+     "te": "File ని encrypt చేస్తుంది"
+    },
+    {
+     "en": "It is the only way to read files",
+     "te": "Files చదవడానికి ఇదొక్కటే మార్గం"
+    },
+    {
+     "en": "It closes the file automatically, even if an error happens",
+     "te": "Error వచ్చినా file ని automatic గా close చేస్తుంది"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "The `with` block guarantees cleanup, so you don't leak open files.",
+    "te": "`with` block cleanup ని guarantee చేస్తుంది, open files leak అవ్వవు."
+   }
+  },
+  {
+   "id": "py-q6",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does `print(\"devops\"[::-1])` print?",
+    "te": "`print(\"devops\"[::-1])` ఏమి print చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "devops",
+     "te": "devops"
+    },
+    {
+     "en": "spoved",
+     "te": "spoved"
+    },
+    {
+     "en": "d",
+     "te": "d"
+    },
+    {
+     "en": "s",
+     "te": "s"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "A slice with step -1 walks the string backwards — the classic 'reverse a string' answer.",
+    "te": "Step -1 తో slice string ని వెనక్కి నడుస్తుంది — classic 'reverse a string' answer."
+   }
+  },
+  {
+   "id": "py-q7",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which exit code tells Jenkins or cron that a script succeeded?",
+    "te": "Script success అయిందని Jenkins లేదా cron కి ఏ exit code చెబుతుంది?"
+   },
+   "options": [
+    {
+     "en": "0",
+     "te": "0"
+    },
+    {
+     "en": "1",
+     "te": "1"
+    },
+    {
+     "en": "2",
+     "te": "2"
+    },
+    {
+     "en": "-1",
+     "te": "-1"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "0 means success; any non-zero value means failure.",
+    "te": "0 అంటే success; non-zero ఏ value అయినా failure."
+   }
+  },
+  {
+   "id": "py-q8",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "On a new Ubuntu machine, `pip install requests` fails with 'externally-managed-environment'. What is the right fix?",
+    "te": "కొత్త Ubuntu machine లో `pip install requests` 'externally-managed-environment' తో fail అవుతుంది. సరైన fix ఏది?"
+   },
+   "options": [
+    {
+     "en": "Use sudo pip install",
+     "te": "sudo pip install వాడటం"
+    },
+    {
+     "en": "Delete the system Python",
+     "te": "System Python delete చేయడం"
+    },
+    {
+     "en": "Create and activate a virtual environment, then pip install",
+     "te": "Virtual environment create చేసి activate చేసి, తర్వాత pip install"
+    },
+    {
+     "en": "Reinstall Ubuntu",
+     "te": "Ubuntu reinstall చేయడం"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "The system Python is protected. Project packages belong in a venv.",
+    "te": "System Python protect చేయబడింది. Project packages venv లో ఉండాలి."
+   }
+  },
+  {
+   "id": "py-q9",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What is the difference between `json.loads` and `json.load`?",
+    "te": "`json.loads`, `json.load` మధ్య తేడా ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "No difference",
+     "te": "తేడా లేదు"
+    },
+    {
+     "en": "loads is for YAML",
+     "te": "loads YAML కోసం"
+    },
+    {
+     "en": "load is faster",
+     "te": "load fast గా ఉంటుంది"
+    },
+    {
+     "en": "loads parses a string; load reads from an open file",
+     "te": "loads string ని parse చేస్తుంది; load open file నుండి చదువుతుంది"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "The 's' stands for string. Same for dumps (to string) and dump (to file).",
+    "te": "'s' అంటే string. dumps (string కి), dump (file కి) కూడా అంతే."
+   }
+  },
+  {
+   "id": "py-q10",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Why should every `requests.get()` call have a `timeout=`?",
+    "te": "ప్రతి `requests.get()` call కి `timeout=` ఎందుకు ఉండాలి?"
+   },
+   "options": [
+    {
+     "en": "To make the request use less memory",
+     "te": "Request తక్కువ memory వాడటానికి"
+    },
+    {
+     "en": "Without it, an unresponsive server can hang the script forever",
+     "te": "లేకపోతే, respond చేయని server script ని ఎప్పటికీ hang చేయగలదు"
+    },
+    {
+     "en": "It is required by HTTP",
+     "te": "HTTP కి అది తప్పనిసరి"
+    },
+    {
+     "en": "It encrypts the connection",
+     "te": "Connection ని encrypt చేస్తుంది"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "requests has no default timeout. A hung cron job or pipeline stage is a common production problem.",
+    "te": "requests కి default timeout లేదు. Hang అయిన cron job లేదా pipeline stage production లో common problem."
+   }
+  },
+  {
+   "id": "py-q11",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the shell command that validates and pretty-prints `data.json` using Python's built-in tool.",
+    "te": "Python built-in tool తో `data.json` ని validate చేసి pretty-print చేసే shell command type చేయండి."
+   },
+   "accept": [
+    "python3 -m json.tool data.json",
+    "python -m json.tool data.json"
+   ],
+   "explain": {
+    "en": "`json.tool` prints formatted JSON, or an error with the line number if the JSON is invalid.",
+    "te": "`json.tool` formatted JSON print చేస్తుంది, JSON తప్పయితే line number తో error ఇస్తుంది."
+   }
+  },
+  {
+   "id": "py-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Which call is the safe way to read an untrusted YAML file?",
+    "te": "Trust చేయలేని YAML file ని చదవడానికి safe call ఏది?"
+   },
+   "options": [
+    {
+     "en": "yaml.load(f, Loader=yaml.Loader)",
+     "te": "yaml.load(f, Loader=yaml.Loader)"
+    },
+    {
+     "en": "eval(f.read())",
+     "te": "eval(f.read())"
+    },
+    {
+     "en": "yaml.safe_load(f)",
+     "te": "yaml.safe_load(f)"
+    },
+    {
+     "en": "json.load(f)",
+     "te": "json.load(f)"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "safe_load only builds plain data (dicts, lists, strings, numbers), never arbitrary Python objects.",
+    "te": "safe_load plain data (dicts, lists, strings, numbers) మాత్రమే build చేస్తుంది, arbitrary Python objects ఎప్పుడూ కాదు."
+   }
+  },
+  {
+   "id": "py-q13",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What is the safest way to run a shell command that includes a user-provided file name?",
+    "te": "User ఇచ్చిన file name ఉన్న shell command ని run చేయడానికి safest మార్గం ఏది?"
+   },
+   "options": [
+    {
+     "en": "subprocess.run([\"ls\", \"-l\", name], check=True)",
+     "te": "subprocess.run([\"ls\", \"-l\", name], check=True)"
+    },
+    {
+     "en": "subprocess.run(\"ls -l \" + name, shell=True)",
+     "te": "subprocess.run(\"ls -l \" + name, shell=True)"
+    },
+    {
+     "en": "os.system(\"ls -l \" + name)",
+     "te": "os.system(\"ls -l \" + name)"
+    },
+    {
+     "en": "eval(\"ls -l \" + name)",
+     "te": "eval(\"ls -l \" + name)"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "A list of arguments without shell=True avoids command injection (a name like `x; rm -rf /` is treated as just a name).",
+    "te": "shell=True లేకుండా arguments list వాడితే command injection రాదు (`x; rm -rf /` లాంటి name కేవలం name గానే treat అవుతుంది)."
+   }
+  },
+  {
+   "id": "py-q14",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "`Counter(ips).most_common(3)` returns…",
+    "te": "`Counter(ips).most_common(3)` ఏమి return చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "The first 3 IPs in the file",
+     "te": "File లో మొదటి 3 IPs"
+    },
+    {
+     "en": "3 random IPs",
+     "te": "3 random IPs"
+    },
+    {
+     "en": "The number 3",
+     "te": "3 అనే number"
+    },
+    {
+     "en": "The 3 most frequent IPs with their counts",
+     "te": "ఎక్కువసార్లు వచ్చిన 3 IPs, వాటి counts తో"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "It returns a list of (item, count) pairs sorted by count, highest first.",
+    "te": "Count ప్రకారం sort చేసిన (item, count) pairs list ఇస్తుంది, ఎక్కువది ముందు."
+   }
+  },
+  {
+   "id": "py-q15",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that shows the argparse help for `healthcheck.py`.",
+    "te": "`healthcheck.py` యొక్క argparse help చూపించే command type చేయండి."
+   },
+   "accept": [
+    "python healthcheck.py --help",
+    "python3 healthcheck.py --help",
+    "python healthcheck.py -h",
+    "python3 healthcheck.py -h",
+    "./healthcheck.py --help",
+    "./healthcheck.py -h"
+   ],
+   "explain": {
+    "en": "argparse adds `-h/--help` automatically, built from your argument descriptions.",
+    "te": "argparse `-h/--help` ని automatic గా add చేస్తుంది, మీ argument descriptions నుండి build చేస్తుంది."
+   }
+  },
+  {
+   "id": "py-q16",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Your boto3 script lists S3 objects but 'misses' many of them. What's the most likely cause?",
+    "te": "మీ boto3 script S3 objects ని list చేస్తుంది కానీ చాలా 'miss' అవుతున్నాయి. Most likely cause ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "S3 is eventually consistent",
+     "te": "S3 eventually consistent"
+    },
+    {
+     "en": "The script ignores pagination; use a paginator",
+     "te": "Script pagination ని ignore చేస్తోంది; paginator వాడండి"
+    },
+    {
+     "en": "boto3 only supports 10 objects",
+     "te": "boto3 10 objects మాత్రమే support చేస్తుంది"
+    },
+    {
+     "en": "The region is wrong for some objects",
+     "te": "కొన్ని objects కి region తప్పు"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "List APIs return pages (S3 list returns up to 1,000 keys per call). Paginators fetch every page.",
+    "te": "List APIs pages ఇస్తాయి (S3 list ఒక్కో call కి 1,000 keys వరకు ఇస్తుంది). Paginators ప్రతి page ని fetch చేస్తాయి."
+   }
+  },
+  {
+   "id": "py-q17",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You must check 300 URLs. Will threads speed this up in standard CPython despite the GIL?",
+    "te": "300 URLs check చేయాలి. GIL ఉన్నా standard CPython లో threads speed పెంచుతాయా?"
+   },
+   "options": [
+    {
+     "en": "Yes — the work is I/O-bound and the GIL is released while waiting on the network",
+     "te": "అవును — పని I/O-bound, network కోసం wait చేసేటప్పుడు GIL release అవుతుంది"
+    },
+    {
+     "en": "No — the GIL makes threads useless",
+     "te": "లేదు — GIL వల్ల threads useless"
+    },
+    {
+     "en": "Only with multiprocessing",
+     "te": "multiprocessing తో మాత్రమే"
+    },
+    {
+     "en": "Only on Windows",
+     "te": "Windows లో మాత్రమే"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Threads shine for network waits. For CPU-heavy work, use processes.",
+    "te": "Network waits కి threads బాగా పని చేస్తాయి. CPU-heavy పనికి processes వాడండి."
+   }
+  },
+  {
+   "id": "py-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "A Python script runs on an EC2 instance and calls AWS. What is the best way to give it credentials?",
+    "te": "EC2 instance మీద run అయ్యే Python script AWS ని call చేస్తుంది. దానికి credentials ఇవ్వడానికి best మార్గం ఏది?"
+   },
+   "options": [
+    {
+     "en": "Hard-code access keys in the script",
+     "te": "Access keys ని script లో hard-code చేయడం"
+    },
+    {
+     "en": "Store keys in the Git repo, encrypted",
+     "te": "Keys ని Git repo లో encrypt చేసి store చేయడం"
+    },
+    {
+     "en": "Attach an IAM role (instance profile) with least-privilege permissions",
+     "te": "Least-privilege permissions ఉన్న IAM role (instance profile) attach చేయడం"
+    },
+    {
+     "en": "Use the root account keys",
+     "te": "Root account keys వాడటం"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "boto3 picks up role credentials automatically; they rotate and never sit in files.",
+    "te": "boto3 role credentials ని automatic గా తీసుకుంటుంది; అవి rotate అవుతాయి, files లో ఉండవు."
+   }
+  },
+  {
+   "id": "py-q19",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that runs all pytest tests in the current folder with quiet output.",
+    "te": "Current folder లోని అన్ని pytest tests ని quiet output తో run చేసే command type చేయండి."
+   },
+   "accept": [
+    "pytest -q",
+    "python -m pytest -q",
+    "python3 -m pytest -q"
+   ],
+   "explain": {
+    "en": "pytest discovers test_*.py files automatically. `-q` keeps the output short; `-v` shows each test.",
+    "te": "pytest test_*.py files ని automatic గా కనుక్కుంటుంది. `-q` output ని చిన్నగా ఉంచుతుంది; `-v` ప్రతి test చూపిస్తుంది."
+   }
+  },
+  {
+   "id": "py-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What does the `moto` library do?",
+    "te": "`moto` library ఏమి చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Deploys Python apps to AWS",
+     "te": "Python apps ని AWS కి deploy చేస్తుంది"
+    },
+    {
+     "en": "Speeds up boto3",
+     "te": "boto3 ని fast చేస్తుంది"
+    },
+    {
+     "en": "Encrypts AWS credentials",
+     "te": "AWS credentials ని encrypt చేస్తుంది"
+    },
+    {
+     "en": "Fakes AWS services in memory so boto3 code can be tested without a real account",
+     "te": "AWS services ని memory లో fake చేస్తుంది — real account లేకుండా boto3 code test చేయొచ్చు"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Use `mock_aws` in tests, with dummy credentials, so tests never touch real AWS or cost money.",
+    "te": "Tests లో dummy credentials తో `mock_aws` వాడండి — tests ఎప్పుడూ real AWS ని touch చేయవు, ఖర్చు ఉండదు."
+   }
+  },
+  {
+   "id": "py-q21",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You need to compute SHA-256 checksums of 2,000 large files as fast as possible. Which is the best fit?",
+    "te": "2,000 పెద్ద files కి SHA-256 checksums వీలైనంత fast గా compute చేయాలి. ఏది best fit?"
+   },
+   "options": [
+    {
+     "en": "A single for-loop",
+     "te": "ఒకే for-loop"
+    },
+    {
+     "en": "ProcessPoolExecutor (multiple processes)",
+     "te": "ProcessPoolExecutor (multiple processes)"
+    },
+    {
+     "en": "asyncio.gather",
+     "te": "asyncio.gather"
+    },
+    {
+     "en": "time.sleep between files",
+     "te": "Files మధ్య time.sleep"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Hashing is CPU-heavy; separate processes use multiple CPU cores in parallel.",
+    "te": "Hashing CPU-heavy; separate processes multiple CPU cores ని parallel గా వాడతాయి."
+   }
+  },
+  {
+   "id": "py-q22",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "In the Nagios-style convention used by many monitoring checks, exit code 2 means…",
+    "te": "చాలా monitoring checks వాడే Nagios-style convention లో exit code 2 అంటే…"
+   },
+   "options": [
+    {
+     "en": "OK",
+     "te": "OK"
+    },
+    {
+     "en": "WARNING",
+     "te": "WARNING"
+    },
+    {
+     "en": "CRITICAL",
+     "te": "CRITICAL"
+    },
+    {
+     "en": "UNKNOWN",
+     "te": "UNKNOWN"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "0 OK, 1 WARNING, 2 CRITICAL, 3 UNKNOWN.",
+    "te": "0 అంటే OK, 1 అంటే WARNING, 2 అంటే CRITICAL, 3 అంటే UNKNOWN."
+   }
+  },
+  {
+   "id": "py-q23",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What does it mean for an automation script to be idempotent?",
+    "te": "Automation script idempotent అంటే ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "It runs only once in its lifetime",
+     "te": "జీవితంలో ఒక్కసారే run అవుతుంది"
+    },
+    {
+     "en": "It never uses the network",
+     "te": "Network ఎప్పుడూ వాడదు"
+    },
+    {
+     "en": "It has no functions",
+     "te": "దానిలో functions ఉండవు"
+    },
+    {
+     "en": "Running it many times leaves the system in the same state as running it once",
+     "te": "చాలాసార్లు run చేసినా, ఒక్కసారి run చేసినట్టే system ఒకే state లో ఉంటుంది"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Idempotent scripts check before acting (e.g. create a bucket only if missing), so re-runs and retries are safe.",
+    "te": "Idempotent scripts act చేసే ముందు check చేస్తాయి (ఉదా. bucket లేకపోతేనే create), కాబట్టి re-runs, retries safe."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "py-iv1",
+   "level": "beginner",
+   "q": {
+    "en": "Why use Python in DevOps when we already have Bash?",
+    "te": "Bash ఉండగా DevOps లో Python ఎందుకు?"
+   },
+   "a": {
+    "en": "Bash is perfect for short glue: running a few commands, piping output, simple loops. Once logic grows, Bash gets fragile — quoting issues, weak error handling, no real data structures.\n\nPython gives me:\n- **Data structures** (lists, dicts) and native **JSON/YAML** handling for API and cloud responses.\n- **Proper error handling** with try/except and clear exit codes.\n- **Libraries**: `requests` for REST APIs, `boto3` for AWS, the Kubernetes client, `paramiko` for SSH.\n- **Testability** with pytest, and readability for teammates.\n- Cross-platform behaviour.\n\nSo I use Bash for small wrappers and Python when the script has real logic, talks to APIs, or needs tests.",
+    "te": "చిన్న glue పనికి Bash perfect: కొన్ని commands run చేయడం, output pipe చేయడం, simple loops. Logic పెరిగితే Bash fragile అవుతుంది — quoting issues, weak error handling, నిజమైన data structures ఉండవు.\n\nPython నాకు ఇచ్చేవి:\n- **Data structures** (lists, dicts), API, cloud responses కోసం native **JSON/YAML** handling.\n- try/except, clear exit codes తో **proper error handling**.\n- **Libraries**: REST APIs కి `requests`, AWS కి `boto3`, Kubernetes client, SSH కి `paramiko`.\n- pytest తో **testability**, teammates కి readability.\n- Cross-platform behaviour.\n\nకాబట్టి చిన్న wrappers కి Bash, script లో నిజమైన logic ఉన్నా, APIs తో మాట్లాడినా, tests కావాల్సినా Python వాడతాను."
+   }
+  },
+  {
+   "id": "py-iv2",
+   "level": "beginner",
+   "q": {
+    "en": "Explain list, tuple, set and dict with DevOps examples.",
+    "te": "DevOps examples తో list, tuple, set, dict explain చేయండి."
+   },
+   "a": {
+    "en": "- **list** — ordered and changeable, allows duplicates: `servers = [\"web-01\", \"web-02\"]`. Use for things you loop through in order.\n- **tuple** — ordered but **immutable**: `(\"10.0.0.5\", 443)`. Good for fixed pairs like host and port, and can be a dict key.\n- **set** — unordered, **unique** items, very fast membership checks: `set(ip_list)` removes duplicate IPs; `allowed - seen` finds missing hosts.\n- **dict** — key → value mapping: `{\"name\": \"web-01\", \"status\": \"running\"}`. JSON from APIs becomes dicts; lookups by key are fast.\n\nA very common real shape is a list of dicts — for example an API response listing instances.",
+    "te": "- **list** — ordered, మార్చొచ్చు, duplicates ఉండొచ్చు: `servers = [\"web-01\", \"web-02\"]`. Order లో loop చేసే వాటికి.\n- **tuple** — ordered కానీ **immutable**: `(\"10.0.0.5\", 443)`. Host, port లాంటి fixed pairs కి మంచిది, dict key గా కూడా వాడొచ్చు.\n- **set** — unordered, **unique** items, membership check చాలా fast: `set(ip_list)` duplicate IPs తీసేస్తుంది; `allowed - seen` missing hosts కనుక్కుంటుంది.\n- **dict** — key → value mapping: `{\"name\": \"web-01\", \"status\": \"running\"}`. APIs నుండి వచ్చే JSON dicts అవుతుంది; key తో lookup fast.\n\nచాలా common real shape — dicts యొక్క list — ఉదాహరణకు instances list చేసే API response."
+   }
+  },
+  {
+   "id": "py-iv3",
+   "level": "beginner",
+   "q": {
+    "en": "What is a virtual environment and why do you use one?",
+    "te": "Virtual environment అంటే ఏంటి, ఎందుకు వాడతారు?"
+   },
+   "a": {
+    "en": "A virtual environment is an isolated folder with its own Python interpreter link and its own installed packages. I create it with `python3 -m venv .venv` and activate it with `source .venv/bin/activate`.\n\nWhy:\n- **Isolation** — project A and project B can need different versions of the same package.\n- **Protect the system Python** — Linux tools depend on it; newer Ubuntu/Debian even block global `pip install` (externally-managed-environment).\n- **Reproducibility** — with a `requirements.txt` or `pyproject.toml`, anyone or any CI agent can rebuild the same environment.\n\nI never commit the `.venv` folder; I commit the requirements file. In containers, the image itself provides the isolation.",
+    "te": "Virtual environment అంటే సొంత Python interpreter link, సొంత installed packages ఉన్న isolated folder. `python3 -m venv .venv` తో create చేసి, `source .venv/bin/activate` తో activate చేస్తాను.\n\nఎందుకంటే:\n- **Isolation** — project A, project B కి ఒకే package వేర్వేరు versions కావాల్సి రావొచ్చు.\n- **System Python ని protect చేయడం** — Linux tools దాని మీద ఆధారపడతాయి; కొత్త Ubuntu/Debian global `pip install` ని block కూడా చేస్తాయి (externally-managed-environment).\n- **Reproducibility** — `requirements.txt` లేదా `pyproject.toml` ఉంటే, ఎవరైనా లేదా ఏ CI agent అయినా అదే environment మళ్ళీ build చేయగలదు.\n\n`.venv` folder ని ఎప్పుడూ commit చేయను; requirements file ని commit చేస్తాను. Containers లో image ఏ isolation ఇస్తుంది."
+   }
+  },
+  {
+   "id": "py-iv4",
+   "level": "beginner",
+   "q": {
+    "en": "How do you handle errors in a Python script?",
+    "te": "Python script లో errors ని ఎలా handle చేస్తారు?"
+   },
+   "a": {
+    "en": "I wrap risky operations — file access, network calls, parsing — in `try`/`except`, catching **specific** exceptions like `FileNotFoundError`, `KeyError`, `json.JSONDecodeError` or `requests.RequestException`. I avoid a bare `except:` because it hides real bugs and even catches Ctrl+C.\n\n```\ntry:\n    r = requests.get(url, timeout=5)\n    r.raise_for_status()\nexcept requests.Timeout:\n    log.warning(\"timeout on %s, retrying\", url)\nexcept requests.HTTPError as e:\n    log.error(\"bad status: %s\", e)\n    sys.exit(1)\nfinally:\n    cleanup()\n```\n`else` runs only if no error happened; `finally` always runs. If the script can't continue, I log a clear message and exit with a non-zero code so Jenkins or cron notices.",
+    "te": "Risky operations — file access, network calls, parsing — ని `try`/`except` లో పెడతాను, `FileNotFoundError`, `KeyError`, `json.JSONDecodeError`, `requests.RequestException` లాంటి **specific** exceptions catch చేస్తాను. Bare `except:` avoid చేస్తాను — అది నిజమైన bugs ని దాచేస్తుంది, Ctrl+C ని కూడా పట్టుకుంటుంది.\n\n```\ntry:\n    r = requests.get(url, timeout=5)\n    r.raise_for_status()\nexcept requests.Timeout:\n    log.warning(\"timeout on %s, retrying\", url)\nexcept requests.HTTPError as e:\n    log.error(\"bad status: %s\", e)\n    sys.exit(1)\nfinally:\n    cleanup()\n```\nError రాకపోతేనే `else` run అవుతుంది; `finally` ఎప్పుడూ run అవుతుంది. Script continue అవ్వలేకపోతే, clear message log చేసి non-zero code తో exit చేస్తాను — Jenkins లేదా cron గమనిస్తాయి."
+   }
+  },
+  {
+   "id": "py-iv5",
+   "level": "beginner",
+   "q": {
+    "en": "How would you read a 10 GB log file in Python?",
+    "te": "10 GB log file ని Python లో ఎలా చదువుతారు?"
+   },
+   "a": {
+    "en": "Not with `f.read()` — that loads 10 GB into memory. I iterate line by line, which streams the file:\n```\nerror_count = 0\nwith open(\"huge.log\", encoding=\"utf-8\", errors=\"replace\") as f:\n    for line in f:\n        if \" ERROR \" in line:\n            error_count += 1\n```\nMemory stays small no matter the file size. `errors=\"replace\"` stops one bad byte from crashing the run.\n\nFor more speed: filter cheap string checks before regex, compile regexes once, and for compressed logs use `gzip.open(path, \"rt\")`. If it must be faster still, split the file and process chunks in parallel processes, or use a tool designed for it (grep/awk, or a log platform like Elasticsearch/Loki).",
+    "te": "`f.read()` తో కాదు — అది 10 GB ని memory లోకి load చేస్తుంది. Line by line iterate చేస్తాను, అది file ని stream చేస్తుంది:\n```\nerror_count = 0\nwith open(\"huge.log\", encoding=\"utf-8\", errors=\"replace\") as f:\n    for line in f:\n        if \" ERROR \" in line:\n            error_count += 1\n```\nFile size ఎంత ఉన్నా memory తక్కువగానే ఉంటుంది. `errors=\"replace\"` ఒక్క bad byte వల్ల run crash అవ్వకుండా ఆపుతుంది.\n\nఇంకా speed కోసం: regex ముందు cheap string checks తో filter చేయడం, regexes ని ఒక్కసారి compile చేయడం, compressed logs కి `gzip.open(path, \"rt\")`. ఇంకా fast కావాలంటే, file ని split చేసి chunks ని parallel processes లో process చేయడం, లేదా దానికోసం design చేసిన tool (grep/awk, లేదా Elasticsearch/Loki లాంటి log platform) వాడటం."
+   }
+  },
+  {
+   "id": "py-iv6",
+   "level": "beginner",
+   "q": {
+    "en": "What do *args and **kwargs mean?",
+    "te": "*args, **kwargs అంటే ఏంటి?"
+   },
+   "a": {
+    "en": "They let a function accept a variable number of arguments.\n- `*args` collects extra **positional** arguments into a tuple.\n- `**kwargs` collects extra **keyword** arguments into a dict.\n\n```\ndef run(cmd, *args, **kwargs):\n    print(cmd, args, kwargs)\n\nrun(\"deploy\", \"web-01\", \"web-02\", env=\"prod\", dry_run=True)\n# deploy ('web-01', 'web-02') {'env': 'prod', 'dry_run': True}\n```\nThey're common in wrappers and decorators that pass arguments through to another function, e.g. a retry helper calling `func(*args, **kwargs)`. The names are convention; the `*` and `**` are what matter. The same symbols also unpack: `f(*my_list)`, `f(**my_dict)`.",
+    "te": "ఇవి function కి variable number of arguments accept చేసే వీలు ఇస్తాయి.\n- `*args` extra **positional** arguments ని tuple గా collect చేస్తుంది.\n- `**kwargs` extra **keyword** arguments ని dict గా collect చేస్తుంది.\n\n```\ndef run(cmd, *args, **kwargs):\n    print(cmd, args, kwargs)\n\nrun(\"deploy\", \"web-01\", \"web-02\", env=\"prod\", dry_run=True)\n# deploy ('web-01', 'web-02') {'env': 'prod', 'dry_run': True}\n```\nArguments ని ఇంకో function కి pass చేసే wrappers, decorators లో common — ఉదా. retry helper `func(*args, **kwargs)` ని call చేయడం. Names కేవలం convention; `*`, `**` ముఖ్యం. అవే symbols unpack కూడా చేస్తాయి: `f(*my_list)`, `f(**my_dict)`."
+   }
+  },
+  {
+   "id": "py-iv7",
+   "level": "beginner",
+   "q": {
+    "en": "What does `if __name__ == \"__main__\":` do?",
+    "te": "`if __name__ == \"__main__\":` ఏమి చేస్తుంది?"
+   },
+   "a": {
+    "en": "When Python runs a file directly, it sets that file's `__name__` to `\"__main__\"`. When the file is **imported** by another module, `__name__` is the module name instead.\n\nSo code under this guard runs only when the file is executed as a script:\n```\ndef main():\n    ...\n\nif __name__ == \"__main__\":\n    main()\n```\nThis matters because tests (pytest) and other scripts can `import` my functions without accidentally running the whole tool — sending requests, deleting files or calling `sys.exit`. It's also how `[project.scripts]` entry points expect code to be structured: put the work in `main()`.",
+    "te": "Python ఒక file ని direct గా run చేసినప్పుడు, ఆ file `__name__` ని `\"__main__\"` గా set చేస్తుంది. File ని వేరే module **import** చేస్తే, `__name__` module name అవుతుంది.\n\nకాబట్టి ఈ guard కింద ఉన్న code, file ని script గా run చేసినప్పుడే run అవుతుంది:\n```\ndef main():\n    ...\n\nif __name__ == \"__main__\":\n    main()\n```\nఇది ఎందుకు ముఖ్యమంటే — tests (pytest), ఇతర scripts పొరపాటున మొత్తం tool ని run చేయకుండా (requests పంపడం, files delete చేయడం, `sys.exit` call చేయడం) నా functions ని `import` చేసుకోవచ్చు. `[project.scripts]` entry points కూడా ఇదే structure expect చేస్తాయి: పని అంతా `main()` లో పెట్టాలి."
+   }
+  },
+  {
+   "id": "py-iv8",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you call a REST API securely and reliably from Python?",
+    "te": "Python నుండి REST API ని secure గా, reliable గా ఎలా call చేస్తారు?"
+   },
+   "a": {
+    "en": "With the `requests` library (or `httpx`):\n- **Auth**: read the token from an environment variable or secret store — never hard-code — and send it in a header like `Authorization: Bearer ...`.\n- **Timeouts** on every call (`timeout=10`), because requests has no default.\n- **Status checks**: `r.raise_for_status()` or check `r.status_code`; handle 401/403 (auth), 404, 429 (rate limit) and 5xx differently.\n- **Retries with backoff** for transient errors, using a `Session` with `urllib3` `Retry`, and respect `Retry-After`.\n- **Pagination** — loop through pages until there's no next link.\n- **TLS verification** stays on; if a company uses an internal CA, point `verify=` to the CA bundle instead of disabling it.\n- **Logging** without printing secrets.",
+    "te": "`requests` library (లేదా `httpx`) తో:\n- **Auth**: token ని environment variable లేదా secret store నుండి చదవడం — hard-code ఎప్పుడూ కాదు — `Authorization: Bearer ...` లాంటి header లో పంపడం.\n- ప్రతి call కి **Timeouts** (`timeout=10`), ఎందుకంటే requests కి default లేదు.\n- **Status checks**: `r.raise_for_status()` లేదా `r.status_code` check; 401/403 (auth), 404, 429 (rate limit), 5xx ని వేర్వేరుగా handle చేయడం.\n- Temporary errors కి **backoff తో retries** — `urllib3` `Retry` ఉన్న `Session` వాడటం, `Retry-After` ని respect చేయడం.\n- **Pagination** — next link లేనంత వరకు pages మీద loop.\n- **TLS verification** on లోనే ఉంచడం; company internal CA వాడితే, disable చేయకుండా `verify=` ని CA bundle కి point చేయడం.\n- Secrets print చేయకుండా **logging**."
+   }
+  },
+  {
+   "id": "py-iv9",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you run shell commands from Python, and what are the risks?",
+    "te": "Python నుండి shell commands ఎలా run చేస్తారు, risks ఏంటి?"
+   },
+   "a": {
+    "en": "I use `subprocess.run`:\n```\nresult = subprocess.run([\"systemctl\", \"restart\", \"nginx\"],\n                        capture_output=True, text=True,\n                        check=True, timeout=60)\n```\n- Pass arguments as a **list**; avoid `shell=True`, especially with any user or external input, because it enables **command injection**. If I truly need shell features, I quote inputs with `shlex.quote`.\n- `check=True` raises `CalledProcessError` on a non-zero exit, so failures aren't silent.\n- `timeout` prevents hangs.\n- `capture_output=True, text=True` gives me stdout/stderr as strings to log or parse.\n\nI also prefer a Python library over shelling out when one exists (e.g. `shutil.copy` instead of `cp`, `boto3` instead of the AWS CLI) — it's more portable and easier to test.",
+    "te": "`subprocess.run` వాడతాను:\n```\nresult = subprocess.run([\"systemctl\", \"restart\", \"nginx\"],\n                        capture_output=True, text=True,\n                        check=True, timeout=60)\n```\n- Arguments ని **list** గా pass చేయడం; `shell=True` avoid చేయడం, ముఖ్యంగా user లేదా బయటి input ఉంటే, ఎందుకంటే అది **command injection** కి అవకాశం ఇస్తుంది. నిజంగా shell features కావాలంటే inputs ని `shlex.quote` తో quote చేస్తాను.\n- Non-zero exit అయితే `check=True` `CalledProcessError` raise చేస్తుంది, failures silent గా ఉండవు.\n- `timeout` hangs ని ఆపుతుంది.\n- `capture_output=True, text=True` stdout/stderr ని strings గా ఇస్తుంది — log లేదా parse చేయడానికి.\n\nLibrary ఉన్నప్పుడు shell కి వెళ్ళకుండా Python library నే prefer చేస్తాను (ఉదా. `cp` బదులు `shutil.copy`, AWS CLI బదులు `boto3`) — portable గా, test చేయడానికి easy గా ఉంటుంది."
+   }
+  },
+  {
+   "id": "py-iv10",
+   "level": "intermediate",
+   "q": {
+    "en": "Write code to find the top 5 IP addresses in an access log.",
+    "te": "Access log లో top 5 IP addresses కనుక్కునే code రాయండి."
+   },
+   "a": {
+    "en": "Assuming the IP is the first field (common log format):\n```\nfrom collections import Counter\n\ndef top_ips(path, n=5):\n    counts = Counter()\n    with open(path, encoding=\"utf-8\", errors=\"replace\") as f:\n        for line in f:\n            parts = line.split(maxsplit=1)\n            if parts:\n                counts[parts[0]] += 1\n    return counts.most_common(n)\n\nfor ip, hits in top_ips(\"access.log\"):\n    print(f\"{ip:<16} {hits}\")\n```\nIt's one pass, O(n) time, and memory grows only with the number of unique IPs. If the IP isn't always first, I'd use a compiled regex. I'd mention edge cases: empty lines, IPv6, and proxies — behind a load balancer the real client may be in an `X-Forwarded-For` field.",
+    "te": "IP మొదటి field అనుకుంటే (common log format):\n```\nfrom collections import Counter\n\ndef top_ips(path, n=5):\n    counts = Counter()\n    with open(path, encoding=\"utf-8\", errors=\"replace\") as f:\n        for line in f:\n            parts = line.split(maxsplit=1)\n            if parts:\n                counts[parts[0]] += 1\n    return counts.most_common(n)\n\nfor ip, hits in top_ips(\"access.log\"):\n    print(f\"{ip:<16} {hits}\")\n```\nఇది ఒక్క pass, O(n) time; memory unique IPs సంఖ్యతో మాత్రమే పెరుగుతుంది. IP ఎప్పుడూ మొదట లేకపోతే, compiled regex వాడతాను. Edge cases కూడా చెబుతాను: empty lines, IPv6, proxies — load balancer వెనక real client `X-Forwarded-For` field లో ఉండొచ్చు."
+   }
+  },
+  {
+   "id": "py-iv11",
+   "level": "intermediate",
+   "q": {
+    "en": "Why use the logging module instead of print?",
+    "te": "print బదులు logging module ఎందుకు వాడాలి?"
+   },
+   "a": {
+    "en": "`logging` gives what production needs and `print` doesn't:\n- **Levels** — DEBUG, INFO, WARNING, ERROR, CRITICAL; I can turn on DEBUG with a flag without touching code.\n- **Formatting** — timestamps, level and logger name on every line, which makes cron, Jenkins and Kubernetes logs readable.\n- **Handlers** — send to stderr, files with rotation (`RotatingFileHandler`), syslog, or JSON for log platforms like ELK or Loki.\n- **Per-module loggers** via `logging.getLogger(__name__)`, so libraries and my code can be tuned separately.\n- **Exceptions** — `log.exception(\"failed\")` includes the traceback.\n\nIn containers I log to stdout/stderr and let the platform collect logs, rather than writing files inside the container.",
+    "te": "Production కి కావాల్సినవి `logging` ఇస్తుంది, `print` ఇవ్వదు:\n- **Levels** — DEBUG, INFO, WARNING, ERROR, CRITICAL; code touch చేయకుండా flag తో DEBUG on చేయొచ్చు.\n- **Formatting** — ప్రతి line లో timestamps, level, logger name — cron, Jenkins, Kubernetes logs readable అవుతాయి.\n- **Handlers** — stderr కి, rotation తో files కి (`RotatingFileHandler`), syslog కి, లేదా ELK, Loki లాంటి log platforms కోసం JSON గా పంపొచ్చు.\n- `logging.getLogger(__name__)` తో **per-module loggers** — libraries ని, నా code ని వేరువేరుగా tune చేయొచ్చు.\n- **Exceptions** — `log.exception(\"failed\")` traceback కూడా include చేస్తుంది.\n\nContainers లో container లోపల files రాయకుండా stdout/stderr కి log చేసి, logs collect చేయడం platform కి వదిలేస్తాను."
+   }
+  },
+  {
+   "id": "py-iv12",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you read and update YAML and JSON config files safely?",
+    "te": "YAML, JSON config files ని safe గా ఎలా చదివి update చేస్తారు?"
+   },
+   "a": {
+    "en": "JSON uses the built-in `json` module: `json.load`/`json.dump` for files, `loads`/`dumps` for strings, `indent=2` for readable output.\n\nYAML uses PyYAML: always `yaml.safe_load` (never plain `yaml.load` with an unsafe loader, which can construct arbitrary objects), `safe_load_all` for multi-document Kubernetes files, and `safe_dump(..., sort_keys=False)` to keep key order.\n\nFor safety in automation:\n- Validate required keys and types after loading (or use a schema/pydantic) and fail with a clear message.\n- Use `.get()` with defaults for optional keys.\n- Write to a temp file, then rename it over the original — an atomic replace avoids half-written configs.\n- Note PyYAML drops comments when rewriting; if comments must be kept, `ruamel.yaml` preserves them.",
+    "te": "JSON కి built-in `json` module: files కి `json.load`/`json.dump`, strings కి `loads`/`dumps`, readable output కి `indent=2`.\n\nYAML కి PyYAML: ఎప్పుడూ `yaml.safe_load` (unsafe loader తో plain `yaml.load` ఎప్పుడూ కాదు — arbitrary objects construct చేయగలదు), multi-document Kubernetes files కి `safe_load_all`, key order ఉంచడానికి `safe_dump(..., sort_keys=False)`.\n\nAutomation లో safety కోసం:\n- Load చేశాక required keys, types validate చేయడం (లేదా schema/pydantic వాడటం), clear message తో fail అవ్వడం.\n- Optional keys కి defaults తో `.get()`.\n- Temp file కి రాసి, తర్వాత original మీద rename చేయడం — atomic replace వల్ల సగం రాసిన configs ఉండవు.\n- PyYAML rewrite చేసేటప్పుడు comments పోతాయి; comments ఉంచాలంటే `ruamel.yaml` వాటిని preserve చేస్తుంది."
+   }
+  },
+  {
+   "id": "py-iv13",
+   "level": "intermediate",
+   "q": {
+    "en": "What is a decorator? Give a DevOps example.",
+    "te": "Decorator అంటే ఏంటి? DevOps example ఇవ్వండి."
+   },
+   "a": {
+    "en": "A decorator is a function that wraps another function to add behaviour without changing its code. The `@name` syntax applies it.\n\nA retry decorator for flaky network calls:\n```\nimport functools, time\n\ndef retry(times=3, delay=2):\n    def wrap(func):\n        @functools.wraps(func)\n        def inner(*args, **kwargs):\n            for attempt in range(1, times + 1):\n                try:\n                    return func(*args, **kwargs)\n                except ConnectionError:\n                    if attempt == times:\n                        raise\n                    time.sleep(delay * attempt)\n        return inner\n    return wrap\n\n@retry(times=5)\ndef fetch_status(url):\n    ...\n```\nOther common uses: timing functions, logging calls, caching (`functools.lru_cache`), and in frameworks like Flask/FastAPI for routes. `functools.wraps` keeps the original function's name and docstring.",
+    "te": "Decorator అంటే ఇంకో function ని wrap చేసి, దాని code మార్చకుండా behaviour add చేసే function. `@name` syntax దాన్ని apply చేస్తుంది.\n\nFlaky network calls కి retry decorator:\n```\nimport functools, time\n\ndef retry(times=3, delay=2):\n    def wrap(func):\n        @functools.wraps(func)\n        def inner(*args, **kwargs):\n            for attempt in range(1, times + 1):\n                try:\n                    return func(*args, **kwargs)\n                except ConnectionError:\n                    if attempt == times:\n                        raise\n                    time.sleep(delay * attempt)\n        return inner\n    return wrap\n\n@retry(times=5)\ndef fetch_status(url):\n    ...\n```\nఇతర common uses: functions timing, calls log చేయడం, caching (`functools.lru_cache`), Flask/FastAPI లాంటి frameworks లో routes. `functools.wraps` original function name, docstring ని ఉంచుతుంది."
+   }
+  },
+  {
+   "id": "py-iv14",
+   "level": "intermediate",
+   "q": {
+    "en": "What are generators, and why are they useful for log processing?",
+    "te": "Generators అంటే ఏంటి, log processing కి ఎందుకు useful?"
+   },
+   "a": {
+    "en": "A generator produces values **one at a time, on demand**, using `yield`, instead of building a whole list in memory.\n```\ndef error_lines(path):\n    with open(path) as f:\n        for line in f:\n            if \"ERROR\" in line:\n                yield line.rstrip()\n\nfor line in error_lines(\"app.log\"):\n    print(line)\n```\nBenefits:\n- **Memory** stays constant even for huge files or endless streams.\n- **Pipelines**: chain generators (read → filter → parse → count) like Unix pipes.\n- **Lazy**: work happens only when values are consumed, so you can stop early.\n\nGenerator expressions use round brackets: `sum(1 for l in open(\"app.log\") if \"ERROR\" in l)`. A generator can be iterated only once.",
+    "te": "Generator పూర్తి list ని memory లో build చేయకుండా, `yield` వాడి values ని **ఒక్కొక్కటిగా, అవసరమైనప్పుడు** ఇస్తుంది.\n```\ndef error_lines(path):\n    with open(path) as f:\n        for line in f:\n            if \"ERROR\" in line:\n                yield line.rstrip()\n\nfor line in error_lines(\"app.log\"):\n    print(line)\n```\nBenefits:\n- చాలా పెద్ద files కి, అంతులేని streams కి కూడా **memory** constant గా ఉంటుంది.\n- **Pipelines**: Unix pipes లా generators ని chain చేయొచ్చు (read → filter → parse → count).\n- **Lazy**: values consume చేసినప్పుడే పని జరుగుతుంది, కాబట్టి మధ్యలో ఆపొచ్చు.\n\nGenerator expressions round brackets వాడతాయి: `sum(1 for l in open(\"app.log\") if \"ERROR\" in l)`. Generator ని ఒక్కసారే iterate చేయొచ్చు."
+   }
+  },
+  {
+   "id": "py-iv15",
+   "level": "intermediate",
+   "q": {
+    "en": "How would you run a command on 50 Linux servers from Python?",
+    "te": "Python నుండి 50 Linux servers మీద ఒక command ఎలా run చేస్తారు?"
+   },
+   "a": {
+    "en": "First I'd ask whether Python is the right tool — for configuration across many servers, **Ansible** (which is written in Python) is usually better: inventory, idempotent modules, parallelism and reporting built in.\n\nIf a custom Python tool is required, I'd use an SSH library such as **paramiko** or **Fabric**:\n- Read hosts from an inventory file or a cloud API (boto3).\n- Authenticate with SSH keys or an agent — never passwords in code.\n- Run in parallel with a `ThreadPoolExecutor` and a sensible `max_workers`.\n- Set connect and command timeouts, capture exit status, stdout and stderr per host.\n- Produce a summary (OK / failed / unreachable) and a non-zero exit code if any failed.\n- Support `--dry-run` and a limit option to test on one host first.\n\nOn AWS, **SSM Run Command** via boto3 avoids opening SSH at all.",
+    "te": "ముందు Python సరైన tool నా అని అడుగుతాను — చాలా servers configuration కి **Ansible** (ఇది Python లోనే రాయబడింది) సాధారణంగా better: inventory, idempotent modules, parallelism, reporting built in గా ఉంటాయి.\n\nCustom Python tool తప్పనిసరి అయితే, **paramiko** లేదా **Fabric** లాంటి SSH library వాడతాను:\n- Inventory file లేదా cloud API (boto3) నుండి hosts చదవడం.\n- SSH keys లేదా agent తో authenticate — code లో passwords ఎప్పుడూ కాదు.\n- సరైన `max_workers` తో `ThreadPoolExecutor` లో parallel గా run చేయడం.\n- Connect, command timeouts set చేసి, ప్రతి host కి exit status, stdout, stderr capture చేయడం.\n- Summary ఇవ్వడం (OK / failed / unreachable), ఏదైనా fail అయితే non-zero exit code.\n- ముందు ఒక host మీద test చేయడానికి `--dry-run`, limit option.\n\nAWS లో boto3 ద్వారా **SSM Run Command** వాడితే SSH open చేయాల్సిన అవసరమే లేదు."
+   }
+  },
+  {
+   "id": "py-iv16",
+   "level": "advanced",
+   "q": {
+    "en": "Design a boto3 script that cleans up unattached EBS volumes safely.",
+    "te": "Unattached EBS volumes ని safe గా clean up చేసే boto3 script design చేయండి."
+   },
+   "a": {
+    "en": "1. **Find candidates**: `describe_volumes` with a paginator and filter `status = available` (not attached), across the required regions.\n2. **Apply guard rails**: skip volumes with a `keep=true` or `DoNotDelete` tag, volumes younger than N days (`CreateTime`), and anything in an exclude list.\n3. **Default to dry-run**: print a report (ID, size, age, tags, estimated monthly cost) and write it to JSON/CSV. Only delete with an explicit `--execute` flag.\n4. **Safety net**: optionally create a snapshot before deleting, tagged with the original volume ID and a retention date.\n5. **Delete** with error handling for `ClientError` (e.g. volume became attached), and rely on botocore retries for throttling.\n6. **Credentials** from an IAM role with least privilege (`ec2:DescribeVolumes`, `ec2:CreateSnapshot`, `ec2:DeleteVolume`, `ec2:CreateTags`).\n7. **Audit**: structured logs; notify Slack or email with the summary.\n8. **Test** with moto and run weekly from a scheduler like EventBridge + Lambda or a Jenkins cron job.",
+    "te": "1. **Candidates కనుక్కోవడం**: అవసరమైన regions అంతటా paginator తో `describe_volumes`, `status = available` (attach కానివి) filter.\n2. **Guard rails**: `keep=true` లేదా `DoNotDelete` tag ఉన్న volumes, N రోజుల కంటే కొత్తవి (`CreateTime`), exclude list లో ఉన్నవి skip చేయడం.\n3. **Default గా dry-run**: report (ID, size, age, tags, అంచనా monthly cost) print చేసి JSON/CSV కి రాయడం. Explicit `--execute` flag ఉంటేనే delete.\n4. **Safety net**: delete చేసే ముందు optional గా snapshot తీయడం, original volume ID, retention date తో tag చేసి.\n5. `ClientError` (ఉదా. ఈ మధ్య volume attach అయింది) కి error handling తో **delete**; throttling కి botocore retries మీద ఆధారపడటం.\n6. Least privilege ఉన్న IAM role నుండి **credentials** (`ec2:DescribeVolumes`, `ec2:CreateSnapshot`, `ec2:DeleteVolume`, `ec2:CreateTags`).\n7. **Audit**: structured logs; summary తో Slack లేదా email notify.\n8. moto తో **test** చేసి, EventBridge + Lambda లేదా Jenkins cron job లాంటి scheduler నుండి వారానికోసారి run చేయడం."
+   }
+  },
+  {
+   "id": "py-iv17",
+   "level": "advanced",
+   "q": {
+    "en": "Explain the GIL and how you choose between threads, processes and asyncio.",
+    "te": "GIL ని explain చేసి, threads, processes, asyncio మధ్య ఎలా ఎంచుకుంటారో చెప్పండి."
+   },
+   "a": {
+    "en": "In standard CPython, the **Global Interpreter Lock** allows only one thread to execute Python bytecode at a time. It's released during blocking I/O (network, disk, sleep) and inside many C extensions.\n\nSo:\n- **I/O-bound** work (API calls, health checks, SSH, S3 transfers): **threads** via `ThreadPoolExecutor` give big speedups and work with normal blocking libraries like requests and boto3.\n- **Very high concurrency** (thousands of sockets): **asyncio** with async libraries like aiohttp/httpx — lower overhead per task, but everything in the call path must be async.\n- **CPU-bound** work (hashing, compression, heavy parsing): **processes** via `ProcessPoolExecutor` or multiprocessing to use multiple cores; or push the work to native code.\n\nI always bound concurrency (`max_workers`, semaphores) to respect rate limits. Newer Python versions also offer an optional free-threaded build without the GIL, but I'd verify library support before relying on it.",
+    "te": "Standard CPython లో **Global Interpreter Lock** ఒకేసారి ఒక thread మాత్రమే Python bytecode execute చేయడానికి allow చేస్తుంది. Blocking I/O (network, disk, sleep) సమయంలో, చాలా C extensions లోపల ఇది release అవుతుంది.\n\nకాబట్టి:\n- **I/O-bound** పని (API calls, health checks, SSH, S3 transfers): `ThreadPoolExecutor` తో **threads** పెద్ద speedup ఇస్తాయి, requests, boto3 లాంటి normal blocking libraries తో పని చేస్తాయి.\n- **చాలా high concurrency** (వేల sockets): aiohttp/httpx లాంటి async libraries తో **asyncio** — ప్రతి task కి తక్కువ overhead, కానీ call path లో అన్నీ async గా ఉండాలి.\n- **CPU-bound** పని (hashing, compression, heavy parsing): multiple cores వాడటానికి `ProcessPoolExecutor` లేదా multiprocessing తో **processes**; లేదా పనిని native code కి పంపడం.\n\nRate limits respect చేయడానికి concurrency ని ఎప్పుడూ bound చేస్తాను (`max_workers`, semaphores). కొత్త Python versions GIL లేని optional free-threaded build ఇస్తున్నాయి, కానీ దాని మీద ఆధారపడే ముందు library support verify చేస్తాను."
+   }
+  },
+  {
+   "id": "py-iv18",
+   "level": "advanced",
+   "q": {
+    "en": "How do you unit-test code that calls AWS or external APIs?",
+    "te": "AWS లేదా external APIs ని call చేసే code ని unit-test ఎలా చేస్తారు?"
+   },
+   "a": {
+    "en": "Unit tests must be fast, free and repeatable, so they never hit real services.\n- **Structure the code** so the client is passed in (dependency injection) — e.g. `untagged_buckets(s3_client)` — which makes faking easy.\n- **AWS**: use **moto** (`mock_aws`) to emulate services in memory, with dummy credentials set in a fixture so nothing can reach a real account. For exact request/response checks, botocore's **Stubber** is another option.\n- **HTTP APIs**: pytest's `monkeypatch` to replace `requests.get`, or libraries like `responses`/`respx` to register fake URLs and status codes — including failure cases like timeouts and 500s.\n- **Test behaviour, not implementation**: assert on outputs and side effects.\n- Keep a small set of **integration tests** against a sandbox account or LocalStack-style emulator, run separately (nightly or before release).\n\nAll tests run in CI on every pull request.",
+    "te": "Unit tests fast గా, free గా, repeatable గా ఉండాలి, కాబట్టి real services ని ఎప్పుడూ hit చేయకూడదు.\n- **Code structure**: client ని pass చేసేలా రాయడం (dependency injection) — ఉదా. `untagged_buckets(s3_client)` — fake చేయడం easy అవుతుంది.\n- **AWS**: **moto** (`mock_aws`) తో services ని memory లో emulate చేయడం, fixture లో dummy credentials set చేసి — ఏదీ real account కి చేరలేదు. Exact request/response checks కి botocore **Stubber** ఇంకో option.\n- **HTTP APIs**: `requests.get` ని replace చేయడానికి pytest `monkeypatch`, లేదా fake URLs, status codes register చేయడానికి `responses`/`respx` లాంటి libraries — timeouts, 500s లాంటి failure cases తో సహా.\n- **Implementation కాదు, behaviour test చేయడం**: outputs, side effects మీద assert.\n- Sandbox account లేదా LocalStack-style emulator మీద చిన్న set **integration tests** — వేరేగా run చేయడం (nightly లేదా release ముందు).\n\nఅన్ని tests ప్రతి pull request కి CI లో run అవుతాయి."
+   }
+  },
+  {
+   "id": "py-iv19",
+   "level": "advanced",
+   "q": {
+    "en": "How do you package and distribute an internal Python tool to other teams?",
+    "te": "Internal Python tool ని ఇతర teams కి ఎలా package చేసి distribute చేస్తారు?"
+   },
+   "a": {
+    "en": "- Structure it as a package with a **pyproject.toml** (PEP 621 metadata): name, version, `requires-python`, dependencies, and `[project.scripts]` entry points so users get a real command like `healthcheck`.\n- Use a build backend (hatchling or setuptools) and build wheels with `python -m build` in CI.\n- **Version** with semantic versioning, ideally from Git tags.\n- **Publish** to a private index — Nexus or JFrog Artifactory PyPI repositories — so teams run `pip install ops-tools` with an extra index URL. Never publish internal code to public PyPI.\n- Alternatively ship it as a **container image** with pinned dependencies, which removes \"works on my machine\" issues.\n- Include a README, `--help`, a changelog, and tests that run in CI before every release.\n- Scan dependencies for vulnerabilities (e.g. pip-audit) as part of the pipeline.",
+    "te": "- **pyproject.toml** (PEP 621 metadata) తో package గా structure చేయడం: name, version, `requires-python`, dependencies, `[project.scripts]` entry points — users కి `healthcheck` లాంటి నిజమైన command వస్తుంది.\n- Build backend (hatchling లేదా setuptools) వాడి CI లో `python -m build` తో wheels build చేయడం.\n- Semantic versioning తో **version**, వీలైతే Git tags నుండి.\n- Private index కి **publish** — Nexus లేదా JFrog Artifactory PyPI repositories — teams extra index URL తో `pip install ops-tools` run చేస్తారు. Internal code ని public PyPI కి ఎప్పుడూ publish చేయకూడదు.\n- లేదా pinned dependencies తో **container image** గా ship చేయడం — \"నా machine లో పని చేస్తుంది\" issues పోతాయి.\n- README, `--help`, changelog, ప్రతి release ముందు CI లో run అయ్యే tests include చేయడం.\n- Pipeline లో భాగంగా dependencies ని vulnerabilities కోసం scan చేయడం (ఉదా. pip-audit)."
+   }
+  },
+  {
+   "id": "py-iv20",
+   "level": "advanced",
+   "q": {
+    "en": "Design a URL monitor that alerts only after two consecutive failures.",
+    "te": "వరుసగా రెండు failures తర్వాత మాత్రమే alert చేసే URL monitor design చేయండి."
+   },
+   "a": {
+    "en": "- **Config**: YAML list of URLs with expected status, timeout and optional content check.\n- **Checks**: run every minute (systemd timer, Kubernetes CronJob or a long-running loop); use a `ThreadPoolExecutor` with bounded workers, timeouts and one quick retry to filter blips.\n- **State**: store consecutive-failure counts per URL between runs — a small JSON file for one host, or Redis/DynamoDB if it runs in several places. Increment on failure, reset on success.\n- **Alerting**: when the count reaches 2, send one alert (webhook to Slack/Teams/PagerDuty); don't repeat every minute — send again only on recovery or after a reminder interval. Include URL, status, latency and time.\n- **Observability**: also expose metrics (`probe_success`, latency) for Prometheus, so Grafana dashboards and Alertmanager can take over the alert logic later.\n- **Quality**: logs, exit codes, pytest tests with mocked HTTP, and deploy as a container.\n\nI'd also mention that Prometheus' Blackbox Exporter already does this well; a custom script fits special checks.",
+    "te": "- **Config**: expected status, timeout, optional content check తో URLs YAML list.\n- **Checks**: ప్రతి నిమిషం run (systemd timer, Kubernetes CronJob లేదా long-running loop); bounded workers, timeouts, చిన్న blips filter చేయడానికి ఒక quick retry తో `ThreadPoolExecutor`.\n- **State**: runs మధ్య ప్రతి URL కి consecutive-failure counts store చేయడం — ఒక host కి చిన్న JSON file, చాలా చోట్ల run అయితే Redis/DynamoDB. Failure కి count పెంచడం, success కి reset.\n- **Alerting**: count 2 కి చేరితే ఒక్క alert పంపడం (Slack/Teams/PagerDuty కి webhook); ప్రతి నిమిషం repeat చేయకూడదు — recovery అయినప్పుడు లేదా reminder interval తర్వాతే మళ్ళీ. URL, status, latency, time include చేయడం.\n- **Observability**: Prometheus కోసం metrics (`probe_success`, latency) expose చేయడం — తర్వాత Grafana dashboards, Alertmanager alert logic తీసుకోవచ్చు.\n- **Quality**: logs, exit codes, mocked HTTP తో pytest tests, container గా deploy.\n\nPrometheus Blackbox Exporter ఇది already బాగా చేస్తుందని కూడా చెబుతాను; special checks కి custom script సరిపోతుంది."
+   }
+  },
+  {
+   "id": "py-iv21",
+   "level": "advanced",
+   "q": {
+    "en": "A Python automation script got slow and uses too much memory. How do you troubleshoot?",
+    "te": "Python automation script slow అయింది, ఎక్కువ memory వాడుతోంది. ఎలా troubleshoot చేస్తారు?"
+   },
+   "a": {
+    "en": "Measure first, then fix:\n1. **Reproduce** with realistic input and time it (`time python script.py`).\n2. **Profile CPU**: `python -m cProfile -s cumtime script.py` shows which functions take the time; py-spy can sample a running process without restarting it.\n3. **Profile memory**: `tracemalloc` snapshots show which lines allocate the most.\n\nCommon culprits and fixes:\n- Reading whole files or API results into lists → stream with generators, iterate line by line, use paginators lazily.\n- Sequential network calls → threads with bounded workers; reuse a `requests.Session`.\n- Regex compiled inside a loop → compile once; check cheap substrings first.\n- Repeated lookups in lists → use sets/dicts (O(1)).\n- N+1 API calls → use batch or filtered API calls.\n\nAfter changes, compare timings again and add a regression test or benchmark.",
+    "te": "ముందు measure, తర్వాత fix:\n1. Realistic input తో **reproduce** చేసి time చూడటం (`time python script.py`).\n2. **CPU profile**: `python -m cProfile -s cumtime script.py` ఏ functions ఎక్కువ time తీసుకుంటున్నాయో చూపిస్తుంది; py-spy restart చేయకుండా run అవుతున్న process ని sample చేయగలదు.\n3. **Memory profile**: `tracemalloc` snapshots ఏ lines ఎక్కువ allocate చేస్తున్నాయో చూపిస్తాయి.\n\nCommon culprits, fixes:\n- మొత్తం files లేదా API results ని lists లోకి చదవడం → generators తో stream, line by line iterate, paginators ని lazy గా వాడటం.\n- Sequential network calls → bounded workers తో threads; `requests.Session` reuse.\n- Loop లోపల regex compile → ఒక్కసారి compile; ముందు cheap substrings check.\n- Lists లో repeated lookups → sets/dicts వాడటం (O(1)).\n- N+1 API calls → batch లేదా filtered API calls.\n\nమార్పుల తర్వాత మళ్ళీ timings compare చేసి, regression test లేదా benchmark add చేయడం."
+   }
+  },
+  {
+   "id": "py-iv22",
+   "level": "advanced",
+   "q": {
+    "en": "How do you keep Python dependencies reproducible and secure across environments?",
+    "te": "Environments అంతటా Python dependencies ని reproducible గా, secure గా ఎలా ఉంచుతారు?"
+   },
+   "a": {
+    "en": "- **Declare** direct dependencies with sensible ranges in `pyproject.toml` or `requirements.in`.\n- **Lock** exact versions (and ideally hashes) for deployments — `pip-tools` (`pip-compile`), Poetry or uv lock files — so dev, CI and prod install identical packages.\n- **Isolate**: venv per project; in production, a container image built in CI from the lock file, with a pinned Python base image.\n- **Private mirror**: pull through Nexus or Artifactory as a PyPI proxy for speed, availability and control; this also helps against dependency-confusion attacks for internal package names.\n- **Scan**: pip-audit or the CI platform's dependency scanning, plus automated update PRs (Dependabot or Renovate) with tests gating merges.\n- **Update regularly** in small steps rather than once a year.",
+    "te": "- Direct dependencies ని `pyproject.toml` లేదా `requirements.in` లో sensible ranges తో **declare** చేయడం.\n- Deployments కి exact versions (వీలైతే hashes) **lock** చేయడం — `pip-tools` (`pip-compile`), Poetry లేదా uv lock files — dev, CI, prod అన్నీ ఒకే packages install చేస్తాయి.\n- **Isolate**: ప్రతి project కి venv; production లో, pinned Python base image తో, lock file నుండి CI లో build చేసిన container image.\n- **Private mirror**: speed, availability, control కోసం PyPI proxy గా Nexus లేదా Artifactory ద్వారా pull చేయడం; internal package names కి dependency-confusion attacks నుండి కూడా ఇది help చేస్తుంది.\n- **Scan**: pip-audit లేదా CI platform dependency scanning, ఇంకా tests merges ని gate చేసే automated update PRs (Dependabot లేదా Renovate).\n- సంవత్సరానికి ఒక్కసారి కాకుండా, చిన్న steps లో **regular గా update** చేయడం."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "python3 -m venv .venv && source .venv/bin/activate",
+   "desc": {
+    "en": "Create and activate a virtual environment",
+    "te": "Virtual environment create చేసి activate చేయడం"
+   }
+  },
+  {
+   "cmd": "pip install -r requirements.txt",
+   "desc": {
+    "en": "Install all packages from the list",
+    "te": "List లోని అన్ని packages install"
+   }
+  },
+  {
+   "cmd": "pip freeze > requirements.txt",
+   "desc": {
+    "en": "Save installed package versions",
+    "te": "Install అయిన package versions save"
+   }
+  },
+  {
+   "cmd": "with open(\"f.txt\") as f: for line in f: ...",
+   "desc": {
+    "en": "Read a file line by line (memory-safe)",
+    "te": "File ని line by line చదవడం (memory-safe)"
+   }
+  },
+  {
+   "cmd": "json.load(f) / json.dumps(obj, indent=2)",
+   "desc": {
+    "en": "Read JSON from a file / turn data into pretty JSON text",
+    "te": "File నుండి JSON చదవడం / data ని pretty JSON text గా మార్చడం"
+   }
+  },
+  {
+   "cmd": "yaml.safe_load(f) / yaml.safe_dump(data, f)",
+   "desc": {
+    "en": "Read / write YAML safely (PyYAML)",
+    "te": "YAML ని safe గా చదవడం / రాయడం (PyYAML)"
+   }
+  },
+  {
+   "cmd": "requests.get(url, headers=h, timeout=10).json()",
+   "desc": {
+    "en": "Call a REST API and parse JSON (always set timeout)",
+    "te": "REST API call చేసి JSON parse (timeout ఎప్పుడూ set చేయండి)"
+   }
+  },
+  {
+   "cmd": "subprocess.run([\"ls\", \"-l\"], capture_output=True, text=True, check=True)",
+   "desc": {
+    "en": "Run a command safely and capture output",
+    "te": "Command ని safe గా run చేసి output capture"
+   }
+  },
+  {
+   "cmd": "os.environ.get(\"NAME\", \"default\")",
+   "desc": {
+    "en": "Read an environment variable",
+    "te": "Environment variable చదవడం"
+   }
+  },
+  {
+   "cmd": "Path(\"/var/log\").glob(\"*.log\")",
+   "desc": {
+    "en": "Find files with pathlib",
+    "te": "pathlib తో files కనుక్కోవడం"
+   }
+  },
+  {
+   "cmd": "shutil.disk_usage(\"/\")",
+   "desc": {
+    "en": "Total, used, free disk bytes",
+    "te": "Disk మొత్తం, వాడినది, ఖాళీ — bytes లో"
+   }
+  },
+  {
+   "cmd": "Counter(items).most_common(5)",
+   "desc": {
+    "en": "Count items and get the top 5",
+    "te": "Items లెక్కపెట్టి top 5 తీసుకోవడం"
+   }
+  },
+  {
+   "cmd": "re.findall(r\"\\d{1,3}(?:\\.\\d{1,3}){3}\", text)",
+   "desc": {
+    "en": "Find all IPv4-looking strings",
+    "te": "IPv4 లా కనిపించే strings అన్నీ కనుక్కోవడం"
+   }
+  },
+  {
+   "cmd": "argparse.ArgumentParser(); add_argument(\"--days\", type=int)",
+   "desc": {
+    "en": "Add CLI options and --help",
+    "te": "CLI options, --help add చేయడం"
+   }
+  },
+  {
+   "cmd": "logging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(message)s\")",
+   "desc": {
+    "en": "Set up timestamped logging",
+    "te": "Timestamps తో logging setup"
+   }
+  },
+  {
+   "cmd": "sys.exit(1)",
+   "desc": {
+    "en": "Exit with failure (non-zero) for CI/cron",
+    "te": "CI/cron కోసం failure (non-zero) తో exit"
+   }
+  },
+  {
+   "cmd": "boto3.client(\"ec2\").get_paginator(\"describe_instances\")",
+   "desc": {
+    "en": "AWS client with pagination",
+    "te": "Pagination తో AWS client"
+   }
+  },
+  {
+   "cmd": "ThreadPoolExecutor(max_workers=20).map(func, items)",
+   "desc": {
+    "en": "Run I/O-bound work in parallel threads",
+    "te": "I/O-bound పనిని parallel threads లో run"
+   }
+  },
+  {
+   "cmd": "pytest -q / pytest -k name -v",
+   "desc": {
+    "en": "Run tests quietly / run matching tests verbosely",
+    "te": "Tests quiet గా run / match అయ్యే tests verbose గా"
+   }
+  },
+  {
+   "cmd": "python3 -m json.tool data.json",
+   "desc": {
+    "en": "Validate and pretty-print JSON from the shell",
+    "te": "Shell నుండి JSON validate చేసి pretty-print"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "The Python Tutorial (official)",
+   "url": "https://docs.python.org/3/tutorial/",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The official tutorial. Best after you know a little programming; read chapters 3–9.",
+    "te": "Official tutorial. కొంచెం programming తెలిశాక best; chapters 3–9 చదవండి."
+   }
+  },
+  {
+   "title": "Automate the Boring Stuff with Python (free online book)",
+   "url": "https://automatetheboringstuff.com/",
+   "kind": "book",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free to read online. Very beginner-friendly and all about automation — files, regex, web, scheduling.",
+    "te": "Online లో free గా చదవొచ్చు. Beginners కి చాలా friendly, మొత్తం automation గురించే — files, regex, web, scheduling."
+   }
+  },
+  {
+   "title": "Core Python Programming in Telugu (LearnVern)",
+   "url": "https://www.learnvern.com/core-python-programming-tutorial-in-telugu",
+   "kind": "course",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "Free Telugu course (with ads; certificate is paid). Covers basics through to interview tips.",
+    "te": "Free Telugu course (ads తో; certificate కి pay చేయాలి). Basics నుండి interview tips వరకు cover చేస్తుంది."
+   }
+  },
+  {
+   "title": "Python Full Course in Telugu with Notes (YouTube playlist)",
+   "url": "https://www.youtube.com/playlist?list=PL2Kd-KQLppEF2rENam5gUQnslbfpRyLxR",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "Telugu video series for absolute beginners. Code along in your own editor.",
+    "te": "పూర్తిగా కొత్తవారికి Telugu video series. మీ సొంత editor లో code చేస్తూ చూడండి."
+   }
+  },
+  {
+   "title": "Exercism Python track",
+   "url": "https://exercism.org/tracks/python",
+   "kind": "playground",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free practice exercises with tests and optional mentor feedback — great coding-round preparation.",
+    "te": "Tests, optional mentor feedback తో free practice exercises — coding-round preparation కి చాలా బాగుంటుంది."
+   }
+  },
+  {
+   "title": "Requests documentation – Quickstart",
+   "url": "https://requests.readthedocs.io/en/latest/user/quickstart/",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "How to call APIs: params, headers, JSON, timeouts and errors.",
+    "te": "APIs ఎలా call చేయాలి: params, headers, JSON, timeouts, errors."
+   }
+  },
+  {
+   "title": "Boto3 documentation (AWS SDK for Python)",
+   "url": "https://docs.aws.amazon.com/boto3/latest/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official boto3 docs. Start with the Quickstart, then the paginators and error-handling guides.",
+    "te": "Official boto3 docs. Quickstart తో start చేసి, తర్వాత paginators, error-handling guides చూడండి."
+   }
+  },
+  {
+   "title": "pytest – Get Started",
+   "url": "https://docs.pytest.org/en/stable/getting-started.html",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Write and run your first tests in minutes; then read about fixtures and monkeypatch.",
+    "te": "నిమిషాల్లో మొదటి tests రాసి run చేయండి; తర్వాత fixtures, monkeypatch గురించి చదవండి."
+   }
+  },
+  {
+   "title": "Moto – mock AWS services (Getting started)",
+   "url": "https://docs.getmoto.org/en/latest/docs/getting_started.html",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Test boto3 code with a fake AWS — no account or bill. Used in Lab 5.",
+    "te": "Fake AWS తో boto3 code test చేయండి — account, bill అవసరం లేదు. Lab 5 లో వాడతాం."
+   }
+  },
+  {
+   "title": "Python Packaging User Guide – Packaging Python Projects",
+   "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/",
+   "kind": "docs",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official step-by-step guide to pyproject.toml, building and publishing a package.",
+    "te": "pyproject.toml, package build, publish చేయడానికి official step-by-step guide."
+   }
+  }
+ ],
+ "credits": []
+}

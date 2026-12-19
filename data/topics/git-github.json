@@ -1,0 +1,1812 @@
+{
+ "id": "git-github",
+ "name": "Git & GitHub",
+ "icon": "🌿",
+ "group": "code",
+ "summary": {
+  "en": "Git is a tool that remembers every change you make to your files, so you can go back, compare and work together safely. GitHub is a website that stores your Git projects online and adds teamwork features like pull requests and automation (GitHub Actions).",
+  "te": "Git అనేది మీ files లో చేసే ప్రతి change ని గుర్తుపెట్టుకునే tool. దాంతో పాత version కి వెళ్ళొచ్చు, compare చేయొచ్చు, team తో కలిసి safe గా పని చేయొచ్చు. GitHub అనేది మీ Git projects ని online లో store చేసే website — pull requests, GitHub Actions లాంటి teamwork features కూడా ఇస్తుంది."
+ },
+ "whyJobs": {
+  "en": "Every DevOps, cloud and developer job uses Git every single day — your code, Jenkinsfiles, Terraform and Kubernetes files all live in Git. Job posts ask for 'Git branching strategies', 'resolving merge conflicts', 'pull request reviews' and 'GitHub Actions'. In interviews, Git questions are almost always asked first, because they show whether you have really worked in a team.",
+  "te": "ప్రతి DevOps, cloud, developer job లో Git ని రోజూ వాడతారు — code, Jenkinsfile, Terraform, Kubernetes files అన్నీ Git లోనే ఉంటాయి. Job posts లో 'Git branching strategies', 'merge conflicts resolve చేయడం', 'pull request reviews', 'GitHub Actions' అని అడుగుతారు. Interview లో Git questions దాదాపు మొదటే అడుగుతారు, ఎందుకంటే మీరు నిజంగా team లో పని చేశారా లేదా అని అవి చూపిస్తాయి."
+ },
+ "prereqs": [
+  "linux"
+ ],
+ "lessons": [
+  {
+   "id": "git-b1",
+   "level": "beginner",
+   "minutes": 6,
+   "title": {
+    "en": "What is version control? (Save points for your files)",
+    "te": "Version control అంటే ఏంటి? (మీ files కి save points)"
+   },
+   "body": {
+    "en": "Imagine you are writing notes in a notebook with a pencil. You erase a line, rewrite it, erase again. After a week, you want yesterday's version back — but it's gone. **Version control** solves this. It takes a photo (a *snapshot*) of your files every time you say \"save this\", and keeps all the photos safely.\n\n### Git in one line\nGit is a free **version control system**. Each saved photo is called a **commit**. Every commit has:\n- who made it and when\n- a short message saying what changed\n- a unique ID (a long code like `a1b2c3d`)\n\n### Why not just copy folders?\nMany people make `project_final`, `project_final2`, `project_really_final`. This breaks quickly:\n- you don't know what changed between copies\n- two people editing the same file overwrite each other\n- there is no easy way to go back to \"last Tuesday\"\n\nGit fixes all three.\n\n### Git vs GitHub\n- **Git** = the tool on your laptop. Works even without internet.\n- **GitHub** = a website that keeps a copy of your Git project (a *repository*, or *repo*) online, so your team can share it. GitLab and Bitbucket are similar websites.\n\n### Where DevOps uses Git\nApplication code, Dockerfiles, Jenkinsfiles, Terraform files, Ansible playbooks, Kubernetes YAML — all of it lives in Git. When something breaks in production, the first question is often: *\"What changed in Git?\"*\n\n> Remember: Git is the tool, GitHub is the online home for your repos.",
+    "te": "మీరు ఒక notebook లో pencil తో notes రాస్తున్నారు అనుకోండి. ఒక line erase చేస్తారు, మళ్ళీ రాస్తారు, మళ్ళీ erase చేస్తారు. ఒక వారం తర్వాత నిన్నటి version కావాలి అనిపిస్తే — అది పోయింది. ఈ problem ని **version control** solve చేస్తుంది. మీరు \"ఇది save చేయి\" అన్న ప్రతిసారీ మీ files కి ఒక photo (*snapshot*) తీసి, అన్ని photos ని safe గా దాచిపెడుతుంది.\n\n### ఒక్క line లో Git\nGit అనేది free **version control system**. ప్రతి saved photo ని **commit** అంటారు. ప్రతి commit లో ఉండేవి:\n- ఎవరు, ఎప్పుడు చేశారు\n- ఏమి మార్చారో చెప్పే చిన్న message\n- ఒక unique ID (`a1b2c3d` లాంటి పొడవైన code)\n\n### Folders copy చేస్తే సరిపోదా?\nచాలా మంది `project_final`, `project_final2`, `project_really_final` అని folders పెడతారు. ఇది తొందరగా గందరగోళం అవుతుంది:\n- రెండు copies మధ్య ఏమి మారిందో తెలియదు\n- ఇద్దరు ఒకే file edit చేస్తే, ఒకరి పని ఇంకొకరు overwrite చేస్తారు\n- \"పోయిన మంగళవారం\" version కి easy గా వెళ్ళలేరు\n\nఈ మూడు problems ని Git fix చేస్తుంది.\n\n### Git vs GitHub\n- **Git** = మీ laptop లో ఉండే tool. Internet లేకపోయినా పని చేస్తుంది.\n- **GitHub** = మీ Git project (*repository* లేదా *repo*) copy ని online లో ఉంచే website, team అందరూ share చేసుకోవడానికి. GitLab, Bitbucket కూడా ఇలాంటివే.\n\n### DevOps లో Git ఎక్కడ వాడతారు\nApplication code, Dockerfile, Jenkinsfile, Terraform files, Ansible playbooks, Kubernetes YAML — అన్నీ Git లోనే ఉంటాయి. Production లో ఏదైనా break అయితే, మొదటి question చాలా సార్లు ఇదే: *\"Git లో ఏమి మారింది?\"*\n\n> గుర్తుపెట్టుకోండి: Git అనేది tool, GitHub అనేది మీ repos కి online ఇల్లు."
+   }
+  },
+  {
+   "id": "git-b2",
+   "level": "beginner",
+   "minutes": 8,
+   "title": {
+    "en": "Your first repo: init, add, commit and the three areas",
+    "te": "మీ మొదటి repo: init, add, commit, మూడు areas"
+   },
+   "body": {
+    "en": "### One-time setup\nAfter installing Git (on Windows use \"Git for Windows\", which gives you *Git Bash*; on Ubuntu `sudo apt install git`), tell Git who you are:\n\n```\ngit config --global user.name \"Ravi Kumar\"\ngit config --global user.email \"ravi@example.com\"\ngit config --global init.defaultBranch main\n```\n\n### Start a repo\n```\nmkdir my-app && cd my-app\ngit init\n```\n`git init` creates a hidden `.git` folder. That folder **is** the repository — all history lives there.\n\n### The three areas (very important)\nThink of sending a parcel at a post office:\n1. **Working directory** — your desk. You edit files here.\n2. **Staging area** (index) — the parcel box. You choose which changes go in.\n3. **Repository** — the post office records. Once sealed (committed), it's saved forever.\n\n```\necho \"Hello\" > app.txt\ngit status              # app.txt is \"untracked\" (red)\ngit add app.txt         # put it in the box (green)\ngit commit -m \"Add app.txt\"   # seal the box\n```\n\n### Useful everyday commands\n- `git status` — what changed? Run it all the time.\n- `git add .` — stage everything in this folder.\n- `git add -p` — choose changes piece by piece.\n- `git commit -m \"message\"` — save a snapshot.\n\n### Good commit messages\nShort, present tense, says *why*: `Fix login timeout on slow networks` is better than `changes` or `final fix`.\n\n> Tip: commit small and often. Small commits are easy to review and easy to undo.",
+    "te": "### ఒక్కసారి చేసే setup\nGit install చేసిన తర్వాత (Windows లో \"Git for Windows\" install చేస్తే *Git Bash* వస్తుంది; Ubuntu లో `sudo apt install git`), మీరు ఎవరో Git కి చెప్పండి:\n\n```\ngit config --global user.name \"Ravi Kumar\"\ngit config --global user.email \"ravi@example.com\"\ngit config --global init.defaultBranch main\n```\n\n### Repo start చేయడం\n```\nmkdir my-app && cd my-app\ngit init\n```\n`git init` ఒక hidden `.git` folder create చేస్తుంది. ఆ folder ఏ అసలు repository — history అంతా అక్కడే ఉంటుంది.\n\n### మూడు areas (చాలా important)\nPost office లో parcel పంపడం లాగా ఆలోచించండి:\n1. **Working directory** — మీ table. ఇక్కడ files edit చేస్తారు.\n2. **Staging area** (index) — parcel box. ఏ changes వెళ్ళాలో మీరు select చేస్తారు.\n3. **Repository** — post office records. ఒక్కసారి seal (commit) చేశాక, ఎప్పటికీ save అయిపోతుంది.\n\n```\necho \"Hello\" > app.txt\ngit status              # app.txt \"untracked\" (red) గా చూపిస్తుంది\ngit add app.txt         # box లో పెట్టారు (green)\ngit commit -m \"Add app.txt\"   # box seal చేశారు\n```\n\n### రోజూ వాడే commands\n- `git status` — ఏమి మారింది? దీన్ని తరచుగా run చేయండి.\n- `git add .` — ఈ folder లో ఉన్నవన్నీ stage చేస్తుంది.\n- `git add -p` — changes ని ముక్క ముక్కగా select చేయొచ్చు.\n- `git commit -m \"message\"` — snapshot save చేస్తుంది.\n\n### మంచి commit messages\nచిన్నగా, *ఎందుకు* మార్చారో చెప్పేలా ఉండాలి: `changes` లేదా `final fix` కంటే `Fix login timeout on slow networks` చాలా better.\n\n> Tip: చిన్న చిన్న commits తరచుగా చేయండి. చిన్న commits review చేయడం, undo చేయడం రెండూ easy."
+   }
+  },
+  {
+   "id": "git-b3",
+   "level": "beginner",
+   "minutes": 7,
+   "title": {
+    "en": "Looking at history: log, diff, show and .gitignore",
+    "te": "History చూడటం: log, diff, show, .gitignore"
+   },
+   "body": {
+    "en": "### See the history\n```\ngit log                  # full list of commits\ngit log --oneline        # one line per commit\ngit log --oneline --graph --all   # with branches drawn as a tree\ngit log -p app.txt       # every change ever made to one file\n```\n\n### See what changed\n- `git diff` — changes on your desk that are **not staged** yet.\n- `git diff --staged` — changes in the box, ready to commit.\n- `git diff main..feature` — difference between two branches.\n- `git show a1b2c3d` — details of one commit.\n\nLines starting with `+` were added, lines with `-` were removed.\n\n### Who changed this line?\n`git blame app.txt` shows, line by line, which commit and person last touched it. Use it to ask the right person, not to blame them!\n\n### .gitignore — files Git should not track\nSome files should never go into Git: passwords, `.env` files, build output, `node_modules/`, `__pycache__/`, log files, Terraform state. Create a file named `.gitignore`:\n\n```\n# secrets\n.env\n*.pem\n# build and cache\n__pycache__/\nnode_modules/\n*.log\n.terraform/\n*.tfstate\n```\n\nNow `git status` will ignore them. GitHub keeps ready-made `.gitignore` templates for most languages, which you can pick when you create a repo.\n\n> Warning: `.gitignore` only stops **new** files. If a file was already committed, remove it from tracking with `git rm --cached file` and commit.\n\n> Golden rule: never commit passwords or keys. If you do, treat them as leaked — change (rotate) them at once, even after deleting the commit.",
+    "te": "### History చూడటం\n```\ngit log                  # commits పూర్తి list\ngit log --oneline        # ఒక్కో commit ఒక్కో line లో\ngit log --oneline --graph --all   # branches ని tree లా చూపిస్తుంది\ngit log -p app.txt       # ఒక file కి జరిగిన ప్రతి change\n```\n\n### ఏమి మారిందో చూడటం\n- `git diff` — మీ table మీద ఉన్న, ఇంకా **stage చేయని** changes.\n- `git diff --staged` — box లో ఉన్న, commit కి ready అయిన changes.\n- `git diff main..feature` — రెండు branches మధ్య తేడా.\n- `git show a1b2c3d` — ఒక commit details.\n\n`+` తో start అయ్యే lines add అయ్యాయి, `-` తో ఉన్నవి remove అయ్యాయి.\n\n### ఈ line ఎవరు మార్చారు?\n`git blame app.txt` ప్రతి line ని చివరగా ఏ commit, ఎవరు మార్చారో చూపిస్తుంది. సరైన వ్యక్తిని అడగడానికి వాడండి, తిట్టడానికి కాదు!\n\n### .gitignore — Git track చేయకూడని files\nకొన్ని files ఎప్పుడూ Git లోకి వెళ్ళకూడదు: passwords, `.env` files, build output, `node_modules/`, `__pycache__/`, log files, Terraform state. `.gitignore` అనే file create చేయండి:\n\n```\n# secrets\n.env\n*.pem\n# build and cache\n__pycache__/\nnode_modules/\n*.log\n.terraform/\n*.tfstate\n```\n\nఇప్పుడు `git status` వీటిని పట్టించుకోదు. చాలా languages కి GitHub ready-made `.gitignore` templates ఇస్తుంది, repo create చేసేటప్పుడే select చేసుకోవచ్చు.\n\n> Warning: `.gitignore` కేవలం **కొత్త** files ని మాత్రమే ఆపుతుంది. ఒక file already commit అయిపోతే, `git rm --cached file` తో tracking నుండి తీసేసి commit చేయండి.\n\n> Golden rule: passwords లేదా keys ఎప్పుడూ commit చేయకండి. పొరపాటున చేస్తే, అవి leak అయినట్టే అనుకోండి — commit delete చేసినా సరే, వెంటనే వాటిని మార్చండి (rotate చేయండి)."
+   }
+  },
+  {
+   "id": "git-b4",
+   "level": "beginner",
+   "minutes": 9,
+   "title": {
+    "en": "GitHub and remotes: clone, push, pull, SSH keys and tokens",
+    "te": "GitHub, remotes: clone, push, pull, SSH keys, tokens — ఎలా వాడాలి"
+   },
+   "body": {
+    "en": "A **remote** is a copy of your repo on another computer — usually GitHub. The default remote name is `origin`.\n\n### Get a project from GitHub\n```\ngit clone git@github.com:someuser/some-repo.git\n```\nThis downloads the full history, not just the latest files.\n\n### Send your repo to GitHub\nCreate an empty repo on GitHub (no README), then:\n```\ngit remote add origin git@github.com:YOUR-USER/my-app.git\ngit push -u origin main\n```\n`-u` remembers the link, so next time just `git push`.\n\n### push, pull, fetch\nThink of a shared notice board in an apartment:\n- `git push` — you pin your new notices on the board.\n- `git fetch` — you look at the board and note what's new, but change nothing on your desk.\n- `git pull` — fetch **and** merge the new notices into your own copy. (`pull` = `fetch` + `merge`.)\n\nIf someone pushed before you, your push is **rejected**. Do `git pull`, fix any conflict, then push again.\n\n### Logging in: SSH key or token\nGitHub does **not** accept your account password for Git commands. Use one of:\n- **SSH key** (recommended on your laptop):\n```\nssh-keygen -t ed25519 -C \"you@example.com\"\ncat ~/.ssh/id_ed25519.pub\n```\nCopy the `.pub` text into GitHub → Settings → SSH and GPG keys. Test with `ssh -T git@github.com`.\n- **Personal access token (PAT)** for HTTPS URLs and scripts. Prefer *fine-grained* tokens: access to only the repos you choose, with an expiry date.\n\n> Never share the private key file (`id_ed25519`, without `.pub`) or a token. Treat them like your ATM PIN.",
+    "te": "**Remote** అంటే మీ repo యొక్క copy ఇంకో computer లో — సాధారణంగా GitHub లో. Default remote పేరు `origin`.\n\n### GitHub నుండి project తీసుకోవడం\n```\ngit clone git@github.com:someuser/some-repo.git\n```\nఇది latest files మాత్రమే కాదు, full history మొత్తం download చేస్తుంది.\n\n### మీ repo ని GitHub కి పంపడం\nGitHub లో ఒక empty repo (README లేకుండా) create చేసి, తర్వాత:\n```\ngit remote add origin git@github.com:YOUR-USER/my-app.git\ngit push -u origin main\n```\n`-u` ఆ link ని గుర్తుపెట్టుకుంటుంది, తర్వాత నుండి `git push` అంటే చాలు.\n\n### push, pull, fetch\nApartment లో ఉండే common notice board లా ఆలోచించండి:\n- `git push` — మీ కొత్త notices ని board మీద pin చేస్తారు.\n- `git fetch` — board చూసి ఏమి కొత్తగా ఉందో note చేసుకుంటారు, కానీ మీ table మీద ఏమీ మార్చరు.\n- `git pull` — fetch చేసి, ఆ కొత్త notices ని మీ copy లోకి merge **కూడా** చేస్తుంది. (`pull` = `fetch` + `merge`.)\n\nమీకంటే ముందు ఎవరైనా push చేస్తే, మీ push **reject** అవుతుంది. `git pull` చేసి, conflict ఉంటే fix చేసి, మళ్ళీ push చేయండి.\n\n### Login: SSH key లేదా token\nGit commands కి GitHub మీ account password ని **accept చేయదు**. వీటిలో ఒకటి వాడండి:\n- **SSH key** (మీ laptop కి best):\n```\nssh-keygen -t ed25519 -C \"you@example.com\"\ncat ~/.ssh/id_ed25519.pub\n```\n`.pub` text ని copy చేసి GitHub → Settings → SSH and GPG keys లో పెట్టండి. `ssh -T git@github.com` తో test చేయండి.\n- **Personal access token (PAT)** — HTTPS URLs కి, scripts కి. *Fine-grained* tokens వాడటం better: మీరు select చేసిన repos కి మాత్రమే access, expiry date తో.\n\n> Private key file (`.pub` లేనిది, `id_ed25519`) లేదా token ఎవరికీ share చేయకండి. వాటిని మీ ATM PIN లా చూసుకోండి."
+   }
+  },
+  {
+   "id": "git-i1",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Branches and merging",
+    "te": "Branches, merging — విడిగా పని చేసి కలపడం"
+   },
+   "body": {
+    "en": "A **branch** is a separate line of work. `main` holds the stable code; you create a branch for each feature or fix, so your half-done work never breaks `main`.\n\nTechnically, a branch is just a small movable label that points to a commit. Creating one is instant and cheap.\n\n```\ngit branch                     # list branches\ngit switch -c feature/login    # create and move to a new branch\n# ...edit, add, commit...\ngit switch main                # go back to main\ngit merge feature/login        # bring the feature into main\ngit branch -d feature/login    # delete the merged branch\n```\n(Older guides use `git checkout -b`. It still works; `git switch` is the newer, clearer command for branches.)\n\n### Two kinds of merge\n- **Fast-forward**: `main` has no new commits since you branched. Git just moves the `main` label forward. History stays a straight line.\n- **Three-way merge**: both branches have new commits. Git creates a new **merge commit** with two parents.\n\nUse `git merge --no-ff feature/login` if your team wants a merge commit every time (it keeps a record that a feature was merged).\n\n### Pushing a branch\n```\ngit push -u origin feature/login\n```\nNow teammates can see it and you can open a pull request.\n\n### Naming branches\nTeams usually follow patterns like `feature/JIRA-123-login-page`, `bugfix/JIRA-456-null-check`, `hotfix/payment-timeout`. Putting the Jira ticket key in the branch name lets Jira link your work automatically.\n\n> Rule of thumb: one branch = one small task. Short-lived branches (a day or two) cause far fewer conflicts.",
+    "te": "**Branch** అంటే పని చేయడానికి ఒక separate line. `main` లో stable code ఉంటుంది; ప్రతి feature లేదా fix కి ఒక branch create చేస్తారు, అలా మీ సగం పూర్తయిన పని `main` ని ఎప్పుడూ break చేయదు.\n\nTechnical గా చూస్తే, branch అనేది ఒక commit ని point చేసే చిన్న label మాత్రమే. దాన్ని create చేయడం instant, cheap.\n\n```\ngit branch                     # branches list\ngit switch -c feature/login    # కొత్త branch create చేసి దానిలోకి వెళ్తుంది\n# ...edit, add, commit...\ngit switch main                # main కి తిరిగి వెళ్ళడం\ngit merge feature/login        # feature ని main లోకి తేవడం\ngit branch -d feature/login    # merge అయిన branch delete\n```\n(పాత guides లో `git checkout -b` ఉంటుంది. అది ఇంకా పని చేస్తుంది; branches కోసం `git switch` కొత్త, clear command.)\n\n### రెండు రకాల merge\n- **Fast-forward**: మీరు branch చేసినప్పటి నుండి `main` లో కొత్త commits లేవు. Git కేవలం `main` label ని ముందుకు జరుపుతుంది. History straight line లా ఉంటుంది.\n- **Three-way merge**: రెండు branches లోనూ కొత్త commits ఉన్నాయి. Git రెండు parents తో ఒక కొత్త **merge commit** create చేస్తుంది.\n\nప్రతిసారీ merge commit కావాలని team అనుకుంటే `git merge --no-ff feature/login` వాడండి (ఒక feature merge అయిందని record ఉంటుంది).\n\n### Branch ని push చేయడం\n```\ngit push -u origin feature/login\n```\nఇప్పుడు teammates దాన్ని చూడొచ్చు, మీరు pull request open చేయొచ్చు.\n\n### Branch names\nTeams సాధారణంగా ఇలా పేర్లు పెడతారు: `feature/JIRA-123-login-page`, `bugfix/JIRA-456-null-check`, `hotfix/payment-timeout`. Branch name లో Jira ticket key పెడితే, Jira మీ పనిని automatic గా link చేస్తుంది.\n\n> Rule of thumb: ఒక branch = ఒక చిన్న task. ఒకటి రెండు రోజులు మాత్రమే ఉండే short branches వల్ల conflicts చాలా తక్కువ వస్తాయి."
+   }
+  },
+  {
+   "id": "git-i2",
+   "level": "intermediate",
+   "minutes": 8,
+   "title": {
+    "en": "Merge conflicts: why they happen and how to fix them",
+    "te": "Merge conflicts: ఎందుకు వస్తాయి, ఎలా fix చేయాలి"
+   },
+   "body": {
+    "en": "A **merge conflict** happens when two branches change the **same lines** of the same file, and Git can't decide which version is right. Git stops and asks you. It is normal — not an error you caused.\n\n### What you see\n```\n$ git merge feature/port\nCONFLICT (content): Merge conflict in config.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n```\nOpen `config.txt`:\n```\n<<<<<<< HEAD\nport=8080\n=======\nport=9090\n>>>>>>> feature/port\n```\n- Between `<<<<<<< HEAD` and `=======` is **your current branch's** version.\n- Between `=======` and `>>>>>>>` is the **incoming** branch's version.\n\n### Fix it in 4 steps\n1. Talk to the other person if you're not sure which is right.\n2. Edit the file to the final correct content and **delete all three marker lines**.\n3. `git add config.txt`\n4. `git commit` (Git fills in a merge message for you).\n\nWant to give up and start over? `git merge --abort` puts everything back to before the merge.\n\n### Helpful tools\n- `git status` lists the files \"both modified\".\n- VS Code shows buttons: *Accept Current*, *Accept Incoming*, *Accept Both*.\n- `git diff` during a conflict shows only the conflicting parts.\n\n### Avoiding conflicts\n- Pull from `main` often (`git pull` or `git merge main` into your branch).\n- Keep branches small and short-lived.\n- Don't reformat a whole file in the same PR as a real change.\n\n> Before you commit a resolution, search for leftover `<<<<<<<` markers. A forgotten marker can break a config file in production.",
+    "te": "రెండు branches ఒకే file లో **ఒకే lines** ని మార్చినప్పుడు, ఏది correct అని Git decide చేయలేక **merge conflict** వస్తుంది. Git ఆగి మిమ్మల్ని అడుగుతుంది. ఇది normal — మీరు చేసిన తప్పు కాదు.\n\n### మీకు కనిపించేది\n```\n$ git merge feature/port\nCONFLICT (content): Merge conflict in config.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n```\n`config.txt` open చేస్తే:\n```\n<<<<<<< HEAD\nport=8080\n=======\nport=9090\n>>>>>>> feature/port\n```\n- `<<<<<<< HEAD` నుండి `=======` వరకు ఉన్నది **మీ current branch** version.\n- `=======` నుండి `>>>>>>>` వరకు ఉన్నది **వస్తున్న (incoming)** branch version.\n\n### 4 steps లో fix చేయండి\n1. ఏది correct అని doubt ఉంటే, ఆ change చేసిన వ్యక్తితో మాట్లాడండి.\n2. File ని final correct content కి edit చేసి, **మూడు marker lines నీ delete చేయండి**.\n3. `git add config.txt`\n4. `git commit` (merge message ని Git మీ కోసం fill చేస్తుంది).\n\nవదిలేసి మళ్ళీ మొదలుపెట్టాలా? `git merge --abort` అంతా merge కి ముందు ఉన్నట్టు తిరిగి పెడుతుంది.\n\n### ఉపయోగపడే tools\n- `git status` \"both modified\" అయిన files ని చూపిస్తుంది.\n- VS Code లో buttons వస్తాయి: *Accept Current*, *Accept Incoming*, *Accept Both*.\n- Conflict టైంలో `git diff` కేవలం conflict ఉన్న parts నే చూపిస్తుంది.\n\n### Conflicts రాకుండా\n- `main` నుండి తరచుగా pull చేయండి (`git pull` లేదా మీ branch లోకి `git merge main`).\n- Branches చిన్నగా, తక్కువ రోజులు ఉండేలా చూసుకోండి.\n- అసలు change ఉన్న PR లోనే మొత్తం file ని reformat చేయకండి.\n\n> Resolution commit చేసే ముందు, మిగిలిపోయిన `<<<<<<<` markers కోసం search చేయండి. మర్చిపోయిన ఒక్క marker production లో config file ని break చేయగలదు."
+   }
+  },
+  {
+   "id": "git-i3",
+   "level": "intermediate",
+   "minutes": 9,
+   "title": {
+    "en": "Pull requests, code review, forks and protected branches",
+    "te": "Pull requests, code review, forks, protected branches — team తో పని"
+   },
+   "body": {
+    "en": "In real teams you almost never merge into `main` yourself. You open a **pull request (PR)** — a request saying \"please review my branch and merge it\". (GitLab calls it a *merge request*.)\n\n### A typical PR flow\n1. Create a branch, commit, and `git push -u origin feature/x`.\n2. On GitHub, click **Compare & pull request**. Write what changed, why, and how you tested it. Link the Jira ticket.\n3. Automated checks run (tests, lint, security scans — often GitHub Actions or Jenkins).\n4. Reviewers comment, approve, or *request changes*. You push more commits to the same branch; the PR updates itself.\n5. When approved and green, it is merged — by **merge commit**, **squash** (all commits become one) or **rebase** merge.\n6. Delete the branch.\n\n### Being a good reviewer\nCheck logic, tests, naming, secrets, and anything risky for production. Be kind and specific: \"This loop may run forever if the API returns empty — can we add a max retry?\"\n\n### Forks\nA **fork** is your own copy of someone else's repo on GitHub. Used for open source: you can't push to their repo, so you push to your fork and open a PR from it. Add their repo as `upstream` to stay updated:\n```\ngit remote add upstream https://github.com/original/repo.git\ngit fetch upstream\ngit merge upstream/main\n```\n\n### Protecting main\nRepo admins add **branch protection rules** or **rulesets** on `main`, for example:\n- require a pull request before merging\n- require 1–2 approvals\n- require status checks (CI) to pass\n- block force pushes and deletion\n\n### CODEOWNERS\nA file `.github/CODEOWNERS` maps paths to owners:\n```\n/terraform/   @org/platform-team\n*.py          @ravi-kumar\n```\nGitHub then automatically asks those people to review, and with protection rules it can *require* their approval.",
+    "te": "నిజమైన teams లో `main` లోకి మీరే direct గా merge చేయడం దాదాపు ఉండదు. మీరు **pull request (PR)** open చేస్తారు — \"దయచేసి నా branch review చేసి merge చేయండి\" అనే request. (GitLab లో దీన్ని *merge request* అంటారు.)\n\n### మామూలు PR flow\n1. Branch create చేసి, commit చేసి, `git push -u origin feature/x`.\n2. GitHub లో **Compare & pull request** click చేయండి. ఏమి మార్చారు, ఎందుకు, ఎలా test చేశారో రాయండి. Jira ticket link చేయండి.\n3. Automated checks run అవుతాయి (tests, lint, security scans — చాలా సార్లు GitHub Actions లేదా Jenkins).\n4. Reviewers comment చేస్తారు, approve చేస్తారు, లేదా *request changes* అంటారు. మీరు అదే branch కి ఇంకా commits push చేస్తే, PR దానంతట అదే update అవుతుంది.\n5. Approve అయి, checks green అయ్యాక merge చేస్తారు — **merge commit**, **squash** (అన్ని commits ఒక్కటిగా), లేదా **rebase** merge తో.\n6. Branch delete చేయండి.\n\n### మంచి reviewer గా\nLogic, tests, names, secrets, production కి risk ఉన్నవి check చేయండి. మర్యాదగా, clear గా చెప్పండి: \"API empty return చేస్తే ఈ loop ఆగకుండా తిరగొచ్చు — max retry పెడదామా?\"\n\n### Forks\n**Fork** అంటే వేరే వాళ్ళ repo కి GitHub లో మీ సొంత copy. Open source లో వాడతారు: వాళ్ళ repo కి మీరు push చేయలేరు, కాబట్టి మీ fork కి push చేసి, అక్కడి నుండి PR open చేస్తారు. Update గా ఉండటానికి వాళ్ళ repo ని `upstream` గా add చేయండి:\n```\ngit remote add upstream https://github.com/original/repo.git\ngit fetch upstream\ngit merge upstream/main\n```\n\n### main ని protect చేయడం\nRepo admins `main` మీద **branch protection rules** లేదా **rulesets** పెడతారు, ఉదాహరణకు:\n- merge చేసే ముందు pull request తప్పనిసరి\n- 1–2 approvals తప్పనిసరి\n- status checks (CI) pass అవ్వాలి\n- force push, delete block\n\n### CODEOWNERS\n`.github/CODEOWNERS` file లో ఏ path కి ఎవరు owner అని రాస్తారు:\n```\n/terraform/   @org/platform-team\n*.py          @ravi-kumar\n```\nఅప్పుడు GitHub వాళ్ళని automatic గా review కి అడుగుతుంది, protection rules తో కలిపితే వాళ్ళ approval *తప్పనిసరి* చేయొచ్చు."
+   }
+  },
+  {
+   "id": "git-i4",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "Undoing things: restore, reset, revert and stash",
+    "te": "Undo చేయడం: restore, reset, revert, stash"
+   },
+   "body": {
+    "en": "Everyone makes mistakes. Knowing **which undo to use** is a top interview question.\n\n### Throw away changes on your desk\n```\ngit restore app.txt          # discard unstaged edits to a file\ngit restore --staged app.txt # take it out of the box (unstage), keep edits\n```\n\n### Fix the last commit\n`git commit --amend` lets you change the last commit message or add a forgotten file. Only do this **before** pushing.\n\n### reset — move the branch back (rewrites history)\n```\ngit reset --soft HEAD~1   # undo commit, keep changes staged\ngit reset --mixed HEAD~1  # undo commit, keep changes unstaged (default)\ngit reset --hard HEAD~1   # undo commit AND delete the changes\n```\n`HEAD~1` means \"one commit before the current one\". Use `reset` only on commits that **you have not pushed** to a shared branch.\n\n### revert — undo safely with a new commit\n```\ngit revert a1b2c3d\n```\nCreates a **new** commit that does the opposite of `a1b2c3d`. History is not rewritten, so it is safe on `main` and shared branches. This is how you roll back a bad change in production code.\n\n### Which one?\n- Edited a file, want the old version → `git restore`\n- Last local commit is wrong → `git reset` or `--amend`\n- Bad commit already pushed to main → `git revert`\n\n### stash — park work for later\nLike putting your half-cooked curry in the fridge:\n```\ngit stash          # save uncommitted work, clean the desk\ngit switch main    # handle an urgent fix\ngit switch -       # come back\ngit stash pop      # bring the work back\ngit stash list     # see all stashes\n```\n\n> Before any `--hard` command, run `git status` and `git stash` if unsure. `--hard` deletes uncommitted work permanently.",
+    "te": "అందరూ తప్పులు చేస్తారు. **ఏ undo ఎప్పుడు వాడాలి** అనేది interview లో టాప్ question.\n\n### Table మీద ఉన్న changes ని వదిలేయడం\n```\ngit restore app.txt          # ఒక file లో stage చేయని edits ని discard చేస్తుంది\ngit restore --staged app.txt # box నుండి బయటకు తీస్తుంది (unstage), edits ఉంటాయి\n```\n\n### చివరి commit ని సరిచేయడం\n`git commit --amend` తో చివరి commit message మార్చొచ్చు, లేదా మర్చిపోయిన file add చేయొచ్చు. ఇది push చేసే **ముందు** మాత్రమే చేయండి.\n\n### reset — branch ని వెనక్కి జరపడం (history మారుతుంది)\n```\ngit reset --soft HEAD~1   # commit undo, changes staged గా ఉంటాయి\ngit reset --mixed HEAD~1  # commit undo, changes unstaged గా ఉంటాయి (default)\ngit reset --hard HEAD~1   # commit undo, changes కూడా delete\n```\n`HEAD~1` అంటే \"ఇప్పటి commit కి ఒకటి ముందు\". Shared branch కి **ఇంకా push చేయని** commits మీద మాత్రమే `reset` వాడండి.\n\n### revert — కొత్త commit తో safe గా undo\n```\ngit revert a1b2c3d\n```\n`a1b2c3d` చేసిన దానికి opposite చేసే ఒక **కొత్త** commit create చేస్తుంది. History rewrite అవ్వదు, కాబట్టి `main`, shared branches మీద safe. Production code లో చెడ్డ change ని rollback చేసేది ఇలాగే.\n\n### ఏది వాడాలి?\n- File edit చేశారు, పాత version కావాలి → `git restore`\n- చివరి local commit తప్పు → `git reset` లేదా `--amend`\n- చెడ్డ commit already main కి push అయింది → `git revert`\n\n### stash — పనిని తర్వాతకి పక్కన పెట్టడం\nసగం వండిన కూరని fridge లో పెట్టినట్టు:\n```\ngit stash          # commit చేయని పనిని save చేసి, table clean చేస్తుంది\ngit switch main    # urgent fix చూసుకోండి\ngit switch -       # తిరిగి రండి\ngit stash pop      # పనిని తిరిగి తెస్తుంది\ngit stash list     # అన్ని stashes చూడటానికి\n```\n\n> ఏ `--hard` command అయినా run చేసే ముందు `git status` చూడండి, doubt ఉంటే `git stash` చేయండి. `--hard` commit చేయని పనిని శాశ్వతంగా delete చేస్తుంది."
+   }
+  },
+  {
+   "id": "git-i5",
+   "level": "intermediate",
+   "minutes": 10,
+   "title": {
+    "en": "GitHub Actions basics: your first CI workflow",
+    "te": "GitHub Actions basics: మీ మొదటి CI workflow"
+   },
+   "body": {
+    "en": "**GitHub Actions** runs automation inside GitHub whenever something happens in your repo — a push, a pull request, a schedule, or a button click. It is GitHub's built-in CI/CD.\n\n### The building blocks\n- **Workflow** — a YAML file in `.github/workflows/`. A repo can have many.\n- **Event** (`on:`) — what starts it: `push`, `pull_request`, `schedule`, `workflow_dispatch` (manual button).\n- **Job** — a group of steps that runs on one machine. Jobs run in parallel unless you add `needs:`.\n- **Runner** — the machine. `ubuntu-latest` is a GitHub-hosted Linux VM; companies also use **self-hosted runners**.\n- **Step** — either a shell command (`run:`) or a ready-made **action** (`uses:`).\n\n### A first workflow\n`.github/workflows/ci.yml`:\n```\nname: CI\non:\n  push:\n    branches: [main]\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - name: Show files\n        run: ls -la\n      - name: Check script syntax\n        run: bash -n deploy.sh\n```\nPush it, then open the **Actions** tab to watch it run. A red ❌ on a PR means a check failed.\n\n### Secrets\nNever write passwords in YAML. Add them in **Settings → Secrets and variables → Actions**, then use:\n```\nenv:\n  API_TOKEN: ${{ secrets.API_TOKEN }}\n```\nGitHub hides secret values in logs (shows `***`).\n\n### Cost\nOn public repos, standard GitHub-hosted runners are free. Private repos on the Free plan get a monthly free allowance, then you pay. Check GitHub's billing docs for current numbers.\n\n> Pin actions to a major version (`@v6`) or, for stricter security, to a full commit SHA.",
+    "te": "మీ repo లో ఏదైనా జరిగినప్పుడల్లా — push, pull request, schedule, లేదా button click — GitHub లోపలే automation run చేసేది **GitHub Actions**. ఇది GitHub లో built-in గా ఉన్న CI/CD.\n\n### Building blocks\n- **Workflow** — `.github/workflows/` లో ఉండే ఒక YAML file. ఒక repo లో చాలా ఉండొచ్చు.\n- **Event** (`on:`) — దాన్ని ఏది start చేస్తుంది: `push`, `pull_request`, `schedule`, `workflow_dispatch` (manual button).\n- **Job** — ఒకే machine మీద run అయ్యే steps group. `needs:` పెట్టకపోతే jobs parallel గా run అవుతాయి.\n- **Runner** — ఆ machine. `ubuntu-latest` అనేది GitHub-hosted Linux VM; companies **self-hosted runners** కూడా వాడతాయి.\n- **Step** — shell command (`run:`) లేదా ready-made **action** (`uses:`).\n\n### మొదటి workflow\n`.github/workflows/ci.yml`:\n```\nname: CI\non:\n  push:\n    branches: [main]\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - name: Show files\n        run: ls -la\n      - name: Check script syntax\n        run: bash -n deploy.sh\n```\nPush చేసి, **Actions** tab open చేసి run అవ్వడం చూడండి. PR మీద red ❌ అంటే ఏదో check fail అయింది.\n\n### Secrets\nYAML లో passwords ఎప్పుడూ రాయకండి. **Settings → Secrets and variables → Actions** లో add చేసి, ఇలా వాడండి:\n```\nenv:\n  API_TOKEN: ${{ secrets.API_TOKEN }}\n```\nGitHub logs లో secret values ని దాచేస్తుంది (`***` గా చూపిస్తుంది).\n\n### Cost\nPublic repos లో standard GitHub-hosted runners free. Free plan లో private repos కి ప్రతి నెలా కొంత free allowance ఉంటుంది, తర్వాత pay చేయాలి. Current numbers కోసం GitHub billing docs చూడండి.\n\n> Actions ని ఒక major version కి pin చేయండి (`@v6`), ఇంకా strict security కావాలంటే full commit SHA కి."
+   }
+  },
+  {
+   "id": "git-a1",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Merge vs rebase, interactive rebase, cherry-pick and tags",
+    "te": "Merge vs rebase, interactive rebase, cherry-pick, tags — లోతుగా"
+   },
+   "body": {
+    "en": "### Rebase\n`git rebase main` (while on your feature branch) takes your commits and **replays them on top of** the latest `main`. Result: a straight, linear history with no merge commit.\n\n- **Merge**: keeps true history, adds merge commits, never rewrites existing commits. Safe for shared branches.\n- **Rebase**: cleaner history, but **creates new commit IDs**. Never rebase commits that others have already pulled — the golden rule.\n\nAfter rebasing a branch you already pushed, you must force-push. Use the safer form:\n```\ngit push --force-with-lease\n```\nIt refuses if someone else pushed to that branch meanwhile.\n\n### Interactive rebase — clean up before a PR\n```\ngit rebase -i HEAD~4\n```\nAn editor opens with your last 4 commits. Change `pick` to `squash`/`fixup` (join into previous), `reword` (edit message), `drop` (remove), or reorder lines. Great for turning \"wip\", \"fix typo\", \"fix again\" into one clean commit.\n\nPull with rebase instead of merge to avoid noisy merge commits: `git pull --rebase` (or set `git config --global pull.rebase true`).\n\n### Cherry-pick\nCopy one specific commit onto the current branch:\n```\ngit switch release/2.3\ngit cherry-pick 9f8e7d6\n```\nTypical use: a bug fix merged to `main` must also go to an older release branch. Use `-x` to record the original commit ID in the message.\n\n### Tags and releases\nA **tag** is a permanent name for a commit, usually a version.\n```\ngit tag -a v1.4.0 -m \"Release 1.4.0\"\ngit push origin v1.4.0       # tags are not pushed by default\ngit tag --list\n```\nUse **annotated** tags (`-a`) for releases — they store author, date and message. On GitHub, a **Release** is built on a tag and adds release notes and downloadable files. Many CI pipelines deploy to production only when a `v*` tag is pushed. Most teams follow **semantic versioning**: MAJOR.MINOR.PATCH.",
+    "te": "### Rebase\nమీ feature branch లో ఉండి `git rebase main` run చేస్తే, మీ commits ని తీసుకుని latest `main` **పైన మళ్ళీ replay** చేస్తుంది. Result: merge commit లేని straight, linear history.\n\n- **Merge**: అసలు history ని అలాగే ఉంచుతుంది, merge commits add చేస్తుంది, ఉన్న commits ని ఎప్పుడూ rewrite చేయదు. Shared branches కి safe.\n- **Rebase**: history clean గా ఉంటుంది, కానీ **కొత్త commit IDs create అవుతాయి**. వేరే వాళ్ళు already pull చేసుకున్న commits ని ఎప్పుడూ rebase చేయకండి — ఇదే golden rule.\n\nఇప్పటికే push చేసిన branch ని rebase చేశాక, force-push చేయాల్సి వస్తుంది. Safe form వాడండి:\n```\ngit push --force-with-lease\n```\nఈ మధ్యలో ఆ branch కి వేరే ఎవరైనా push చేసి ఉంటే, ఇది ఆగిపోతుంది.\n\n### Interactive rebase — PR కి ముందు clean up\n```\ngit rebase -i HEAD~4\n```\nమీ చివరి 4 commits తో ఒక editor open అవుతుంది. `pick` ని `squash`/`fixup` (ముందు దానిలో కలపడం), `reword` (message మార్చడం), `drop` (తీసేయడం) గా మార్చొచ్చు, లేదా lines order మార్చొచ్చు. \"wip\", \"fix typo\", \"fix again\" లాంటి commits ని ఒక clean commit గా మార్చడానికి బాగా పనికొస్తుంది.\n\nఅనవసరమైన merge commits రాకుండా, merge కి బదులు rebase తో pull చేయండి: `git pull --rebase` (లేదా `git config --global pull.rebase true`).\n\n### Cherry-pick\nఒక specific commit ని current branch లోకి copy చేయడం:\n```\ngit switch release/2.3\ngit cherry-pick 9f8e7d6\n```\nమామూలు use: `main` కి merge అయిన bug fix ని పాత release branch కి కూడా తీసుకెళ్ళాలి. Original commit ID ని message లో record చేయడానికి `-x` వాడండి.\n\n### Tags, releases\n**Tag** అంటే ఒక commit కి శాశ్వతమైన పేరు, సాధారణంగా version.\n```\ngit tag -a v1.4.0 -m \"Release 1.4.0\"\ngit push origin v1.4.0       # tags default గా push అవ్వవు\ngit tag --list\n```\nReleases కి **annotated** tags (`-a`) వాడండి — వాటిలో author, date, message store అవుతాయి. GitHub లో **Release** అనేది tag మీద build అవుతుంది, release notes, download files add చేస్తుంది. చాలా CI pipelines `v*` tag push అయినప్పుడే production కి deploy చేస్తాయి. చాలా teams **semantic versioning** follow అవుతాయి: MAJOR.MINOR.PATCH."
+   }
+  },
+  {
+   "id": "git-a2",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Branching strategies and repo layout",
+    "te": "Branching strategies, repo ఎలా organise చేయాలి"
+   },
+   "body": {
+    "en": "Interviewers love: *\"What branching strategy does your team use, and why?\"* Know these three.\n\n### GitHub Flow (simple)\n- `main` is always deployable.\n- Create a short branch → PR → review + CI → merge → deploy.\n- Best for web apps and services that deploy often. Most small and mid-size teams use this.\n\n### GitFlow (structured, older)\n- Long-lived `main` (production) and `develop` (integration).\n- `feature/*` branches from `develop`; `release/*` branches to prepare a version; `hotfix/*` branches from `main` for urgent fixes.\n- Fits products with planned, versioned releases (installed software, mobile apps, regulated industries). Heavier: more merges, more conflicts. Many teams moved away from it for continuous delivery.\n\n### Trunk-based development\n- Everyone commits to `main` (the trunk) very often — at least daily — directly or via tiny PRs that live hours, not weeks.\n- Unfinished features hidden behind **feature flags**.\n- Needs strong automated tests and CI. Used by high-performing teams practising continuous deployment.\n\n### Release branches and environments\nSome teams cut `release/2025.12` for stabilisation and cherry-pick fixes into it. Avoid one-branch-per-environment (`dev`, `qa`, `prod` branches that drift apart); prefer one artifact promoted through environments by the pipeline.\n\n### Monorepo vs polyrepo\n- **Monorepo**: many services in one repo. Pros: easy cross-service changes, one place for tooling, atomic commits. Cons: big clones, CI must build only what changed, needs CODEOWNERS and path-based triggers.\n- **Polyrepo**: one repo per service. Pros: clear ownership, small fast repos, independent releases. Cons: changes across services need several PRs; shared libraries need versioning.\n\nThere is no \"right\" answer — explain trade-offs and what your team chose.\n\n> In GitHub Actions, path filters (`on: push: paths: ['services/api/**']`) help monorepos run only the relevant pipeline.",
+    "te": "Interviewers కి ఇష్టమైన question: *\"మీ team ఏ branching strategy వాడుతుంది, ఎందుకు?\"* ఈ మూడు తెలుసుకోండి.\n\n### GitHub Flow (simple)\n- `main` ఎప్పుడూ deploy చేయగలిగే state లో ఉంటుంది.\n- చిన్న branch → PR → review + CI → merge → deploy.\n- తరచుగా deploy చేసే web apps, services కి best. చాలా చిన్న, మధ్యస్థ teams ఇదే వాడతాయి.\n\n### GitFlow (structured, పాతది)\n- ఎక్కువ కాలం ఉండే `main` (production), `develop` (integration) branches.\n- `develop` నుండి `feature/*` branches; version prepare చేయడానికి `release/*`; urgent fixes కి `main` నుండి `hotfix/*`.\n- Plan చేసిన, version ఉండే releases ఉన్న products కి సరిపోతుంది (install చేసే software, mobile apps, regulated industries). ఇది heavy: ఎక్కువ merges, ఎక్కువ conflicts. Continuous delivery కోసం చాలా teams దీన్ని వదిలేశాయి.\n\n### Trunk-based development\n- అందరూ `main` (trunk) కి చాలా తరచుగా commit చేస్తారు — కనీసం రోజుకోసారి — direct గా లేదా కొన్ని గంటలే ఉండే చిన్న PRs తో.\n- పూర్తికాని features ని **feature flags** వెనక దాచి పెడతారు.\n- Strong automated tests, CI అవసరం. Continuous deployment చేసే high-performing teams వాడతాయి.\n\n### Release branches, environments\nకొన్ని teams stabilise చేయడానికి `release/2025.12` లాంటి branch cut చేసి, fixes ని దానిలోకి cherry-pick చేస్తాయి. ప్రతి environment కి ఒక branch (`dev`, `qa`, `prod` — ఇవి కాలక్రమేణా వేరైపోతాయి) పెట్టడం avoid చేయండి; ఒకే artifact ని pipeline ద్వారా environments లో promote చేయడం better.\n\n### Monorepo vs polyrepo\n- **Monorepo**: చాలా services ఒకే repo లో. Pros: services అంతటా changes easy, tooling ఒకే చోట, atomic commits. Cons: పెద్ద clones, మారిన వాటినే CI build చేసేలా చూడాలి, CODEOWNERS, path-based triggers అవసరం.\n- **Polyrepo**: ఒక్కో service కి ఒక్కో repo. Pros: ownership clear, చిన్న fast repos, independent releases. Cons: services అంతటా changes కి చాలా PRs కావాలి; shared libraries కి versioning అవసరం.\n\n\"Correct answer\" అంటూ ఏదీ లేదు — trade-offs explain చేసి, మీ team ఏది ఎంచుకుందో చెప్పండి.\n\n> GitHub Actions లో path filters (`on: push: paths: ['services/api/**']`) monorepo లో సంబంధిత pipeline మాత్రమే run అయ్యేలా help చేస్తాయి."
+   }
+  },
+  {
+   "id": "git-a3",
+   "level": "advanced",
+   "minutes": 10,
+   "title": {
+    "en": "Git internals: objects, HEAD, refs and reflog (recovering lost work)",
+    "te": "Git internals: objects, HEAD, refs, reflog (పోయిన పని తిరిగి తేవడం)"
+   },
+   "body": {
+    "en": "Knowing how Git stores data makes you calm in emergencies.\n\n### Objects\nEverything in `.git/objects` is one of four object types, named by a hash of its content (SHA-1 by default; newer Git also supports SHA-256 repos):\n- **blob** — the content of one file (no name).\n- **tree** — a folder: names pointing to blobs and other trees.\n- **commit** — points to one tree (the snapshot), its parent commit(s), author and message.\n- **tag** — an annotated tag pointing to a commit.\n\nBecause names are content hashes, the same file content is stored once, and any change to history changes every later hash — that's why rebase creates \"new\" commits.\n\nExplore it:\n```\ngit cat-file -t HEAD        # commit\ngit cat-file -p HEAD        # shows tree, parent, author\ngit cat-file -p HEAD^{tree}\n```\n\n### Refs and HEAD\n- A **branch** is a file like `.git/refs/heads/main` holding one commit hash.\n- **HEAD** says which branch you're on (`ref: refs/heads/main`).\n- **Detached HEAD**: HEAD points straight at a commit, not a branch (after `git checkout HASH`). New commits here can get lost — create a branch with `git switch -c rescue` before leaving.\n\n### reflog — Git's CCTV\n`git reflog` records every place HEAD has been, even after reset, rebase or deleting a branch (kept roughly 90 days by default for reachable entries, less for unreachable ones).\n\nRecover a commit after a bad `reset --hard`:\n```\ngit reflog\n# a1b2c3d HEAD@{2}: commit: Add payment retry\ngit reset --hard a1b2c3d     # or: git branch recovered a1b2c3d\n```\nDeleted a branch? Find its last commit in `git reflog` and recreate it with `git branch NAME HASH`.\n\n### Other rescue tools\n- `git fsck --lost-found` finds dangling commits not in the reflog.\n- `git bisect start / good / bad` does a binary search through history to find the commit that introduced a bug.\n- `git gc` cleans up unreachable objects — don't run it while you're still recovering.\n\n> Uncommitted work deleted by `reset --hard` is NOT in the reflog. Commit (or stash) often.",
+    "te": "Git data ని ఎలా store చేస్తుందో తెలిస్తే, emergencies లో tension లేకుండా ఉంటారు.\n\n### Objects\n`.git/objects` లో ఉన్నవన్నీ నాలుగు object types లో ఒకటి, content hash తో పేరు పెట్టబడతాయి (default గా SHA-1; కొత్త Git SHA-256 repos ని కూడా support చేస్తుంది):\n- **blob** — ఒక file content (పేరు ఉండదు).\n- **tree** — ఒక folder: blobs కి, ఇతర trees కి point చేసే names.\n- **commit** — ఒక tree (snapshot), దాని parent commit(s), author, message కి point చేస్తుంది.\n- **tag** — ఒక commit కి point చేసే annotated tag.\n\nపేర్లు content hashes కాబట్టి, ఒకే content ఉన్న file ఒక్కసారే store అవుతుంది, history లో ఏ చిన్న change అయినా తర్వాతి hashes అన్నీ మారుస్తుంది — అందుకే rebase \"కొత్త\" commits create చేస్తుంది.\n\nExplore చేయండి:\n```\ngit cat-file -t HEAD        # commit\ngit cat-file -p HEAD        # tree, parent, author చూపిస్తుంది\ngit cat-file -p HEAD^{tree}\n```\n\n### Refs, HEAD\n- **Branch** అనేది `.git/refs/heads/main` లాంటి file, దానిలో ఒక commit hash ఉంటుంది.\n- మీరు ఏ branch మీద ఉన్నారో **HEAD** చెబుతుంది (`ref: refs/heads/main`).\n- **Detached HEAD**: HEAD branch కి కాకుండా direct గా commit కి point చేస్తుంది (`git checkout HASH` తర్వాత). ఇక్కడ చేసే కొత్త commits పోవచ్చు — బయటకు వెళ్ళే ముందు `git switch -c rescue` తో branch create చేయండి.\n\n### reflog — Git యొక్క CCTV\nHEAD ఎక్కడెక్కడ ఉందో ప్రతిదీ `git reflog` record చేస్తుంది — reset, rebase, branch delete తర్వాత కూడా (default గా reachable entries సుమారు 90 రోజులు, unreachable వాటికి తక్కువ).\n\nచెడ్డ `reset --hard` తర్వాత commit తిరిగి తేవడం:\n```\ngit reflog\n# a1b2c3d HEAD@{2}: commit: Add payment retry\ngit reset --hard a1b2c3d     # లేదా: git branch recovered a1b2c3d\n```\nBranch delete చేశారా? `git reflog` లో దాని last commit కనుక్కుని `git branch NAME HASH` తో మళ్ళీ create చేయండి.\n\n### ఇతర rescue tools\n- `git fsck --lost-found` reflog లో లేని dangling commits ని కనుక్కుంటుంది.\n- `git bisect start / good / bad` history లో binary search చేసి, bug ఏ commit లో వచ్చిందో కనుక్కుంటుంది.\n- `git gc` unreachable objects ని clean చేస్తుంది — recover చేస్తున్నప్పుడు దీన్ని run చేయకండి.\n\n> `reset --hard` తో delete అయిన, commit చేయని పని reflog లో ఉండదు. తరచుగా commit (లేదా stash) చేయండి."
+   }
+  },
+  {
+   "id": "git-a4",
+   "level": "advanced",
+   "minutes": 9,
+   "title": {
+    "en": "Security and scale: signed commits, leaked secrets, Git LFS, big repos",
+    "te": "Security, scale: signed commits, leaked secrets, Git LFS, పెద్ద repos"
+   },
+   "body": {
+    "en": "### Signed commits\nAnyone can set `user.email` to your email — Git doesn't check. **Signing** proves a commit really came from you. GitHub shows a **Verified** badge, and a branch rule can require signed commits.\nYou can sign with an SSH key (simplest) or GPG:\n```\ngit config --global gpg.format ssh\ngit config --global user.signingkey ~/.ssh/id_ed25519.pub\ngit config --global commit.gpgsign true\n```\nThen add the same public key in GitHub as a **Signing key**.\n\n### When a secret is pushed\n1. **Rotate it first** (revoke the key/token, create a new one). Assume it's already copied — bots scan public GitHub within minutes.\n2. Then clean history if needed with `git filter-repo` (the tool Git's docs recommend over the old `filter-branch`), and force-push. Everyone must re-clone.\n3. Prevent repeats: `.gitignore`, pre-commit hooks with a secret scanner (for example gitleaks), and GitHub **secret scanning / push protection**, which can block a push containing known token formats.\n\n### Large files: Git LFS\nGit stores every version of every file forever, so big binaries (videos, ML models, ISO images) bloat the repo. **Git LFS** stores a small pointer in Git and the real file on an LFS server.\n```\ngit lfs install\ngit lfs track \"*.zip\"\ngit add .gitattributes\n```\nBetter still: keep build artifacts in an artifact repository (Nexus, JFrog Artifactory), not in Git.\n\n### Big or slow repos\n- `git clone --depth 1` — shallow clone (CI jobs often use this).\n- `git clone --filter=blob:none` — partial clone, downloads file contents on demand.\n- `git sparse-checkout set services/api` — only check out the folders you need.\n\n### Hooks\nScripts in `.git/hooks/` run on events (`pre-commit`, `commit-msg`, `pre-push`). Teams share them through tools like the *pre-commit* framework. Server-side, enforcement is done with branch rules and required CI checks, because client hooks can be skipped.",
+    "te": "### Signed commits\nఎవరైనా `user.email` ని మీ email గా పెట్టుకోవచ్చు — Git check చేయదు. Commit నిజంగా మీ నుండే వచ్చిందని **signing** prove చేస్తుంది. GitHub **Verified** badge చూపిస్తుంది, branch rule తో signed commits తప్పనిసరి చేయొచ్చు.\nSSH key తో (simplest) లేదా GPG తో sign చేయొచ్చు:\n```\ngit config --global gpg.format ssh\ngit config --global user.signingkey ~/.ssh/id_ed25519.pub\ngit config --global commit.gpgsign true\n```\nతర్వాత అదే public key ని GitHub లో **Signing key** గా add చేయండి.\n\n### Secret push అయిపోతే\n1. **ముందు rotate చేయండి** (key/token revoke చేసి, కొత్తది create చేయండి). Already copy అయిపోయింది అనుకోండి — public GitHub ని bots నిమిషాల్లో scan చేస్తాయి.\n2. తర్వాత అవసరమైతే `git filter-repo` తో history clean చేసి (పాత `filter-branch` కంటే Git docs దీన్నే recommend చేస్తాయి), force-push చేయండి. అందరూ మళ్ళీ clone చేయాలి.\n3. మళ్ళీ జరగకుండా: `.gitignore`, secret scanner తో pre-commit hooks (ఉదాహరణకు gitleaks), GitHub **secret scanning / push protection** — తెలిసిన token formats ఉన్న push ని ఇది block చేయగలదు.\n\n### పెద్ద files: Git LFS\nGit ప్రతి file యొక్క ప్రతి version ని ఎప్పటికీ store చేస్తుంది, కాబట్టి పెద్ద binaries (videos, ML models, ISO images) repo ని బరువుగా చేస్తాయి. **Git LFS** Git లో ఒక చిన్న pointer మాత్రమే పెట్టి, అసలు file ని LFS server లో store చేస్తుంది.\n```\ngit lfs install\ngit lfs track \"*.zip\"\ngit add .gitattributes\n```\nఇంకా better: build artifacts ని Git లో కాకుండా artifact repository (Nexus, JFrog Artifactory) లో ఉంచండి.\n\n### పెద్ద లేదా slow repos\n- `git clone --depth 1` — shallow clone (CI jobs తరచుగా ఇది వాడతాయి).\n- `git clone --filter=blob:none` — partial clone, file contents అవసరమైనప్పుడే download.\n- `git sparse-checkout set services/api` — మీకు కావలసిన folders మాత్రమే checkout.\n\n### Hooks\n`.git/hooks/` లో ఉండే scripts events మీద run అవుతాయి (`pre-commit`, `commit-msg`, `pre-push`). Teams వీటిని *pre-commit* framework లాంటి tools తో share చేస్తాయి. Client hooks ని skip చేయొచ్చు కాబట్టి, server side లో branch rules, required CI checks తోనే enforce చేస్తారు."
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "git-lab1",
+   "level": "beginner",
+   "minutes": 20,
+   "title": {
+    "en": "Your first repository and history",
+    "te": "మీ మొదటి repository, history"
+   },
+   "goal": {
+    "en": "Create a Git repo, make three commits, look at the history and differences, and ignore a secret file.",
+    "te": "ఒక Git repo create చేసి, మూడు commits చేసి, history, differences చూసి, ఒక secret file ని ignore చేయడం."
+   },
+   "where": {
+    "en": "Your own laptop (Git Bash on Windows, Terminal on Mac/Linux) or the free Killercoda Ubuntu playground in your browser (free account, 1-hour sessions; Git is usually pre-installed — if not, run `sudo apt install -y git`).",
+    "te": "మీ సొంత laptop (Windows లో Git Bash, Mac/Linux లో Terminal) లేదా browser లో free Killercoda Ubuntu playground (free account, ఒక్కో session 1 గంట; Git సాధారణంగా ఉంటుంది — లేకపోతే `sudo apt install -y git` run చేయండి)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Tell Git your name and email (use your own).",
+      "te": "మీ పేరు, email Git కి చెప్పండి (మీ సొంతవి వాడండి)."
+     },
+     "cmd": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit config --global init.defaultBranch main"
+    },
+    {
+     "text": {
+      "en": "Create a folder and turn it into a repository.",
+      "te": "ఒక folder create చేసి, దాన్ని repository గా మార్చండి."
+     },
+     "cmd": "mkdir shop-app && cd shop-app\ngit init\nls -a"
+    },
+    {
+     "text": {
+      "en": "Create a file and check the status. It shows as untracked.",
+      "te": "ఒక file create చేసి status చూడండి. అది untracked గా కనిపిస్తుంది."
+     },
+     "cmd": "echo \"Welcome to my shop\" > index.txt\ngit status"
+    },
+    {
+     "text": {
+      "en": "Stage and commit it.",
+      "te": "దాన్ని stage చేసి commit చేయండి."
+     },
+     "cmd": "git add index.txt\ngit commit -m \"Add welcome page\""
+    },
+    {
+     "text": {
+      "en": "Change the file, look at the difference, then commit again.",
+      "te": "File మార్చి, తేడా చూసి, మళ్ళీ commit చేయండి."
+     },
+     "cmd": "echo \"Open 9am to 9pm\" >> index.txt\ngit diff\ngit commit -am \"Add opening hours\""
+    },
+    {
+     "text": {
+      "en": "Create a fake secret file and a .gitignore so Git never tracks it.",
+      "te": "ఒక fake secret file, ఒక .gitignore create చేయండి — Git దాన్ని ఎప్పుడూ track చేయకూడదు."
+     },
+     "cmd": "echo \"DB_PASSWORD=dummy\" > .env\necho \".env\" > .gitignore\ngit status\ngit add .gitignore\ngit commit -m \"Ignore .env file\""
+    },
+    {
+     "text": {
+      "en": "View the history in short form and look inside one commit.",
+      "te": "History ని short form లో చూసి, ఒక commit లోపల ఏముందో చూడండి."
+     },
+     "cmd": "git log --oneline\ngit show HEAD~1"
+    }
+   ],
+   "check": {
+    "en": "`git log --oneline` shows exactly 3 commits, and `git status` says 'nothing to commit, working tree clean' even though `.env` exists in the folder.",
+    "te": "`git log --oneline` సరిగ్గా 3 commits చూపించాలి, folder లో `.env` ఉన్నా `git status` 'nothing to commit, working tree clean' అని చెప్పాలి."
+   }
+  },
+  {
+   "id": "git-lab2",
+   "level": "beginner",
+   "minutes": 25,
+   "title": {
+    "en": "Push your repo to GitHub using an SSH key",
+    "te": "SSH key తో మీ repo ని GitHub కి push చేయడం"
+   },
+   "goal": {
+    "en": "Create an SSH key, add it to GitHub, push the repo from Lab 1, then change a file on GitHub and pull it back.",
+    "te": "SSH key create చేసి, GitHub కి add చేసి, Lab 1 repo ని push చేయడం; తర్వాత GitHub లో ఒక file మార్చి, దాన్ని తిరిగి pull చేయడం."
+   },
+   "where": {
+    "en": "Your laptop plus a free GitHub account. Or use a GitHub Codespace (free monthly hours on personal accounts) — Git is already set up there.",
+    "te": "మీ laptop, ఒక free GitHub account. లేదా GitHub Codespace వాడండి (personal accounts కి ప్రతి నెలా free hours ఉంటాయి) — అక్కడ Git already set up అయి ఉంటుంది."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create an SSH key (press Enter to accept the default path; a passphrase is recommended).",
+      "te": "SSH key create చేయండి (default path కి Enter నొక్కండి; passphrase పెట్టడం మంచిది)."
+     },
+     "cmd": "ssh-keygen -t ed25519 -C \"you@example.com\""
+    },
+    {
+     "text": {
+      "en": "Print the PUBLIC key and copy it. On GitHub go to Settings → SSH and GPG keys → New SSH key, paste and save.",
+      "te": "PUBLIC key print చేసి copy చేయండి. GitHub లో Settings → SSH and GPG keys → New SSH key కి వెళ్ళి paste చేసి save చేయండి."
+     },
+     "cmd": "cat ~/.ssh/id_ed25519.pub"
+    },
+    {
+     "text": {
+      "en": "Test the connection. Type 'yes' the first time. You should see 'Hi <username>! You've successfully authenticated'.",
+      "te": "Connection test చేయండి. మొదటిసారి 'yes' type చేయండి. 'Hi <username>! You've successfully authenticated' అని రావాలి."
+     },
+     "cmd": "ssh -T git@github.com"
+    },
+    {
+     "text": {
+      "en": "On GitHub, click New repository, name it shop-app, keep it EMPTY (no README), and create it.",
+      "te": "GitHub లో New repository click చేసి, shop-app అని పేరు పెట్టి, EMPTY గా (README లేకుండా) create చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Connect your local repo and push (replace YOUR-USER).",
+      "te": "మీ local repo ని connect చేసి push చేయండి (YOUR-USER మార్చండి)."
+     },
+     "cmd": "cd shop-app\ngit remote add origin git@github.com:YOUR-USER/shop-app.git\ngit remote -v\ngit push -u origin main"
+    },
+    {
+     "text": {
+      "en": "On the GitHub website, edit index.txt (pencil icon), add a line 'Free delivery', and commit it there.",
+      "te": "GitHub website లో index.txt ని edit చేసి (pencil icon), 'Free delivery' అనే line add చేసి, అక్కడే commit చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Back on your laptop, first fetch and compare, then pull.",
+      "te": "మళ్ళీ laptop లో, ముందు fetch చేసి compare చేయండి, తర్వాత pull చేయండి."
+     },
+     "cmd": "git fetch\ngit log --oneline main..origin/main\ngit pull\ncat index.txt"
+    }
+   ],
+   "check": {
+    "en": "Your repo page on GitHub shows your commits, and after `git pull` your local `index.txt` contains the 'Free delivery' line.",
+    "te": "GitHub లో మీ repo page మీ commits చూపించాలి, `git pull` తర్వాత మీ local `index.txt` లో 'Free delivery' line ఉండాలి."
+   }
+  },
+  {
+   "id": "git-lab3",
+   "level": "intermediate",
+   "minutes": 25,
+   "title": {
+    "en": "Create and fix a merge conflict",
+    "te": "Merge conflict create చేసి fix చేయడం"
+   },
+   "goal": {
+    "en": "Make two branches change the same line, see the conflict, resolve it correctly, and finish the merge.",
+    "te": "రెండు branches ఒకే line మార్చేలా చేసి, conflict చూసి, సరిగ్గా resolve చేసి, merge పూర్తి చేయడం."
+   },
+   "where": {
+    "en": "Your own laptop (Git Bash on Windows, Terminal on Mac/Linux) or the free Killercoda Ubuntu playground in your browser (free account, 1-hour sessions; Git is usually pre-installed — if not, run `sudo apt install -y git`).",
+    "te": "మీ సొంత laptop (Windows లో Git Bash, Mac/Linux లో Terminal) లేదా browser లో free Killercoda Ubuntu playground (free account, ఒక్కో session 1 గంట; Git సాధారణంగా ఉంటుంది — లేకపోతే `sudo apt install -y git` run చేయండి)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a fresh repo with a config file.",
+      "te": "Config file తో ఒక కొత్త repo create చేయండి."
+     },
+     "cmd": "mkdir conflict-lab && cd conflict-lab\ngit init\nprintf 'app=shop\\nport=8080\\n' > config.txt\ngit add config.txt\ngit commit -m \"Add config\""
+    },
+    {
+     "text": {
+      "en": "On a feature branch, change the port to 9090.",
+      "te": "Feature branch లో port ని 9090 కి మార్చండి."
+     },
+     "cmd": "git switch -c feature/port\nsed -i 's/8080/9090/' config.txt\ngit commit -am \"Use port 9090\""
+    },
+    {
+     "text": {
+      "en": "Back on main, change the same line to 80. (On Mac, use `sed -i '' ...`.)",
+      "te": "main కి తిరిగి వచ్చి, అదే line ని 80 కి మార్చండి. (Mac లో `sed -i '' ...` వాడండి.)"
+     },
+     "cmd": "git switch main\nsed -i 's/8080/80/' config.txt\ngit commit -am \"Use port 80\""
+    },
+    {
+     "text": {
+      "en": "Merge the feature branch. Git reports a CONFLICT.",
+      "te": "Feature branch ని merge చేయండి. Git CONFLICT అని చెబుతుంది."
+     },
+     "cmd": "git merge feature/port\ngit status\ncat config.txt"
+    },
+    {
+     "text": {
+      "en": "Decide the final value (say 9090). Edit config.txt so it contains only the two correct lines — remove the <<<<<<<, ======= and >>>>>>> lines.",
+      "te": "Final value decide చేయండి (ఉదాహరణకు 9090). config.txt లో సరైన రెండు lines మాత్రమే ఉండేలా edit చేయండి — <<<<<<<, =======, >>>>>>> lines తీసేయండి."
+     },
+     "cmd": "printf 'app=shop\\nport=9090\\n' > config.txt"
+    },
+    {
+     "text": {
+      "en": "Check no markers are left, then mark it resolved and commit.",
+      "te": "Markers ఏవీ మిగల్లేదని check చేసి, resolve అయిందని mark చేసి commit చేయండి."
+     },
+     "cmd": "grep -n '<<<<<<<\\|>>>>>>>' config.txt || echo \"no markers\"\ngit add config.txt\ngit commit -m \"Merge feature/port: use port 9090\""
+    },
+    {
+     "text": {
+      "en": "See the merge in the history graph and delete the branch.",
+      "te": "History graph లో merge చూసి, branch delete చేయండి."
+     },
+     "cmd": "git log --oneline --graph --all\ngit branch -d feature/port"
+    }
+   ],
+   "check": {
+    "en": "`git log --graph` shows two lines joining into a merge commit, `cat config.txt` shows `port=9090` with no conflict markers, and `git status` is clean.",
+    "te": "`git log --graph` లో రెండు lines ఒక merge commit లో కలిసినట్టు కనిపించాలి, `cat config.txt` లో conflict markers లేకుండా `port=9090` ఉండాలి, `git status` clean గా ఉండాలి."
+   }
+  },
+  {
+   "id": "git-lab4",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Pull request with branch protection and CODEOWNERS",
+    "te": "Branch protection, CODEOWNERS తో pull request"
+   },
+   "goal": {
+    "en": "Protect main so nobody can push directly, then deliver a change through a pull request — the way real teams work.",
+    "te": "ఎవరూ direct గా push చేయలేనట్టు main ని protect చేసి, తర్వాత ఒక change ని pull request ద్వారా పంపడం — నిజమైన teams పని చేసే విధానం."
+   },
+   "where": {
+    "en": "Your free GitHub account, using the public shop-app repo from Lab 2 (protection rules are free on public repos).",
+    "te": "మీ free GitHub account, Lab 2 లోని public shop-app repo (public repos కి protection rules free)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Make sure the repo is public: Settings → General → Danger Zone → Change visibility (only if it is private and has nothing secret).",
+      "te": "Repo public గా ఉందని చూసుకోండి: Settings → General → Danger Zone → Change visibility (private గా ఉండి, దానిలో secret ఏమీ లేకపోతే మాత్రమే)."
+     }
+    },
+    {
+     "text": {
+      "en": "Settings → Branches (or Rules → Rulesets) → add a rule for `main`: require a pull request before merging, and block force pushes. Save.",
+      "te": "Settings → Branches (లేదా Rules → Rulesets) → `main` కి rule add చేయండి: merge కి ముందు pull request తప్పనిసరి, force pushes block. Save చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Try to push straight to main. It should be rejected.",
+      "te": "Direct గా main కి push చేసి చూడండి. Reject అవ్వాలి."
+     },
+     "cmd": "echo \"test\" >> index.txt\ngit commit -am \"Direct push test\"\ngit push"
+    },
+    {
+     "text": {
+      "en": "Undo that local commit and do it properly on a branch.",
+      "te": "ఆ local commit ని undo చేసి, branch మీద సరిగ్గా చేయండి."
+     },
+     "cmd": "git reset --hard origin/main\ngit switch -c feature/codeowners\nmkdir -p .github\necho \"* @YOUR-USER\" > .github/CODEOWNERS\ngit add .github/CODEOWNERS\ngit commit -m \"Add CODEOWNERS\"\ngit push -u origin feature/codeowners"
+    },
+    {
+     "text": {
+      "en": "On GitHub click 'Compare & pull request'. Write a title and description (what, why, how tested) and create the PR.",
+      "te": "GitHub లో 'Compare & pull request' click చేయండి. Title, description (ఏమి, ఎందుకు, ఎలా test చేశారు) రాసి PR create చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Open the 'Files changed' tab and leave a comment on a line, like a reviewer would. Then merge with 'Squash and merge' and delete the branch.",
+      "te": "'Files changed' tab open చేసి, reviewer లా ఒక line మీద comment పెట్టండి. తర్వాత 'Squash and merge' తో merge చేసి branch delete చేయండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Update your laptop.",
+      "te": "మీ laptop ని update చేయండి."
+     },
+     "cmd": "git switch main\ngit pull\ngit log --oneline -3"
+    }
+   ],
+   "check": {
+    "en": "The direct push to main was rejected (a 'protected branch' or 'repository rule violations' message), the PR shows as Merged, and `.github/CODEOWNERS` now exists on main.",
+    "te": "main కి direct push reject అవ్వాలి ('protected branch' లేదా 'repository rule violations' message), PR Merged గా కనిపించాలి, ఇప్పుడు main లో `.github/CODEOWNERS` ఉండాలి."
+   }
+  },
+  {
+   "id": "git-lab5",
+   "level": "intermediate",
+   "minutes": 30,
+   "title": {
+    "en": "Your first CI pipeline with GitHub Actions",
+    "te": "GitHub Actions తో మీ మొదటి CI pipeline"
+   },
+   "goal": {
+    "en": "Add a workflow that tests a small script on every push and pull request. Watch it fail, fix it, and watch it pass.",
+    "te": "ప్రతి push, pull request కి ఒక చిన్న script ని test చేసే workflow add చేయడం. అది fail అవ్వడం చూసి, fix చేసి, pass అవ్వడం చూడటం."
+   },
+   "where": {
+    "en": "Your free GitHub account (Actions on public repos use standard runners for free) and the shop-app repo.",
+    "te": "మీ free GitHub account (public repos లో Actions standard runners free గా వాడుకోవచ్చు), shop-app repo."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a tiny script and its test on a new branch.",
+      "te": "కొత్త branch లో ఒక చిన్న script, దాని test create చేయండి."
+     },
+     "cmd": "git switch -c feature/ci\ncat > calc.sh <<'EOF'\n#!/usr/bin/env bash\necho $(( $1 + $2 ))\nEOF\ncat > test.sh <<'EOF'\n#!/usr/bin/env bash\nset -e\nresult=$(bash calc.sh 2 3)\nif [ \"$result\" = \"5\" ]; then echo \"PASS\"; else echo \"FAIL: got $result\"; exit 1; fi\nEOF\nbash test.sh"
+    },
+    {
+     "text": {
+      "en": "Create the workflow file.",
+      "te": "Workflow file create చేయండి."
+     },
+     "cmd": "mkdir -p .github/workflows\ncat > .github/workflows/ci.yml <<'EOF'\nname: CI\non:\n  push:\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - name: Check script syntax\n        run: bash -n calc.sh\n      - name: Run tests\n        run: bash test.sh\nEOF"
+    },
+    {
+     "text": {
+      "en": "Break the script on purpose (change + to -), commit everything and push.",
+      "te": "కావాలనే script ని break చేయండి (+ ని - గా మార్చండి), అన్నీ commit చేసి push చేయండి."
+     },
+     "cmd": "sed -i 's/+ \\$2/- $2/' calc.sh\ncat calc.sh\ngit add .\ngit commit -m \"Add calc script, test and CI\"\ngit push -u origin feature/ci"
+    },
+    {
+     "text": {
+      "en": "Open a pull request on GitHub. Wait a minute: the check turns red ❌. Click 'Details' and read the log — find the 'FAIL: got -1' line.",
+      "te": "GitHub లో pull request open చేయండి. ఒక నిమిషం ఆగండి: check red ❌ అవుతుంది. 'Details' click చేసి log చదవండి — 'FAIL: got -1' line కనుక్కోండి."
+     }
+    },
+    {
+     "text": {
+      "en": "Fix the script and push again. The same PR re-runs the check automatically.",
+      "te": "Script fix చేసి మళ్ళీ push చేయండి. అదే PR లో check automatic గా మళ్ళీ run అవుతుంది."
+     },
+     "cmd": "sed -i 's/- \\$2/+ $2/' calc.sh\nbash test.sh\ngit commit -am \"Fix addition\"\ngit push"
+    },
+    {
+     "text": {
+      "en": "Optional: in Settings → Branches, edit your main rule to also 'Require status checks to pass' and pick the `test` check.",
+      "te": "Optional: Settings → Branches లో మీ main rule edit చేసి 'Require status checks to pass' కూడా పెట్టి, `test` check select చేయండి."
+     }
+    }
+   ],
+   "check": {
+    "en": "The Actions tab shows one failed run and then one green ✅ run, and the PR page says 'All checks have passed'.",
+    "te": "Actions tab లో ఒక failed run, తర్వాత ఒక green ✅ run కనిపించాలి, PR page లో 'All checks have passed' అని ఉండాలి."
+   }
+  },
+  {
+   "id": "git-lab6",
+   "level": "advanced",
+   "minutes": 35,
+   "title": {
+    "en": "Disaster drill: recover lost commits, revert and cherry-pick",
+    "te": "Disaster drill: పోయిన commits తిరిగి తేవడం, revert, cherry-pick"
+   },
+   "goal": {
+    "en": "Practise the rescues interviewers ask about: undo a bad hard reset with reflog, restore a deleted branch, revert a bad commit safely, and cherry-pick a fix to a release branch.",
+    "te": "Interviewers అడిగే rescues practise చేయడం: reflog తో తప్పు hard reset ని undo చేయడం, delete అయిన branch restore చేయడం, చెడ్డ commit ని safe గా revert చేయడం, fix ని release branch కి cherry-pick చేయడం."
+   },
+   "where": {
+    "en": "Your own laptop (Git Bash on Windows, Terminal on Mac/Linux) or the free Killercoda Ubuntu playground in your browser (free account, 1-hour sessions; Git is usually pre-installed — if not, run `sudo apt install -y git`).",
+    "te": "మీ సొంత laptop (Windows లో Git Bash, Mac/Linux లో Terminal) లేదా browser లో free Killercoda Ubuntu playground (free account, ఒక్కో session 1 గంట; Git సాధారణంగా ఉంటుంది — లేకపోతే `sudo apt install -y git` run చేయండి)."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Create a repo with three commits.",
+      "te": "మూడు commits తో ఒక repo create చేయండి."
+     },
+     "cmd": "mkdir rescue-lab && cd rescue-lab\ngit init\nfor i in 1 2 3; do echo \"note $i\" > note$i.txt; git add note$i.txt; git commit -m \"Note $i\"; done\ngit log --oneline"
+    },
+    {
+     "text": {
+      "en": "Disaster 1: wipe the last two commits by mistake.",
+      "te": "Disaster 1: పొరపాటున చివరి రెండు commits తుడిచేయండి."
+     },
+     "cmd": "git reset --hard HEAD~2\ngit log --oneline\nls"
+    },
+    {
+     "text": {
+      "en": "Rescue with reflog: find the line 'commit: Note 3' and reset back to it. (HEAD@{1} is usually it — read the list to be sure.)",
+      "te": "reflog తో rescue: 'commit: Note 3' line కనుక్కుని దానికి reset చేయండి. (సాధారణంగా అది HEAD@{1} — list చదివి confirm చేసుకోండి.)"
+     },
+     "cmd": "git reflog\ngit reset --hard HEAD@{1}\ngit log --oneline"
+    },
+    {
+     "text": {
+      "en": "Disaster 2: create a branch with work, then force-delete it.",
+      "te": "Disaster 2: పని ఉన్న ఒక branch create చేసి, దాన్ని force-delete చేయండి."
+     },
+     "cmd": "git switch -c feature/discount\necho \"discount=10\" > offer.txt\ngit add offer.txt\ngit commit -m \"Add discount\"\ngit switch main\ngit branch -D feature/discount"
+    },
+    {
+     "text": {
+      "en": "Rescue: find the 'Add discount' commit hash in the reflog and recreate the branch (replace HASH).",
+      "te": "Rescue: reflog లో 'Add discount' commit hash కనుక్కుని branch మళ్ళీ create చేయండి (HASH మార్చండి)."
+     },
+     "cmd": "git reflog | grep \"Add discount\"\ngit branch feature/discount HASH\ngit log --oneline feature/discount -1"
+    },
+    {
+     "text": {
+      "en": "Revert: pretend 'Note 2' broke production. Undo it safely with a new commit (replace HASH with the Note 2 hash).",
+      "te": "Revert: 'Note 2' production ని break చేసిందని అనుకోండి. కొత్త commit తో safe గా undo చేయండి (HASH ని Note 2 hash తో మార్చండి)."
+     },
+     "cmd": "git log --oneline\ngit revert --no-edit HASH\ngit log --oneline\nls"
+    },
+    {
+     "text": {
+      "en": "Cherry-pick: create a release branch from the first commit and copy just the discount fix into it.",
+      "te": "Cherry-pick: మొదటి commit నుండి release branch create చేసి, discount fix ని మాత్రమే దానిలోకి copy చేయండి."
+     },
+     "cmd": "git switch -c release/1.0 \"$(git rev-list --max-parents=0 HEAD)\"\ngit cherry-pick -x feature/discount\ngit log --oneline\nls"
+    }
+   ],
+   "check": {
+    "en": "main's newest commit is 'Revert \"Note 2\"' and `note2.txt` is gone while `note1.txt` and `note3.txt` remain; `feature/discount` exists again; and `release/1.0` contains `offer.txt` with a commit message ending in '(cherry picked from commit ...)'.",
+    "te": "main లో latest commit 'Revert \"Note 2\"' అవ్వాలి, `note1.txt`, `note3.txt` ఉండి `note2.txt` ఉండకూడదు; `feature/discount` మళ్ళీ ఉండాలి; `release/1.0` లో `offer.txt` ఉండాలి, దాని commit message '(cherry picked from commit ...)' తో end అవ్వాలి."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "git-q1",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What does `git commit` do?",
+    "te": "`git commit` ఏమి చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Uploads your files to GitHub",
+     "te": "మీ files ని GitHub కి upload చేస్తుంది"
+    },
+    {
+     "en": "Saves a snapshot of the staged changes in your local repository",
+     "te": "Stage చేసిన changes snapshot ని మీ local repository లో save చేస్తుంది"
+    },
+    {
+     "en": "Deletes old versions of files",
+     "te": "Files పాత versions ని delete చేస్తుంది"
+    },
+    {
+     "en": "Creates a new branch",
+     "te": "కొత్త branch create చేస్తుంది"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "A commit saves a snapshot locally. Nothing reaches GitHub until you run `git push`.",
+    "te": "Commit snapshot ని local గా save చేస్తుంది. `git push` run చేసే వరకు GitHub కి ఏమీ వెళ్ళదు."
+   }
+  },
+  {
+   "id": "git-q2",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "After `git add app.py`, where are the changes?",
+    "te": "`git add app.py` తర్వాత changes ఎక్కడ ఉంటాయి?"
+   },
+   "options": [
+    {
+     "en": "On GitHub",
+     "te": "GitHub లో"
+    },
+    {
+     "en": "In the stash",
+     "te": "Stash లో"
+    },
+    {
+     "en": "In the staging area (index), ready for the next commit",
+     "te": "Staging area (index) లో, next commit కి ready గా"
+    },
+    {
+     "en": "Nowhere — add only checks the file",
+     "te": "ఎక్కడా కాదు — add కేవలం file ని check చేస్తుంది"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "`git add` puts changes into the staging area — the 'parcel box' — and `git commit` seals the box.",
+    "te": "`git add` changes ని staging area — 'parcel box' — లో పెడుతుంది, `git commit` ఆ box ని seal చేస్తుంది."
+   }
+  },
+  {
+   "id": "git-q3",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that shows which files are changed, staged or untracked.",
+    "te": "ఏ files మారాయి, stage అయ్యాయి, untracked గా ఉన్నాయో చూపించే command type చేయండి."
+   },
+   "accept": [
+    "git status",
+    "git status -s",
+    "git status --short"
+   ],
+   "explain": {
+    "en": "`git status` is the command you will run most often. `-s` gives a short view.",
+    "te": "మీరు ఎక్కువగా run చేసే command `git status`. `-s` short view ఇస్తుంది."
+   }
+  },
+  {
+   "id": "git-q4",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that turns the current folder into a new Git repository.",
+    "te": "Current folder ని కొత్త Git repository గా మార్చే command type చేయండి."
+   },
+   "accept": [
+    "git init"
+   ],
+   "explain": {
+    "en": "`git init` creates the hidden `.git` folder where all history is kept.",
+    "te": "`git init` hidden `.git` folder create చేస్తుంది, history అంతా అక్కడే ఉంటుంది."
+   }
+  },
+  {
+   "id": "git-q5",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "What is the `.gitignore` file for?",
+    "te": "`.gitignore` file ఎందుకు?"
+   },
+   "options": [
+    {
+     "en": "To delete files from GitHub",
+     "te": "GitHub నుండి files delete చేయడానికి"
+    },
+    {
+     "en": "To hide commits from other people",
+     "te": "Commits ని ఇతరులకు కనిపించకుండా దాచడానికి"
+    },
+    {
+     "en": "To make Git run faster",
+     "te": "Git ని fast గా run చేయడానికి"
+    },
+    {
+     "en": "To list files Git should not track, like .env, logs and build output",
+     "te": ".env, logs, build output లాంటి Git track చేయకూడని files list చేయడానికి"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "`.gitignore` stops untracked files matching its patterns from being added. Already-tracked files need `git rm --cached`.",
+    "te": "`.gitignore` patterns కి match అయ్యే untracked files add అవ్వకుండా ఆపుతుంది. Already track అవుతున్న files కి `git rm --cached` కావాలి."
+   }
+  },
+  {
+   "id": "git-q6",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "Which statement is correct?",
+    "te": "ఏ statement సరైనది?"
+   },
+   "options": [
+    {
+     "en": "Git is a tool on your computer; GitHub is a website that hosts Git repositories",
+     "te": "Git మీ computer లోని tool; GitHub అనేది Git repositories ని host చేసే website"
+    },
+    {
+     "en": "Git and GitHub are the same thing",
+     "te": "Git, GitHub రెండూ ఒకటే"
+    },
+    {
+     "en": "GitHub works without Git, and Git needs internet",
+     "te": "GitHub కి Git అవసరం లేదు, Git కి internet కావాలి"
+    },
+    {
+     "en": "Git only works with GitHub",
+     "te": "Git కేవలం GitHub తోనే పని చేస్తుంది"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Git works offline on your machine. GitHub, GitLab and Bitbucket are hosting services for Git repos.",
+    "te": "Git మీ machine లో offline గా పని చేస్తుంది. GitHub, GitLab, Bitbucket అనేవి Git repos కి hosting services."
+   }
+  },
+  {
+   "id": "git-q7",
+   "level": "beginner",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that stages ALL changes in the current folder.",
+    "te": "Current folder లోని అన్ని changes ని stage చేసే command type చేయండి."
+   },
+   "accept": [
+    "git add .",
+    "git add -A",
+    "git add --all"
+   ],
+   "explain": {
+    "en": "`git add .` stages everything under the current folder. `git add -A` stages all changes in the whole repo.",
+    "te": "`git add .` current folder కింద ఉన్నవన్నీ stage చేస్తుంది. `git add -A` మొత్తం repo లోని అన్ని changes ని stage చేస్తుంది."
+   }
+  },
+  {
+   "id": "git-q8",
+   "level": "beginner",
+   "type": "mcq",
+   "q": {
+    "en": "`git push` to GitHub over HTTPS asks for a password. What should you use?",
+    "te": "HTTPS మీద GitHub కి `git push` చేస్తే password అడుగుతుంది. ఏమి వాడాలి?"
+   },
+   "options": [
+    {
+     "en": "Your GitHub account password",
+     "te": "మీ GitHub account password"
+    },
+    {
+     "en": "Your laptop login password",
+     "te": "మీ laptop login password"
+    },
+    {
+     "en": "A personal access token (or switch to an SSH key)",
+     "te": "Personal access token (లేదా SSH key కి మారండి)"
+    },
+    {
+     "en": "Nothing — just press Enter",
+     "te": "ఏమీ కాదు — Enter నొక్కండి"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "GitHub stopped accepting account passwords for Git operations. Use a personal access token or SSH key.",
+    "te": "Git operations కి GitHub account passwords ని accept చేయడం ఆపేసింది. Personal access token లేదా SSH key వాడండి."
+   }
+  },
+  {
+   "id": "git-q9",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "Type ONE command that creates a branch named `feature/login` and switches to it.",
+    "te": "`feature/login` అనే branch create చేసి దానిలోకి switch అయ్యే ONE command type చేయండి."
+   },
+   "accept": [
+    "git switch -c feature/login",
+    "git checkout -b feature/login"
+   ],
+   "explain": {
+    "en": "`git switch -c` is the modern form; `git checkout -b` does the same and is still common.",
+    "te": "`git switch -c` modern form; `git checkout -b` కూడా అదే చేస్తుంది, ఇంకా చాలా మంది వాడతారు."
+   }
+  },
+  {
+   "id": "git-q10",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "`git pull` is the same as…",
+    "te": "`git pull` దేనితో సమానం?"
+   },
+   "options": [
+    {
+     "en": "git push + git commit",
+     "te": "git push + git commit"
+    },
+    {
+     "en": "git fetch + git merge (or rebase, if configured)",
+     "te": "git fetch + git merge (configure చేస్తే rebase)"
+    },
+    {
+     "en": "git clone + git init",
+     "te": "git clone + git init"
+    },
+    {
+     "en": "git stash + git reset",
+     "te": "git stash + git reset"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "`fetch` downloads new commits; `pull` also integrates them into your current branch.",
+    "te": "`fetch` కొత్త commits download చేస్తుంది; `pull` వాటిని మీ current branch లోకి కలుపుతుంది కూడా."
+   }
+  },
+  {
+   "id": "git-q11",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "In a conflict, what is between `<<<<<<< HEAD` and `=======`?",
+    "te": "Conflict లో `<<<<<<< HEAD`, `=======` మధ్య ఏముంటుంది?"
+   },
+   "options": [
+    {
+     "en": "The version from your current branch",
+     "te": "మీ current branch version"
+    },
+    {
+     "en": "The version from the branch being merged in",
+     "te": "Merge అవుతున్న branch version"
+    },
+    {
+     "en": "The original common ancestor",
+     "te": "Original common ancestor"
+    },
+    {
+     "en": "Git's suggested fix",
+     "te": "Git suggest చేసిన fix"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "HEAD is where you are. The part after `=======` up to `>>>>>>>` is the incoming branch.",
+    "te": "HEAD అంటే మీరు ఉన్న చోటు. `=======` తర్వాత `>>>>>>>` వరకు ఉన్నది incoming branch."
+   }
+  },
+  {
+   "id": "git-q12",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "A bad commit is already pushed to the shared `main` branch. What is the safest way to undo it?",
+    "te": "చెడ్డ commit already shared `main` branch కి push అయింది. Undo చేయడానికి safest మార్గం ఏది?"
+   },
+   "options": [
+    {
+     "en": "git reset --hard and force push",
+     "te": "git reset --hard చేసి force push"
+    },
+    {
+     "en": "Delete the repository and push again",
+     "te": "Repository delete చేసి మళ్ళీ push"
+    },
+    {
+     "en": "git commit --amend",
+     "te": "git commit --amend"
+    },
+    {
+     "en": "git revert COMMIT, which adds a new commit that undoes it",
+     "te": "git revert COMMIT — దాన్ని undo చేసే కొత్త commit add చేస్తుంది"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Revert doesn't rewrite shared history, so teammates' clones stay valid.",
+    "te": "Revert shared history ని rewrite చేయదు, కాబట్టి teammates clones సరిగ్గానే ఉంటాయి."
+   }
+  },
+  {
+   "id": "git-q13",
+   "level": "intermediate",
+   "type": "cmd",
+   "q": {
+    "en": "You must switch branches urgently but have uncommitted work. Type the command that saves it aside temporarily.",
+    "te": "Urgent గా branch మారాలి, కానీ commit చేయని పని ఉంది. దాన్ని temporary గా పక్కన పెట్టే command type చేయండి."
+   },
+   "accept": [
+    "git stash",
+    "git stash push"
+   ],
+   "explain": {
+    "en": "`git stash` saves and cleans your working tree; `git stash pop` brings it back.",
+    "te": "`git stash` పనిని save చేసి working tree ని clean చేస్తుంది; `git stash pop` తిరిగి తెస్తుంది."
+   }
+  },
+  {
+   "id": "git-q14",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "What does a `CODEOWNERS` file do on GitHub?",
+    "te": "GitHub లో `CODEOWNERS` file ఏమి చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "Gives owners admin rights to the repo",
+     "te": "Owners కి repo admin rights ఇస్తుంది"
+    },
+    {
+     "en": "Automatically requests reviews from the owners of the changed paths",
+     "te": "మారిన paths owners నుండి reviews ని automatic గా request చేస్తుంది"
+    },
+    {
+     "en": "Blocks everyone else from cloning",
+     "te": "మిగతా అందరూ clone చేయకుండా block చేస్తుంది"
+    },
+    {
+     "en": "Lists who wrote each line",
+     "te": "ప్రతి line ఎవరు రాశారో list చేస్తుంది"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "With a protection rule 'Require review from Code Owners', their approval becomes mandatory.",
+    "te": "'Require review from Code Owners' protection rule తో, వాళ్ళ approval తప్పనిసరి అవుతుంది."
+   }
+  },
+  {
+   "id": "git-q15",
+   "level": "intermediate",
+   "type": "mcq",
+   "q": {
+    "en": "Where must GitHub Actions workflow files be placed?",
+    "te": "GitHub Actions workflow files ఎక్కడ పెట్టాలి?"
+   },
+   "options": [
+    {
+     "en": "In the repo root as Jenkinsfile",
+     "te": "Repo root లో Jenkinsfile గా"
+    },
+    {
+     "en": "In .git/hooks/",
+     "te": ".git/hooks/ లో"
+    },
+    {
+     "en": "In .github/workflows/ as .yml or .yaml files",
+     "te": ".github/workflows/ లో .yml లేదా .yaml files గా"
+    },
+    {
+     "en": "Anywhere, as long as the name ends in -ci",
+     "te": "ఎక్కడైనా, పేరు -ci తో end అయితే చాలు"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "GitHub only reads workflows from `.github/workflows/`.",
+    "te": "GitHub workflows ని `.github/workflows/` నుండి మాత్రమే చదువుతుంది."
+   }
+  },
+  {
+   "id": "git-q16",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What is the 'golden rule' of rebasing?",
+    "te": "Rebasing 'golden rule' ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "Always rebase main onto feature branches",
+     "te": "ఎప్పుడూ main ని feature branches మీద rebase చేయాలి"
+    },
+    {
+     "en": "Rebase only on Fridays",
+     "te": "Fridays మాత్రమే rebase చేయాలి"
+    },
+    {
+     "en": "Never use interactive rebase",
+     "te": "Interactive rebase ఎప్పుడూ వాడకూడదు"
+    },
+    {
+     "en": "Don't rebase commits that others have already pulled",
+     "te": "ఇతరులు already pull చేసుకున్న commits ని rebase చేయకూడదు"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Rebase creates new commit IDs. Rewriting shared commits forces everyone to fix their clones.",
+    "te": "Rebase కొత్త commit IDs create చేస్తుంది. Shared commits ని rewrite చేస్తే అందరూ తమ clones fix చేసుకోవాల్సి వస్తుంది."
+   }
+  },
+  {
+   "id": "git-q17",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "After a bad `git reset --hard`, type the command that lists everywhere HEAD has pointed recently.",
+    "te": "తప్పు `git reset --hard` తర్వాత, HEAD ఇటీవల ఎక్కడెక్కడ point చేసిందో list చేసే command type చేయండి."
+   },
+   "accept": [
+    "git reflog",
+    "git reflog show",
+    "git log -g"
+   ],
+   "explain": {
+    "en": "The reflog keeps old HEAD positions locally, so you can reset back to a 'lost' commit.",
+    "te": "Reflog పాత HEAD positions ని local గా ఉంచుతుంది, కాబట్టి 'పోయిన' commit కి తిరిగి reset చేయొచ్చు."
+   }
+  },
+  {
+   "id": "git-q18",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "After rebasing your pushed feature branch, which push is safest?",
+    "te": "Push చేసిన feature branch ని rebase చేశాక, ఏ push safest?"
+   },
+   "options": [
+    {
+     "en": "git push --force",
+     "te": "git push --force"
+    },
+    {
+     "en": "git push --force-with-lease",
+     "te": "git push --force-with-lease"
+    },
+    {
+     "en": "git push --all",
+     "te": "git push --all"
+    },
+    {
+     "en": "git push --tags",
+     "te": "git push --tags"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "`--force-with-lease` refuses to overwrite if someone else pushed to the branch since your last fetch.",
+    "te": "మీ last fetch తర్వాత ఆ branch కి వేరే ఎవరైనా push చేసి ఉంటే, `--force-with-lease` overwrite చేయడానికి ఒప్పుకోదు."
+   }
+  },
+  {
+   "id": "git-q19",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "In trunk-based development, how is unfinished work kept away from users?",
+    "te": "Trunk-based development లో పూర్తికాని పని users కి కనిపించకుండా ఎలా ఉంచుతారు?"
+   },
+   "options": [
+    {
+     "en": "Feature flags (toggles)",
+     "te": "Feature flags (toggles)"
+    },
+    {
+     "en": "Long-lived feature branches",
+     "te": "చాలా కాలం ఉండే feature branches"
+    },
+    {
+     "en": "A separate develop branch",
+     "te": "వేరే develop branch"
+    },
+    {
+     "en": "Not committing until it's finished",
+     "te": "పూర్తయ్యే వరకు commit చేయకపోవడం"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Code merges to main daily, but the feature stays switched off behind a flag until ready.",
+    "te": "Code రోజూ main కి merge అవుతుంది, కానీ feature ready అయ్యే వరకు flag వెనక off గా ఉంటుంది."
+   }
+  },
+  {
+   "id": "git-q20",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "Which Git object stores the actual contents of a file?",
+    "te": "File యొక్క అసలు contents ని ఏ Git object store చేస్తుంది?"
+   },
+   "options": [
+    {
+     "en": "tree",
+     "te": "tree"
+    },
+    {
+     "en": "commit",
+     "te": "commit"
+    },
+    {
+     "en": "blob",
+     "te": "blob"
+    },
+    {
+     "en": "ref",
+     "te": "ref"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Blobs hold content; trees hold names and structure; commits point to a tree and parents.",
+    "te": "Blobs content ని ఉంచుతాయి; trees names, structure ని ఉంచుతాయి; commits ఒక tree కి, parents కి point చేస్తాయి."
+   }
+  },
+  {
+   "id": "git-q21",
+   "level": "advanced",
+   "type": "cmd",
+   "q": {
+    "en": "Type the command that applies the single commit `abc123` onto your current branch.",
+    "te": "`abc123` అనే ఒక్క commit ని మీ current branch మీద apply చేసే command type చేయండి."
+   },
+   "accept": [
+    "git cherry-pick abc123",
+    "git cherry-pick -x abc123"
+   ],
+   "explain": {
+    "en": "Cherry-pick copies one commit (as a new commit). `-x` records the original ID in the message.",
+    "te": "Cherry-pick ఒక commit ని (కొత్త commit గా) copy చేస్తుంది. `-x` original ID ని message లో record చేస్తుంది."
+   }
+  },
+  {
+   "id": "git-q22",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "You pushed an AWS access key to a public repo. What do you do FIRST?",
+    "te": "Public repo కి AWS access key push చేశారు. FIRST ఏమి చేస్తారు?"
+   },
+   "options": [
+    {
+     "en": "Revoke/rotate the key immediately",
+     "te": "వెంటనే key ని revoke/rotate చేయడం"
+    },
+    {
+     "en": "Delete the commit and hope nobody saw it",
+     "te": "Commit delete చేసి ఎవరూ చూడలేదని ఆశించడం"
+    },
+    {
+     "en": "Make the repo private and continue",
+     "te": "Repo private చేసి continue అవ్వడం"
+    },
+    {
+     "en": "Add the file to .gitignore",
+     "te": "File ని .gitignore లో add చేయడం"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "Bots scan public repos within minutes. Rotate first, then clean history and add prevention.",
+    "te": "Bots public repos ని నిమిషాల్లో scan చేస్తాయి. ముందు rotate చేయండి, తర్వాత history clean చేసి, prevention add చేయండి."
+   }
+  },
+  {
+   "id": "git-q23",
+   "level": "advanced",
+   "type": "mcq",
+   "q": {
+    "en": "What does 'detached HEAD' mean?",
+    "te": "'Detached HEAD' అంటే ఏంటి?"
+   },
+   "options": [
+    {
+     "en": "The repo is corrupted",
+     "te": "Repo corrupt అయింది"
+    },
+    {
+     "en": "You have no internet connection",
+     "te": "Internet connection లేదు"
+    },
+    {
+     "en": "The remote branch was deleted",
+     "te": "Remote branch delete అయింది"
+    },
+    {
+     "en": "HEAD points directly at a commit instead of a branch, so new commits belong to no branch",
+     "te": "HEAD branch కి కాకుండా direct గా ఒక commit కి point చేస్తోంది, కాబట్టి కొత్త commits ఏ branch కీ చెందవు"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Create a branch (`git switch -c name`) before leaving, or your new commits are only reachable through the reflog.",
+    "te": "బయటకు వెళ్ళే ముందు branch create చేయండి (`git switch -c name`), లేకపోతే మీ కొత్త commits reflog ద్వారా మాత్రమే దొరుకుతాయి."
+   }
+  }
+ ],
+ "interview": [
+  {
+   "id": "git-iv1",
+   "level": "beginner",
+   "q": {
+    "en": "What is Git, and why do teams use version control?",
+    "te": "Git అంటే ఏంటి, teams version control ఎందుకు వాడతాయి?"
+   },
+   "a": {
+    "en": "Git is a **distributed version control system**. It records snapshots (commits) of a project over time, so we can see who changed what and why, go back to any earlier version, and work in parallel on branches.\n\nTeams use it because:\n- **History and audit**: every change has an author, time and message.\n- **Safe collaboration**: branches and merges let many people work at once without overwriting each other.\n- **Rollback**: if a release breaks, we can revert to a known good commit.\n- **Automation**: CI/CD tools like Jenkins and GitHub Actions trigger on Git events (push, pull request, tag).\n\n\"Distributed\" means every clone has the full history, so you can work offline and there's no single point of failure.",
+    "te": "Git అనేది **distributed version control system**. Project యొక్క snapshots (commits) ని కాలక్రమంలో record చేస్తుంది — ఎవరు ఏమి ఎందుకు మార్చారో చూడొచ్చు, ఏ పాత version కైనా వెళ్ళొచ్చు, branches మీద parallel గా పని చేయొచ్చు.\n\nTeams ఎందుకు వాడతాయంటే:\n- **History, audit**: ప్రతి change కి author, time, message ఉంటాయి.\n- **Safe collaboration**: branches, merges వల్ల చాలా మంది ఒకేసారి, ఒకరి పని ఇంకొకరు overwrite చేయకుండా పని చేయొచ్చు.\n- **Rollback**: release break అయితే, తెలిసిన మంచి commit కి revert చేయొచ్చు.\n- **Automation**: Jenkins, GitHub Actions లాంటి CI/CD tools Git events (push, pull request, tag) మీద trigger అవుతాయి.\n\n\"Distributed\" అంటే ప్రతి clone లో full history ఉంటుంది — offline గా పని చేయొచ్చు, single point of failure ఉండదు."
+   }
+  },
+  {
+   "id": "git-iv2",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between Git and GitHub?",
+    "te": "Git, GitHub మధ్య తేడా ఏంటి?"
+   },
+   "a": {
+    "en": "**Git** is the open-source command-line tool that tracks changes. It runs on your laptop and works offline.\n\n**GitHub** is a hosting platform (owned by Microsoft) that stores Git repositories online and adds collaboration features: pull requests and code review, issues, branch protection, GitHub Actions for CI/CD, security scanning, and access control for teams.\n\nAlternatives to GitHub are GitLab, Bitbucket and Azure Repos — they all host Git repos. So you can use Git without GitHub, but GitHub is built on top of Git.",
+    "te": "**Git** అనేది changes ని track చేసే open-source command-line tool. మీ laptop లో run అవుతుంది, offline గా పని చేస్తుంది.\n\n**GitHub** అనేది hosting platform (Microsoft ది) — Git repositories ని online లో store చేసి, collaboration features add చేస్తుంది: pull requests, code review, issues, branch protection, CI/CD కోసం GitHub Actions, security scanning, teams కి access control.\n\nGitHub కి alternatives GitLab, Bitbucket, Azure Repos — ఇవన్నీ Git repos ని host చేస్తాయి. అంటే GitHub లేకుండా Git వాడొచ్చు, కానీ GitHub మాత్రం Git మీద build అయింది."
+   }
+  },
+  {
+   "id": "git-iv3",
+   "level": "beginner",
+   "q": {
+    "en": "What is the staging area, and why does Git have it?",
+    "te": "Staging area అంటే ఏంటి, Git లో అది ఎందుకు ఉంది?"
+   },
+   "a": {
+    "en": "The staging area (also called the **index**) sits between your working directory and the repository. `git add` moves changes into it, and `git commit` saves exactly what is staged.\n\nIt exists so you can build **clean, focused commits**. For example, if I fixed a bug and also changed some logging in the same file, I can stage only the bug fix with `git add -p`, commit it with a clear message, and commit the logging separately. That makes reviews easier and lets us revert one change without losing the other.\n\n`git diff` shows unstaged changes; `git diff --staged` shows what will go into the next commit.",
+    "te": "Staging area (దీన్ని **index** అని కూడా అంటారు) మీ working directory కి, repository కి మధ్యలో ఉంటుంది. `git add` changes ని దానిలోకి పంపుతుంది, `git commit` stage అయిన వాటిని మాత్రమే save చేస్తుంది.\n\nఇది ఎందుకంటే **clean, focused commits** చేయడానికి. ఉదాహరణకు, ఒకే file లో bug fix చేసి, logging కూడా మార్చాను అనుకోండి — `git add -p` తో bug fix ని మాత్రమే stage చేసి, clear message తో commit చేసి, logging ని వేరేగా commit చేయొచ్చు. Review easy అవుతుంది, ఒక change ని revert చేసినా ఇంకొకటి పోదు.\n\n`git diff` stage చేయని changes చూపిస్తుంది; `git diff --staged` next commit లోకి ఏమి వెళ్తుందో చూపిస్తుంది."
+   }
+  },
+  {
+   "id": "git-iv4",
+   "level": "beginner",
+   "q": {
+    "en": "What is the difference between git fetch and git pull?",
+    "te": "git fetch, git pull మధ్య తేడా ఏంటి?"
+   },
+   "a": {
+    "en": "`git fetch` downloads new commits and branches from the remote and updates the **remote-tracking branches** like `origin/main`, but it does **not** touch my current branch or files. It's safe to run any time.\n\n`git pull` does a fetch **and then integrates** the changes into my current branch — by merge by default, or by rebase if I use `git pull --rebase` or set `pull.rebase true`.\n\nIn practice I often run `git fetch` first, look at `git log main..origin/main` to see what's coming, and then merge or rebase. That avoids surprise conflicts.",
+    "te": "`git fetch` remote నుండి కొత్త commits, branches download చేసి, `origin/main` లాంటి **remote-tracking branches** ని update చేస్తుంది, కానీ నా current branch ని గానీ files ని గానీ **touch చేయదు**. ఎప్పుడైనా run చేయడం safe.\n\n`git pull` fetch చేసి, **తర్వాత** ఆ changes ని నా current branch లోకి కలుపుతుంది — default గా merge తో, లేదా `git pull --rebase` వాడితే / `pull.rebase true` set చేస్తే rebase తో.\n\nPractice లో నేను తరచుగా ముందు `git fetch` run చేసి, `git log main..origin/main` తో ఏమి వస్తుందో చూసి, తర్వాత merge లేదా rebase చేస్తాను. అలా surprise conflicts రావు."
+   }
+  },
+  {
+   "id": "git-iv5",
+   "level": "beginner",
+   "q": {
+    "en": "What is .gitignore? What if a file was already committed?",
+    "te": ".gitignore అంటే ఏంటి? File already commit అయిపోతే ఏమి చేయాలి?"
+   },
+   "a": {
+    "en": "`.gitignore` lists file patterns Git should not track — for example `.env`, `*.log`, `node_modules/`, `__pycache__/`, `.terraform/` and `*.tfstate`. It keeps secrets, build output and machine-specific files out of the repo.\n\nIt only affects **untracked** files. If a file is already committed, I remove it from tracking while keeping it on disk:\n```\ngit rm --cached .env\necho \".env\" >> .gitignore\ngit commit -m \"Stop tracking .env\"\n```\nIf that file contained a secret, removing it isn't enough — it's still in history. I would rotate the secret immediately and, if needed, clean history with `git filter-repo`.",
+    "te": "Git track చేయకూడని file patterns ని `.gitignore` list చేస్తుంది — ఉదాహరణకు `.env`, `*.log`, `node_modules/`, `__pycache__/`, `.terraform/`, `*.tfstate`. Secrets, build output, machine-specific files repo లోకి రాకుండా చూస్తుంది.\n\nఇది **untracked** files మీదే పని చేస్తుంది. File already commit అయిపోతే, disk మీద ఉంచి tracking నుండి మాత్రం తీసేస్తాను:\n```\ngit rm --cached .env\necho \".env\" >> .gitignore\ngit commit -m \"Stop tracking .env\"\n```\nఆ file లో secret ఉంటే, తీసేయడం సరిపోదు — అది ఇంకా history లో ఉంటుంది. వెంటనే secret ని rotate చేసి, అవసరమైతే `git filter-repo` తో history clean చేస్తాను."
+   }
+  },
+  {
+   "id": "git-iv6",
+   "level": "beginner",
+   "q": {
+    "en": "How do you authenticate to GitHub from the command line?",
+    "te": "Command line నుండి GitHub కి ఎలా authenticate అవుతారు?"
+   },
+   "a": {
+    "en": "GitHub doesn't accept account passwords for Git operations, so there are two main ways:\n\n1. **SSH keys** — I generate a key pair with `ssh-keygen -t ed25519`, add the public key (`.pub`) to my GitHub account, and use `git@github.com:org/repo.git` URLs. Test with `ssh -T git@github.com`. Best for my own laptop.\n2. **Personal access tokens (PATs)** over HTTPS — preferably **fine-grained** tokens limited to specific repos and permissions, with an expiry. Useful for scripts.\n\nFor CI systems, I avoid personal tokens where possible and use things like GitHub Actions' built-in `GITHUB_TOKEN`, deploy keys, or a GitHub App, stored as secrets — never in code.",
+    "te": "Git operations కి GitHub account passwords ని accept చేయదు, కాబట్టి రెండు ముఖ్యమైన మార్గాలు:\n\n1. **SSH keys** — `ssh-keygen -t ed25519` తో key pair generate చేసి, public key (`.pub`) ని నా GitHub account కి add చేసి, `git@github.com:org/repo.git` URLs వాడతాను. `ssh -T git@github.com` తో test చేస్తాను. నా సొంత laptop కి ఇది best.\n2. HTTPS మీద **Personal access tokens (PATs)** — specific repos, permissions కి limit చేసిన, expiry ఉన్న **fine-grained** tokens better. Scripts కి useful.\n\nCI systems కి వీలైనంత వరకు personal tokens avoid చేసి, GitHub Actions built-in `GITHUB_TOKEN`, deploy keys, లేదా GitHub App లాంటివి secrets గా store చేసి వాడతాను — code లో ఎప్పుడూ కాదు."
+   }
+  },
+  {
+   "id": "git-iv7",
+   "level": "beginner",
+   "q": {
+    "en": "What makes a good commit?",
+    "te": "మంచి commit అంటే ఎలా ఉండాలి?"
+   },
+   "a": {
+    "en": "A good commit is **small, focused and well described**:\n- It does one logical thing (one bug fix, one feature step), so it's easy to review and to revert.\n- The project still builds and tests pass after it.\n- The message has a short summary line (about 50 characters, imperative mood like \"Fix login timeout\") and, if needed, a body explaining **why**, not just what.\n- It references the ticket, e.g. `JIRA-142: Add retry to payment API`, so Jira links it automatically.\n- It contains no secrets, generated files or unrelated formatting changes.\n\nSome teams follow **Conventional Commits** (`feat:`, `fix:`, `chore:`) so changelogs and version numbers can be generated automatically.",
+    "te": "మంచి commit **చిన్నగా, ఒకే విషయం మీద, బాగా describe చేసి** ఉంటుంది:\n- ఒక logical పని చేస్తుంది (ఒక bug fix, ఒక feature step) — review, revert రెండూ easy.\n- దాని తర్వాత కూడా project build అవుతుంది, tests pass అవుతాయి.\n- Message లో చిన్న summary line (సుమారు 50 characters, \"Fix login timeout\" లాంటి imperative form), అవసరమైతే **ఎందుకు** అని explain చేసే body ఉంటాయి.\n- Ticket ని reference చేస్తుంది, ఉదా. `JIRA-142: Add retry to payment API` — Jira automatic గా link చేస్తుంది.\n- Secrets, generated files, సంబంధం లేని formatting changes ఉండవు.\n\nకొన్ని teams **Conventional Commits** (`feat:`, `fix:`, `chore:`) follow అవుతాయి — changelogs, version numbers automatic గా generate చేయడానికి."
+   }
+  },
+  {
+   "id": "git-iv8",
+   "level": "intermediate",
+   "q": {
+    "en": "Walk me through resolving a merge conflict.",
+    "te": "Merge conflict ని ఎలా resolve చేస్తారో step by step చెప్పండి."
+   },
+   "a": {
+    "en": "1. Git stops the merge and `git status` lists files as \"both modified\".\n2. I open each file. The section between `<<<<<<< HEAD` and `=======` is my branch; between `=======` and `>>>>>>>` is the incoming branch.\n3. I decide the correct final content — sometimes one side, sometimes a combination. If I'm unsure, I talk to the author of the other change.\n4. I remove all markers, run the build and tests locally.\n5. `git add FILE` for each resolved file, then `git commit` (or `git rebase --continue` if it happened during a rebase).\n\nIf things go wrong, `git merge --abort` returns to the pre-merge state. To reduce conflicts, we keep branches short-lived and regularly bring in changes from main.",
+    "te": "1. Git merge ని ఆపేస్తుంది, `git status` files ని \"both modified\" గా చూపిస్తుంది.\n2. ప్రతి file open చేస్తాను. `<<<<<<< HEAD`, `=======` మధ్య ఉన్నది నా branch; `=======`, `>>>>>>>` మధ్య ఉన్నది incoming branch.\n3. సరైన final content decide చేస్తాను — కొన్నిసార్లు ఒక side, కొన్నిసార్లు రెండూ కలిపి. Doubt ఉంటే, ఆ change చేసిన వ్యక్తితో మాట్లాడతాను.\n4. Markers అన్నీ తీసేసి, local గా build, tests run చేస్తాను.\n5. Resolve అయిన ప్రతి file కి `git add FILE`, తర్వాత `git commit` (rebase లో అయితే `git rebase --continue`).\n\nఏదైనా తప్పు జరిగితే, `git merge --abort` merge కి ముందు state కి తీసుకెళ్తుంది. Conflicts తగ్గించడానికి branches ని short-lived గా ఉంచి, main నుండి changes ని తరచుగా తెచ్చుకుంటాం."
+   }
+  },
+  {
+   "id": "git-iv9",
+   "level": "intermediate",
+   "q": {
+    "en": "Explain git reset vs git revert vs git restore.",
+    "te": "git reset, git revert, git restore మధ్య తేడా explain చేయండి."
+   },
+   "a": {
+    "en": "- **git restore** works on files: discard uncommitted edits (`git restore file`) or unstage (`git restore --staged file`). It doesn't touch commits.\n- **git reset** moves the current branch pointer to another commit, rewriting local history. `--soft` keeps changes staged, `--mixed` (default) keeps them unstaged, `--hard` throws them away. I only use it on commits that haven't been pushed to a shared branch.\n- **git revert** creates a **new commit** that undoes an earlier commit. History isn't rewritten, so it's the safe way to undo something already on main — for example a production rollback.\n\nQuick rule: local mistake → reset; shared mistake → revert; file edits → restore.",
+    "te": "- **git restore** files మీద పని చేస్తుంది: commit చేయని edits ని discard (`git restore file`) లేదా unstage (`git restore --staged file`). Commits ని touch చేయదు.\n- **git reset** current branch pointer ని వేరే commit కి జరుపుతుంది, local history ని rewrite చేస్తుంది. `--soft` changes ని staged గా ఉంచుతుంది, `--mixed` (default) unstaged గా, `--hard` పూర్తిగా పడేస్తుంది. Shared branch కి push చేయని commits మీదే దీన్ని వాడతాను.\n- **git revert** పాత commit ని undo చేసే **కొత్త commit** create చేస్తుంది. History rewrite అవ్వదు, కాబట్టి already main లో ఉన్న దాన్ని undo చేయడానికి ఇదే safe మార్గం — ఉదాహరణకు production rollback.\n\nQuick rule: local తప్పు → reset; shared తప్పు → revert; file edits → restore."
+   }
+  },
+  {
+   "id": "git-iv10",
+   "level": "intermediate",
+   "q": {
+    "en": "Describe the pull request process in your team.",
+    "te": "మీ team లో pull request process ఎలా ఉంటుంది?"
+   },
+   "a": {
+    "en": "A typical answer: I pick a Jira ticket, create a branch like `feature/JIRA-210-add-healthcheck` from the latest main, commit in small steps, and push.\n\nI open a PR with a clear description: what changed, why, how I tested it, and any risk or rollback note. CI runs automatically — build, unit tests, lint, security scans. Branch protection requires green checks and at least one approval (CODEOWNERS for sensitive paths like Terraform).\n\nReviewers comment; I address feedback with new commits and reply. Once approved, we **squash merge** to keep main tidy, the branch is deleted, and the merge triggers deployment to dev or staging. Jira moves the ticket automatically because the key is in the branch and PR title.",
+    "te": "మామూలు answer: ఒక Jira ticket తీసుకుని, latest main నుండి `feature/JIRA-210-add-healthcheck` లాంటి branch create చేసి, చిన్న steps లో commit చేసి, push చేస్తాను.\n\nClear description తో PR open చేస్తాను: ఏమి మార్చాను, ఎందుకు, ఎలా test చేశాను, risk లేదా rollback note. CI automatic గా run అవుతుంది — build, unit tests, lint, security scans. Branch protection వల్ల green checks, కనీసం ఒక approval తప్పనిసరి (Terraform లాంటి sensitive paths కి CODEOWNERS).\n\nReviewers comment చేస్తారు; నేను కొత్త commits తో feedback fix చేసి reply ఇస్తాను. Approve అయ్యాక main tidy గా ఉండటానికి **squash merge** చేస్తాం, branch delete అవుతుంది, merge తో dev లేదా staging కి deployment trigger అవుతుంది. Branch, PR title లో key ఉంది కాబట్టి Jira ticket ని automatic గా move చేస్తుంది."
+   }
+  },
+  {
+   "id": "git-iv11",
+   "level": "intermediate",
+   "q": {
+    "en": "When would you use git stash?",
+    "te": "git stash ఎప్పుడు వాడతారు?"
+   },
+   "a": {
+    "en": "When I have uncommitted work that isn't ready to commit, but I need a clean working tree — for example a production hotfix comes in while I'm halfway through a feature.\n\n```\ngit stash push -m \"half-done login form\"\ngit switch main\n# fix, commit, push\ngit switch feature/login\ngit stash pop\n```\n`git stash list` shows saved entries, `git stash apply` restores without removing the entry, and `git stash -u` also stashes untracked files.\n\nFor longer interruptions I prefer a real WIP commit on my branch, because stashes are local only and easy to forget.",
+    "te": "Commit చేయడానికి ready కాని, commit చేయని పని ఉండి, clean working tree కావాల్సి వచ్చినప్పుడు — ఉదాహరణకు feature సగంలో ఉండగా production hotfix వస్తే.\n\n```\ngit stash push -m \"half-done login form\"\ngit switch main\n# fix, commit, push\ngit switch feature/login\ngit stash pop\n```\n`git stash list` save అయిన entries చూపిస్తుంది, `git stash apply` entry ని తీసేయకుండా restore చేస్తుంది, `git stash -u` untracked files ని కూడా stash చేస్తుంది.\n\nఎక్కువ సేపు ఆగాల్సి వస్తే, నా branch మీద నిజమైన WIP commit చేయడమే ఇష్టపడతాను — stashes local గా మాత్రమే ఉంటాయి, మర్చిపోవడం easy."
+   }
+  },
+  {
+   "id": "git-iv12",
+   "level": "intermediate",
+   "q": {
+    "en": "What is the difference between a fork, a clone and a branch?",
+    "te": "Fork, clone, branch మధ్య తేడా ఏంటి?"
+   },
+   "a": {
+    "en": "- **Branch**: a separate line of work **inside the same repository**. Used daily by team members who have write access.\n- **Clone**: a full local copy of a repository (all history) on my machine, created with `git clone`.\n- **Fork**: a server-side copy of someone else's repository **under my own GitHub account**. Used when I don't have write access — typical in open source. I clone my fork, push branches to it, and open a PR back to the original (usually added as the `upstream` remote).\n\nIn company repos we mostly use branches; forks are mainly for open-source contributions or strict access setups.",
+    "te": "- **Branch**: **అదే repository లోపల** separate line of work. Write access ఉన్న team members రోజూ వాడతారు.\n- **Clone**: `git clone` తో నా machine లో repository యొక్క full local copy (అన్ని history తో).\n- **Fork**: వేరే వాళ్ళ repository కి **నా సొంత GitHub account కింద** server-side copy. Write access లేనప్పుడు వాడతాం — open source లో సాధారణం. నా fork ని clone చేసి, దానికి branches push చేసి, original repo కి (సాధారణంగా `upstream` remote గా add చేస్తాం) PR open చేస్తాను.\n\nCompany repos లో ఎక్కువగా branches వాడతాం; forks ముఖ్యంగా open-source contributions కి లేదా strict access setups కి."
+   }
+  },
+  {
+   "id": "git-iv13",
+   "level": "intermediate",
+   "q": {
+    "en": "How do you protect the main branch?",
+    "te": "main branch ని ఎలా protect చేస్తారు?"
+   },
+   "a": {
+    "en": "On GitHub I set **branch protection rules** or **rulesets** on `main`:\n- Require a pull request before merging, with 1–2 approvals and dismissal of stale approvals when new commits are pushed.\n- Require **status checks** (CI build and tests) to pass and the branch to be up to date.\n- Require review from **CODEOWNERS** for critical paths.\n- Block force pushes and branch deletion; optionally require signed commits and linear history.\n- Limit who can bypass the rules (ideally nobody, or only a break-glass admin group).\n\nTogether with secret scanning and required CI, this means nothing reaches main — and therefore production — without review and automated checks.",
+    "te": "GitHub లో `main` మీద **branch protection rules** లేదా **rulesets** set చేస్తాను:\n- Merge కి ముందు pull request తప్పనిసరి, 1–2 approvals, కొత్త commits push అయితే పాత approvals dismiss.\n- **Status checks** (CI build, tests) pass అవ్వాలి, branch up to date గా ఉండాలి.\n- Critical paths కి **CODEOWNERS** review తప్పనిసరి.\n- Force pushes, branch deletion block; optional గా signed commits, linear history తప్పనిసరి.\n- Rules ని bypass చేయగలిగే వాళ్ళని limit చేయడం (ఎవరూ వద్దు, లేదా break-glass admin group మాత్రమే).\n\nSecret scanning, required CI తో కలిపి — review, automated checks లేకుండా ఏదీ main కి, అంటే production కి, చేరదు."
+   }
+  },
+  {
+   "id": "git-iv14",
+   "level": "intermediate",
+   "q": {
+    "en": "Explain the structure of a GitHub Actions workflow.",
+    "te": "GitHub Actions workflow structure explain చేయండి."
+   },
+   "a": {
+    "en": "A workflow is a YAML file in `.github/workflows/`:\n- `on:` — the triggers: `push`, `pull_request`, `schedule` (cron), `workflow_dispatch` (manual), `release`, etc., optionally filtered by branches or paths.\n- `jobs:` — one or more jobs. Each has `runs-on:` (e.g. `ubuntu-latest` or a self-hosted runner label) and runs on a fresh machine. Jobs run in parallel unless linked with `needs:`.\n- `steps:` — inside a job; each step is either `run:` (shell commands) or `uses:` (a reusable action like `actions/checkout`).\n- `env:`, `secrets`, and `${{ }}` expressions pass values; secrets are masked in logs.\n- `strategy.matrix` runs the same job across versions or OSes.\n\nReusable workflows and composite actions avoid copy-paste across repos.",
+    "te": "Workflow అనేది `.github/workflows/` లో ఉండే YAML file:\n- `on:` — triggers: `push`, `pull_request`, `schedule` (cron), `workflow_dispatch` (manual), `release` మొదలైనవి, branches లేదా paths తో filter చేయొచ్చు.\n- `jobs:` — ఒకటి లేదా ఎక్కువ jobs. ప్రతి దానికి `runs-on:` (ఉదా. `ubuntu-latest` లేదా self-hosted runner label) ఉంటుంది, fresh machine మీద run అవుతుంది. `needs:` తో link చేయకపోతే jobs parallel గా run అవుతాయి.\n- `steps:` — job లోపల; ప్రతి step `run:` (shell commands) లేదా `uses:` (`actions/checkout` లాంటి reusable action).\n- `env:`, `secrets`, `${{ }}` expressions తో values pass చేస్తారు; logs లో secrets mask అవుతాయి.\n- `strategy.matrix` అదే job ని వేర్వేరు versions లేదా OSes మీద run చేస్తుంది.\n\nRepos అంతటా copy-paste avoid చేయడానికి reusable workflows, composite actions వాడతారు."
+   }
+  },
+  {
+   "id": "git-iv15",
+   "level": "intermediate",
+   "q": {
+    "en": "Merge commit, squash merge, or rebase merge — which do you prefer for PRs?",
+    "te": "PRs కి merge commit, squash merge, rebase merge — ఏది prefer చేస్తారు?"
+   },
+   "a": {
+    "en": "- **Merge commit** keeps every commit from the branch plus a merge commit. Full history, but main can get noisy.\n- **Squash merge** combines the whole PR into one commit on main. Clean, one commit per feature, easy to revert. Downside: individual commit detail is lost on main (it's still in the PR).\n- **Rebase merge** replays each commit onto main without a merge commit — linear history but keeps all commits, so they should already be clean.\n\nMany teams default to **squash merge** for feature PRs because main reads like a changelog and reverting a feature is one `git revert`. Whatever we choose, we set it in repo settings so everyone is consistent.",
+    "te": "- **Merge commit** branch లోని ప్రతి commit ని, ఒక merge commit ని ఉంచుతుంది. Full history ఉంటుంది, కానీ main noisy అవ్వొచ్చు.\n- **Squash merge** PR మొత్తాన్ని main మీద ఒకే commit గా కలుపుతుంది. Clean గా ఉంటుంది, ఒక feature కి ఒక commit, revert easy. Downside: main మీద individual commit details ఉండవు (PR లో ఉంటాయి).\n- **Rebase merge** ప్రతి commit ని merge commit లేకుండా main మీద replay చేస్తుంది — linear history, కానీ అన్ని commits ఉంటాయి, కాబట్టి అవి already clean గా ఉండాలి.\n\nచాలా teams feature PRs కి default గా **squash merge** వాడతాయి — main changelog లా చదవొచ్చు, feature ని revert చేయడం ఒక్క `git revert`. ఏది ఎంచుకున్నా, అందరూ consistent గా ఉండేలా repo settings లో set చేస్తాం."
+   }
+  },
+  {
+   "id": "git-iv16",
+   "level": "advanced",
+   "q": {
+    "en": "Merge vs rebase: when do you use each?",
+    "te": "Merge vs rebase: ఏది ఎప్పుడు వాడతారు?"
+   },
+   "a": {
+    "en": "Both integrate changes; they differ in history.\n\n**Rebase** replays my commits on top of another branch, producing linear history but **new commit IDs**. I use it on my own, unshared feature branch to catch up with main (`git pull --rebase` or `git rebase origin/main`) and with `rebase -i` to squash noisy commits before review. After rebasing a pushed branch I use `git push --force-with-lease`.\n\n**Merge** preserves the exact history and never rewrites commits, so it's the right choice on shared branches — integrating a feature into main, or main into a long-lived release branch.\n\nRule: rebase private work, merge shared work, and never rebase commits others have based work on.",
+    "te": "రెండూ changes ని కలుపుతాయి; history లో తేడా ఉంటుంది.\n\n**Rebase** నా commits ని వేరే branch పైన replay చేస్తుంది — linear history, కానీ **కొత్త commit IDs**. నా సొంత, share చేయని feature branch ని main తో update చేయడానికి (`git pull --rebase` లేదా `git rebase origin/main`), review కి ముందు noisy commits ని squash చేయడానికి `rebase -i` వాడతాను. Push చేసిన branch ని rebase చేశాక `git push --force-with-lease` వాడతాను.\n\n**Merge** exact history ని ఉంచుతుంది, commits ని ఎప్పుడూ rewrite చేయదు — కాబట్టి shared branches కి ఇదే సరైనది: feature ని main లోకి, లేదా main ని long-lived release branch లోకి కలపడం.\n\nRule: private పని rebase, shared పని merge, ఇతరులు దాని మీద పని base చేసుకున్న commits ని ఎప్పుడూ rebase చేయకూడదు."
+   }
+  },
+  {
+   "id": "git-iv17",
+   "level": "advanced",
+   "q": {
+    "en": "Compare GitFlow, GitHub Flow and trunk-based development. Which would you recommend?",
+    "te": "GitFlow, GitHub Flow, trunk-based development compare చేయండి. ఏది recommend చేస్తారు?"
+   },
+   "a": {
+    "en": "- **GitFlow**: `main` + `develop`, plus feature, release and hotfix branches. Good for scheduled, versioned releases or supporting several versions at once. Costs: long-lived branches, frequent merge pain, slower feedback.\n- **GitHub Flow**: main is always deployable; short feature branches, PR, CI, merge, deploy. Simple and fits most web services.\n- **Trunk-based**: everyone integrates into main at least daily via tiny PRs; incomplete features behind feature flags; requires strong automated testing. Enables continuous deployment and matches DORA research on high performers.\n\nFor a cloud service team with good CI I'd recommend GitHub Flow moving towards trunk-based. GitFlow I'd keep for products that ship versioned releases, such as on-prem software or mobile apps with app-store cycles.",
+    "te": "- **GitFlow**: `main` + `develop`, ఇంకా feature, release, hotfix branches. Schedule చేసిన, version ఉన్న releases కి లేదా ఒకేసారి చాలా versions support చేయడానికి మంచిది. Costs: long-lived branches, తరచుగా merge తలనొప్పి, slow feedback.\n- **GitHub Flow**: main ఎప్పుడూ deployable; చిన్న feature branches, PR, CI, merge, deploy. Simple, చాలా web services కి సరిపోతుంది.\n- **Trunk-based**: అందరూ కనీసం రోజుకోసారి చిన్న PRs తో main లోకి integrate చేస్తారు; పూర్తికాని features feature flags వెనక; strong automated testing అవసరం. Continuous deployment సాధ్యం చేస్తుంది, high performers మీద DORA research కి match అవుతుంది.\n\nమంచి CI ఉన్న cloud service team కి GitHub Flow, క్రమంగా trunk-based వైపు వెళ్ళమని recommend చేస్తాను. Versioned releases ship చేసే products కి — on-prem software, app-store cycles ఉన్న mobile apps — GitFlow ఉంచుతాను."
+   }
+  },
+  {
+   "id": "git-iv18",
+   "level": "advanced",
+   "q": {
+    "en": "A colleague ran git reset --hard and lost a day's commits, or deleted a branch. How do you recover?",
+    "te": "ఒక colleague git reset --hard run చేసి ఒక రోజు commits పోగొట్టుకున్నారు, లేదా branch delete చేశారు. ఎలా recover చేస్తారు?"
+   },
+   "a": {
+    "en": "Committed work is almost always recoverable, because Git keeps unreachable objects for a while and records HEAD movements in the **reflog**.\n\n1. On the **same machine and clone**, run `git reflog` (or `git reflog show feature/x`). Find the entry just before the reset, or the last commit on the deleted branch.\n2. Recreate safely: `git branch rescue HASH` (or `git reset --hard HASH` if you're sure).\n3. Verify with `git log rescue` and push it.\n\nIf the reflog doesn't show it, `git fsck --lost-found` lists dangling commits. If the branch had been pushed, it may still exist on another clone or on GitHub, which can sometimes restore a recently deleted branch from the closed PR page.\n\nImportant limits: **uncommitted** changes lost by `reset --hard` are not recoverable, and the reflog is local to each clone. Avoid running `git gc` until recovery is done.",
+    "te": "Commit అయిన పని దాదాపు ఎప్పుడూ recover అవుతుంది — Git unreachable objects ని కొంత కాలం ఉంచుతుంది, HEAD movements ని **reflog** లో record చేస్తుంది.\n\n1. **అదే machine, అదే clone** లో `git reflog` (లేదా `git reflog show feature/x`) run చేయండి. Reset కి ముందు ఉన్న entry, లేదా delete అయిన branch యొక్క last commit కనుక్కోండి.\n2. Safe గా మళ్ళీ create చేయండి: `git branch rescue HASH` (sure అయితే `git reset --hard HASH`).\n3. `git log rescue` తో verify చేసి push చేయండి.\n\nReflog లో కనిపించకపోతే, `git fsck --lost-found` dangling commits ని list చేస్తుంది. Branch already push అయి ఉంటే, అది వేరే clone లో లేదా GitHub లో ఉండొచ్చు — closed PR page నుండి ఇటీవల delete చేసిన branch ని GitHub కొన్నిసార్లు restore చేయగలదు.\n\nImportant limits: `reset --hard` తో పోయిన **commit చేయని** changes recover అవ్వవు, reflog ప్రతి clone కి local. Recovery పూర్తయ్యే వరకు `git gc` run చేయకండి."
+   }
+  },
+  {
+   "id": "git-iv19",
+   "level": "advanced",
+   "q": {
+    "en": "A developer pushed a database password to GitHub. What is your response plan?",
+    "te": "ఒక developer database password ని GitHub కి push చేశారు. మీ response plan ఏంటి?"
+   },
+   "a": {
+    "en": "1. **Contain**: rotate the password immediately and revoke any related keys or tokens. Assume it's compromised, even in a private repo — many people and tools have read access.\n2. **Investigate**: check database and cloud audit logs for use of the credential since the push time.\n3. **Clean up**: remove the secret from history with `git filter-repo` (or BFG), force-push, ask everyone to re-clone, and ask GitHub support to purge cached views if the repo is public. Check forks.\n4. **Prevent**: move secrets to a secret manager (Vault, AWS Secrets Manager) or CI secrets; add `.gitignore` entries; add pre-commit secret scanning (e.g. gitleaks); enable GitHub secret scanning and **push protection**.\n5. **Learn**: blameless post-mortem and a short team reminder.\n\nRotation comes first because history cleanup can't un-leak something already copied.",
+    "te": "1. **Contain**: వెంటనే password rotate చేసి, సంబంధిత keys, tokens revoke చేయాలి. Private repo అయినా compromise అయిందనే అనుకోండి — చాలా మంది వ్యక్తులు, tools కి read access ఉంటుంది.\n2. **Investigate**: Push అయిన సమయం నుండి ఆ credential వాడారా అని database, cloud audit logs check చేయాలి.\n3. **Clean up**: `git filter-repo` (లేదా BFG) తో history నుండి secret తీసేసి, force-push చేసి, అందరినీ re-clone చేయమని చెప్పాలి; repo public అయితే cached views purge చేయమని GitHub support ని అడగాలి. Forks check చేయాలి.\n4. **Prevent**: Secrets ని secret manager (Vault, AWS Secrets Manager) లేదా CI secrets కి మార్చడం; `.gitignore` entries; pre-commit secret scanning (ఉదా. gitleaks); GitHub secret scanning, **push protection** enable చేయడం.\n5. **Learn**: blameless post-mortem, team కి చిన్న reminder.\n\nRotation ముందు ఎందుకంటే — already copy అయిన దాన్ని history cleanup వెనక్కి తేలేదు."
+   }
+  },
+  {
+   "id": "git-iv20",
+   "level": "advanced",
+   "q": {
+    "en": "Monorepo or polyrepo — what are the trade-offs for CI/CD?",
+    "te": "Monorepo లేదా polyrepo — CI/CD కి trade-offs ఏంటి?"
+   },
+   "a": {
+    "en": "**Monorepo** (many services in one repo):\n- Pros: atomic changes across services, one place for shared tooling and standards, easy code search and refactoring.\n- Cons: CI must detect what changed and build only that (path filters, tools like Bazel, Nx or Turborepo), large clone size (use shallow/partial clones, sparse checkout), and ownership must be clear (CODEOWNERS).\n\n**Polyrepo** (one repo per service):\n- Pros: small fast repos, independent pipelines and release cycles, simple permissions.\n- Cons: cross-service changes need multiple coordinated PRs, shared libraries need versioning and publishing to an artifact repo, and standards drift between repos.\n\nI'd choose based on team size, how coupled the services are, and CI tooling maturity — and I'd mention that both work at large companies.",
+    "te": "**Monorepo** (చాలా services ఒకే repo లో):\n- Pros: services అంతటా atomic changes, shared tooling, standards ఒకే చోట, code search, refactoring easy.\n- Cons: ఏమి మారిందో CI detect చేసి అదే build చేయాలి (path filters, Bazel, Nx, Turborepo లాంటి tools), clone size పెద్దది (shallow/partial clones, sparse checkout వాడాలి), ownership clear గా ఉండాలి (CODEOWNERS).\n\n**Polyrepo** (ఒక్కో service కి ఒక్కో repo):\n- Pros: చిన్న fast repos, independent pipelines, release cycles, simple permissions.\n- Cons: services అంతటా changes కి coordinate చేసిన చాలా PRs కావాలి, shared libraries కి versioning, artifact repo కి publishing అవసరం, repos మధ్య standards తేడా వస్తాయి.\n\nTeam size, services ఎంత coupled గా ఉన్నాయి, CI tooling maturity చూసి ఎంచుకుంటాను — పెద్ద companies లో రెండూ పని చేస్తున్నాయని కూడా చెబుతాను."
+   }
+  },
+  {
+   "id": "git-iv21",
+   "level": "advanced",
+   "q": {
+    "en": "What happens internally when you run git commit?",
+    "te": "git commit run చేసినప్పుడు internally ఏమి జరుగుతుంది?"
+   },
+   "a": {
+    "en": "1. Git takes the **index** (staging area). Each staged file's content is already stored as a **blob** object (created at `git add`), named by its hash.\n2. Git writes **tree** objects representing the directory structure — names and modes pointing to blobs and sub-trees.\n3. It writes a **commit** object containing: the root tree hash, parent commit hash(es), author, committer, timestamps and the message.\n4. It updates the current branch ref (e.g. `.git/refs/heads/main`) to the new commit hash, and HEAD follows because it points to that branch. The move is recorded in the reflog.\n\nBecause objects are content-addressed, unchanged files reuse existing blobs, which keeps repos efficient. You can inspect every step with `git cat-file -p`.",
+    "te": "1. Git **index** (staging area) ని తీసుకుంటుంది. Stage అయిన ప్రతి file content already ఒక **blob** object గా store అయి ఉంటుంది (`git add` టైంలో create అయింది), దాని hash తో పేరు ఉంటుంది.\n2. Directory structure ని represent చేసే **tree** objects రాస్తుంది — blobs కి, sub-trees కి point చేసే names, modes.\n3. ఒక **commit** object రాస్తుంది — దానిలో root tree hash, parent commit hash(es), author, committer, timestamps, message ఉంటాయి.\n4. Current branch ref (ఉదా. `.git/refs/heads/main`) ని కొత్త commit hash కి update చేస్తుంది; HEAD ఆ branch కి point చేస్తుంది కాబట్టి అదీ follow అవుతుంది. ఈ move reflog లో record అవుతుంది.\n\nObjects content-addressed కాబట్టి, మారని files పాత blobs నే reuse చేస్తాయి — repos efficient గా ఉంటాయి. ప్రతి step ని `git cat-file -p` తో చూడొచ్చు."
+   }
+  },
+  {
+   "id": "git-iv22",
+   "level": "advanced",
+   "q": {
+    "en": "A bug appeared sometime in the last 200 commits. How do you find the commit that caused it?",
+    "te": "చివరి 200 commits లో ఎక్కడో bug వచ్చింది. దానికి కారణమైన commit ని ఎలా కనుక్కుంటారు?"
+   },
+   "a": {
+    "en": "I use **git bisect**, which does a binary search through history:\n```\ngit bisect start\ngit bisect bad              # current commit has the bug\ngit bisect good v2.3.0      # a version known to be fine\n# Git checks out a middle commit; I test and answer:\ngit bisect good   # or: git bisect bad\n# ...repeat about 8 times for 200 commits...\ngit bisect reset\n```\nEven better, automate it with a script that exits 0 for good and non-zero for bad:\n```\ngit bisect run ./test_bug.sh\n```\nWith 200 commits it takes only about 8 steps (log2 of 200). Once found, I read the commit, write a regression test, and fix or revert it.",
+    "te": "**git bisect** వాడతాను — ఇది history లో binary search చేస్తుంది:\n```\ngit bisect start\ngit bisect bad              # current commit లో bug ఉంది\ngit bisect good v2.3.0      # బాగా పని చేసిన version\n# Git మధ్యలో ఒక commit checkout చేస్తుంది; test చేసి answer ఇస్తాను:\ngit bisect good   # లేదా: git bisect bad\n# ...200 commits కి సుమారు 8 సార్లు repeat...\ngit bisect reset\n```\nఇంకా better — good కి 0, bad కి non-zero exit చేసే script తో automate చేయడం:\n```\ngit bisect run ./test_bug.sh\n```\n200 commits కి సుమారు 8 steps మాత్రమే (log2 of 200). దొరికాక, ఆ commit చదివి, regression test రాసి, fix లేదా revert చేస్తాను."
+   }
+  },
+  {
+   "id": "git-iv23",
+   "level": "advanced",
+   "q": {
+    "en": "CI checkout takes 10 minutes because the repo is huge. What can you do?",
+    "te": "Repo చాలా పెద్దది కాబట్టి CI checkout కి 10 నిమిషాలు పడుతోంది. ఏమి చేయొచ్చు?"
+   },
+   "a": {
+    "en": "First find out why it's big: long history, large binaries, or many files (`git count-objects -vH`, and tools like git-sizer).\n\nQuick wins in CI:\n- **Shallow clone**: `git clone --depth 1` (GitHub's `actions/checkout` already fetches depth 1 by default; Jenkins' Git plugin has a shallow clone option).\n- **Partial clone**: `--filter=blob:none` to download file contents on demand.\n- **Sparse checkout** for monorepos, so a job only gets the folders it builds.\n- **Cache** dependencies and reuse workspaces or a local mirror on self-hosted agents.\n\nLonger term: move large binaries to **Git LFS** or, better, to an artifact repository like Nexus or Artifactory; rewrite history to remove accidentally committed big files (with team coordination); and consider splitting the repo if teams are unrelated.",
+    "te": "ముందు ఎందుకు పెద్దదో కనుక్కోవాలి: పొడవైన history, పెద్ద binaries, లేదా చాలా files (`git count-objects -vH`, git-sizer లాంటి tools).\n\nCI లో quick wins:\n- **Shallow clone**: `git clone --depth 1` (GitHub `actions/checkout` default గానే depth 1 fetch చేస్తుంది; Jenkins Git plugin లో shallow clone option ఉంది).\n- **Partial clone**: file contents అవసరమైనప్పుడే download చేయడానికి `--filter=blob:none`.\n- Monorepos కి **sparse checkout** — job తాను build చేసే folders మాత్రమే తీసుకుంటుంది.\n- Dependencies ని **cache** చేయడం, self-hosted agents మీద workspaces లేదా local mirror reuse చేయడం.\n\nLong term: పెద్ద binaries ని **Git LFS** కి, ఇంకా better — Nexus లేదా Artifactory లాంటి artifact repository కి మార్చడం; పొరపాటున commit అయిన పెద్ద files ని తీసేయడానికి history rewrite (team తో coordinate చేసి); teams కి సంబంధం లేకపోతే repo ని split చేయడం."
+   }
+  }
+ ],
+ "cheatsheet": [
+  {
+   "cmd": "git init",
+   "desc": {
+    "en": "Create a new repository in the current folder",
+    "te": "Current folder లో కొత్త repository create చేస్తుంది"
+   }
+  },
+  {
+   "cmd": "git clone URL",
+   "desc": {
+    "en": "Copy a remote repository (full history) to your machine",
+    "te": "Remote repository ని (full history తో) మీ machine కి copy చేస్తుంది"
+   }
+  },
+  {
+   "cmd": "git status",
+   "desc": {
+    "en": "Show changed, staged and untracked files",
+    "te": "మారిన, stage అయిన, untracked files చూపిస్తుంది"
+   }
+  },
+  {
+   "cmd": "git add FILE / git add -p",
+   "desc": {
+    "en": "Stage a file / stage changes piece by piece",
+    "te": "ఒక file stage / changes ని ముక్క ముక్కగా stage"
+   }
+  },
+  {
+   "cmd": "git commit -m \"msg\"",
+   "desc": {
+    "en": "Save staged changes as a commit",
+    "te": "Stage అయిన changes ని commit గా save చేస్తుంది"
+   }
+  },
+  {
+   "cmd": "git log --oneline --graph --all",
+   "desc": {
+    "en": "Compact history with branches drawn",
+    "te": "Branches తో compact history"
+   }
+  },
+  {
+   "cmd": "git diff / git diff --staged",
+   "desc": {
+    "en": "Unstaged changes / staged changes",
+    "te": "Stage చేయని changes / stage అయిన changes"
+   }
+  },
+  {
+   "cmd": "git switch -c BRANCH",
+   "desc": {
+    "en": "Create and switch to a new branch",
+    "te": "కొత్త branch create చేసి దానిలోకి switch"
+   }
+  },
+  {
+   "cmd": "git merge BRANCH",
+   "desc": {
+    "en": "Merge a branch into the current branch",
+    "te": "ఒక branch ని current branch లోకి merge"
+   }
+  },
+  {
+   "cmd": "git rebase origin/main",
+   "desc": {
+    "en": "Replay your commits on top of the latest main",
+    "te": "మీ commits ని latest main పైన replay"
+   }
+  },
+  {
+   "cmd": "git fetch / git pull / git push",
+   "desc": {
+    "en": "Download / download + integrate / upload commits",
+    "te": "Download చేయడం / download చేసి కలపడం / commits upload చేయడం"
+   }
+  },
+  {
+   "cmd": "git push -u origin BRANCH",
+   "desc": {
+    "en": "Push a new branch and set its upstream",
+    "te": "కొత్త branch push చేసి upstream set చేస్తుంది"
+   }
+  },
+  {
+   "cmd": "git restore FILE",
+   "desc": {
+    "en": "Discard unstaged edits to a file",
+    "te": "File లో stage చేయని edits ని discard"
+   }
+  },
+  {
+   "cmd": "git reset --soft|--mixed|--hard HEAD~1",
+   "desc": {
+    "en": "Undo the last local commit (keep staged / keep unstaged / delete)",
+    "te": "చివరి local commit undo (staged గా / unstaged గా / delete)"
+   }
+  },
+  {
+   "cmd": "git revert HASH",
+   "desc": {
+    "en": "Undo a pushed commit safely with a new commit",
+    "te": "Push అయిన commit ని కొత్త commit తో safe గా undo"
+   }
+  },
+  {
+   "cmd": "git stash / git stash pop",
+   "desc": {
+    "en": "Park uncommitted work / bring it back",
+    "te": "Commit చేయని పని పక్కన పెట్టడం / తిరిగి తేవడం"
+   }
+  },
+  {
+   "cmd": "git cherry-pick -x HASH",
+   "desc": {
+    "en": "Copy one commit onto the current branch",
+    "te": "ఒక commit ని current branch మీదకి copy"
+   }
+  },
+  {
+   "cmd": "git tag -a v1.0.0 -m \"msg\" && git push origin v1.0.0",
+   "desc": {
+    "en": "Create and push an annotated release tag",
+    "te": "Annotated release tag create చేసి push"
+   }
+  },
+  {
+   "cmd": "git reflog",
+   "desc": {
+    "en": "History of where HEAD has been — your recovery tool",
+    "te": "HEAD ఎక్కడెక్కడ ఉందో history — మీ recovery tool"
+   }
+  },
+  {
+   "cmd": "git bisect start / good / bad / reset",
+   "desc": {
+    "en": "Binary-search history for the commit that introduced a bug",
+    "te": "Bug వచ్చిన commit కోసం history లో binary search"
+   }
+  },
+  {
+   "cmd": "git push --force-with-lease",
+   "desc": {
+    "en": "Safer force push after a rebase",
+    "te": "Rebase తర్వాత safe force push"
+   }
+  },
+  {
+   "cmd": "git rm --cached FILE",
+   "desc": {
+    "en": "Stop tracking a file but keep it on disk",
+    "te": "File ని disk మీద ఉంచి tracking ఆపేస్తుంది"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "title": "Pro Git book (free online)",
+   "url": "https://git-scm.com/book/en/v2",
+   "kind": "book",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "The official, free Git book. Read chapters 1–3 first; chapter 10 explains Git internals for advanced learners.",
+    "te": "Official, free Git book. ముందు chapters 1–3 చదవండి; advanced learners కోసం chapter 10 Git internals explain చేస్తుంది."
+   }
+  },
+  {
+   "title": "Learn Git Branching (interactive)",
+   "url": "https://learngitbranching.js.org/",
+   "kind": "playground",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Visual browser game for branches, merge, rebase and cherry-pick. Great before interviews.",
+    "te": "Branches, merge, rebase, cherry-pick కోసం browser లో visual game. Interviews ముందు చాలా బాగుంటుంది."
+   }
+  },
+  {
+   "title": "GitHub Skills: Introduction to GitHub",
+   "url": "https://github.com/skills/introduction-to-github",
+   "kind": "course",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Hands-on course that runs inside your own GitHub repo: branches, commits and your first pull request.",
+    "te": "మీ సొంత GitHub repo లోనే run అయ్యే hands-on course: branches, commits, మొదటి pull request."
+   }
+  },
+  {
+   "title": "GitHub Actions documentation",
+   "url": "https://docs.github.com/en/actions",
+   "kind": "docs",
+   "level": "intermediate",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Official docs; start with the Quickstart, then workflow syntax, secrets and reusable workflows.",
+    "te": "Official docs; Quickstart తో start చేసి, తర్వాత workflow syntax, secrets, reusable workflows చూడండి."
+   }
+  },
+  {
+   "title": "GitHub Actions Quickstart",
+   "url": "https://docs.github.com/en/actions/get-started/quickstart",
+   "kind": "docs",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Create your first workflow in a few minutes and see it run in the Actions tab.",
+    "te": "కొన్ని నిమిషాల్లో మొదటి workflow create చేసి Actions tab లో run అవ్వడం చూడండి."
+   }
+  },
+  {
+   "title": "Killercoda Ubuntu playground",
+   "url": "https://killercoda.com/playgrounds/scenario/ubuntu",
+   "kind": "playground",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Free Linux terminal in the browser (1-hour sessions) to practise Git commands without installing anything.",
+    "te": "ఏమీ install చేయకుండా Git commands practise చేయడానికి browser లో free Linux terminal (1-గంట sessions)."
+   }
+  },
+  {
+   "title": "Spoken Tutorial: Git tutorials in Telugu (IIT Bombay)",
+   "url": "https://spoken-tutorial.org/watch/Git/Basic+commands+of+Git/Telugu",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "Short step-by-step Git videos dubbed in Telugu: basic commands, branching, merging, stashing, remotes.",
+    "te": "Telugu లో dub చేసిన చిన్న step-by-step Git videos: basic commands, branching, merging, stashing, remotes."
+   }
+  },
+  {
+   "title": "Complete Git & GitHub Tutorial for Beginners in Telugu (YouTube)",
+   "url": "https://www.youtube.com/watch?v=8fjPpAQX_r4",
+   "kind": "video",
+   "level": "beginner",
+   "lang": "te",
+   "free": true,
+   "note": {
+    "en": "A full beginner walkthrough in Telugu. Watch with a terminal open and type every command yourself.",
+    "te": "Telugu లో పూర్తి beginner walkthrough. Terminal open చేసుకుని ప్రతి command మీరే type చేస్తూ చూడండి."
+   }
+  },
+  {
+   "title": "arslanbilal/git-cheat-sheet",
+   "url": "https://github.com/arslanbilal/git-cheat-sheet",
+   "kind": "repo",
+   "level": "beginner",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Popular MIT-licensed Git command cheat sheet to keep beside you while practising.",
+    "te": "Practise చేసేటప్పుడు పక్కన పెట్టుకోవడానికి popular MIT-licensed Git command cheat sheet."
+   }
+  },
+  {
+   "title": "bregman-arie/devops-exercises (Git section)",
+   "url": "https://github.com/bregman-arie/devops-exercises",
+   "kind": "repo",
+   "level": "advanced",
+   "lang": "en",
+   "free": true,
+   "note": {
+    "en": "Large set of DevOps interview questions, including Git. Use it to test yourself (read-only reference).",
+    "te": "Git తో సహా పెద్ద DevOps interview questions set. మిమ్మల్ని మీరు test చేసుకోవడానికి వాడండి (read-only reference)."
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "arslanbilal/git-cheat-sheet",
+   "url": "https://github.com/arslanbilal/git-cheat-sheet",
+   "license": "MIT",
+   "how": "Ideas for which commands to include in the cheat sheet"
+  },
+  {
+   "name": "tiimgreen/github-cheat-sheet",
+   "url": "https://github.com/tiimgreen/github-cheat-sheet",
+   "license": "MIT",
+   "how": "Ideas for GitHub-specific tips (forks, upstream, PR features)"
+  }
+ ]
+}

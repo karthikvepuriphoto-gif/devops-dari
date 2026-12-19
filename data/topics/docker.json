@@ -1,0 +1,1909 @@
+{
+  "id": "docker",
+  "name": "Docker",
+  "icon": "🐳",
+  "group": "containers",
+  "summary": {
+    "en": "Docker packs an application together with everything it needs (code, libraries, settings) into a single \"container image\", so it runs the same way on any laptop, server or cloud.",
+    "te": "Docker ఒక application ని, దానికి కావాల్సిన code, libraries, settings అన్నీ కలిపి ఒక \"container image\" గా pack చేస్తుంది. అందుకే అది మీ laptop లో, server లో, cloud లో — ఎక్కడైనా ఒకేలా run అవుతుంది."
+  },
+  "whyJobs": {
+    "en": "Almost every DevOps, cloud and SRE job post lists Docker, because containers are how modern teams build, ship and run software. Interviewers expect you to write a clean Dockerfile, run and debug containers, use volumes, networks and Docker Compose, and keep images small and secure. Docker is also the first step to Kubernetes, which is the next big skill on most job posts.",
+    "te": "దాదాపు ప్రతి DevOps, Cloud, SRE job post లో Docker ఉంటుంది, ఎందుకంటే ఈ రోజుల్లో teams software ని build చేసేది, ship చేసేది, run చేసేది containers తోనే. Interview లో మీరు ఒక clean Dockerfile రాయగలరా, containers ని run చేసి debug చేయగలరా, volumes, networks, Docker Compose వాడగలరా, images ని చిన్నగా, secure గా ఉంచగలరా అని చూస్తారు. Kubernetes నేర్చుకోవడానికి కూడా Docker మొదటి మెట్టు."
+  },
+  "prereqs": [
+    "linux"
+  ],
+  "lessons": [
+    {
+      "id": "docker-b1",
+      "level": "beginner",
+      "minutes": 6,
+      "title": {
+        "en": "What is a container? (and how is it different from a VM)",
+        "te": "Container అంటే ఏమిటి? (VM కి తేడా ఏంటి)"
+      },
+      "body": {
+        "en": "Have you heard a developer say \"but it works on my machine\"? The app runs on their laptop but fails on the server, because the server has a different Python version, a missing library or a different setting. Containers solve this problem.\n\n### The tiffin box idea\nThink of a **tiffin box**. Your mother packs rice, curry and curd together in one box. Wherever you open it — office, bus, park — you get the same meal. A **container** is a tiffin box for software: the app plus everything it needs, packed together, so it runs the same everywhere.\n\n### Container vs Virtual Machine (VM)\n- A **VM** is like a full separate house. It has its own full operating system (kernel and all). It is heavy: gigabytes in size and takes minutes to start.\n- A **container** is like a flat in an apartment. All flats share the same building (the host's Linux **kernel**), but each flat has its own door and rooms. Containers are small (often megabytes) and start in seconds.\n\nContainers use Linux features called **namespaces** (each container sees only its own processes, network and files) and **cgroups** (limits on how much CPU and memory each container can use).\n\n### Why companies love containers\n- Same app behaves the same in dev, test and production.\n- Start in seconds, so scaling up is fast.\n- Many containers fit on one server, which saves money.\n- Easy to ship: build once, run anywhere.\n\n> On Windows and Mac, Docker Desktop runs a small Linux VM in the background, because containers need a Linux kernel (Windows containers also exist, but most jobs use Linux containers).",
+        "te": "\"నా machine లో అయితే పని చేస్తుంది కదా\" అని developer చెప్పడం ఎప్పుడైనా విన్నారా? App వాళ్ళ laptop లో run అవుతుంది, కానీ server లో fail అవుతుంది — ఎందుకంటే server లో Python version వేరు, ఏదో library లేదు, లేదా settings వేరు. ఈ problem ని containers solve చేస్తాయి.\n\n### Tiffin box లాగా\nఒక **tiffin box** గుర్తు తెచ్చుకోండి. అమ్మ అన్నం, కూర, పెరుగు అన్నీ ఒకే box లో pack చేస్తుంది. Office లో తెరిచినా, bus లో తెరిచినా, park లో తెరిచినా — అదే భోజనం. **Container** అంటే software కి tiffin box: app తో పాటు దానికి కావాల్సిన ప్రతిదీ కలిపి pack చేస్తాం, అందుకే ఎక్కడైనా ఒకేలా run అవుతుంది.\n\n### Container vs Virtual Machine (VM)\n- **VM** అంటే ఒక పూర్తి ప్రత్యేక ఇల్లు లాంటిది. దానికి సొంత full operating system (kernel తో సహా) ఉంటుంది. Size GB ల్లో ఉంటుంది, start అవ్వడానికి నిమిషాలు పడుతుంది.\n- **Container** అంటే apartment లో ఒక flat లాంటిది. అన్ని flats ఒకే building ని (host Linux **kernel** ని) share చేసుకుంటాయి, కానీ ప్రతి flat కి సొంత door, rooms ఉంటాయి. Containers చిన్నగా (చాలాసార్లు MB ల్లో) ఉంటాయి, seconds లో start అవుతాయి.\n\nContainers Linux లోని **namespaces** (ప్రతి container కి తన processes, network, files మాత్రమే కనిపిస్తాయి) మరియు **cgroups** (ప్రతి container ఎంత CPU, memory వాడొచ్చో limit) అనే features వాడతాయి.\n\n### Companies కి containers ఎందుకు ఇష్టం\n- Dev, test, production — మూడింట్లో app ఒకేలా పని చేస్తుంది.\n- Seconds లో start అవుతాయి, కాబట్టి scale చేయడం fast.\n- ఒకే server మీద చాలా containers పెట్టొచ్చు, డబ్బు ఆదా.\n- Ship చేయడం easy: ఒక్కసారి build చేయండి, ఎక్కడైనా run చేయండి.\n\n> Windows, Mac లో Docker Desktop background లో ఒక చిన్న Linux VM run చేస్తుంది, ఎందుకంటే containers కి Linux kernel కావాలి (Windows containers కూడా ఉన్నాయి, కానీ చాలా jobs లో Linux containers నే వాడతారు)."
+      }
+    },
+    {
+      "id": "docker-b2",
+      "level": "beginner",
+      "minutes": 6,
+      "title": {
+        "en": "Images, containers and registries",
+        "te": "Images, containers, registries — ఇవి ఏమిటి?"
+      },
+      "body": {
+        "en": "Three words you will hear every day: **image**, **container** and **registry**.\n\n### Image = recipe, container = the dish\n- An **image** is a read-only package: the app, its libraries and a small Linux file system. It is like a **recipe card** — it does not do anything by itself.\n- A **container** is a running copy of an image. It is like a **dish cooked from the recipe**. From one recipe you can cook many plates; from one image you can start many containers.\n\nWhen a container starts, Docker adds a thin writable layer on top of the image. Anything the app writes goes there. When you delete the container, that layer is deleted too — so important data must be kept in a **volume** (you will learn this later).\n\n### Registry = the shop where images are kept\nA **registry** stores images so other machines can download (pull) them.\n- **Docker Hub** — the default public registry. `nginx`, `python`, `postgres` all come from here.\n- Cloud registries: **Amazon ECR**, Google **Artifact Registry**, **Azure Container Registry**.\n- Company registries: **Nexus**, **JFrog Artifactory**, **Harbor**.\n\n### Image names and tags\nAn image name looks like this:\n```\nregistry/repository:tag\ndocker.io/library/nginx:1.27\n```\nThe **tag** is usually a version. If you do not give a tag, Docker uses `latest` — which simply means \"the default tag\", not necessarily the newest. In real jobs, always use a clear tag.\n\n### Common commands\n```\ndocker pull nginx:1.27      # download an image\ndocker images               # list images on your machine\ndocker run nginx:1.27       # start a container from it\ndocker push myrepo/app:1.0  # upload your image to a registry\n```",
+        "te": "ప్రతి రోజూ వినే మూడు పదాలు: **image**, **container**, **registry**.\n\n### Image = recipe, container = వండిన వంటకం\n- **Image** అంటే ఒక read-only package: app, దాని libraries, ఒక చిన్న Linux file system. ఇది ఒక **recipe card** లాంటిది — తనంతట తానుగా ఏమీ చేయదు.\n- **Container** అంటే image నుంచి run అవుతున్న ఒక copy. Recipe చూసి **వండిన వంటకం** లాంటిది. ఒకే recipe తో చాలా plates వండొచ్చు; ఒకే image నుంచి చాలా containers start చేయొచ్చు.\n\nContainer start అయినప్పుడు, Docker image పైన ఒక పలుచని writable layer add చేస్తుంది. App ఏం రాసినా అక్కడే పడుతుంది. Container ని delete చేస్తే ఆ layer కూడా పోతుంది — అందుకే ముఖ్యమైన data ని **volume** లో ఉంచాలి (తర్వాత నేర్చుకుంటాం).\n\n### Registry = images ఉంచే shop\n**Registry** images ని store చేస్తుంది, వేరే machines వాటిని download (pull) చేసుకోవచ్చు.\n- **Docker Hub** — default public registry. `nginx`, `python`, `postgres` అన్నీ ఇక్కడి నుంచే వస్తాయి.\n- Cloud registries: **Amazon ECR**, Google **Artifact Registry**, **Azure Container Registry**.\n- Company registries: **Nexus**, **JFrog Artifactory**, **Harbor**.\n\n### Image names, tags\nImage పేరు ఇలా ఉంటుంది:\n```\nregistry/repository:tag\ndocker.io/library/nginx:1.27\n```\n**Tag** సాధారణంగా version. Tag ఇవ్వకపోతే Docker `latest` వాడుతుంది — దాని అర్థం \"default tag\" మాత్రమే, కొత్తది అని guarantee కాదు. నిజమైన jobs లో ఎప్పుడూ clear tag వాడండి.\n\n### Common commands\n```\ndocker pull nginx:1.27      # download an image\ndocker images               # list images on your machine\ndocker run nginx:1.27       # start a container from it\ndocker push myrepo/app:1.0  # upload your image to a registry\n```"
+      }
+    },
+    {
+      "id": "docker-b3",
+      "level": "beginner",
+      "minutes": 8,
+      "title": {
+        "en": "Install Docker and run your first containers",
+        "te": "Docker install చేసి మొదటి containers run చేయండి"
+      },
+      "body": {
+        "en": "### Installing\n- **Windows / Mac**: install **Docker Desktop**. It is free for personal use, learning and small businesses; large companies need a paid plan. On Windows it uses WSL 2.\n- **Linux (Ubuntu etc.)**: install **Docker Engine** from Docker's official apt repository. Then add yourself to the `docker` group so you do not need `sudo` every time (log out and in after).\n- **No laptop power?** Use **GitHub Codespaces** (Docker is already there) or a browser playground.\n\nCheck it works:\n```\ndocker version\ndocker run hello-world\n```\n\n### The everyday commands\n```\ndocker run -d --name web nginx     # start in background (-d = detached)\ndocker ps                          # running containers\ndocker ps -a                       # all containers, including stopped\ndocker logs web                    # what the app printed\ndocker logs -f web                 # follow logs live\ndocker exec -it web sh             # open a shell inside the container\ndocker stop web                    # stop it gracefully\ndocker start web                   # start it again\ndocker rm web                      # delete the container\ndocker rm -f web                   # stop and delete in one go\ndocker rmi nginx                   # delete the image\n```\n\n### What happens on `docker run`\n1. Docker checks if the image is on your machine. If not, it **pulls** it from the registry.\n2. It creates a container (adds the writable layer, network, name).\n3. It starts the main process (for nginx, the web server).\n\nA container lives only as long as its **main process**. When that process ends, the container stops. That is why `docker run ubuntu` exits immediately — there is no long-running program inside.\n\n> Tip: `-it` means interactive + terminal. Use it when you want to type inside the container, for example `docker run -it ubuntu bash`. Type `exit` to leave.",
+        "te": "### Install చేయడం\n- **Windows / Mac**: **Docker Desktop** install చేయండి. Personal use, నేర్చుకోవడం, చిన్న businesses కి free; పెద్ద companies కి paid plan కావాలి. Windows లో ఇది WSL 2 వాడుతుంది.\n- **Linux (Ubuntu మొదలైనవి)**: Docker official apt repository నుంచి **Docker Engine** install చేయండి. తర్వాత ప్రతిసారీ `sudo` అవసరం లేకుండా మిమ్మల్ని `docker` group లో add చేసుకోండి (ఒకసారి logout చేసి login అవ్వండి).\n- **Laptop సరిపోదా?** **GitHub Codespaces** వాడండి (అందులో Docker ఇప్పటికే ఉంటుంది) లేదా browser playground వాడండి.\n\nపని చేస్తుందో check చేయండి:\n```\ndocker version\ndocker run hello-world\n```\n\n### రోజూ వాడే commands\n```\ndocker run -d --name web nginx     # start in background (-d = detached)\ndocker ps                          # running containers\ndocker ps -a                       # all containers, including stopped\ndocker logs web                    # what the app printed\ndocker logs -f web                 # follow logs live\ndocker exec -it web sh             # open a shell inside the container\ndocker stop web                    # stop it gracefully\ndocker start web                   # start it again\ndocker rm web                      # delete the container\ndocker rm -f web                   # stop and delete in one go\ndocker rmi nginx                   # delete the image\n```\n\n### `docker run` చేసినప్పుడు ఏం జరుగుతుంది\n1. Image మీ machine లో ఉందా అని Docker check చేస్తుంది. లేకపోతే registry నుంచి **pull** చేస్తుంది.\n2. ఒక container create చేస్తుంది (writable layer, network, name add చేస్తుంది).\n3. Main process ని start చేస్తుంది (nginx కి అయితే web server).\n\nContainer దాని **main process** run అయినంత సేపే బతికి ఉంటుంది. ఆ process ఆగిపోతే container కూడా stop అవుతుంది. అందుకే `docker run ubuntu` వెంటనే exit అవుతుంది — లోపల ఎక్కువసేపు run అయ్యే program ఏదీ లేదు.\n\n> Tip: `-it` అంటే interactive + terminal. Container లోపల type చేయాలనుకున్నప్పుడు వాడండి, ఉదా: `docker run -it ubuntu bash`. బయటికి రావడానికి `exit` type చేయండి."
+      }
+    },
+    {
+      "id": "docker-b4",
+      "level": "beginner",
+      "minutes": 6,
+      "title": {
+        "en": "Ports and environment variables",
+        "te": "Ports మరియు environment variables"
+      },
+      "body": {
+        "en": "### Ports: opening a door to the container\nEach container has its own private network. If nginx listens on port 80 **inside** the container, your browser cannot reach it until you **publish** the port.\n\n```\ndocker run -d --name web -p 8080:80 nginx\n```\n`-p 8080:80` means **host port 8080 → container port 80**. Now open `http://localhost:8080`.\n\nEasy way to remember: **left side = your machine, right side = container**. Like a building: the gate number outside (8080) leads to flat number 80 inside.\n\n- You can run two nginx containers with `-p 8080:80` and `-p 8081:80` — same inside port, different outside ports.\n- Two containers cannot use the **same host port**. You will see an error like \"port is already allocated\".\n- `docker port web` shows the mapping.\n\n### Environment variables: settings without changing the image\nApps read settings like database password, mode or port from **environment variables**. You pass them with `-e`:\n```\ndocker run -d --name db -e POSTGRES_PASSWORD=secret123 postgres:16\n```\nMany settings? Put them in a file and use `--env-file`:\n```\n# app.env\nAPP_MODE=production\nDB_HOST=db\n```\n```\ndocker run --env-file app.env myapp:1.0\n```\nCheck what a container sees:\n```\ndocker exec web env\n```\n\n### Why this matters\nThe **same image** can run in dev, test and production. Only the environment variables change (different database, different mode). This is a key idea in DevOps: **build once, configure per environment**.\n\n> Do not bake passwords into images. Pass them at run time, and in real projects use a secrets manager.",
+        "te": "### Ports: container కి ఒక door తెరవడం\nప్రతి container కి తనదైన private network ఉంటుంది. nginx container **లోపల** port 80 మీద listen చేస్తున్నా, మీరు port ని **publish** చేసే వరకు మీ browser దాన్ని చేరలేదు.\n\n```\ndocker run -d --name web -p 8080:80 nginx\n```\n`-p 8080:80` అంటే **host port 8080 → container port 80**. ఇప్పుడు `http://localhost:8080` open చేయండి.\n\nగుర్తుపెట్టుకోవడానికి easy way: **ఎడమవైపు = మీ machine, కుడివైపు = container**. ఒక building లాగా: బయట gate number (8080) లోపల flat number 80 కి తీసుకెళ్తుంది.\n\n- రెండు nginx containers ని `-p 8080:80`, `-p 8081:80` తో run చేయొచ్చు — లోపల port ఒకటే, బయటి ports వేరు.\n- రెండు containers **ఒకే host port** వాడలేవు. \"port is already allocated\" లాంటి error వస్తుంది.\n- `docker port web` mapping చూపిస్తుంది.\n\n### Environment variables: image మార్చకుండా settings\nApps database password, mode, port లాంటి settings ని **environment variables** నుంచి చదువుతాయి. వాటిని `-e` తో pass చేస్తాం:\n```\ndocker run -d --name db -e POSTGRES_PASSWORD=secret123 postgres:16\n```\nచాలా settings ఉన్నాయా? ఒక file లో పెట్టి `--env-file` వాడండి:\n```\n# app.env\nAPP_MODE=production\nDB_HOST=db\n```\n```\ndocker run --env-file app.env myapp:1.0\n```\nContainer కి ఏం కనిపిస్తుందో check చేయండి:\n```\ndocker exec web env\n```\n\n### ఇది ఎందుకు ముఖ్యం\n**ఒకే image** dev, test, production లో run అవుతుంది. Environment variables మాత్రమే మారతాయి (వేరే database, వేరే mode). DevOps లో ఇది key idea: **ఒక్కసారి build చేయండి, ప్రతి environment కి configure చేయండి**.\n\n> Passwords ని image లోపల పెట్టకండి. Run time లో pass చేయండి, నిజమైన projects లో secrets manager వాడండి."
+      }
+    },
+    {
+      "id": "docker-m1",
+      "level": "intermediate",
+      "minutes": 10,
+      "title": {
+        "en": "Writing a Dockerfile: every instruction you need",
+        "te": "Dockerfile రాయడం: కావాల్సిన ప్రతి instruction"
+      },
+      "body": {
+        "en": "A **Dockerfile** is a text file with step-by-step instructions to build an image — like a recipe. Example for a small Python web app:\n\n```\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nENV APP_PORT=8000\nEXPOSE 8000\nRUN useradd -m appuser\nUSER appuser\nHEALTHCHECK CMD python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\"\nCMD [\"python\", \"app.py\"]\n```\nBuild and run it: `docker build -t myapp:1.0 .` then `docker run -p 8000:8000 myapp:1.0`.\n\n### The instructions\n- `FROM` — the base image to start from. Every Dockerfile starts with it.\n- `WORKDIR` — sets the working folder (creates it if missing). Use absolute paths.\n- `RUN` — runs a command **at build time** (install packages).\n- `COPY` — copies files from your project into the image.\n- `ADD` — like COPY but can also download a URL or extract a local tar file. Prefer `COPY` unless you need those extras.\n- `ENV` — environment variable available at build time **and** when the container runs.\n- `ARG` — variable available **only during build** (`docker build --build-arg VERSION=2`). Do not use ARG for secrets; values can show in image history.\n- `EXPOSE` — documents which port the app uses. It does **not** publish the port; you still need `-p`.\n- `USER` — which user runs the next steps and the container. Avoid running as root.\n- `HEALTHCHECK` — a command Docker runs regularly to mark the container healthy or unhealthy.\n- `CMD` — the default command when the container starts. Easy to override: `docker run myapp:1.0 python other.py`.\n- `ENTRYPOINT` — the fixed main program. Arguments from `CMD` or `docker run` are added after it.\n\n### CMD vs ENTRYPOINT together\n```\nENTRYPOINT [\"ping\"]\nCMD [\"localhost\"]\n```\n`docker run img` pings localhost; `docker run img google.com` pings google.com.\n\n> Use the **exec form** with square brackets (`CMD [\"python\", \"app.py\"]`). The shell form (`CMD python app.py`) runs through `/bin/sh`, so your app may not receive the stop signal and shutdown becomes slow.",
+        "te": "**Dockerfile** అంటే image ని build చేయడానికి step-by-step instructions ఉన్న ఒక text file — ఒక recipe లాంటిది. ఒక చిన్న Python web app కి example:\n\n```\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nENV APP_PORT=8000\nEXPOSE 8000\nRUN useradd -m appuser\nUSER appuser\nHEALTHCHECK CMD python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\"\nCMD [\"python\", \"app.py\"]\n```\nBuild చేసి run చేయండి: `docker build -t myapp:1.0 .` తర్వాత `docker run -p 8000:8000 myapp:1.0`.\n\n### Instructions\n- `FROM` — ఏ base image నుంచి start చేయాలో. ప్రతి Dockerfile దీనితోనే మొదలవుతుంది.\n- `WORKDIR` — working folder set చేస్తుంది (లేకపోతే create చేస్తుంది). Absolute paths వాడండి.\n- `RUN` — **build time లో** ఒక command run చేస్తుంది (packages install చేయడం).\n- `COPY` — మీ project లోని files ని image లోకి copy చేస్తుంది.\n- `ADD` — COPY లాంటిదే కానీ URL నుంచి download చేయగలదు, local tar file ని extract చేయగలదు. ఆ extras అవసరం లేకపోతే `COPY` నే వాడండి.\n- `ENV` — build time లో **మరియు** container run అయ్యేటప్పుడు కూడా ఉండే environment variable.\n- `ARG` — **build సమయంలో మాత్రమే** ఉండే variable (`docker build --build-arg VERSION=2`). Secrets కోసం ARG వాడకండి; values image history లో కనిపించొచ్చు.\n- `EXPOSE` — app ఏ port వాడుతుందో document చేస్తుంది. ఇది port ని publish **చేయదు**; ఇంకా `-p` కావాలి.\n- `USER` — తర్వాతి steps ని, container ని ఏ user run చేయాలో. Root గా run చేయకండి.\n- `HEALTHCHECK` — Docker regular గా run చేసే command, దాని result తో container healthy లేదా unhealthy అని mark చేస్తుంది.\n- `CMD` — container start అయినప్పుడు default command. Override చేయడం easy: `docker run myapp:1.0 python other.py`.\n- `ENTRYPOINT` — fix అయిన main program. `CMD` లేదా `docker run` నుంచి వచ్చే arguments దాని తర్వాత add అవుతాయి.\n\n### CMD, ENTRYPOINT కలిపి\n```\nENTRYPOINT [\"ping\"]\nCMD [\"localhost\"]\n```\n`docker run img` అంటే localhost ని ping చేస్తుంది; `docker run img google.com` అంటే google.com ని ping చేస్తుంది.\n\n> Square brackets తో ఉండే **exec form** వాడండి (`CMD [\"python\", \"app.py\"]`). Shell form (`CMD python app.py`) `/bin/sh` ద్వారా run అవుతుంది, అప్పుడు మీ app కి stop signal అందకపోవచ్చు, shutdown slow అవుతుంది."
+      }
+    },
+    {
+      "id": "docker-m2",
+      "level": "intermediate",
+      "minutes": 7,
+      "title": {
+        "en": "Layers, build cache and .dockerignore",
+        "te": "Layers, build cache, .dockerignore — builds ని fast చేయడం"
+      },
+      "body": {
+        "en": "### Images are made of layers\nEach `RUN`, `COPY` and `ADD` instruction creates a new **layer** — a set of file changes stacked on top of the previous one. Layers are shared: if ten images use `python:3.12-slim`, that base is stored only once on disk.\n\nSee the layers of an image:\n```\ndocker history myapp:1.0\n```\n\n### The build cache\nWhen you rebuild, Docker reuses a layer from cache if the instruction and its input files have not changed. **Once one layer changes, every layer after it is rebuilt.** So order matters:\n\nSlow (any code change reinstalls all packages):\n```\nCOPY . .\nRUN pip install -r requirements.txt\n```\nFast (packages are reinstalled only when requirements.txt changes):\n```\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\n```\nRule: **put things that change rarely at the top, and things that change often (your code) at the bottom.**\n\n### Combine and clean in the same RUN\nDeleting files in a later layer does not make the image smaller — the earlier layer still holds them. Clean up in the **same** `RUN`:\n```\nRUN apt-get update && apt-get install -y --no-install-recommends curl \\\n    && rm -rf /var/lib/apt/lists/*\n```\n\n### .dockerignore\nWhen you run `docker build .`, the whole folder (the **build context**) is sent to the builder. A `.dockerignore` file keeps junk out — faster builds, smaller images, no leaked secrets:\n```\n.git\nnode_modules\n__pycache__\n*.log\n.env\n```\n\n### Forcing a fresh build\n- `docker build --no-cache .` ignores the cache.\n- `docker build --pull .` checks for a newer base image (good for security patches).",
+        "te": "### Images layers తో తయారవుతాయి\nప్రతి `RUN`, `COPY`, `ADD` instruction ఒక కొత్త **layer** create చేస్తుంది — ముందు layer పైన పేర్చిన file changes set. Layers share అవుతాయి: పది images `python:3.12-slim` వాడినా, ఆ base disk మీద ఒక్కసారే store అవుతుంది.\n\nఒక image layers చూడటానికి:\n```\ndocker history myapp:1.0\n```\n\n### Build cache\nమళ్ళీ build చేసినప్పుడు, instruction మరియు దాని input files మారకపోతే Docker cache నుంచి layer ని reuse చేస్తుంది. **ఒక layer మారితే, దాని తర్వాత ఉన్న ప్రతి layer మళ్ళీ build అవుతుంది.** అందుకే order చాలా ముఖ్యం:\n\nSlow (code లో చిన్న మార్పు వచ్చినా packages అన్నీ మళ్ళీ install అవుతాయి):\n```\nCOPY . .\nRUN pip install -r requirements.txt\n```\nFast (requirements.txt మారినప్పుడు మాత్రమే packages మళ్ళీ install అవుతాయి):\n```\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\n```\nRule: **అరుదుగా మారేవి పైన, తరచూ మారేవి (మీ code) కింద పెట్టండి.**\n\n### ఒకే RUN లో install, clean\nతర్వాతి layer లో files delete చేసినా image చిన్నది కాదు — ముందు layer లో అవి ఇంకా ఉంటాయి. **అదే** `RUN` లో clean చేయండి:\n```\nRUN apt-get update && apt-get install -y --no-install-recommends curl \\\n    && rm -rf /var/lib/apt/lists/*\n```\n\n### .dockerignore\n`docker build .` run చేసినప్పుడు మొత్తం folder (**build context**) builder కి వెళ్తుంది. `.dockerignore` file అనవసరమైనవి బయట ఉంచుతుంది — builds fast, images చిన్నవి, secrets leak అవ్వవు:\n```\n.git\nnode_modules\n__pycache__\n*.log\n.env\n```\n\n### Fresh build చేయించడం\n- `docker build --no-cache .` cache ని ignore చేస్తుంది.\n- `docker build --pull .` కొత్త base image ఉందేమో check చేస్తుంది (security patches కోసం మంచిది)."
+      }
+    },
+    {
+      "id": "docker-m3",
+      "level": "intermediate",
+      "minutes": 7,
+      "title": {
+        "en": "Keeping data: volumes vs bind mounts",
+        "te": "Data ని కాపాడుకోవడం: volumes vs bind mounts"
+      },
+      "body": {
+        "en": "Remember: a container's writable layer is deleted with the container. A database that loses its data on every restart is useless. Docker gives three ways to store data outside that layer.\n\n### 1. Named volumes (best for app data)\nDocker creates and manages the storage for you.\n```\ndocker volume create pgdata\ndocker run -d --name db -e POSTGRES_PASSWORD=secret \\\n  -v pgdata:/var/lib/postgresql/data postgres:16\n```\nDelete the container, start a new one with the same `-v pgdata:...` — the data is still there.\n```\ndocker volume ls\ndocker volume inspect pgdata\ndocker volume rm pgdata\n```\n\n### 2. Bind mounts (best for development)\nYou map a folder **from your machine** into the container:\n```\ndocker run -d -p 8080:80 -v \"$(pwd)/site:/usr/share/nginx/html:ro\" nginx\n```\nEdit files on your laptop and the container sees the change at once. `:ro` makes it read-only inside.\n\n### 3. tmpfs (memory only)\n`--tmpfs /tmp` keeps temporary files in RAM. Gone when the container stops.\n\n### Which one when?\n- Databases, uploads, anything in production → **named volume**.\n- Live code editing on your laptop, config files → **bind mount**.\n- Sensitive temp files you never want on disk → **tmpfs**.\n\n### -v vs --mount\nBoth work. `--mount` is longer but clearer, and common in docs:\n```\n--mount type=volume,source=pgdata,target=/var/lib/postgresql/data\n--mount type=bind,source=/home/me/site,target=/usr/share/nginx/html,readonly\n```\n\n> Common trap: with a bind mount, file **permissions** come from your host. If the app runs as a non-root user it may get \"permission denied\". Fix the owner on the host folder or match the user ID.\n\n> Cleanup: `docker volume prune` removes volumes not used by any container. Be careful — that data is gone forever.",
+        "te": "గుర్తుందా: container writable layer, container తో పాటే delete అవుతుంది. ప్రతి restart లో data పోగొట్టుకునే database వల్ల ఉపయోగం లేదు. ఆ layer బయట data store చేయడానికి Docker మూడు మార్గాలు ఇస్తుంది.\n\n### 1. Named volumes (app data కి best)\nStorage ని Docker మీ కోసం create చేసి manage చేస్తుంది.\n```\ndocker volume create pgdata\ndocker run -d --name db -e POSTGRES_PASSWORD=secret \\\n  -v pgdata:/var/lib/postgresql/data postgres:16\n```\nContainer ని delete చేసి, అదే `-v pgdata:...` తో కొత్తది start చేయండి — data అలాగే ఉంటుంది.\n```\ndocker volume ls\ndocker volume inspect pgdata\ndocker volume rm pgdata\n```\n\n### 2. Bind mounts (development కి best)\n**మీ machine లోని** ఒక folder ని container లోకి map చేస్తారు:\n```\ndocker run -d -p 8080:80 -v \"$(pwd)/site:/usr/share/nginx/html:ro\" nginx\n```\nమీ laptop లో files edit చేస్తే, container కి వెంటనే ఆ మార్పు కనిపిస్తుంది. `:ro` అంటే లోపల read-only.\n\n### 3. tmpfs (memory లో మాత్రమే)\n`--tmpfs /tmp` temporary files ని RAM లో ఉంచుతుంది. Container stop అయితే పోతాయి.\n\n### ఎప్పుడు ఏది?\n- Databases, uploads, production లో ఏదైనా → **named volume**.\n- Laptop లో live code editing, config files → **bind mount**.\n- Disk మీద అస్సలు ఉండకూడని sensitive temp files → **tmpfs**.\n\n### -v vs --mount\nరెండూ పని చేస్తాయి. `--mount` కొంచెం పొడవు కానీ clear గా ఉంటుంది, docs లో ఎక్కువ కనిపిస్తుంది:\n```\n--mount type=volume,source=pgdata,target=/var/lib/postgresql/data\n--mount type=bind,source=/home/me/site,target=/usr/share/nginx/html,readonly\n```\n\n> Common trap: bind mount లో file **permissions** మీ host నుంచే వస్తాయి. App non-root user గా run అయితే \"permission denied\" రావొచ్చు. Host folder owner ని fix చేయండి లేదా user ID match చేయండి.\n\n> Cleanup: `docker volume prune` ఏ container వాడని volumes ని తీసేస్తుంది. జాగ్రత్త — ఆ data శాశ్వతంగా పోతుంది."
+      }
+    },
+    {
+      "id": "docker-m4",
+      "level": "intermediate",
+      "minutes": 8,
+      "title": {
+        "en": "Docker networking: bridge, host and container DNS",
+        "te": "Docker networking: bridge, host, container DNS — containers మాట్లాడుకోవడం"
+      },
+      "body": {
+        "en": "Containers need to talk: the web app calls the database, the database never needs to be on the internet.\n\n### Network drivers you must know\n- **bridge** (default) — a private virtual network on the host. Containers get private IPs. Reach them from outside only through `-p`.\n- **user-defined bridge** — a bridge network **you** create. Best choice for apps.\n- **host** — the container uses the host's network directly. No `-p` needed, no isolation. Works fully only on Linux hosts.\n- **none** — no network at all.\n- **overlay** — connects containers across many hosts (Docker Swarm). Rare in jobs now; Kubernetes handles this.\n\n### Why user-defined networks?\nOn a user-defined network, Docker runs a small **DNS server**: containers can reach each other **by name**. On the default bridge they cannot (only by IP, which changes).\n\n```\ndocker network create appnet\ndocker run -d --name db --network appnet -e POSTGRES_PASSWORD=secret postgres:16\ndocker run -d --name web --network appnet -p 8080:80 nginx\ndocker exec web getent hosts db     # resolves \"db\" to its IP\n```\nYour app config just says `DB_HOST=db`. Like calling a colleague by name on the office intercom instead of remembering their extension number.\n\n### Inside port vs published port\n- Containers on the same network talk on the **container port** (db:5432). No `-p` needed.\n- `-p` is only for traffic coming from **outside** the host.\n- Security tip: do **not** publish the database port at all. Only the web app needs `-p`.\n\n### Useful commands\n```\ndocker network ls\ndocker network inspect appnet\ndocker network connect appnet othercontainer\ndocker network disconnect appnet othercontainer\n```\n\n> Trouble: \"connection refused\" between containers? Check (1) both are on the same network, (2) you use the container port, not the host port, (3) the app listens on `0.0.0.0`, not `127.0.0.1`.",
+        "te": "Containers ఒకదానితో ఒకటి మాట్లాడాలి: web app database ని call చేస్తుంది, database అసలు internet లో ఉండాల్సిన అవసరం లేదు.\n\n### తెలుసుకోవాల్సిన network drivers\n- **bridge** (default) — host మీద ఒక private virtual network. Containers కి private IPs వస్తాయి. బయటి నుంచి `-p` ద్వారానే చేరగలం.\n- **user-defined bridge** — **మీరు** create చేసే bridge network. Apps కి best choice.\n- **host** — container నేరుగా host network వాడుతుంది. `-p` అవసరం లేదు, isolation ఉండదు. Linux hosts మీద మాత్రమే పూర్తిగా పని చేస్తుంది.\n- **none** — network అస్సలు ఉండదు.\n- **overlay** — చాలా hosts మీద ఉన్న containers ని కలుపుతుంది (Docker Swarm). ఇప్పుడు jobs లో అరుదు; ఈ పని Kubernetes చూసుకుంటుంది.\n\n### User-defined networks ఎందుకు?\nUser-defined network మీద Docker ఒక చిన్న **DNS server** run చేస్తుంది: containers ఒకదాన్ని ఒకటి **పేరుతో** చేరగలవు. Default bridge మీద అలా కుదరదు (IP తో మాత్రమే, అది మారుతూ ఉంటుంది).\n\n```\ndocker network create appnet\ndocker run -d --name db --network appnet -e POSTGRES_PASSWORD=secret postgres:16\ndocker run -d --name web --network appnet -p 8080:80 nginx\ndocker exec web getent hosts db     # resolves \"db\" to its IP\n```\nమీ app config లో `DB_HOST=db` అని ఉంటే చాలు. Office intercom లో extension number గుర్తుపెట్టుకోకుండా colleague ని పేరుతో పిలిచినట్టు.\n\n### లోపలి port vs publish చేసిన port\n- ఒకే network లో ఉన్న containers **container port** మీద మాట్లాడుకుంటాయి (db:5432). `-p` అవసరం లేదు.\n- `-p` host **బయటి** నుంచి వచ్చే traffic కోసం మాత్రమే.\n- Security tip: database port ని అసలు publish **చేయకండి**. Web app కి మాత్రమే `-p` కావాలి.\n\n### ఉపయోగపడే commands\n```\ndocker network ls\ndocker network inspect appnet\ndocker network connect appnet othercontainer\ndocker network disconnect appnet othercontainer\n```\n\n> Problem: containers మధ్య \"connection refused\" వస్తుందా? Check చేయండి (1) రెండూ ఒకే network లో ఉన్నాయా, (2) host port కాకుండా container port వాడుతున్నారా, (3) app `127.0.0.1` మీద కాకుండా `0.0.0.0` మీద listen చేస్తుందా."
+      }
+    },
+    {
+      "id": "docker-m5",
+      "level": "intermediate",
+      "minutes": 9,
+      "title": {
+        "en": "Docker Compose: many containers with one file",
+        "te": "Docker Compose: ఒకే file తో చాలా containers"
+      },
+      "body": {
+        "en": "Real apps have many parts: web, database, cache. Typing long `docker run` commands for each is painful. **Docker Compose** describes everything in one YAML file and starts it with one command.\n\nUse the modern command **`docker compose`** (with a space). The old `docker-compose` (with a hyphen, \"Compose v1\") is no longer maintained. The default file name is **`compose.yaml`** (`docker-compose.yml` still works).\n\n### Example compose.yaml\n```\nservices:\n  web:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: example\n    depends_on:\n      db:\n        condition: service_healthy\n    restart: unless-stopped\n\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      retries: 5\n\nvolumes:\n  pgdata:\n```\nNotice: no `version:` line at the top. It is obsolete; Compose ignores it and shows a warning.\n\n### What Compose gives you for free\n- A **network** for the project, so `web` reaches `db` by name.\n- Named **volumes** declared once.\n- **depends_on** with `service_healthy` waits until the database is really ready, not just started.\n\n### Daily commands\n```\ndocker compose up -d          # create and start everything\ndocker compose ps             # status\ndocker compose logs -f web    # follow logs of one service\ndocker compose exec web sh    # shell inside a service\ndocker compose up -d --build  # rebuild images and restart\ndocker compose down           # stop and remove containers and network\ndocker compose down -v        # also delete volumes (data!)\ndocker compose config         # show the final merged config\n```\n\n### Where Compose fits\nCompose is perfect for local development, testing in CI and small single-server apps. For many servers, auto-healing and scaling, companies use **Kubernetes**.\n\n> Keep secrets out of compose.yaml in Git. Use a `.env` file (listed in `.gitignore`) — Compose reads it automatically for `${VARIABLE}` values.",
+        "te": "నిజమైన apps కి చాలా భాగాలు ఉంటాయి: web, database, cache. ప్రతి దానికి పొడవైన `docker run` commands type చేయడం కష్టం. **Docker Compose** అన్నింటినీ ఒకే YAML file లో describe చేసి, ఒకే command తో start చేస్తుంది.\n\nకొత్త command **`docker compose`** (మధ్యలో space) వాడండి. పాత `docker-compose` (hyphen తో, \"Compose v1\") ఇప్పుడు maintain అవ్వడం లేదు. Default file పేరు **`compose.yaml`** (`docker-compose.yml` కూడా ఇంకా పని చేస్తుంది).\n\n### Example compose.yaml\n```\nservices:\n  web:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: example\n    depends_on:\n      db:\n        condition: service_healthy\n    restart: unless-stopped\n\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      retries: 5\n\nvolumes:\n  pgdata:\n```\nగమనించండి: పైన `version:` line లేదు. అది obsolete; Compose దాన్ని ignore చేసి warning చూపిస్తుంది.\n\n### Compose free గా ఇచ్చేవి\n- Project కి ఒక **network**, కాబట్టి `web` పేరుతోనే `db` ని చేరుతుంది.\n- ఒక్కసారి declare చేసే named **volumes**.\n- `service_healthy` తో **depends_on** — database కేవలం start అవ్వడం కాదు, నిజంగా ready అయ్యే వరకు wait చేస్తుంది.\n\n### రోజూ వాడే commands\n```\ndocker compose up -d          # create and start everything\ndocker compose ps             # status\ndocker compose logs -f web    # follow logs of one service\ndocker compose exec web sh    # shell inside a service\ndocker compose up -d --build  # rebuild images and restart\ndocker compose down           # stop and remove containers and network\ndocker compose down -v        # also delete volumes (data!)\ndocker compose config         # show the final merged config\n```\n\n### Compose ఎక్కడ సరిపోతుంది\nLocal development, CI లో testing, ఒకే server మీద చిన్న apps కి Compose perfect. చాలా servers, auto-healing, scaling కావాలంటే companies **Kubernetes** వాడతాయి.\n\n> Git లో ఉండే compose.yaml లో secrets పెట్టకండి. `.env` file వాడండి (`.gitignore` లో add చేయండి) — `${VARIABLE}` values కోసం Compose దాన్ని automatic గా చదువుతుంది."
+      }
+    },
+    {
+      "id": "docker-a1",
+      "level": "advanced",
+      "minutes": 10,
+      "title": {
+        "en": "Multi-stage builds and shrinking images",
+        "te": "Multi-stage builds, images ని చిన్నగా చేయడం"
+      },
+      "body": {
+        "en": "Big images are slow to push and pull, cost storage, start slower on new nodes and carry more vulnerabilities. A 1.2 GB image for a 20 MB app is a red flag in interviews.\n\n### Multi-stage builds\nUse one stage with all the build tools, then copy **only the result** into a small final stage.\n```\n# Stage 1: build\nFROM golang:1.23 AS build\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nRUN CGO_ENABLED=0 go build -o /out/app .\n\n# Stage 2: run\nFROM gcr.io/distroless/static-debian12:nonroot\nCOPY --from=build /out/app /app\nUSER nonroot\nENTRYPOINT [\"/app\"]\n```\nThe compiler, source code and caches stay in stage 1 and never reach production. Same idea for Java (build with Maven, run on a JRE image), Node (build with dev dependencies, copy `dist` plus production dependencies) and front-ends (build with Node, serve static files with nginx).\n\nYou can build just one stage for testing: `docker build --target build -t app:test .`\n\n### Picking a base image\n- **Full images** (`python:3.12`, `node:22`) — easy, but large.\n- **slim** (`python:3.12-slim`) — Debian with fewer packages. Good default for most apps.\n- **alpine** — tiny (around 5 MB base) but uses **musl** instead of glibc. Some Python wheels or native libraries break or need compiling, and DNS behaviour can differ. Test well.\n- **distroless** — only your app and its runtime; no shell, no package manager. Very small attack surface, but harder to debug (no `sh` to exec into).\n- **scratch** — empty. Only for fully static binaries (Go, Rust).\n\n### Other size tricks\n- `.dockerignore` to keep `.git`, `node_modules`, test data out.\n- `--no-install-recommends` for apt, `--no-cache-dir` for pip, `npm ci --omit=dev`.\n- Clean package caches in the same `RUN`.\n- Inspect what is big: `docker history --no-trunc image` or the open-source tool **dive**.\n\n> Interview line: \"I use multi-stage builds, a slim or distroless base, a good .dockerignore and ordered layers. That usually cuts images by 70-90%.\"",
+        "te": "పెద్ద images push, pull చేయడానికి slow, storage ఖర్చు, కొత్త nodes మీద start అవ్వడానికి ఆలస్యం, ఎక్కువ vulnerabilities. 20 MB app కి 1.2 GB image ఉంటే interview లో అది red flag.\n\n### Multi-stage builds\nBuild tools అన్నీ ఉన్న ఒక stage వాడండి, తర్వాత **result మాత్రమే** ఒక చిన్న final stage లోకి copy చేయండి.\n```\n# Stage 1: build\nFROM golang:1.23 AS build\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nRUN CGO_ENABLED=0 go build -o /out/app .\n\n# Stage 2: run\nFROM gcr.io/distroless/static-debian12:nonroot\nCOPY --from=build /out/app /app\nUSER nonroot\nENTRYPOINT [\"/app\"]\n```\nCompiler, source code, caches అన్నీ stage 1 లోనే ఉంటాయి, production కి చేరవు. Java కి కూడా ఇదే idea (Maven తో build, JRE image మీద run), Node కి (dev dependencies తో build, `dist` మరియు production dependencies మాత్రమే copy), front-ends కి (Node తో build, static files ని nginx తో serve).\n\nTesting కోసం ఒక stage మాత్రమే build చేయొచ్చు: `docker build --target build -t app:test .`\n\n### Base image ఎంచుకోవడం\n- **Full images** (`python:3.12`, `node:22`) — easy, కానీ పెద్దవి.\n- **slim** (`python:3.12-slim`) — తక్కువ packages ఉన్న Debian. చాలా apps కి మంచి default.\n- **alpine** — చాలా చిన్నది (base సుమారు 5 MB) కానీ glibc బదులు **musl** వాడుతుంది. కొన్ని Python wheels, native libraries break అవ్వొచ్చు లేదా compile చేయాల్సి రావొచ్చు, DNS behaviour కూడా వేరుగా ఉండొచ్చు. బాగా test చేయండి.\n- **distroless** — మీ app, దాని runtime మాత్రమే; shell లేదు, package manager లేదు. Attack surface చాలా తక్కువ, కానీ debug చేయడం కష్టం (exec చేయడానికి `sh` ఉండదు).\n- **scratch** — పూర్తిగా ఖాళీ. పూర్తి static binaries (Go, Rust) కి మాత్రమే.\n\n### Size తగ్గించే ఇంకొన్ని tricks\n- `.git`, `node_modules`, test data బయట ఉంచడానికి `.dockerignore`.\n- apt కి `--no-install-recommends`, pip కి `--no-cache-dir`, `npm ci --omit=dev`.\n- Package caches ని అదే `RUN` లో clean చేయండి.\n- ఏది పెద్దగా ఉందో చూడండి: `docker history --no-trunc image` లేదా open-source tool **dive**.\n\n> Interview లో చెప్పే line: \"నేను multi-stage builds, slim లేదా distroless base, మంచి .dockerignore, సరైన order లో layers వాడతాను. దీనితో సాధారణంగా images 70-90% తగ్గుతాయి.\""
+      }
+    },
+    {
+      "id": "docker-a2",
+      "level": "advanced",
+      "minutes": 10,
+      "title": {
+        "en": "Container security: non-root, scanning and secrets",
+        "te": "Container security: non-root, scanning, secrets — సురక్షితంగా ఉంచడం"
+      },
+      "body": {
+        "en": "Containers share the host kernel, so a weak container can become a door into the server. Security questions are common for mid-level roles.\n\n### 1. Do not run as root\nBy default, the process inside runs as **root**. If an attacker breaks out, they are root on the host side of that boundary too. Create a user and switch:\n```\nRUN groupadd -r app && useradd -r -g app app\nUSER app\n```\nAlso at run time:\n- `--read-only` file system (add `--tmpfs /tmp` if the app needs scratch space)\n- `--cap-drop ALL` and add back only what is needed\n- `--security-opt no-new-privileges`\n- Never use `--privileged` or mount `/var/run/docker.sock` into an app container — both give near-full control of the host.\n\n### 2. Scan images\nScanners compare the packages in your image with known CVE lists.\n```\ndocker scout cves myapp:1.0     # Docker Scout, built into Docker Desktop / CLI plugin\ntrivy image myapp:1.0            # Trivy, open source\n```\nRun scans in CI and fail the build on critical issues that have a fix. Rebuild images regularly so base-image patches are picked up.\n\n### 3. Trust your supply chain\n- Use official or verified base images, and **pin** them (a version tag, or better a digest `@sha256:...`).\n- Pin CI tools and GitHub Actions to exact versions or commit SHAs. In March 2026 attackers published malicious versions of the popular Trivy scanner and moved its GitHub Action tags; pipelines that pulled \"latest\" or moving tags leaked their secrets.\n- Generate an **SBOM** (software bill of materials) and sign images (for example with Cosign) in mature setups.\n\n### 4. Handle secrets correctly\n- Never `COPY .env` or put passwords in `ENV`/`ARG` — anyone with the image can read them with `docker history` or `docker inspect`.\n- For build-time secrets (private package tokens) use BuildKit secret mounts:\n```\nRUN --mount=type=secret,id=npmtoken \\\n    NPM_TOKEN=$(cat /run/secrets/npmtoken) npm ci\n```\n```\ndocker build --secret id=npmtoken,src=./token.txt .\n```\n- For run time, inject secrets from the platform (Kubernetes Secrets, AWS Secrets Manager, Vault).",
+        "te": "Containers host kernel ని share చేస్తాయి, కాబట్టి బలహీనమైన container server లోకి ఒక door అవ్వొచ్చు. Mid-level roles కి security questions చాలా common.\n\n### 1. Root గా run చేయకండి\nDefault గా లోపల process **root** గా run అవుతుంది. Attacker బయటికి break out అయితే, వాళ్ళ దగ్గర root power ఉంటుంది. ఒక user create చేసి switch అవ్వండి:\n```\nRUN groupadd -r app && useradd -r -g app app\nUSER app\n```\nRun time లో కూడా:\n- `--read-only` file system (app కి scratch space కావాలంటే `--tmpfs /tmp` add చేయండి)\n- `--cap-drop ALL` చేసి, అవసరమైనవి మాత్రమే తిరిగి add చేయండి\n- `--security-opt no-new-privileges`\n- `--privileged` వాడకండి, `/var/run/docker.sock` ని app container లోకి mount చేయకండి — రెండూ host మీద దాదాపు full control ఇస్తాయి.\n\n### 2. Images ని scan చేయండి\nScanners మీ image లోని packages ని తెలిసిన CVE lists తో compare చేస్తాయి.\n```\ndocker scout cves myapp:1.0     # Docker Scout, built into Docker Desktop / CLI plugin\ntrivy image myapp:1.0            # Trivy, open source\n```\nCI లో scans run చేయండి, fix ఉన్న critical issues ఉంటే build fail చేయండి. Base image patches రావడానికి images ని regular గా rebuild చేయండి.\n\n### 3. Supply chain ని నమ్మేలా చేయండి\n- Official లేదా verified base images వాడండి, వాటిని **pin** చేయండి (version tag, ఇంకా మంచిది digest `@sha256:...`).\n- CI tools, GitHub Actions ని exact versions లేదా commit SHAs కి pin చేయండి. March 2026 లో attackers popular Trivy scanner కి malicious versions publish చేసి, దాని GitHub Action tags ని మార్చారు; \"latest\" లేదా మారే tags వాడిన pipelines వాళ్ళ secrets ని leak చేశాయి.\n- Mature setups లో **SBOM** (software bill of materials) generate చేసి, images ని sign చేయండి (ఉదా: Cosign తో).\n\n### 4. Secrets ని సరిగ్గా handle చేయండి\n- `COPY .env` చేయకండి, `ENV`/`ARG` లో passwords పెట్టకండి — image ఉన్న ఎవరైనా `docker history` లేదా `docker inspect` తో చదవొచ్చు.\n- Build-time secrets (private package tokens) కోసం BuildKit secret mounts వాడండి:\n```\nRUN --mount=type=secret,id=npmtoken \\\n    NPM_TOKEN=$(cat /run/secrets/npmtoken) npm ci\n```\n```\ndocker build --secret id=npmtoken,src=./token.txt .\n```\n- Run time లో secrets ని platform నుంచి inject చేయండి (Kubernetes Secrets, AWS Secrets Manager, Vault)."
+      }
+    },
+    {
+      "id": "docker-a3",
+      "level": "advanced",
+      "minutes": 9,
+      "title": {
+        "en": "Running containers reliably: limits, restarts, logs and tags",
+        "te": "Containers ని నమ్మకంగా run చేయడం: limits, restarts, logs, tags"
+      },
+      "body": {
+        "en": "### Resource limits\nWithout limits, one container with a memory leak can starve the whole server.\n```\ndocker run -d --memory=512m --cpus=1.5 --pids-limit=200 myapp:1.0\ndocker stats            # live CPU / memory per container\n```\nIf a container goes over its memory limit, the kernel kills it. `docker inspect` then shows `\"OOMKilled\": true` and the exit code is usually **137** (128 + signal 9).\n\n### Restart policies\n- `no` (default) — never restart.\n- `on-failure[:5]` — restart only when the exit code is not 0, optionally up to 5 times.\n- `always` — always restart, including after the Docker daemon restarts.\n- `unless-stopped` — like always, but not if you stopped it by hand.\n```\ndocker run -d --restart unless-stopped myapp:1.0\n```\nRestart policies are basic self-healing on one host. Across many hosts, Kubernetes does this job.\n\n### Logging\nApps in containers should write logs to **stdout/stderr**, not to files inside the container. Docker collects them with a **logging driver**:\n- `json-file` (default) and `local` — stored on the host. Set rotation or the disk fills up:\n```\ndocker run --log-opt max-size=10m --log-opt max-file=3 myapp:1.0\n```\n- `journald`, `syslog`, `fluentd`, `awslogs`, `gcplogs` — send logs to a central system.\n\n### Tagging strategy for CI/CD\n- Never deploy `latest` — you cannot tell what is running or roll back cleanly.\n- Tag every build with something unique and traceable: the **Git commit SHA** (`app:3f9c2ab`) and/or a **semantic version** (`app:1.4.2`).\n- Promote the **same image** from dev to test to prod by re-tagging, never rebuild per environment.\n- Treat release tags as **immutable**; many registries (ECR, Harbor, Artifactory) can enforce this.\n- For exact reproducibility, deploy by **digest** (`app@sha256:...`).\n\n### Graceful shutdown\n`docker stop` sends **SIGTERM**, waits 10 seconds, then sends **SIGKILL**. Your app should catch SIGTERM, finish current requests and exit. Use the exec form of CMD/ENTRYPOINT, or `docker run --init`, so the signal reaches your process.",
+        "te": "### Resource limits\nLimits లేకపోతే, memory leak ఉన్న ఒక్క container మొత్తం server ని ఇబ్బంది పెడుతుంది.\n```\ndocker run -d --memory=512m --cpus=1.5 --pids-limit=200 myapp:1.0\ndocker stats            # live CPU / memory per container\n```\nContainer memory limit దాటితే kernel దాన్ని kill చేస్తుంది. అప్పుడు `docker inspect` లో `\"OOMKilled\": true` కనిపిస్తుంది, exit code సాధారణంగా **137** (128 + signal 9).\n\n### Restart policies\n- `no` (default) — ఎప్పుడూ restart చేయదు.\n- `on-failure[:5]` — exit code 0 కాకపోతే మాత్రమే restart, కావాలంటే గరిష్టంగా 5 సార్లు.\n- `always` — Docker daemon restart అయిన తర్వాత కూడా, ఎప్పుడూ restart చేస్తుంది.\n- `unless-stopped` — always లాంటిదే, కానీ మీరే చేతితో stop చేస్తే restart చేయదు.\n```\ndocker run -d --restart unless-stopped myapp:1.0\n```\nRestart policies ఒక host మీద basic self-healing. చాలా hosts మీద ఈ పని Kubernetes చేస్తుంది.\n\n### Logging\nContainers లోని apps logs ని container లోపల files లో కాకుండా **stdout/stderr** కి రాయాలి. Docker వాటిని ఒక **logging driver** తో collect చేస్తుంది:\n- `json-file` (default), `local` — host మీద store అవుతాయి. Rotation set చేయకపోతే disk నిండిపోతుంది:\n```\ndocker run --log-opt max-size=10m --log-opt max-file=3 myapp:1.0\n```\n- `journald`, `syslog`, `fluentd`, `awslogs`, `gcplogs` — logs ని ఒక central system కి పంపుతాయి.\n\n### CI/CD కోసం tagging strategy\n- `latest` ని ఎప్పుడూ deploy చేయకండి — ఏం run అవుతుందో తెలియదు, clean గా rollback చేయలేరు.\n- ప్రతి build కి unique, trace చేయగలిగే tag ఇవ్వండి: **Git commit SHA** (`app:3f9c2ab`) మరియు/లేదా **semantic version** (`app:1.4.2`).\n- dev నుంచి test, prod కి **అదే image** ని re-tag చేసి promote చేయండి; ప్రతి environment కి మళ్ళీ build చేయకండి.\n- Release tags ని **immutable** గా ఉంచండి; చాలా registries (ECR, Harbor, Artifactory) దీన్ని enforce చేయగలవు.\n- Exact reproducibility కోసం **digest** తో deploy చేయండి (`app@sha256:...`).\n\n### Graceful shutdown\n`docker stop` **SIGTERM** పంపుతుంది, 10 seconds wait చేసి, తర్వాత **SIGKILL** పంపుతుంది. మీ app SIGTERM ని పట్టుకుని, ప్రస్తుత requests పూర్తి చేసి exit అవ్వాలి. Signal మీ process కి చేరాలంటే CMD/ENTRYPOINT exec form వాడండి, లేదా `docker run --init` వాడండి."
+      }
+    },
+    {
+      "id": "docker-a4",
+      "level": "advanced",
+      "minutes": 8,
+      "title": {
+        "en": "BuildKit, buildx, multi-arch images and the container runtime family",
+        "te": "BuildKit, buildx, multi-arch images, container runtimes కుటుంబం"
+      },
+      "body": {
+        "en": "### BuildKit and buildx\n**BuildKit** is Docker's modern build engine and the default in current Docker versions. It builds independent stages in parallel, skips unused stages and supports cache mounts and secret mounts. **buildx** is the CLI front-end for it.\n\nCache mounts make package installs much faster across builds:\n```\nRUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt\n```\nIn CI (where each run starts empty), export and import the cache from the registry:\n```\ndocker buildx build --cache-to type=registry,ref=myrepo/app:buildcache,mode=max \\\n  --cache-from type=registry,ref=myrepo/app:buildcache -t myrepo/app:1.0 --push .\n```\n\n### Multi-architecture images\nLaptops with Apple silicon and cloud servers like AWS Graviton use **arm64**; most other servers use **amd64**. An image built for one will not run natively on the other (\"exec format error\"). buildx can build both and push one tag that points to both:\n```\ndocker buildx create --use --name multi\ndocker buildx build --platform linux/amd64,linux/arm64 -t myrepo/app:1.0 --push .\ndocker buildx imagetools inspect myrepo/app:1.0\n```\nThe tag now points to a **manifest list**; each machine pulls the right variant automatically. Cross-builds use QEMU emulation (slow for compiled code) or native builders per platform.\n\n### Docker vs containerd vs Podman\n- **OCI** standards define the image format and how a container runs, so tools are interchangeable.\n- **runc** — the low-level tool that actually creates the container using namespaces and cgroups.\n- **containerd** — a container runtime that pulls images and manages containers. Docker Engine uses it underneath, and most Kubernetes clusters use it directly.\n- **Docker** — the developer-friendly layer on top: CLI, builds, Compose, networking.\n- **Podman** — a daemonless, Docker-compatible CLI from Red Hat that can run rootless by default; `alias docker=podman` works for most commands.\n- **CRI-O** — a lightweight runtime made just for Kubernetes (used by OpenShift).\n\nKubernetes removed its built-in Docker Engine support (\"dockershim\") in v1.24. Images built with Docker still run fine on Kubernetes, because they are standard OCI images.",
+        "te": "### BuildKit, buildx\n**BuildKit** అంటే Docker కొత్త build engine, ప్రస్తుత Docker versions లో ఇదే default. ఒకదానితో ఒకటి సంబంధం లేని stages ని parallel గా build చేస్తుంది, వాడని stages ని skip చేస్తుంది, cache mounts మరియు secret mounts support చేస్తుంది. **buildx** దాని CLI front-end.\n\nCache mounts తో builds మధ్య package installs చాలా fast అవుతాయి:\n```\nRUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt\n```\nCI లో (ప్రతి run ఖాళీగా start అవుతుంది) cache ని registry కి export చేసి, అక్కడి నుంచి import చేయండి:\n```\ndocker buildx build --cache-to type=registry,ref=myrepo/app:buildcache,mode=max \\\n  --cache-from type=registry,ref=myrepo/app:buildcache -t myrepo/app:1.0 --push .\n```\n\n### Multi-architecture images\nApple silicon laptops, AWS Graviton లాంటి cloud servers **arm64** వాడతాయి; మిగతా చాలా servers **amd64** వాడతాయి. ఒక దాని కోసం build చేసిన image ఇంకోదాని మీద natively run అవ్వదు (\"exec format error\"). buildx రెండింటికీ build చేసి, రెండింటినీ point చేసే ఒకే tag ని push చేయగలదు:\n```\ndocker buildx create --use --name multi\ndocker buildx build --platform linux/amd64,linux/arm64 -t myrepo/app:1.0 --push .\ndocker buildx imagetools inspect myrepo/app:1.0\n```\nఇప్పుడు tag ఒక **manifest list** ని point చేస్తుంది; ప్రతి machine తనకు సరైన variant ని automatic గా pull చేస్తుంది. Cross-builds QEMU emulation (compiled code కి slow) లేదా ప్రతి platform కి native builders వాడతాయి.\n\n### Docker vs containerd vs Podman\n- **OCI** standards image format ని, container ఎలా run అవ్వాలో define చేస్తాయి, అందుకే tools ఒకదాని బదులు ఇంకోటి వాడొచ్చు.\n- **runc** — namespaces, cgroups వాడి నిజంగా container ని create చేసే low-level tool.\n- **containerd** — images pull చేసి containers ని manage చేసే container runtime. Docker Engine దీన్ని కింద వాడుతుంది, చాలా Kubernetes clusters దీన్ని నేరుగా వాడతాయి.\n- **Docker** — పైన ఉండే developer-friendly layer: CLI, builds, Compose, networking.\n- **Podman** — Red Hat నుంచి వచ్చిన daemon లేని, Docker-compatible CLI; default గా rootless run చేయగలదు; చాలా commands కి `alias docker=podman` పని చేస్తుంది.\n- **CRI-O** — Kubernetes కోసమే తయారైన lightweight runtime (OpenShift వాడుతుంది).\n\nKubernetes v1.24 లో తన built-in Docker Engine support (\"dockershim\") ని తీసేసింది. అయినా Docker తో build చేసిన images Kubernetes మీద బాగానే run అవుతాయి, ఎందుకంటే అవి standard OCI images."
+      }
+    },
+    {
+      "id": "docker-a5",
+      "level": "advanced",
+      "minutes": 10,
+      "title": {
+        "en": "Troubleshooting playbook: what to do when containers misbehave",
+        "te": "Troubleshooting playbook: containers సరిగ్గా పని చేయనప్పుడు ఏం చేయాలి"
+      },
+      "body": {
+        "en": "Interviewers love \"it is broken, what do you do?\" questions. Answer with a calm, step-by-step method.\n\n### The first four commands\n```\ndocker ps -a                          # is it running? what is the exit code?\ndocker logs --tail 100 <container>    # what did the app say?\ndocker inspect <container>            # state, exit code, OOMKilled, mounts, network, env\ndocker events --since 10m             # what did the daemon do recently?\n```\n\n### Container exits immediately\n- Exit code **0**: the main process finished normally — there is nothing long-running (for example `CMD [\"bash\"]` without `-it`, or a script that ends). Run the real server in the foreground; do not start it as a background daemon.\n- Exit code **1** or other: app error — read `docker logs`. Often a missing env variable, wrong config or failed DB connection.\n- Exit code **126/127**: command not executable / not found — wrong path in CMD, missing file, or Windows line endings (CRLF) in a shell script.\n- Exit code **137**: killed with SIGKILL — check `OOMKilled` in `docker inspect`; raise the memory limit or fix the leak.\n- Exit code **143**: stopped with SIGTERM (normal on `docker stop`).\nDebug by overriding the command: `docker run -it --entrypoint sh myapp:1.0`.\n\n### Port not reachable\n1. `docker ps` — is the port mapping there (`0.0.0.0:8080->80/tcp`)?\n2. Is the app listening on `0.0.0.0` inside? An app bound to `127.0.0.1` only accepts connections from inside the container.\n3. Right container port? `-p 8080:80` but the app listens on 3000 → nothing answers.\n4. `docker exec <c> curl -s localhost:<port>` works inside? Then check host firewall, cloud security group, or VPN.\n\n### Image pull fails\n\"pull access denied\" or \"manifest unknown\" → wrong name or tag, or you need `docker login`. \"toomanyrequests\" → Docker Hub rate limit; log in or use a mirror/company registry.\n\n### Disk full on the host\n```\ndocker system df          # what uses space\ndocker image prune -a     # remove unused images\ndocker builder prune      # remove build cache\n```\nAlso set log rotation — huge json log files are a classic cause.\n\n### Image too big or build too slow\nCheck `docker history`, add `.dockerignore`, reorder layers, use multi-stage and slim bases.",
+        "te": "\"Broken అయ్యింది, మీరేం చేస్తారు?\" అనే questions interviewers కి చాలా ఇష్టం. ప్రశాంతంగా, step-by-step method తో answer చేయండి.\n\n### మొదటి నాలుగు commands\n```\ndocker ps -a                          # is it running? what is the exit code?\ndocker logs --tail 100 <container>    # what did the app say?\ndocker inspect <container>            # state, exit code, OOMKilled, mounts, network, env\ndocker events --since 10m             # what did the daemon do recently?\n```\n\n### Container వెంటనే exit అవుతుంది\n- Exit code **0**: main process normal గా పూర్తయింది — ఎక్కువసేపు run అయ్యేది ఏదీ లేదు (ఉదా: `-it` లేకుండా `CMD [\"bash\"]`, లేదా ముగిసిపోయే script). అసలు server ని foreground లో run చేయండి; background daemon గా start చేయకండి.\n- Exit code **1** లేదా వేరేది: app error — `docker logs` చదవండి. చాలాసార్లు env variable లేకపోవడం, తప్పు config, లేదా DB connection fail.\n- Exit code **126/127**: command execute అవ్వలేదు / దొరకలేదు — CMD లో తప్పు path, file లేదు, లేదా shell script లో Windows line endings (CRLF).\n- Exit code **137**: SIGKILL తో kill అయ్యింది — `docker inspect` లో `OOMKilled` check చేయండి; memory limit పెంచండి లేదా leak fix చేయండి.\n- Exit code **143**: SIGTERM తో stop అయ్యింది (`docker stop` చేస్తే normal).\nCommand override చేసి debug చేయండి: `docker run -it --entrypoint sh myapp:1.0`.\n\n### Port reach అవ్వడం లేదు\n1. `docker ps` — port mapping ఉందా (`0.0.0.0:8080->80/tcp`)?\n2. లోపల app `0.0.0.0` మీద listen చేస్తుందా? `127.0.0.1` కి bind అయిన app container లోపలి నుంచి వచ్చే connections మాత్రమే తీసుకుంటుంది.\n3. Container port సరైనదేనా? `-p 8080:80` ఇచ్చి app 3000 మీద listen చేస్తే → ఎవరూ answer చేయరు.\n4. `docker exec <c> curl -s localhost:<port>` లోపల పని చేస్తుందా? అయితే host firewall, cloud security group, లేదా VPN check చేయండి.\n\n### Image pull fail అవుతుంది\n\"pull access denied\" లేదా \"manifest unknown\" → పేరు లేదా tag తప్పు, లేదా `docker login` కావాలి. \"toomanyrequests\" → Docker Hub rate limit; login అవ్వండి లేదా mirror/company registry వాడండి.\n\n### Host disk నిండిపోయింది\n```\ndocker system df          # what uses space\ndocker image prune -a     # remove unused images\ndocker builder prune      # remove build cache\n```\nLog rotation కూడా set చేయండి — పెద్ద json log files దీనికి classic కారణం.\n\n### Image చాలా పెద్దది లేదా build slow\n`docker history` check చేయండి, `.dockerignore` add చేయండి, layers order మార్చండి, multi-stage మరియు slim bases వాడండి."
+      }
+    }
+  ],
+  "labs": [
+    {
+      "id": "docker-lab1",
+      "level": "beginner",
+      "minutes": 20,
+      "title": {
+        "en": "Your first containers: run, look inside, clean up",
+        "te": "మీ మొదటి containers: run చేయండి, లోపల చూడండి, clean చేయండి"
+      },
+      "goal": {
+        "en": "Run a web server in a container, open it in the browser, read its logs, go inside it, and remove it — the daily basics of Docker.",
+        "te": "ఒక web server ని container లో run చేసి, browser లో open చేసి, దాని logs చదివి, లోపలికి వెళ్ళి, తర్వాత remove చేయడం — Docker రోజువారీ basics."
+      },
+      "where": {
+        "en": "Your own laptop with Docker Desktop (Windows/Mac) or Docker Engine (Linux). No laptop power? Use a GitHub Codespace (Docker is pre-installed; use the \"Ports\" tab to open port 8080) or the free iximiuz Labs Docker playground in your browser.",
+        "te": "మీ laptop లో Docker Desktop (Windows/Mac) లేదా Docker Engine (Linux). Laptop సరిపోదా? GitHub Codespace వాడండి (Docker ముందే install అయి ఉంటుంది; port 8080 open చేయడానికి \"Ports\" tab వాడండి) లేదా browser లో free iximiuz Labs Docker playground వాడండి."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Check Docker is installed and working. You should see a \"Hello from Docker!\" message.",
+            "te": "Docker install అయి పని చేస్తుందో check చేయండి. \"Hello from Docker!\" message కనిపించాలి."
+          },
+          "cmd": "docker version\ndocker run hello-world"
+        },
+        {
+          "text": {
+            "en": "Start nginx in the background, publishing host port 8080 to container port 80.",
+            "te": "nginx ని background లో start చేయండి, host port 8080 ని container port 80 కి publish చేయండి."
+          },
+          "cmd": "docker run -d --name web -p 8080:80 nginx:1.27"
+        },
+        {
+          "text": {
+            "en": "List running containers. Note the STATUS and PORTS columns. Then open http://localhost:8080 in your browser (or use curl).",
+            "te": "Running containers list చూడండి. STATUS, PORTS columns గమనించండి. తర్వాత browser లో http://localhost:8080 open చేయండి (లేదా curl వాడండి)."
+          },
+          "cmd": "docker ps\ncurl -s http://localhost:8080 | head -n 5"
+        },
+        {
+          "text": {
+            "en": "Read the logs. Every browser visit appears as a line.",
+            "te": "Logs చదవండి. Browser లో ప్రతి visit ఒక line గా కనిపిస్తుంది."
+          },
+          "cmd": "docker logs web"
+        },
+        {
+          "text": {
+            "en": "Go inside the running container, change the home page, and exit. Refresh the browser to see your change.",
+            "te": "Run అవుతున్న container లోపలికి వెళ్ళి, home page మార్చి, exit అవ్వండి. మార్పు చూడటానికి browser refresh చేయండి."
+          },
+          "cmd": "docker exec -it web sh\necho \"Namaskaram from my first container\" > /usr/share/nginx/html/index.html\nexit"
+        },
+        {
+          "text": {
+            "en": "Stop and remove the container. Run docker ps -a to confirm it is gone. Your change inside it is gone too — containers are throw-away.",
+            "te": "Container ని stop చేసి remove చేయండి. పోయిందని confirm చేయడానికి docker ps -a run చేయండి. లోపల మీరు చేసిన మార్పు కూడా పోయింది — containers పారేసేవి."
+          },
+          "cmd": "docker stop web\ndocker rm web\ndocker ps -a"
+        }
+      ],
+      "check": {
+        "en": "The browser showed \"Namaskaram from my first container\" before cleanup, and after docker rm the container no longer appears in docker ps -a.",
+        "te": "Cleanup ముందు browser లో \"Namaskaram from my first container\" కనిపించింది, docker rm తర్వాత docker ps -a లో container కనిపించడం లేదు."
+      }
+    },
+    {
+      "id": "docker-lab2",
+      "level": "beginner",
+      "minutes": 20,
+      "title": {
+        "en": "Keep your data safe with a named volume",
+        "te": "Named volume తో మీ data ని కాపాడుకోండి"
+      },
+      "goal": {
+        "en": "Run a PostgreSQL database with a password from an environment variable, store a row, delete the container, start a new one, and prove the data survived.",
+        "te": "Environment variable నుంచి password తో PostgreSQL database run చేసి, ఒక row store చేసి, container delete చేసి, కొత్తది start చేసి, data బతికే ఉందని prove చేయండి."
+      },
+      "where": {
+        "en": "Own laptop with Docker, a GitHub Codespace, or the iximiuz Labs Docker playground.",
+        "te": "Docker ఉన్న మీ laptop, GitHub Codespace, లేదా iximiuz Labs Docker playground."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create a named volume.",
+            "te": "ఒక named volume create చేయండి."
+          },
+          "cmd": "docker volume create pgdata\ndocker volume ls"
+        },
+        {
+          "text": {
+            "en": "Start PostgreSQL with the volume mounted at its data folder and a password passed with -e.",
+            "te": "Data folder దగ్గర volume mount చేసి, -e తో password pass చేసి PostgreSQL start చేయండి."
+          },
+          "cmd": "docker run -d --name db -e POSTGRES_PASSWORD=secret -v pgdata:/var/lib/postgresql/data postgres:16"
+        },
+        {
+          "text": {
+            "en": "Wait about 10 seconds for the database to start (watch docker logs db for \"ready to accept connections\"). Then create a table and insert a row.",
+            "te": "Database start అవ్వడానికి సుమారు 10 seconds wait చేయండి (docker logs db లో \"ready to accept connections\" కోసం చూడండి). తర్వాత ఒక table create చేసి ఒక row insert చేయండి."
+          },
+          "cmd": "sleep 10\ndocker logs db | tail -n 3\ndocker exec db psql -U postgres -c \"CREATE TABLE notes(t text); INSERT INTO notes VALUES ('hello from a volume');\""
+        },
+        {
+          "text": {
+            "en": "Delete the container completely.",
+            "te": "Container ని పూర్తిగా delete చేయండి."
+          },
+          "cmd": "docker rm -f db"
+        },
+        {
+          "text": {
+            "en": "Start a brand-new container using the same volume, wait a few seconds, and read the table.",
+            "te": "అదే volume తో ఒక పూర్తి కొత్త container start చేసి, కొన్ని seconds wait చేసి, table చదవండి."
+          },
+          "cmd": "docker run -d --name db2 -e POSTGRES_PASSWORD=secret -v pgdata:/var/lib/postgresql/data postgres:16\nsleep 8\ndocker exec db2 psql -U postgres -c \"SELECT * FROM notes;\""
+        },
+        {
+          "text": {
+            "en": "Clean up the container and the volume when you are done.",
+            "te": "పని అయిపోయాక container, volume రెండింటినీ clean చేయండి."
+          },
+          "cmd": "docker rm -f db2\ndocker volume rm pgdata"
+        }
+      ],
+      "check": {
+        "en": "The SELECT in the new container db2 prints the row \"hello from a volume\", even though the first container was deleted.",
+        "te": "మొదటి container delete చేసినా, కొత్త container db2 లో SELECT \"hello from a volume\" row ని print చేస్తుంది."
+      }
+    },
+    {
+      "id": "docker-lab3",
+      "level": "intermediate",
+      "minutes": 30,
+      "title": {
+        "en": "Write a Dockerfile for a Python web app and use the build cache",
+        "te": "Python web app కి Dockerfile రాసి build cache వాడండి"
+      },
+      "goal": {
+        "en": "Containerise a small Flask app with a clean Dockerfile (slim base, non-root user, exec-form CMD), add a .dockerignore, and see how layer order makes rebuilds fast.",
+        "te": "ఒక చిన్న Flask app ని clean Dockerfile తో (slim base, non-root user, exec-form CMD) containerise చేసి, .dockerignore add చేసి, layer order వల్ల rebuilds ఎలా fast అవుతాయో చూడండి."
+      },
+      "where": {
+        "en": "Own laptop with Docker, or a GitHub Codespace (best for this lab — it has an editor and Docker together).",
+        "te": "Docker ఉన్న మీ laptop, లేదా GitHub Codespace (ఈ lab కి best — editor, Docker రెండూ ఒకే చోట ఉంటాయి)."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create a project folder and the app file.",
+            "te": "ఒక project folder, app file create చేయండి."
+          },
+          "cmd": "mkdir flask-demo && cd flask-demo\ncat > app.py <<'EOF'\nimport os\nfrom flask import Flask\n\napp = Flask(__name__)\n\ndef home():\n    return f\"Hello from {os.environ.get('APP_NAME', 'DevOps Dari')}!\\n\"\n\napp.add_url_rule(\"/\", \"home\", home)\n\nif __name__ == \"__main__\":\n    app.run(host=\"0.0.0.0\", port=8000)\nEOF\necho \"flask==3.1.*\" > requirements.txt"
+        },
+        {
+          "text": {
+            "en": "Write the Dockerfile. Requirements are copied and installed BEFORE the code, so code changes do not reinstall packages.",
+            "te": "Dockerfile రాయండి. Code కంటే ముందే requirements copy చేసి install చేస్తున్నాం, కాబట్టి code మారినా packages మళ్ళీ install అవ్వవు."
+          },
+          "cmd": "cat > Dockerfile <<'EOF'\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd -m appuser\nUSER appuser\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]\nEOF\nprintf \".git\\n__pycache__\\n*.log\\n.env\\n\" > .dockerignore"
+        },
+        {
+          "text": {
+            "en": "Build the image with a version tag and look at its size and layers.",
+            "te": "Version tag తో image build చేసి, దాని size, layers చూడండి."
+          },
+          "cmd": "docker build -t flask-demo:1.0 .\ndocker images flask-demo\ndocker history flask-demo:1.0"
+        },
+        {
+          "text": {
+            "en": "Run it with an environment variable and test it.",
+            "te": "Environment variable తో run చేసి test చేయండి."
+          },
+          "cmd": "docker run -d --name fd -p 8000:8000 -e APP_NAME=Hyderabad flask-demo:1.0\nsleep 3\ncurl http://localhost:8000\ndocker exec fd whoami"
+        },
+        {
+          "text": {
+            "en": "Change the code and rebuild. Watch the output: the pip install step should say CACHED, so the rebuild takes only a few seconds.",
+            "te": "Code మార్చి మళ్ళీ build చేయండి. Output చూడండి: pip install step CACHED అని చూపించాలి, కాబట్టి rebuild కొన్ని seconds లోనే అవుతుంది."
+          },
+          "cmd": "sed -i 's/Hello from/Namaste from/' app.py\ndocker build -t flask-demo:1.1 ."
+        },
+        {
+          "text": {
+            "en": "Replace the old container with the new version and clean up.",
+            "te": "పాత container బదులు కొత్త version run చేసి, తర్వాత clean చేయండి."
+          },
+          "cmd": "docker rm -f fd\ndocker run -d --name fd -p 8000:8000 flask-demo:1.1\nsleep 3\ncurl http://localhost:8000\ndocker rm -f fd"
+        }
+      ],
+      "check": {
+        "en": "curl returns \"Hello from Hyderabad!\" for 1.0 and \"Namaste from DevOps Dari!\" for 1.1, whoami prints appuser (not root), and the second build shows CACHED for the pip install step.",
+        "te": "1.0 కి curl \"Hello from Hyderabad!\" ఇస్తుంది, 1.1 కి \"Namaste from DevOps Dari!\" ఇస్తుంది, whoami appuser అని print చేస్తుంది (root కాదు), రెండో build లో pip install step CACHED అని చూపిస్తుంది."
+      }
+    },
+    {
+      "id": "docker-lab4",
+      "level": "intermediate",
+      "minutes": 30,
+      "title": {
+        "en": "Docker Compose: a web app with a Redis visit counter",
+        "te": "Docker Compose: Redis visit counter ఉన్న web app"
+      },
+      "goal": {
+        "en": "Run a two-service app (Python web + Redis) with one compose.yaml, see containers reach each other by service name, and keep data in a named volume.",
+        "te": "ఒకే compose.yaml తో రెండు services ఉన్న app (Python web + Redis) run చేసి, containers service name తో ఒకదాన్ని ఒకటి చేరడం చూసి, data ని named volume లో ఉంచండి."
+      },
+      "where": {
+        "en": "Own laptop with Docker Desktop or Docker Engine with the Compose plugin, or a GitHub Codespace.",
+        "te": "Docker Desktop ఉన్న laptop, లేదా Compose plugin తో Docker Engine, లేదా GitHub Codespace."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create the folder and the app. The app adds 1 to a counter in Redis on every visit. Note REDIS_HOST is just the service name \"redis\".",
+            "te": "Folder, app create చేయండి. ప్రతి visit కి app Redis లోని counter కి 1 add చేస్తుంది. REDIS_HOST అంటే service name \"redis\" మాత్రమే అని గమనించండి."
+          },
+          "cmd": "mkdir compose-demo && cd compose-demo\ncat > app.py <<'EOF'\nimport os\nimport redis\nfrom flask import Flask\n\napp = Flask(__name__)\nr = redis.Redis(host=os.environ.get(\"REDIS_HOST\", \"redis\"), port=6379)\n\ndef home():\n    count = r.incr(\"visits\")\n    return f\"Hello from Compose! This page has been seen {count} times.\\n\"\n\napp.add_url_rule(\"/\", \"home\", home)\n\nif __name__ == \"__main__\":\n    app.run(host=\"0.0.0.0\", port=8000)\nEOF\nprintf \"flask==3.1.*\\nredis==5.*\\n\" > requirements.txt"
+        },
+        {
+          "text": {
+            "en": "Add a Dockerfile for the web service.",
+            "te": "Web service కోసం Dockerfile add చేయండి."
+          },
+          "cmd": "cat > Dockerfile <<'EOF'\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nUSER nobody\nCMD [\"python\", \"app.py\"]\nEOF"
+        },
+        {
+          "text": {
+            "en": "Write compose.yaml. Only the web service publishes a port; Redis stays private.",
+            "te": "compose.yaml రాయండి. Web service మాత్రమే port publish చేస్తుంది; Redis private గా ఉంటుంది."
+          },
+          "cmd": "cat > compose.yaml <<'EOF'\nservices:\n  web:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      REDIS_HOST: redis\n    depends_on:\n      - redis\n    restart: unless-stopped\n  redis:\n    image: redis:7-alpine\n    command: [\"redis-server\", \"--appendonly\", \"yes\"]\n    volumes:\n      - redisdata:/data\nvolumes:\n  redisdata:\nEOF"
+        },
+        {
+          "text": {
+            "en": "Start everything, wait a few seconds for the web app to boot, check status, and visit the page a few times.",
+            "te": "అన్నీ start చేసి, web app boot అవ్వడానికి కొన్ని seconds wait చేసి, status check చేసి, page ని కొన్నిసార్లు visit చేయండి."
+          },
+          "cmd": "docker compose up -d --build\nsleep 5\ndocker compose ps\ncurl localhost:8000\ncurl localhost:8000\ncurl localhost:8000"
+        },
+        {
+          "text": {
+            "en": "Prove name-based DNS and look at the logs.",
+            "te": "Name-based DNS ని prove చేసి, logs చూడండి."
+          },
+          "cmd": "docker compose exec web python -c \"import socket; print(socket.gethostbyname('redis'))\"\ndocker compose logs web"
+        },
+        {
+          "text": {
+            "en": "Stop and remove containers (but keep the volume), start again, and the counter continues. Finally remove everything including the volume.",
+            "te": "Containers ని stop చేసి remove చేయండి (volume ఉంచండి), మళ్ళీ start చేయండి, counter కొనసాగుతుంది. చివరగా volume తో సహా అన్నీ తీసేయండి."
+          },
+          "cmd": "docker compose down\ndocker compose up -d\nsleep 5\ncurl localhost:8000\ndocker compose down -v"
+        }
+      ],
+      "check": {
+        "en": "The visit count goes 1, 2, 3, and after \"docker compose down\" and \"up\" it continues from 4 instead of restarting at 1. The python command prints an IP address for the name \"redis\".",
+        "te": "Visit count 1, 2, 3 అవుతుంది, \"docker compose down\" తర్వాత \"up\" చేసినా 1 నుంచి కాకుండా 4 నుంచి కొనసాగుతుంది. python command \"redis\" పేరుకి ఒక IP address print చేస్తుంది."
+      }
+    },
+    {
+      "id": "docker-lab5",
+      "level": "advanced",
+      "minutes": 35,
+      "title": {
+        "en": "Shrink an image 100x with a multi-stage build, then scan it",
+        "te": "Multi-stage build తో image ని 100 రెట్లు చిన్నది చేసి, scan చేయండి"
+      },
+      "goal": {
+        "en": "Build the same Go web app two ways — single-stage and multi-stage on distroless — compare sizes, confirm it runs as non-root, and scan it for vulnerabilities.",
+        "te": "ఒకే Go web app ని రెండు రకాలుగా build చేయండి — single-stage మరియు distroless మీద multi-stage — sizes compare చేసి, non-root గా run అవుతుందని confirm చేసి, vulnerabilities కోసం scan చేయండి."
+      },
+      "where": {
+        "en": "Own laptop with Docker, or a GitHub Codespace. The scan step needs a free Docker account for Docker Scout (docker login); the Go toolchain is not needed on your machine — it runs inside the build stage.",
+        "te": "Docker ఉన్న laptop, లేదా GitHub Codespace. Scan step కి Docker Scout కోసం free Docker account కావాలి (docker login); మీ machine లో Go install అవసరం లేదు — అది build stage లోపలే run అవుతుంది."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Create the app files.",
+            "te": "App files create చేయండి."
+          },
+          "cmd": "mkdir go-tiny && cd go-tiny\ncat > go.mod <<'EOF'\nmodule tiny\n\ngo 1.23\nEOF\ncat > main.go <<'EOF'\npackage main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"os\"\n)\n\nfunc main() {\n\thttp.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) {\n\t\thost, _ := os.Hostname()\n\t\tfmt.Fprintf(w, \"Hello from a tiny image! Container: %s\\n\", host)\n\t})\n\thttp.ListenAndServe(\":8080\", nil)\n}\nEOF"
+        },
+        {
+          "text": {
+            "en": "Build the \"fat\" single-stage version that ships the whole Go toolchain.",
+            "te": "మొత్తం Go toolchain తో ship అయ్యే \"లావు\" single-stage version build చేయండి."
+          },
+          "cmd": "cat > Dockerfile.fat <<'EOF'\nFROM golang:1.23\nWORKDIR /src\nCOPY . .\nRUN go build -o /app .\nCMD [\"/app\"]\nEOF\ndocker build -f Dockerfile.fat -t tiny:fat ."
+        },
+        {
+          "text": {
+            "en": "Build the multi-stage version: compile in stage 1, copy only the binary into distroless (no shell, runs as nonroot).",
+            "te": "Multi-stage version build చేయండి: stage 1 లో compile చేసి, binary మాత్రమే distroless లోకి copy చేయండి (shell లేదు, nonroot గా run అవుతుంది)."
+          },
+          "cmd": "cat > Dockerfile <<'EOF'\nFROM golang:1.23 AS build\nWORKDIR /src\nCOPY go.mod ./\nCOPY . .\nRUN CGO_ENABLED=0 go build -ldflags=\"-s -w\" -o /out/app .\n\nFROM gcr.io/distroless/static-debian12:nonroot\nCOPY --from=build /out/app /app\nUSER nonroot\nEXPOSE 8080\nENTRYPOINT [\"/app\"]\nEOF\ndocker build -t tiny:slim ."
+        },
+        {
+          "text": {
+            "en": "Compare the sizes.",
+            "te": "Sizes compare చేయండి."
+          },
+          "cmd": "docker images tiny"
+        },
+        {
+          "text": {
+            "en": "Run the small image and check the user. There is no shell inside, so use docker inspect instead of exec.",
+            "te": "చిన్న image run చేసి user check చేయండి. లోపల shell లేదు, కాబట్టి exec బదులు docker inspect వాడండి."
+          },
+          "cmd": "docker run -d --name tiny -p 8080:8080 tiny:slim\nsleep 2\ncurl localhost:8080\ndocker inspect tiny --format '{{.Config.User}}'\ndocker exec tiny sh || echo \"No shell - that is expected in distroless\""
+        },
+        {
+          "text": {
+            "en": "Scan both images and compare the number of known vulnerabilities (log in with your free Docker account first).",
+            "te": "రెండు images scan చేసి, తెలిసిన vulnerabilities సంఖ్య compare చేయండి (ముందు మీ free Docker account తో login అవ్వండి)."
+          },
+          "cmd": "docker login\ndocker scout quickview tiny:fat\ndocker scout quickview tiny:slim"
+        },
+        {
+          "text": {
+            "en": "Clean up.",
+            "te": "Clean up చేయండి."
+          },
+          "cmd": "docker rm -f tiny\ndocker rmi tiny:fat tiny:slim"
+        }
+      ],
+      "check": {
+        "en": "docker images shows tiny:fat at several hundred MB or more (over 1 GB on disk) and tiny:slim at only a few MB; curl returns the hello message; the user is nonroot; and Scout reports far fewer (often zero) vulnerabilities for tiny:slim.",
+        "te": "docker images లో tiny:fat కొన్ని వందల MB లేదా అంతకంటే ఎక్కువ (disk మీద 1 GB పైన), tiny:slim కొన్ని MB మాత్రమే చూపిస్తుంది; curl hello message ఇస్తుంది; user nonroot; Scout tiny:slim కి చాలా తక్కువ (చాలాసార్లు zero) vulnerabilities చూపిస్తుంది."
+      }
+    },
+    {
+      "id": "docker-lab6",
+      "level": "advanced",
+      "minutes": 30,
+      "title": {
+        "en": "Troubleshooting drill: fix four broken containers",
+        "te": "Troubleshooting practice: పాడైన నాలుగు containers ని fix చేయండి"
+      },
+      "goal": {
+        "en": "Practise the real interview scenarios: a container that exits at once, an app crashing on missing config, a port that is not reachable, and an OOMKilled container. Diagnose each with ps, logs and inspect.",
+        "te": "నిజమైన interview scenarios practice చేయండి: వెంటనే exit అయ్యే container, config లేక crash అయ్యే app, reach అవ్వని port, OOMKilled container. ప్రతి దాన్ని ps, logs, inspect తో diagnose చేయండి."
+      },
+      "where": {
+        "en": "Own laptop with Docker (Linux, Mac or Windows), or a GitHub Codespace.",
+        "te": "Docker ఉన్న laptop (Linux, Mac లేదా Windows), లేదా GitHub Codespace."
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Problem 1 — exits immediately. Start Ubuntu in the background and look at its status. Exit code 0 means the main process (bash with no terminal) simply finished.",
+            "te": "Problem 1 — వెంటనే exit అవుతుంది. Ubuntu ని background లో start చేసి status చూడండి. Exit code 0 అంటే main process (terminal లేని bash) పూర్తయిపోయింది అంతే."
+          },
+          "cmd": "docker run -d --name quick ubuntu:24.04\nsleep 2\ndocker ps -a --filter name=quick\ndocker run -d --name quick-fixed ubuntu:24.04 sleep infinity\ndocker ps --filter name=quick-fixed"
+        },
+        {
+          "text": {
+            "en": "Problem 2 — app crashes on missing config. Read the logs to find the reason (a KeyError for DB_HOST), then fix it with -e.",
+            "te": "Problem 2 — config లేక app crash అవుతుంది. కారణం (DB_HOST కి KeyError) తెలుసుకోవడానికి logs చదవండి, తర్వాత -e తో fix చేయండి."
+          },
+          "cmd": "docker run -d --name crash python:3.12-slim python -c \"import os; print('DB host is', os.environ['DB_HOST'])\"\nsleep 2\ndocker ps -a --filter name=crash\ndocker logs crash\ndocker run --rm -e DB_HOST=db.internal python:3.12-slim python -c \"import os; print('DB host is', os.environ['DB_HOST'])\""
+        },
+        {
+          "text": {
+            "en": "Problem 3 — port not reachable. The server listens only on 127.0.0.1 inside the container, so traffic through -p cannot reach it. Prove it works inside, then fix the bind address.",
+            "te": "Problem 3 — port reach అవ్వడం లేదు. Server container లోపల 127.0.0.1 మీద మాత్రమే listen చేస్తుంది, కాబట్టి -p ద్వారా వచ్చే traffic దాన్ని చేరలేదు. లోపల పని చేస్తుందని prove చేసి, bind address fix చేయండి."
+          },
+          "cmd": "docker run -d --name badport -p 8090:8000 python:3.12-slim python -m http.server 8000 --bind 127.0.0.1\nsleep 2\ncurl -sS -m 3 localhost:8090 || echo \"Not reachable from the host\"\ndocker exec badport python -c \"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000').status)\"\ndocker rm -f badport\ndocker run -d --name goodport -p 8090:8000 python:3.12-slim python -m http.server 8000 --bind 0.0.0.0\nsleep 2\ncurl -s -o /dev/null -w \"%{http_code}\\n\" localhost:8090"
+        },
+        {
+          "text": {
+            "en": "Problem 4 — OOMKilled. Give a container 64 MB of memory and make it allocate 300 MB. Check the exit code and the OOMKilled flag.",
+            "te": "Problem 4 — OOMKilled. ఒక container కి 64 MB memory ఇచ్చి, అది 300 MB allocate చేసేలా చేయండి. Exit code, OOMKilled flag check చేయండి."
+          },
+          "cmd": "docker run --name hog --memory=64m python:3.12-slim python -c \"x = bytearray(300 * 1024 * 1024); print('allocated')\"\ndocker inspect hog --format 'ExitCode={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}}'"
+        },
+        {
+          "text": {
+            "en": "Clean up everything from this drill.",
+            "te": "ఈ practice లోని అన్నీ clean చేయండి."
+          },
+          "cmd": "docker rm -f quick quick-fixed crash goodport hog"
+        }
+      ],
+      "check": {
+        "en": "You saw: quick Exited (0) while quick-fixed stays Up; crash Exited (1) with a KeyError in the logs and works with -e; badport unreachable but goodport returns 200; hog shows ExitCode=137 OOMKilled=true.",
+        "te": "మీరు చూసింది: quick Exited (0), quick-fixed Up లో ఉంటుంది; crash Exited (1), logs లో KeyError, -e తో పని చేస్తుంది; badport reach అవ్వదు కానీ goodport 200 ఇస్తుంది; hog లో ExitCode=137 OOMKilled=true కనిపిస్తుంది."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "docker-q1",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "What is the main difference between a container and a virtual machine?",
+        "te": "Container కి virtual machine కి ముఖ్యమైన తేడా ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "Containers can only run on Windows",
+          "te": "Containers Windows మీద మాత్రమే run అవుతాయి"
+        },
+        {
+          "en": "Containers share the host's kernel; a VM has its own full operating system",
+          "te": "Containers host kernel ని share చేసుకుంటాయి; VM కి సొంత full operating system ఉంటుంది"
+        },
+        {
+          "en": "A VM starts faster than a container",
+          "te": "VM container కంటే fast గా start అవుతుంది"
+        },
+        {
+          "en": "Containers always need more memory than VMs",
+          "te": "Containers కి ఎప్పుడూ VMs కంటే ఎక్కువ memory కావాలి"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Containers are like flats in one building: they share the host kernel, so they are small and start in seconds. A VM carries a whole OS and boots like a separate house.",
+        "te": "Containers ఒకే building లోని flats లాంటివి: host kernel ని share చేసుకుంటాయి, అందుకే చిన్నగా ఉంటాయి, seconds లో start అవుతాయి. VM మొత్తం OS ని మోసుకెళ్తుంది, ప్రత్యేక ఇల్లులా boot అవుతుంది."
+      }
+    },
+    {
+      "id": "docker-q2",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "An image is to a container as...",
+        "te": "Image కి container కి సంబంధం ఏ దాని లాంటిది?"
+      },
+      "options": [
+        {
+          "en": "A lorry is to a road",
+          "te": "Lorry కి road లాగా"
+        },
+        {
+          "en": "A dish is to a recipe",
+          "te": "వంటకం కి recipe లాగా"
+        },
+        {
+          "en": "A recipe is to the dish cooked from it",
+          "te": "Recipe కి దానితో వండిన వంటకం లాగా"
+        },
+        {
+          "en": "A password is to a username",
+          "te": "Password కి username లాగా"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The image is the read-only recipe. A container is one running \"dish\" made from it. One image can start many containers.",
+        "te": "Image అంటే read-only recipe. Container అంటే దానితో తయారైన ఒక running \"వంటకం\". ఒకే image నుంచి చాలా containers start చేయొచ్చు."
+      }
+    },
+    {
+      "id": "docker-q3",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that lists only the RUNNING containers.",
+        "te": "Run అవుతున్న containers ని మాత్రమే list చేసే command type చేయండి."
+      },
+      "accept": [
+        "docker ps",
+        "docker container ls",
+        "docker container list",
+        "docker container ps"
+      ],
+      "explain": {
+        "en": "docker ps (or docker container ls) shows running containers. Add -a to also see stopped ones.",
+        "te": "docker ps (లేదా docker container ls) running containers ని చూపిస్తుంది. Stop అయినవి కూడా చూడాలంటే -a add చేయండి."
+      }
+    },
+    {
+      "id": "docker-q4",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "You run docker run -d -p 8080:80 nginx. Which URL opens the nginx page from your laptop?",
+        "te": "మీరు docker run -d -p 8080:80 nginx run చేశారు. మీ laptop నుంచి nginx page ఏ URL తో open అవుతుంది?"
+      },
+      "options": [
+        {
+          "en": "http://localhost:80",
+          "te": "http://localhost:80"
+        },
+        {
+          "en": "http://nginx:8080",
+          "te": "http://nginx:8080"
+        },
+        {
+          "en": "http://localhost:8443",
+          "te": "http://localhost:8443"
+        },
+        {
+          "en": "http://localhost:8080",
+          "te": "http://localhost:8080"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "In -p HOST:CONTAINER, the left side is your machine. Host port 8080 forwards to container port 80.",
+        "te": "-p HOST:CONTAINER లో ఎడమవైపు మీ machine. Host port 8080 container port 80 కి forward చేస్తుంది."
+      }
+    },
+    {
+      "id": "docker-q5",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command to show the logs of a container named web.",
+        "te": "web అనే container logs చూపించే command type చేయండి."
+      },
+      "accept": [
+        "docker logs web",
+        "docker container logs web"
+      ],
+      "explain": {
+        "en": "docker logs prints what the main process wrote to stdout and stderr. Add -f to follow live.",
+        "te": "docker logs main process stdout, stderr కి రాసినది print చేస్తుంది. Live గా చూడటానికి -f add చేయండి."
+      }
+    },
+    {
+      "id": "docker-q6",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "You run docker run ubuntu and it stops immediately. Why?",
+        "te": "docker run ubuntu run చేస్తే వెంటనే stop అవుతుంది. ఎందుకు?"
+      },
+      "options": [
+        {
+          "en": "The main process (bash with no terminal) finished, and a container lives only as long as its main process",
+          "te": "Main process (terminal లేని bash) పూర్తయిపోయింది, container దాని main process ఉన్నంత వరకే బతుకుతుంది"
+        },
+        {
+          "en": "Ubuntu images are broken on Docker",
+          "te": "Docker లో Ubuntu images పాడయ్యాయి"
+        },
+        {
+          "en": "Docker needs a paid licence to run Ubuntu",
+          "te": "Ubuntu run చేయడానికి Docker కి paid licence కావాలి"
+        },
+        {
+          "en": "The port was not published",
+          "te": "Port publish చేయలేదు"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "No long-running process means the container exits with code 0. Use docker run -it ubuntu bash to get a shell, or run a real server.",
+        "te": "ఎక్కువసేపు run అయ్యే process లేకపోతే container code 0 తో exit అవుతుంది. Shell కావాలంటే docker run -it ubuntu bash వాడండి, లేదా నిజమైన server run చేయండి."
+      }
+    },
+    {
+      "id": "docker-q7",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "Where do images like nginx and postgres come from by default?",
+        "te": "nginx, postgres లాంటి images default గా ఎక్కడి నుంచి వస్తాయి?"
+      },
+      "options": [
+        {
+          "en": "GitHub",
+          "te": "GitHub"
+        },
+        {
+          "en": "Docker Hub",
+          "te": "Docker Hub"
+        },
+        {
+          "en": "Your laptop's hard disk only",
+          "te": "మీ laptop hard disk నుంచి మాత్రమే"
+        },
+        {
+          "en": "Amazon ECR",
+          "te": "Amazon ECR"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Docker Hub is the default public registry. Companies also use ECR, Artifact Registry, ACR, Nexus, JFrog or Harbor.",
+        "te": "Docker Hub default public registry. Companies ECR, Artifact Registry, ACR, Nexus, JFrog, Harbor కూడా వాడతాయి."
+      }
+    },
+    {
+      "id": "docker-q8",
+      "level": "beginner",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that opens an interactive sh shell inside a running container named web.",
+        "te": "Run అవుతున్న web container లోపల interactive sh shell open చేసే command type చేయండి."
+      },
+      "accept": [
+        "docker exec -it web sh",
+        "docker exec -ti web sh",
+        "docker container exec -it web sh",
+        "docker exec -it web /bin/sh"
+      ],
+      "explain": {
+        "en": "docker exec runs a new command in a running container; -i keeps input open and -t gives a terminal.",
+        "te": "docker exec run అవుతున్న container లో కొత్త command run చేస్తుంది; -i input open గా ఉంచుతుంది, -t terminal ఇస్తుంది."
+      }
+    },
+    {
+      "id": "docker-q9",
+      "level": "beginner",
+      "type": "mcq",
+      "q": {
+        "en": "What does the tag \"latest\" really mean?",
+        "te": "\"latest\" tag అసలు అర్థం ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "Docker guarantees it is the newest version",
+          "te": "అది కొత్త version అని Docker guarantee చేస్తుంది"
+        },
+        {
+          "en": "It is the most secure version",
+          "te": "అది అత్యంత secure version"
+        },
+        {
+          "en": "It is only the default tag used when no tag is given; it may not be the newest",
+          "te": "Tag ఇవ్వనప్పుడు వాడే default tag మాత్రమే; కొత్తది కాకపోవచ్చు"
+        },
+        {
+          "en": "It means the image was built today",
+          "te": "Image ఈ రోజు build అయ్యిందని అర్థం"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"latest\" is just a name. In real deployments use clear version or commit tags so you know what is running.",
+        "te": "\"latest\" కేవలం ఒక పేరు. నిజమైన deployments లో ఏం run అవుతుందో తెలియడానికి clear version లేదా commit tags వాడండి."
+      }
+    },
+    {
+      "id": "docker-q10",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "Which statement about EXPOSE is correct?",
+        "te": "EXPOSE గురించి ఏది సరైనది?"
+      },
+      "options": [
+        {
+          "en": "It publishes the port to the internet",
+          "te": "Port ని internet కి publish చేస్తుంది"
+        },
+        {
+          "en": "It opens the host firewall",
+          "te": "Host firewall ని open చేస్తుంది"
+        },
+        {
+          "en": "It is required or the app cannot listen",
+          "te": "అది లేకపోతే app listen చేయలేదు"
+        },
+        {
+          "en": "It only documents the port; you still need -p to publish it",
+          "te": "Port ని document మాత్రమే చేస్తుంది; publish చేయడానికి ఇంకా -p కావాలి"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "EXPOSE is metadata for humans and tools. Publishing happens at run time with -p (or -P to publish all exposed ports to random host ports).",
+        "te": "EXPOSE మనుషులకి, tools కి metadata మాత్రమే. Publish చేయడం run time లో -p తో జరుగుతుంది (లేదా exposed ports అన్నీ random host ports కి publish చేయడానికి -P)."
+      }
+    },
+    {
+      "id": "docker-q11",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "ENTRYPOINT [\"ping\"] and CMD [\"localhost\"]. What runs with: docker run img google.com ?",
+        "te": "ENTRYPOINT [\"ping\"], CMD [\"localhost\"] ఉన్నాయి. docker run img google.com తో ఏం run అవుతుంది?"
+      },
+      "options": [
+        {
+          "en": "ping google.com",
+          "te": "ping google.com"
+        },
+        {
+          "en": "ping localhost",
+          "te": "ping localhost"
+        },
+        {
+          "en": "google.com",
+          "te": "google.com"
+        },
+        {
+          "en": "ping localhost google.com",
+          "te": "ping localhost google.com"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Arguments after the image name replace CMD, and are appended to ENTRYPOINT.",
+        "te": "Image పేరు తర్వాత ఇచ్చే arguments CMD ని replace చేస్తాయి, ENTRYPOINT తర్వాత add అవుతాయి."
+      }
+    },
+    {
+      "id": "docker-q12",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "What is the difference between ARG and ENV?",
+        "te": "ARG కి ENV కి తేడా ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "There is no difference",
+          "te": "ఏ తేడా లేదు"
+        },
+        {
+          "en": "ARG exists only during the build; ENV is also available when the container runs",
+          "te": "ARG build సమయంలో మాత్రమే ఉంటుంది; ENV container run అయ్యేటప్పుడు కూడా ఉంటుంది"
+        },
+        {
+          "en": "ENV exists only during the build; ARG is available at run time",
+          "te": "ENV build సమయంలో మాత్రమే; ARG run time లో ఉంటుంది"
+        },
+        {
+          "en": "ARG is the safe place for passwords",
+          "te": "Passwords కి ARG safe place"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "ARG is a build-time variable (--build-arg). ENV is set in the image and visible to the running app. Neither is a safe place for secrets.",
+        "te": "ARG build-time variable (--build-arg). ENV image లో set అవుతుంది, run అవుతున్న app కి కనిపిస్తుంది. ఈ రెండూ secrets కి safe కాదు."
+      }
+    },
+    {
+      "id": "docker-q13",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "Why copy requirements.txt and install packages BEFORE copying the rest of the code?",
+        "te": "మిగతా code కంటే ముందే requirements.txt copy చేసి packages ఎందుకు install చేస్తాం?"
+      },
+      "options": [
+        {
+          "en": "Docker requires that order",
+          "te": "Docker ఆ order ని తప్పనిసరి చేస్తుంది"
+        },
+        {
+          "en": "It makes the final image smaller",
+          "te": "Final image చిన్నది అవుతుంది"
+        },
+        {
+          "en": "So code changes do not invalidate the cached package-install layer, making rebuilds fast",
+          "te": "Code మారినా cached package-install layer పోదు, rebuilds fast అవుతాయి"
+        },
+        {
+          "en": "It makes the container run as non-root",
+          "te": "Container non-root గా run అవుతుంది"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "When a layer changes, every later layer is rebuilt. Rarely-changing steps go first, your code goes last.",
+        "te": "ఒక layer మారితే తర్వాతి layers అన్నీ మళ్ళీ build అవుతాయి. అరుదుగా మారే steps ముందు, మీ code చివర."
+      }
+    },
+    {
+      "id": "docker-q14",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "A web container must reach a database container by the name \"db\". What should you do?",
+        "te": "Web container \"db\" అనే పేరుతో database container ని చేరాలి. ఏం చేయాలి?"
+      },
+      "options": [
+        {
+          "en": "Publish the database port with -p 5432:5432",
+          "te": "Database port ని -p 5432:5432 తో publish చేయాలి"
+        },
+        {
+          "en": "Use the default bridge network",
+          "te": "Default bridge network వాడాలి"
+        },
+        {
+          "en": "Hard-code the database IP address",
+          "te": "Database IP address ని hard-code చేయాలి"
+        },
+        {
+          "en": "Put both containers on the same user-defined network (or use Compose)",
+          "te": "రెండు containers ని ఒకే user-defined network లో పెట్టాలి (లేదా Compose వాడాలి)"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "User-defined networks have built-in DNS, so containers find each other by name. Compose creates such a network automatically. IPs change, and publishing the DB port is a security risk.",
+        "te": "User-defined networks లో built-in DNS ఉంటుంది, containers పేరుతో ఒకదాన్ని ఒకటి కనుక్కుంటాయి. Compose అలాంటి network ని automatic గా create చేస్తుంది. IPs మారతాయి, DB port publish చేయడం security risk."
+      }
+    },
+    {
+      "id": "docker-q15",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that builds an image from the Dockerfile in the current folder and tags it myapp:1.0",
+        "te": "ప్రస్తుత folder లోని Dockerfile నుంచి image build చేసి myapp:1.0 అని tag చేసే command type చేయండి."
+      },
+      "accept": [
+        "docker build -t myapp:1.0 .",
+        "docker build --tag myapp:1.0 .",
+        "docker image build -t myapp:1.0 .",
+        "docker buildx build -t myapp:1.0 .",
+        "docker build . -t myapp:1.0"
+      ],
+      "explain": {
+        "en": "-t sets name:tag and the final dot is the build context (the folder sent to the builder).",
+        "te": "-t name:tag set చేస్తుంది, చివరి dot build context (builder కి పంపే folder)."
+      }
+    },
+    {
+      "id": "docker-q16",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "Which is the best choice to keep a production database's data?",
+        "te": "Production database data ఉంచడానికి best choice ఏది?"
+      },
+      "options": [
+        {
+          "en": "A named volume",
+          "te": "Named volume"
+        },
+        {
+          "en": "The container's writable layer",
+          "te": "Container writable layer"
+        },
+        {
+          "en": "A tmpfs mount",
+          "te": "tmpfs mount"
+        },
+        {
+          "en": "An ENV variable",
+          "te": "ENV variable"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Named volumes are managed by Docker and survive container removal. The writable layer and tmpfs are lost.",
+        "te": "Named volumes ని Docker manage చేస్తుంది, container remove చేసినా ఉంటాయి. Writable layer, tmpfs పోతాయి."
+      }
+    },
+    {
+      "id": "docker-q17",
+      "level": "intermediate",
+      "type": "cmd",
+      "q": {
+        "en": "Type the Compose v2 command that starts all services in the background.",
+        "te": "అన్ని services ని background లో start చేసే Compose v2 command type చేయండి."
+      },
+      "accept": [
+        "docker compose up -d",
+        "docker compose up --detach"
+      ],
+      "explain": {
+        "en": "docker compose up -d creates the network, volumes and containers and runs them in the background. The old docker-compose (v1) is no longer maintained.",
+        "te": "docker compose up -d network, volumes, containers create చేసి background లో run చేస్తుంది. పాత docker-compose (v1) ఇప్పుడు maintain అవ్వడం లేదు."
+      }
+    },
+    {
+      "id": "docker-q18",
+      "level": "intermediate",
+      "type": "mcq",
+      "q": {
+        "en": "What does a .dockerignore file do?",
+        "te": ".dockerignore file ఏం చేస్తుంది?"
+      },
+      "options": [
+        {
+          "en": "Hides containers from docker ps",
+          "te": "docker ps నుంచి containers ని దాచేస్తుంది"
+        },
+        {
+          "en": "Excludes files from the build context sent to the builder",
+          "te": "Builder కి పంపే build context నుంచి files ని బయట ఉంచుతుంది"
+        },
+        {
+          "en": "Stops Docker from pulling images",
+          "te": "Docker images pull చేయకుండా ఆపుతుంది"
+        },
+        {
+          "en": "Lists images that should be deleted",
+          "te": "Delete చేయాల్సిన images ని list చేస్తుంది"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "It keeps .git, node_modules, logs and secrets like .env out of the build: faster builds, smaller images, fewer leaks.",
+        "te": ".git, node_modules, logs, .env లాంటి secrets ని build బయట ఉంచుతుంది: builds fast, images చిన్నవి, leaks తక్కువ."
+      }
+    },
+    {
+      "id": "docker-q19",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "A container stopped with exit code 137 and docker inspect shows \"OOMKilled\": true. What happened?",
+        "te": "ఒక container exit code 137 తో stop అయ్యింది, docker inspect లో \"OOMKilled\": true ఉంది. ఏం జరిగింది?"
+      },
+      "options": [
+        {
+          "en": "The image tag was wrong",
+          "te": "Image tag తప్పు"
+        },
+        {
+          "en": "Someone ran docker stop",
+          "te": "ఎవరో docker stop run చేశారు"
+        },
+        {
+          "en": "It used more memory than its limit and the kernel killed it",
+          "te": "Limit కంటే ఎక్కువ memory వాడింది, kernel దాన్ని kill చేసింది"
+        },
+        {
+          "en": "The port was already in use",
+          "te": "Port ఇప్పటికే వాడుకలో ఉంది"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "137 = 128 + 9 (SIGKILL). With OOMKilled true, raise the memory limit or fix the memory leak. docker stop normally gives 143 (SIGTERM).",
+        "te": "137 = 128 + 9 (SIGKILL). OOMKilled true అయితే memory limit పెంచండి లేదా memory leak fix చేయండి. docker stop సాధారణంగా 143 (SIGTERM) ఇస్తుంది."
+      }
+    },
+    {
+      "id": "docker-q20",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "What is the main benefit of a multi-stage build?",
+        "te": "Multi-stage build ముఖ్య ఉపయోగం ఏమిటి?"
+      },
+      "options": [
+        {
+          "en": "It runs several containers at once",
+          "te": "ఒకేసారి చాలా containers run చేస్తుంది"
+        },
+        {
+          "en": "It builds images for several clouds",
+          "te": "చాలా clouds కోసం images build చేస్తుంది"
+        },
+        {
+          "en": "It removes the need for a Dockerfile",
+          "te": "Dockerfile అవసరం లేకుండా చేస్తుంది"
+        },
+        {
+          "en": "Build tools stay in an earlier stage; only the result is copied into a small final image",
+          "te": "Build tools ముందు stage లోనే ఉంటాయి; result మాత్రమే చిన్న final image లోకి copy అవుతుంది"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Compilers, source and caches never reach production, so the image is smaller and has fewer vulnerabilities.",
+        "te": "Compilers, source, caches production కి చేరవు, అందుకే image చిన్నగా, తక్కువ vulnerabilities తో ఉంటుంది."
+      }
+    },
+    {
+      "id": "docker-q21",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Your team builds on Apple silicon (arm64) laptops and the image fails on amd64 servers with \"exec format error\". Best fix?",
+        "te": "మీ team Apple silicon (arm64) laptops మీద build చేస్తుంది, amd64 servers మీద image \"exec format error\" తో fail అవుతుంది. Best fix?"
+      },
+      "options": [
+        {
+          "en": "Build a multi-arch image with docker buildx build --platform linux/amd64,linux/arm64",
+          "te": "docker buildx build --platform linux/amd64,linux/arm64 తో multi-arch image build చేయాలి"
+        },
+        {
+          "en": "Switch the base image to alpine",
+          "te": "Base image ని alpine కి మార్చాలి"
+        },
+        {
+          "en": "Add EXPOSE to the Dockerfile",
+          "te": "Dockerfile లో EXPOSE add చేయాలి"
+        },
+        {
+          "en": "Run the container with --privileged",
+          "te": "Container ని --privileged తో run చేయాలి"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"exec format error\" means the CPU architecture does not match. buildx pushes one tag with variants for each platform; each machine pulls the right one. Building in CI on amd64 also works.",
+        "te": "\"exec format error\" అంటే CPU architecture match అవ్వలేదు. buildx ప్రతి platform కి variants తో ఒకే tag push చేస్తుంది; ప్రతి machine సరైనది pull చేస్తుంది. amd64 CI లో build చేయడం కూడా పని చేస్తుంది."
+      }
+    },
+    {
+      "id": "docker-q22",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "What is the safest way to use a private npm token during docker build?",
+        "te": "docker build సమయంలో private npm token వాడటానికి safest way ఏది?"
+      },
+      "options": [
+        {
+          "en": "Pass it with ARG NPM_TOKEN",
+          "te": "ARG NPM_TOKEN తో pass చేయడం"
+        },
+        {
+          "en": "Use a BuildKit secret mount (RUN --mount=type=secret) with docker build --secret",
+          "te": "docker build --secret తో BuildKit secret mount (RUN --mount=type=secret) వాడటం"
+        },
+        {
+          "en": "Write it in ENV and unset it in the next layer",
+          "te": "ENV లో రాసి తర్వాతి layer లో unset చేయడం"
+        },
+        {
+          "en": "COPY the .npmrc file and delete it later",
+          "te": ".npmrc file COPY చేసి తర్వాత delete చేయడం"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Secret mounts are available only during that RUN step and are never stored in any layer. ARG, ENV and copied files remain visible in the image history or layers.",
+        "te": "Secret mounts ఆ RUN step లో మాత్రమే ఉంటాయి, ఏ layer లోనూ store అవ్వవు. ARG, ENV, copy చేసిన files image history లేదా layers లో కనిపిస్తాయి."
+      }
+    },
+    {
+      "id": "docker-q23",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Since Kubernetes v1.24 removed dockershim, what happens to images built with Docker?",
+        "te": "Kubernetes v1.24 dockershim ని తీసేసిన తర్వాత, Docker తో build చేసిన images ఏమవుతాయి?"
+      },
+      "options": [
+        {
+          "en": "They can no longer run on Kubernetes",
+          "te": "ఇక Kubernetes మీద run అవ్వవు"
+        },
+        {
+          "en": "They must be rebuilt with Podman",
+          "te": "Podman తో మళ్ళీ build చేయాలి"
+        },
+        {
+          "en": "They still run, because they are standard OCI images that containerd or CRI-O can run",
+          "te": "ఇంకా run అవుతాయి, ఎందుకంటే అవి containerd లేదా CRI-O run చేయగల standard OCI images"
+        },
+        {
+          "en": "They run only on managed clusters like EKS",
+          "te": "EKS లాంటి managed clusters మీద మాత్రమే run అవుతాయి"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Only Kubernetes' direct use of Docker Engine as the node runtime was removed. Images follow the OCI standard and work with any compliant runtime.",
+        "te": "Node runtime గా Docker Engine ని Kubernetes నేరుగా వాడటం మాత్రమే తీసేశారు. Images OCI standard ని follow చేస్తాయి, ఏ compliant runtime తో అయినా పని చేస్తాయి."
+      }
+    },
+    {
+      "id": "docker-q24",
+      "level": "advanced",
+      "type": "cmd",
+      "q": {
+        "en": "Type the command that shows how much disk space images, containers, volumes and build cache use.",
+        "te": "Images, containers, volumes, build cache ఎంత disk space వాడుతున్నాయో చూపించే command type చేయండి."
+      },
+      "accept": [
+        "docker system df",
+        "docker system df -v"
+      ],
+      "explain": {
+        "en": "docker system df gives a summary; then clean with docker image prune, docker builder prune or docker system prune (carefully).",
+        "te": "docker system df summary ఇస్తుంది; తర్వాత docker image prune, docker builder prune లేదా docker system prune తో (జాగ్రత్తగా) clean చేయండి."
+      }
+    },
+    {
+      "id": "docker-q25",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Why is mounting /var/run/docker.sock into an application container dangerous?",
+        "te": "Application container లోకి /var/run/docker.sock mount చేయడం ఎందుకు ప్రమాదం?"
+      },
+      "options": [
+        {
+          "en": "It makes the container slower",
+          "te": "Container slow అవుతుంది"
+        },
+        {
+          "en": "It fills the disk with logs",
+          "te": "Logs తో disk నిండిపోతుంది"
+        },
+        {
+          "en": "It breaks container networking",
+          "te": "Container networking break అవుతుంది"
+        },
+        {
+          "en": "Anyone controlling that container can command the Docker daemon, which is close to root on the host",
+          "te": "ఆ container ని control చేసే ఎవరైనా Docker daemon కి commands ఇవ్వొచ్చు, అది host మీద దాదాపు root తో సమానం"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "With the socket, an attacker can start a privileged container that mounts the host's root file system. Treat docker.sock like a root password.",
+        "te": "Socket ఉంటే attacker host root file system ని mount చేసే privileged container start చేయొచ్చు. docker.sock ని root password లాగా చూడండి."
+      }
+    },
+    {
+      "id": "docker-q26",
+      "level": "advanced",
+      "type": "mcq",
+      "q": {
+        "en": "Which tagging practice is best for production deployments?",
+        "te": "Production deployments కి ఏ tagging practice best?"
+      },
+      "options": [
+        {
+          "en": "Unique, immutable tags such as the Git commit SHA or a semantic version, promoting the same image through environments",
+          "te": "Git commit SHA లేదా semantic version లాంటి unique, immutable tags; అదే image ని environments మధ్య promote చేయడం"
+        },
+        {
+          "en": "Always deploy latest so servers get updates",
+          "te": "Servers కి updates రావడానికి ఎప్పుడూ latest deploy చేయడం"
+        },
+        {
+          "en": "Rebuild the image separately for dev, test and prod",
+          "te": "dev, test, prod కి వేరువేరుగా image rebuild చేయడం"
+        },
+        {
+          "en": "Use the date as a tag and overwrite it during the day",
+          "te": "Date ని tag గా వాడి, రోజంతా overwrite చేయడం"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Unique tags tell you exactly what runs and make rollback easy. Rebuilding per environment means prod may not run what you tested.",
+        "te": "Unique tags ఏం run అవుతుందో exact గా చెప్తాయి, rollback easy చేస్తాయి. ప్రతి environment కి rebuild చేస్తే test చేసింది prod లో run అవ్వకపోవచ్చు."
+      }
+    }
+  ],
+  "interview": [
+    {
+      "id": "docker-i1",
+      "level": "beginner",
+      "q": {
+        "en": "What is Docker and why do companies use it?",
+        "te": "Docker అంటే ఏమిటి, companies ఎందుకు వాడతాయి?"
+      },
+      "a": {
+        "en": "Docker is a platform to **build, ship and run applications in containers**. A container packs the app with its libraries and settings, so it behaves the same on a developer laptop, a test server and production.\n\nCompanies use it because:\n- It removes \"works on my machine\" problems.\n- Containers start in seconds and are light, so we can run many on one server and scale fast.\n- The same image moves through dev, test and prod, which makes CI/CD pipelines simple and releases repeatable.\n- It is the base for Kubernetes, which most companies use to run containers at scale.",
+        "te": "Docker అనేది **applications ని containers లో build, ship, run చేయడానికి ఒక platform**. Container app ని దాని libraries, settings తో కలిపి pack చేస్తుంది, అందుకే developer laptop లో, test server లో, production లో ఒకేలా పని చేస్తుంది.\n\nCompanies ఎందుకు వాడతాయంటే:\n- \"నా machine లో పని చేస్తుంది\" problems పోతాయి.\n- Containers seconds లో start అవుతాయి, light గా ఉంటాయి, ఒకే server మీద చాలా run చేయొచ్చు, fast గా scale చేయొచ్చు.\n- అదే image dev, test, prod లో వెళ్తుంది, అందుకే CI/CD pipelines simple, releases repeatable.\n- చాలా companies containers ని పెద్ద స్థాయిలో run చేయడానికి వాడే Kubernetes కి ఇదే base."
+      }
+    },
+    {
+      "id": "docker-i2",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between a container and a virtual machine?",
+        "te": "Container కి virtual machine కి తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "A **VM** virtualises hardware. Each VM runs a full guest operating system with its own kernel on a hypervisor, so it is heavy (GBs) and boots in minutes, but isolation is very strong.\n\nA **container** virtualises the operating system. All containers share the host's Linux kernel and are isolated using **namespaces** (what a process can see) and **cgroups** (what it can use). They are small (MBs), start in seconds and have lower overhead.\n\nIn practice, companies often run containers **inside** VMs — for example Kubernetes nodes on EC2 instances — to get both fast deployment and strong isolation.",
+        "te": "**VM** hardware ని virtualise చేస్తుంది. ప్రతి VM hypervisor మీద తన సొంత kernel తో full guest operating system run చేస్తుంది, అందుకే heavy (GBs), boot అవ్వడానికి నిమిషాలు పడుతుంది, కానీ isolation చాలా బలంగా ఉంటుంది.\n\n**Container** operating system ని virtualise చేస్తుంది. అన్ని containers host Linux kernel ని share చేసుకుంటాయి, **namespaces** (process కి ఏం కనిపిస్తుంది) మరియు **cgroups** (ఎంత వాడొచ్చు) తో isolate అవుతాయి. చిన్నవి (MBs), seconds లో start అవుతాయి, overhead తక్కువ.\n\nనిజానికి companies తరచూ containers ని VMs **లోపల** run చేస్తాయి — ఉదా: EC2 instances మీద Kubernetes nodes — fast deployment, strong isolation రెండూ వస్తాయి."
+      }
+    },
+    {
+      "id": "docker-i3",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between an image and a container?",
+        "te": "Image కి container కి తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "An **image** is a read-only template: a stack of layers with the app, its dependencies and a minimal file system, plus metadata like the default command. It is built from a Dockerfile and stored in a registry.\n\nA **container** is a running (or stopped) instance of an image. Docker adds a thin **writable layer** on top, plus its own network, process space and name.\n\nSimple analogy: the image is a recipe, the container is the dish. From one image you can run many containers, and deleting a container removes its writable layer but not the image.",
+        "te": "**Image** అంటే read-only template: app, దాని dependencies, minimal file system ఉన్న layers stack, దానితో పాటు default command లాంటి metadata. Dockerfile నుంచి build అవుతుంది, registry లో store అవుతుంది.\n\n**Container** అంటే image యొక్క running (లేదా stopped) instance. Docker దాని పైన ఒక పలుచని **writable layer**, సొంత network, process space, పేరు add చేస్తుంది.\n\nSimple analogy: image recipe, container వంటకం. ఒకే image నుంచి చాలా containers run చేయొచ్చు; container delete చేస్తే దాని writable layer పోతుంది కానీ image పోదు."
+      }
+    },
+    {
+      "id": "docker-i4",
+      "level": "beginner",
+      "q": {
+        "en": "Explain the docker run command and its most useful options.",
+        "te": "docker run command, దాని ముఖ్యమైన options వివరించండి."
+      },
+      "a": {
+        "en": "`docker run` creates a container from an image and starts it; if the image is missing locally it pulls it first. Useful options:\n- `-d` — run in the background (detached).\n- `--name web` — give a fixed name instead of a random one.\n- `-p 8080:80` — publish host port 8080 to container port 80.\n- `-e KEY=value` / `--env-file` — environment variables.\n- `-v name:/path` — attach a volume or bind mount.\n- `--network appnet` — join a network.\n- `--rm` — delete the container when it exits (good for one-off tasks).\n- `-it` — interactive terminal, for shells.\n- `--restart unless-stopped`, `--memory`, `--cpus` — reliability and limits.\n\nExample: `docker run -d --name web -p 8080:80 --restart unless-stopped nginx:1.27`.",
+        "te": "`docker run` ఒక image నుంచి container create చేసి start చేస్తుంది; image local గా లేకపోతే ముందు pull చేస్తుంది. ఉపయోగపడే options:\n- `-d` — background లో run (detached).\n- `--name web` — random పేరు బదులు fixed పేరు.\n- `-p 8080:80` — host port 8080 ని container port 80 కి publish.\n- `-e KEY=value` / `--env-file` — environment variables.\n- `-v name:/path` — volume లేదా bind mount attach.\n- `--network appnet` — ఒక network లో join.\n- `--rm` — exit అయ్యాక container delete (one-off tasks కి మంచిది).\n- `-it` — shells కోసం interactive terminal.\n- `--restart unless-stopped`, `--memory`, `--cpus` — reliability, limits.\n\nExample: `docker run -d --name web -p 8080:80 --restart unless-stopped nginx:1.27`."
+      }
+    },
+    {
+      "id": "docker-i5",
+      "level": "beginner",
+      "q": {
+        "en": "What is a Docker registry? Name a few.",
+        "te": "Docker registry అంటే ఏమిటి? కొన్ని పేర్లు చెప్పండి."
+      },
+      "a": {
+        "en": "A registry is a server that **stores and distributes images**. You `docker push` an image after building it in CI, and servers or Kubernetes nodes `docker pull` it to run it.\n\nExamples:\n- **Docker Hub** — default public registry with official images.\n- **Amazon ECR**, Google **Artifact Registry**, **Azure Container Registry** — managed cloud registries that integrate with IAM.\n- **JFrog Artifactory**, **Sonatype Nexus**, **Harbor** — self-hosted or enterprise registries, often also storing Maven, npm and other packages.\n- **GitHub Container Registry (ghcr.io)**.\n\nCompanies usually keep images in a private registry, with access control, vulnerability scanning and retention rules.",
+        "te": "Registry అంటే **images ని store చేసి distribute చేసే server**. CI లో build చేసిన తర్వాత image ని `docker push` చేస్తాం, servers లేదా Kubernetes nodes దాన్ని run చేయడానికి `docker pull` చేస్తాయి.\n\nExamples:\n- **Docker Hub** — official images ఉన్న default public registry.\n- **Amazon ECR**, Google **Artifact Registry**, **Azure Container Registry** — IAM తో integrate అయ్యే managed cloud registries.\n- **JFrog Artifactory**, **Sonatype Nexus**, **Harbor** — self-hosted లేదా enterprise registries, తరచూ Maven, npm లాంటి packages కూడా store చేస్తాయి.\n- **GitHub Container Registry (ghcr.io)**.\n\nCompanies సాధారణంగా images ని private registry లో ఉంచుతాయి — access control, vulnerability scanning, retention rules తో."
+      }
+    },
+    {
+      "id": "docker-i6",
+      "level": "beginner",
+      "q": {
+        "en": "How do you see what is happening inside a running container?",
+        "te": "Run అవుతున్న container లోపల ఏం జరుగుతుందో ఎలా చూస్తారు?"
+      },
+      "a": {
+        "en": "I use a few commands in order:\n- `docker ps` — is it running, what ports, how long up.\n- `docker logs -f <name>` — the app's output on stdout/stderr; this is usually the fastest clue.\n- `docker exec -it <name> sh` — open a shell inside to check files, env variables (`env`), or test connectivity with `curl`.\n- `docker inspect <name>` — full details: state, exit code, IP, mounts, environment, restart count.\n- `docker stats` — live CPU and memory usage.\n- `docker top <name>` — processes inside.\n\nIf the image has no shell (distroless), I rely on logs and inspect, or start a temporary debug container on the same network.",
+        "te": "నేను order లో కొన్ని commands వాడతాను:\n- `docker ps` — run అవుతుందా, ఏ ports, ఎంతసేపటి నుంచి up.\n- `docker logs -f <name>` — stdout/stderr మీద app output; సాధారణంగా ఇదే fastest clue.\n- `docker exec -it <name> sh` — లోపల shell open చేసి files, env variables (`env`) check చేయడం, లేదా `curl` తో connectivity test చేయడం.\n- `docker inspect <name>` — full details: state, exit code, IP, mounts, environment, restart count.\n- `docker stats` — live CPU, memory usage.\n- `docker top <name>` — లోపల ఉన్న processes.\n\nImage లో shell లేకపోతే (distroless), logs, inspect మీద ఆధారపడతాను, లేదా అదే network మీద ఒక temporary debug container start చేస్తాను."
+      }
+    },
+    {
+      "id": "docker-i7",
+      "level": "beginner",
+      "q": {
+        "en": "What happens to data inside a container when you remove it? How do you keep data?",
+        "te": "Container remove చేస్తే దాని లోపలి data ఏమవుతుంది? Data ని ఎలా ఉంచుకుంటారు?"
+      },
+      "a": {
+        "en": "Anything written into the container's writable layer is **deleted with the container**. Stopping and starting keeps it, but `docker rm` removes it.\n\nTo keep data I use:\n- **Named volumes** (`-v pgdata:/var/lib/postgresql/data`) — managed by Docker, best for databases and production data, survive container removal and upgrades.\n- **Bind mounts** (`-v /host/path:/container/path`) — map a host folder; good for development or config files.\n\nSo the container stays disposable — I can replace it with a new image version — while the data lives outside it. For important data I also take backups of the volume.",
+        "te": "Container writable layer లో రాసినది ఏదైనా **container తో పాటే delete అవుతుంది**. Stop చేసి start చేస్తే ఉంటుంది, కానీ `docker rm` చేస్తే పోతుంది.\n\nData ఉంచుకోవడానికి నేను వాడేవి:\n- **Named volumes** (`-v pgdata:/var/lib/postgresql/data`) — Docker manage చేస్తుంది, databases, production data కి best, container remove చేసినా, upgrade చేసినా ఉంటాయి.\n- **Bind mounts** (`-v /host/path:/container/path`) — host folder ని map చేస్తాయి; development లేదా config files కి మంచిది.\n\nఅలా container పారేసేదిగా ఉంటుంది — కొత్త image version తో replace చేయొచ్చు — data మాత్రం దాని బయట ఉంటుంది. ముఖ్యమైన data కి volume backups కూడా తీసుకుంటాను."
+      }
+    },
+    {
+      "id": "docker-i8",
+      "level": "beginner",
+      "q": {
+        "en": "What is the difference between docker stop and docker kill?",
+        "te": "docker stop కి docker kill కి తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "`docker stop` is **graceful**: it sends **SIGTERM** to the main process, waits (10 seconds by default, change with `-t`), and only then sends **SIGKILL**. The app gets time to finish requests, close connections and save state.\n\n`docker kill` sends **SIGKILL** immediately (or another signal with `--signal`). The process has no chance to clean up.\n\nI use `docker stop` normally and `docker kill` only when a container is stuck. If stop always takes the full 10 seconds, the app is probably not handling SIGTERM — often because CMD uses shell form, so the signal goes to `/bin/sh` instead of the app.",
+        "te": "`docker stop` **graceful**: main process కి **SIGTERM** పంపి, wait చేస్తుంది (default 10 seconds, `-t` తో మార్చొచ్చు), ఆ తర్వాతే **SIGKILL** పంపుతుంది. App కి requests పూర్తి చేసి, connections close చేసి, state save చేసుకునే time దొరుకుతుంది.\n\n`docker kill` వెంటనే **SIGKILL** పంపుతుంది (లేదా `--signal` తో వేరే signal). Process కి clean up చేసే chance ఉండదు.\n\nనేను సాధారణంగా `docker stop` వాడతాను, container stuck అయినప్పుడు మాత్రమే `docker kill`. Stop ఎప్పుడూ పూర్తి 10 seconds తీసుకుంటే, app SIGTERM ని handle చేయడం లేదని అర్థం — తరచూ CMD shell form లో ఉండటం వల్ల signal app కి కాకుండా `/bin/sh` కి వెళ్తుంది."
+      }
+    },
+    {
+      "id": "docker-i9",
+      "level": "intermediate",
+      "q": {
+        "en": "What is the difference between CMD and ENTRYPOINT?",
+        "te": "CMD కి ENTRYPOINT కి తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "Both define what runs when the container starts.\n- **CMD** sets the **default** command or arguments. Anything you type after the image name in `docker run` **replaces** it.\n- **ENTRYPOINT** sets the **fixed executable**. Arguments from `docker run` (or CMD) are **appended** to it. You override it only with `--entrypoint`.\n\nCommon pattern: `ENTRYPOINT [\"python\", \"manage.py\"]` plus `CMD [\"runserver\", \"0.0.0.0:8000\"]`, so `docker run img migrate` runs a different sub-command with the same program. Another pattern is an `entrypoint.sh` that does setup and ends with `exec \"$@\"`.\n\nAlways prefer the **exec form** (JSON array) so the app runs as PID 1 and receives SIGTERM.",
+        "te": "రెండూ container start అయినప్పుడు ఏం run అవ్వాలో define చేస్తాయి.\n- **CMD** **default** command లేదా arguments set చేస్తుంది. `docker run` లో image పేరు తర్వాత మీరు type చేసింది దాన్ని **replace** చేస్తుంది.\n- **ENTRYPOINT** **fixed executable** set చేస్తుంది. `docker run` (లేదా CMD) నుంచి వచ్చే arguments దానికి **append** అవుతాయి. `--entrypoint` తో మాత్రమే override చేయొచ్చు.\n\nCommon pattern: `ENTRYPOINT [\"python\", \"manage.py\"]` తో పాటు `CMD [\"runserver\", \"0.0.0.0:8000\"]`, అప్పుడు `docker run img migrate` అదే program తో వేరే sub-command run చేస్తుంది. ఇంకో pattern: setup చేసి చివర `exec \"$@\"` తో ముగిసే `entrypoint.sh`.\n\nఎప్పుడూ **exec form** (JSON array) వాడండి, అప్పుడు app PID 1 గా run అయి SIGTERM అందుకుంటుంది."
+      }
+    },
+    {
+      "id": "docker-i10",
+      "level": "intermediate",
+      "q": {
+        "en": "COPY vs ADD — which do you use and why?",
+        "te": "COPY vs ADD — మీరు ఏది వాడతారు, ఎందుకు?"
+      },
+      "a": {
+        "en": "Both copy files into the image. **COPY** does only that: copy files from the build context (or from another stage with `--from`). It is predictable and is the recommended default.\n\n**ADD** has extra behaviour: it can fetch a remote URL or Git repository, and it **automatically extracts** a local tar archive. Those hidden extras can surprise you — a `.tar.gz` you wanted to copy gets unpacked — and remote downloads make builds less reproducible unless you verify them with `--checksum`.\n\nSo I use COPY by default, and ADD only when I deliberately want local tar extraction or a verified remote download.",
+        "te": "రెండూ files ని image లోకి copy చేస్తాయి. **COPY** ఆ పని మాత్రమే చేస్తుంది: build context నుంచి (లేదా `--from` తో ఇంకో stage నుంచి) files copy. Predictable గా ఉంటుంది, recommended default ఇదే.\n\n**ADD** కి extra behaviour ఉంది: remote URL లేదా Git repository ని fetch చేయగలదు, local tar archive ని **automatic గా extract** చేస్తుంది. ఈ దాచిన extras surprise చేయొచ్చు — copy చేయాలనుకున్న `.tar.gz` unpack అయిపోతుంది — remote downloads ని `--checksum` తో verify చేయకపోతే builds reproducible గా ఉండవు.\n\nఅందుకే default గా COPY వాడతాను, local tar extraction లేదా verified remote download కావాలనుకున్నప్పుడు మాత్రమే ADD."
+      }
+    },
+    {
+      "id": "docker-i11",
+      "level": "intermediate",
+      "q": {
+        "en": "How does the Docker build cache work, and how do you write a Dockerfile to use it well?",
+        "te": "Docker build cache ఎలా పని చేస్తుంది, దాన్ని బాగా వాడేలా Dockerfile ఎలా రాస్తారు?"
+      },
+      "a": {
+        "en": "Each instruction creates a layer. On rebuild, Docker reuses a cached layer if the instruction text is the same and, for COPY/ADD, the copied files' contents are unchanged. As soon as one layer misses the cache, **all later layers are rebuilt**.\n\nSo I:\n- Put stable steps first (base image, OS packages), then dependency manifests (`package.json`, `requirements.txt`, `pom.xml`) and the install step, and **copy the source code last**.\n- Use a `.dockerignore` so irrelevant files (like `.git`) do not bust the cache.\n- Combine `apt-get update && apt-get install` in one RUN.\n- Use BuildKit cache mounts for package managers, and in CI use `--cache-from`/`--cache-to` with a registry because CI runners start empty.",
+        "te": "ప్రతి instruction ఒక layer create చేస్తుంది. Rebuild చేసినప్పుడు instruction text అదే ఉండి, COPY/ADD కి copy చేసిన files content మారకపోతే Docker cached layer ని reuse చేస్తుంది. ఒక layer cache miss అయిన వెంటనే **తర్వాతి layers అన్నీ మళ్ళీ build అవుతాయి**.\n\nఅందుకే నేను:\n- Stable steps ముందు (base image, OS packages), తర్వాత dependency manifests (`package.json`, `requirements.txt`, `pom.xml`), install step, **source code చివర copy** చేస్తాను.\n- అనవసరమైన files (`.git` లాంటివి) cache ని పాడు చేయకుండా `.dockerignore` వాడతాను.\n- `apt-get update && apt-get install` ఒకే RUN లో కలుపుతాను.\n- Package managers కి BuildKit cache mounts వాడతాను, CI runners ఖాళీగా start అవుతాయి కాబట్టి CI లో registry తో `--cache-from`/`--cache-to` వాడతాను."
+      }
+    },
+    {
+      "id": "docker-i12",
+      "level": "intermediate",
+      "q": {
+        "en": "Volumes vs bind mounts — when would you use each?",
+        "te": "Volumes vs bind mounts — ఎప్పుడు ఏది వాడతారు?"
+      },
+      "a": {
+        "en": "**Named volumes** are created and managed by Docker (stored under Docker's data directory). They are portable, work the same on every OS, can use volume drivers (NFS, cloud disks), and are the right choice for **persistent application data** like databases in production.\n\n**Bind mounts** map an exact host path into the container. The container sees live changes, so they are great for **local development** (hot reload of source code) and for injecting config files or certificates. Downsides: they depend on the host's folder layout and permissions, and they give the container direct access to host files.\n\nThere is also **tmpfs** for in-memory, non-persistent data such as sensitive temporary files.",
+        "te": "**Named volumes** ని Docker create చేసి manage చేస్తుంది (Docker data directory కింద store అవుతాయి). Portable, ప్రతి OS మీద ఒకేలా పని చేస్తాయి, volume drivers (NFS, cloud disks) వాడొచ్చు, production లో databases లాంటి **persistent application data** కి సరైన choice.\n\n**Bind mounts** ఒక exact host path ని container లోకి map చేస్తాయి. Container కి live changes కనిపిస్తాయి, అందుకే **local development** (source code hot reload) కి, config files లేదా certificates inject చేయడానికి చాలా బాగుంటాయి. Downsides: host folder layout, permissions మీద ఆధారపడతాయి, container కి host files మీద నేరుగా access ఇస్తాయి.\n\nSensitive temporary files లాంటి memory లో మాత్రమే ఉండే, persistent కాని data కోసం **tmpfs** కూడా ఉంది."
+      }
+    },
+    {
+      "id": "docker-i13",
+      "level": "intermediate",
+      "q": {
+        "en": "Explain Docker networking. How do two containers talk to each other?",
+        "te": "Docker networking వివరించండి. రెండు containers ఒకదానితో ఒకటి ఎలా మాట్లాడతాయి?"
+      },
+      "a": {
+        "en": "Docker has network drivers: **bridge** (default, private network on one host), **host** (share the host's network stack, no isolation), **none**, **overlay** (multi-host, Swarm) and **macvlan** (container gets its own MAC/IP on the LAN).\n\nFor two containers I create a **user-defined bridge network** and attach both. Docker's embedded DNS then resolves container names, so the app connects to `db:5432`. On the default bridge, name resolution does not work.\n\nContainers on the same network talk on **container ports** directly; `-p` is only for traffic from outside the host. I publish only the front-facing service and keep databases unpublished. Docker Compose creates a network per project automatically, with service names as DNS names.",
+        "te": "Docker లో network drivers ఉన్నాయి: **bridge** (default, ఒక host మీద private network), **host** (host network stack share, isolation లేదు), **none**, **overlay** (multi-host, Swarm), **macvlan** (LAN మీద container కి సొంత MAC/IP).\n\nరెండు containers కోసం నేను ఒక **user-defined bridge network** create చేసి రెండింటినీ attach చేస్తాను. అప్పుడు Docker embedded DNS container పేర్లని resolve చేస్తుంది, app `db:5432` కి connect అవుతుంది. Default bridge మీద name resolution పని చేయదు.\n\nఒకే network లోని containers నేరుగా **container ports** మీద మాట్లాడతాయి; `-p` host బయటి నుంచి వచ్చే traffic కోసం మాత్రమే. ముందు ఉండే service ని మాత్రమే publish చేస్తాను, databases ని publish చేయను. Docker Compose ప్రతి project కి network ని automatic గా create చేస్తుంది, service names DNS names అవుతాయి."
+      }
+    },
+    {
+      "id": "docker-i14",
+      "level": "intermediate",
+      "q": {
+        "en": "What is Docker Compose and when would you not use it?",
+        "te": "Docker Compose అంటే ఏమిటి, ఎప్పుడు వాడరు?"
+      },
+      "a": {
+        "en": "Docker Compose defines a **multi-container application in one YAML file** (`compose.yaml`): services, images or build contexts, ports, environment, volumes, networks, health checks and dependencies. `docker compose up -d` starts everything; `docker compose down` removes it. I use the v2 plugin command `docker compose`; the old Python `docker-compose` v1 is no longer maintained.\n\nIt is ideal for **local development**, **integration tests in CI** (spin up the app with its database, run tests, tear down) and **small single-host deployments**.\n\nI would not use it alone for production systems that need multiple hosts, automatic failover, rolling updates, autoscaling or service discovery across nodes — that is where **Kubernetes** (or a managed service like ECS) fits.",
+        "te": "Docker Compose **ఒక multi-container application ని ఒకే YAML file లో** (`compose.yaml`) define చేస్తుంది: services, images లేదా build contexts, ports, environment, volumes, networks, health checks, dependencies. `docker compose up -d` అన్నీ start చేస్తుంది; `docker compose down` తీసేస్తుంది. నేను v2 plugin command `docker compose` వాడతాను; పాత Python `docker-compose` v1 ఇప్పుడు maintain అవ్వడం లేదు.\n\n**Local development**, **CI లో integration tests** (app ని database తో start చేసి, tests run చేసి, తీసేయడం), **ఒకే host మీద చిన్న deployments** కి ఇది ideal.\n\nచాలా hosts, automatic failover, rolling updates, autoscaling, nodes మధ్య service discovery కావాల్సిన production systems కి దీన్ని ఒక్కటే వాడను — అక్కడ **Kubernetes** (లేదా ECS లాంటి managed service) సరిపోతుంది."
+      }
+    },
+    {
+      "id": "docker-i15",
+      "level": "intermediate",
+      "q": {
+        "en": "How would you reduce the size of a Docker image?",
+        "te": "Docker image size ని ఎలా తగ్గిస్తారు?"
+      },
+      "a": {
+        "en": "My checklist:\n1. **Multi-stage build** — compile in a builder stage, copy only the artifact to the final stage.\n2. **Smaller base** — `-slim`, `distroless`, or `alpine` (after testing musl compatibility); `scratch` for static Go binaries.\n3. **.dockerignore** — exclude `.git`, `node_modules`, test data, local builds.\n4. **Install only what is needed** — `--no-install-recommends`, production dependencies only (`npm ci --omit=dev`), `pip --no-cache-dir`.\n5. **Clean in the same RUN** — remove apt lists and caches in the layer that created them.\n6. **Measure** — `docker images`, `docker history`, and tools like `dive` to find large layers.\n\nSmaller images pull faster, scale faster on new nodes and have fewer CVEs.",
+        "te": "నా checklist:\n1. **Multi-stage build** — builder stage లో compile చేసి, artifact మాత్రమే final stage కి copy.\n2. **చిన్న base** — `-slim`, `distroless`, లేదా `alpine` (musl compatibility test చేశాక); static Go binaries కి `scratch`.\n3. **.dockerignore** — `.git`, `node_modules`, test data, local builds బయట ఉంచడం.\n4. **కావాల్సినవి మాత్రమే install** — `--no-install-recommends`, production dependencies మాత్రమే (`npm ci --omit=dev`), `pip --no-cache-dir`.\n5. **అదే RUN లో clean** — apt lists, caches ని అవి create అయిన layer లోనే తీసేయడం.\n6. **Measure** — `docker images`, `docker history`, పెద్ద layers కనుక్కోవడానికి `dive` లాంటి tools.\n\nచిన్న images fast గా pull అవుతాయి, కొత్త nodes మీద fast గా scale అవుతాయి, CVEs తక్కువ."
+      }
+    },
+    {
+      "id": "docker-i16",
+      "level": "intermediate",
+      "q": {
+        "en": "What is a HEALTHCHECK and how is it different from the container just \"running\"?",
+        "te": "HEALTHCHECK అంటే ఏమిటి, container కేవలం \"running\" గా ఉండటానికి తేడా ఏమిటి?"
+      },
+      "a": {
+        "en": "\"Running\" only means the main process is alive. The app could be stuck, deadlocked or unable to reach its database and still show as Up.\n\nA **HEALTHCHECK** is a command Docker runs periodically inside the container, for example `curl -f http://localhost:8080/health || exit 1`, with `--interval`, `--timeout`, `--start-period` and `--retries`. Docker then shows the status as **starting**, **healthy** or **unhealthy** in `docker ps`.\n\nCompose can use it with `depends_on: condition: service_healthy`, so the app waits until the database is ready. Note: plain Docker does not restart an unhealthy container by itself; orchestrators act on it. Kubernetes ignores the Dockerfile HEALTHCHECK and uses its own liveness and readiness probes.",
+        "te": "\"Running\" అంటే main process బతికి ఉంది అని మాత్రమే. App stuck అయినా, deadlock అయినా, database ని చేరలేకపోయినా ఇంకా Up అని చూపిస్తుంది.\n\n**HEALTHCHECK** అంటే Docker container లోపల periodic గా run చేసే command, ఉదా: `curl -f http://localhost:8080/health || exit 1`, దానితో `--interval`, `--timeout`, `--start-period`, `--retries`. అప్పుడు Docker `docker ps` లో status ని **starting**, **healthy**, లేదా **unhealthy** గా చూపిస్తుంది.\n\nCompose దీన్ని `depends_on: condition: service_healthy` తో వాడొచ్చు, అప్పుడు database ready అయ్యే వరకు app wait చేస్తుంది. గమనిక: plain Docker unhealthy container ని తనంతట తాను restart చేయదు; orchestrators దాని మీద action తీసుకుంటాయి. Kubernetes Dockerfile HEALTHCHECK ని ignore చేసి, తన సొంత liveness, readiness probes వాడుతుంది."
+      }
+    },
+    {
+      "id": "docker-i17",
+      "level": "intermediate",
+      "q": {
+        "en": "How do you pass configuration and secrets to a container?",
+        "te": "Container కి configuration, secrets ఎలా pass చేస్తారు?"
+      },
+      "a": {
+        "en": "**Configuration** (non-secret): environment variables with `-e` or `--env-file`, Compose `environment:` / `.env`, or mounted config files. The same image is used everywhere; only config changes per environment (twelve-factor style).\n\n**Secrets** need more care:\n- Never bake them into the image (no `ENV PASSWORD=...`, no copied `.env`) — anyone with the image can read them via `docker history` or `docker inspect`.\n- At build time, use BuildKit `--secret` mounts.\n- At run time, prefer the platform's secret store: Docker Swarm/Compose secrets mounted as files under `/run/secrets`, Kubernetes Secrets, or a manager like AWS Secrets Manager or HashiCorp Vault.\n- Remember env variables can leak into logs and `inspect` output, so files are often safer than env vars.",
+        "te": "**Configuration** (secret కానిది): `-e` లేదా `--env-file` తో environment variables, Compose `environment:` / `.env`, లేదా mount చేసిన config files. అదే image ప్రతి చోటా వాడతాం; ప్రతి environment కి config మాత్రమే మారుతుంది (twelve-factor style).\n\n**Secrets** కి ఎక్కువ జాగ్రత్త కావాలి:\n- వాటిని image లో పెట్టకండి (`ENV PASSWORD=...` వద్దు, `.env` copy వద్దు) — image ఉన్న ఎవరైనా `docker history` లేదా `docker inspect` తో చదవొచ్చు.\n- Build time లో BuildKit `--secret` mounts వాడండి.\n- Run time లో platform secret store వాడండి: `/run/secrets` కింద files గా mount అయ్యే Docker Swarm/Compose secrets, Kubernetes Secrets, లేదా AWS Secrets Manager, HashiCorp Vault లాంటి manager.\n- Env variables logs లోకి, `inspect` output లోకి leak అవ్వొచ్చు, అందుకే తరచూ env vars కంటే files safer."
+      }
+    },
+    {
+      "id": "docker-i18",
+      "level": "advanced",
+      "q": {
+        "en": "A container keeps restarting in production. How do you troubleshoot it?",
+        "te": "Production లో ఒక container మళ్ళీ మళ్ళీ restart అవుతుంది. ఎలా troubleshoot చేస్తారు?"
+      },
+      "a": {
+        "en": "1. `docker ps -a` — check the status, restart count and the **exit code**.\n2. `docker logs --tail 200 <c>` (and logs of the previous run) — usually the error is there: missing env var, bad config, failed DB connection, port already in use.\n3. `docker inspect <c>` — `State.ExitCode`, `State.OOMKilled`, `RestartCount`, the actual command, mounts and env.\n4. Map the exit code: **1** app error, **126/127** bad command or path, **137** SIGKILL (check OOMKilled → raise memory or fix leak), **139** segfault, **143** SIGTERM.\n5. Reproduce: run the same image interactively with `--entrypoint sh` to test the startup script, file permissions and connectivity.\n6. Check the host: `docker events`, disk space (`docker system df`, `df -h`), and `dmesg` for OOM killer messages.\n7. Check what changed: new image tag, config, secret or dependency — roll back to the last good tag if users are affected.",
+        "te": "1. `docker ps -a` — status, restart count, **exit code** check చేస్తాను.\n2. `docker logs --tail 200 <c>` (మరియు ముందు run logs) — సాధారణంగా error అక్కడే ఉంటుంది: env var లేకపోవడం, తప్పు config, DB connection fail, port ఇప్పటికే వాడుకలో.\n3. `docker inspect <c>` — `State.ExitCode`, `State.OOMKilled`, `RestartCount`, నిజమైన command, mounts, env.\n4. Exit code అర్థం: **1** app error, **126/127** తప్పు command లేదా path, **137** SIGKILL (OOMKilled check → memory పెంచడం లేదా leak fix), **139** segfault, **143** SIGTERM.\n5. Reproduce: అదే image ని `--entrypoint sh` తో interactive గా run చేసి startup script, file permissions, connectivity test చేస్తాను.\n6. Host check: `docker events`, disk space (`docker system df`, `df -h`), OOM killer messages కోసం `dmesg`.\n7. ఏం మారిందో check: కొత్త image tag, config, secret లేదా dependency — users మీద ప్రభావం ఉంటే last good tag కి rollback చేస్తాను."
+      }
+    },
+    {
+      "id": "docker-i19",
+      "level": "advanced",
+      "q": {
+        "en": "How do you secure Docker containers and images?",
+        "te": "Docker containers, images ని ఎలా secure చేస్తారు?"
+      },
+      "a": {
+        "en": "**Image level:** minimal trusted base images (official, slim or distroless) pinned by version or digest; multi-stage builds so no compilers ship; regular rebuilds for patches; vulnerability scanning in CI (Docker Scout, Trivy, or the registry's scanner) with a policy to block critical fixable CVEs; no secrets in layers; SBOMs and image signing in mature setups.\n\n**Runtime level:** run as a non-root `USER`; `--read-only` root file system; `--cap-drop ALL` and add back only needed capabilities; `no-new-privileges`; resource limits; never `--privileged` or mount `docker.sock`; only publish needed ports; user namespaces or rootless Docker/Podman where possible.\n\n**Supply chain:** pin CI tools and actions to exact versions or SHAs — the 2026 compromise of the Trivy scanner's releases and GitHub Action tags showed why moving tags are risky.",
+        "te": "**Image level:** version లేదా digest తో pin చేసిన minimal trusted base images (official, slim, లేదా distroless); compilers ship అవ్వకుండా multi-stage builds; patches కోసం regular rebuilds; CI లో vulnerability scanning (Docker Scout, Trivy, లేదా registry scanner), fix ఉన్న critical CVEs ని block చేసే policy తో; layers లో secrets ఉండకూడదు; mature setups లో SBOMs, image signing.\n\n**Runtime level:** non-root `USER` గా run; `--read-only` root file system; `--cap-drop ALL` చేసి కావాల్సిన capabilities మాత్రమే add; `no-new-privileges`; resource limits; `--privileged` లేదా `docker.sock` mount ఎప్పుడూ వద్దు; కావాల్సిన ports మాత్రమే publish; వీలైన చోట user namespaces లేదా rootless Docker/Podman.\n\n**Supply chain:** CI tools, actions ని exact versions లేదా SHAs కి pin చేయాలి — 2026 లో Trivy scanner releases, GitHub Action tags compromise అవ్వడం moving tags ఎంత risky అని చూపించింది."
+      }
+    },
+    {
+      "id": "docker-i20",
+      "level": "advanced",
+      "q": {
+        "en": "Explain how containers are isolated on Linux. Can a container break out?",
+        "te": "Linux మీద containers ఎలా isolate అవుతాయి? Container బయటికి break out అవ్వగలదా?"
+      },
+      "a": {
+        "en": "Isolation comes from kernel features:\n- **Namespaces** — PID, network, mount, UTS (hostname), IPC and user namespaces give each container its own view of processes, network, files and hostname.\n- **cgroups** — limit and account CPU, memory, PIDs and I/O.\n- **Capabilities** — root's powers are split; Docker drops many by default.\n- **seccomp** — blocks dangerous system calls; **AppArmor/SELinux** add mandatory access control.\n\nBecause all containers share **one kernel**, a kernel bug or a misconfiguration can allow escape. Classic mistakes are `--privileged`, mounting `docker.sock` or sensitive host paths, adding `SYS_ADMIN`, and running as root. Defences: non-root users, rootless mode or user namespaces, keeping the host kernel patched, and for untrusted workloads stronger sandboxes like gVisor or Kata Containers (VM-level isolation).",
+        "te": "Isolation kernel features నుంచి వస్తుంది:\n- **Namespaces** — PID, network, mount, UTS (hostname), IPC, user namespaces ప్రతి container కి processes, network, files, hostname మీద తనదైన view ఇస్తాయి.\n- **cgroups** — CPU, memory, PIDs, I/O ని limit చేసి account చేస్తాయి.\n- **Capabilities** — root powers విభజించబడతాయి; Docker default గా చాలా వాటిని drop చేస్తుంది.\n- **seccomp** — ప్రమాదకరమైన system calls ని block చేస్తుంది; **AppArmor/SELinux** mandatory access control add చేస్తాయి.\n\nఅన్ని containers **ఒకే kernel** ని share చేసుకుంటాయి కాబట్టి, kernel bug లేదా misconfiguration వల్ల escape సాధ్యం. Classic తప్పులు: `--privileged`, `docker.sock` లేదా sensitive host paths mount చేయడం, `SYS_ADMIN` add చేయడం, root గా run చేయడం. రక్షణ: non-root users, rootless mode లేదా user namespaces, host kernel patch చేసి ఉంచడం, నమ్మలేని workloads కి gVisor లేదా Kata Containers (VM-level isolation) లాంటి బలమైన sandboxes."
+      }
+    },
+    {
+      "id": "docker-i21",
+      "level": "advanced",
+      "q": {
+        "en": "Design a CI/CD flow for building and releasing Docker images.",
+        "te": "Docker images build చేసి release చేయడానికి CI/CD flow design చేయండి."
+      },
+      "a": {
+        "en": "1. **On every pull request:** lint the Dockerfile (hadolint), build with BuildKit using registry cache (`--cache-from/--cache-to`), run unit tests inside the build or in a test stage, run integration tests with Docker Compose, and scan the image; fail on critical fixable CVEs.\n2. **On merge to main:** build once, tag with the **Git SHA** (plus a semantic version on release), build multi-arch if needed with `buildx --platform`, push to the private registry (ECR, Artifact Registry, Artifactory, Nexus), generate an SBOM and sign the image.\n3. **Deploy:** promote the **same digest** through dev → staging → prod by updating the tag in Helm values or a GitOps repo; never rebuild per environment.\n4. **Registry hygiene:** immutable release tags, retention policies to delete old untagged images, pull-through cache for Docker Hub to avoid rate limits.\n5. **Rollback:** redeploy the previous known-good tag.\n\nTools: Jenkins or GitHub Actions for CI, with actions and tool images pinned to exact versions.",
+        "te": "1. **ప్రతి pull request మీద:** Dockerfile lint (hadolint), registry cache (`--cache-from/--cache-to`) తో BuildKit build, build లోపల లేదా test stage లో unit tests, Docker Compose తో integration tests, image scan; fix ఉన్న critical CVEs ఉంటే fail.\n2. **main కి merge అయినప్పుడు:** ఒక్కసారి build, **Git SHA** తో tag (release కి semantic version కూడా), కావాలంటే `buildx --platform` తో multi-arch, private registry కి push (ECR, Artifact Registry, Artifactory, Nexus), SBOM generate చేసి image sign.\n3. **Deploy:** Helm values లో లేదా GitOps repo లో tag update చేసి **అదే digest** ని dev → staging → prod కి promote; ప్రతి environment కి rebuild వద్దు.\n4. **Registry hygiene:** immutable release tags, పాత untagged images delete చేసే retention policies, rate limits తప్పించుకోవడానికి Docker Hub కి pull-through cache.\n5. **Rollback:** ముందు పని చేసిన known-good tag ని redeploy.\n\nTools: CI కి Jenkins లేదా GitHub Actions, actions మరియు tool images ని exact versions కి pin చేసి."
+      }
+    },
+    {
+      "id": "docker-i22",
+      "level": "advanced",
+      "q": {
+        "en": "What is the PID 1 problem in containers?",
+        "te": "Containers లో PID 1 problem అంటే ఏమిటి?"
+      },
+      "a": {
+        "en": "Inside a container, the main process runs as **PID 1**. In Linux, PID 1 is special: it does **not get default signal handlers**, so if the app does not explicitly handle SIGTERM, `docker stop` is ignored and the container is killed after the timeout. PID 1 is also expected to **reap zombie processes**; apps that spawn children without reaping them leak zombies.\n\nProblems get worse with the **shell form** (`CMD python app.py`), where `/bin/sh` is PID 1 and may not forward signals to the app.\n\nFixes: use the **exec form** so the app itself is PID 1 and handles SIGTERM; in entrypoint scripts end with `exec \"$@\"`; or add a tiny init with `docker run --init` (tini) or install tini/dumb-init as the ENTRYPOINT. This gives clean, fast shutdowns during deployments.",
+        "te": "Container లోపల main process **PID 1** గా run అవుతుంది. Linux లో PID 1 special: దానికి **default signal handlers ఉండవు**, కాబట్టి app SIGTERM ని explicit గా handle చేయకపోతే `docker stop` ignore అవుతుంది, timeout తర్వాత container kill అవుతుంది. PID 1 **zombie processes ని reap** చేయాలి కూడా; children ని spawn చేసి reap చేయని apps zombies ని leak చేస్తాయి.\n\n**Shell form** (`CMD python app.py`) లో ఇది ఇంకా ఎక్కువ — అక్కడ `/bin/sh` PID 1 అవుతుంది, signals ని app కి forward చేయకపోవచ్చు.\n\nFixes: **exec form** వాడండి, అప్పుడు app నే PID 1 అయి SIGTERM handle చేస్తుంది; entrypoint scripts ని `exec \"$@\"` తో ముగించండి; లేదా `docker run --init` (tini) తో చిన్న init add చేయండి, లేదా tini/dumb-init ని ENTRYPOINT గా install చేయండి. దీనితో deployments సమయంలో shutdowns clean గా, fast గా అవుతాయి."
+      }
+    },
+    {
+      "id": "docker-i23",
+      "level": "advanced",
+      "q": {
+        "en": "Docker, containerd, runc, Podman, CRI-O — how do they relate?",
+        "te": "Docker, containerd, runc, Podman, CRI-O — వీటి మధ్య సంబంధం ఏమిటి?"
+      },
+      "a": {
+        "en": "They are layers of the same stack, glued by **OCI standards** (image format and runtime spec):\n- **runc** — the low-level OCI runtime that creates a container process with namespaces and cgroups.\n- **containerd** — a daemon that pulls images, manages storage and snapshots, and supervises containers via runc. It implements Kubernetes' **CRI**, so kubelet talks to it directly.\n- **Docker Engine (dockerd)** — the developer platform on top of containerd: CLI, BuildKit builds, networking, volumes, Compose.\n- **CRI-O** — a minimal CRI runtime built only for Kubernetes (OpenShift's default).\n- **Podman** — a daemonless, rootless-friendly alternative CLI that is largely Docker-compatible, with pods and systemd integration.\n\nBecause everything follows OCI, an image built by Docker, Podman or buildah runs on any of them. That is why Kubernetes could remove dockershim in v1.24 without breaking images.",
+        "te": "ఇవన్నీ ఒకే stack లోని layers, **OCI standards** (image format, runtime spec) తో కలిసి ఉంటాయి:\n- **runc** — namespaces, cgroups తో container process ని create చేసే low-level OCI runtime.\n- **containerd** — images pull చేసి, storage, snapshots manage చేసి, runc ద్వారా containers ని supervise చేసే daemon. Kubernetes **CRI** ని implement చేస్తుంది, కాబట్టి kubelet నేరుగా దానితో మాట్లాడుతుంది.\n- **Docker Engine (dockerd)** — containerd పైన developer platform: CLI, BuildKit builds, networking, volumes, Compose.\n- **CRI-O** — Kubernetes కోసమే తయారైన minimal CRI runtime (OpenShift default).\n- **Podman** — daemon లేని, rootless కి అనుకూలమైన alternative CLI, చాలా వరకు Docker-compatible, pods మరియు systemd integration తో.\n\nఅన్నీ OCI ని follow చేస్తాయి కాబట్టి, Docker, Podman లేదా buildah తో build చేసిన image వీటిలో దేని మీదైనా run అవుతుంది. అందుకే Kubernetes v1.24 లో dockershim ని తీసేసినా images break అవ్వలేదు."
+      }
+    },
+    {
+      "id": "docker-i24",
+      "level": "advanced",
+      "q": {
+        "en": "Your CI builds take 15 minutes. How would you speed up Docker builds?",
+        "te": "మీ CI builds 15 నిమిషాలు పడుతున్నాయి. Docker builds ని ఎలా fast చేస్తారు?"
+      },
+      "a": {
+        "en": "First I measure which steps are slow (BuildKit prints timing per step). Then:\n- **Layer order** — dependency manifests and install before source code, so code changes hit the cache.\n- **Persistent cache in CI** — runners start empty, so use `--cache-from/--cache-to type=registry` (or the CI's cache backend) to reuse layers between runs.\n- **Cache mounts** — `RUN --mount=type=cache` for pip, npm, Maven or Go module caches.\n- **Smaller build context** — a strict `.dockerignore` so gigabytes of `.git` or artifacts are not uploaded.\n- **Multi-stage parallelism** — BuildKit builds independent stages in parallel; split tests and assets into separate stages.\n- **Native builders** for multi-arch instead of slow QEMU emulation.\n- **Smaller, pinned base images**, and a registry mirror close to the runners to cut pull time.\n\nTypical result: builds drop from 15 minutes to 2-4 minutes for code-only changes.",
+        "te": "ముందు ఏ steps slow గా ఉన్నాయో measure చేస్తాను (BuildKit ప్రతి step timing print చేస్తుంది). తర్వాత:\n- **Layer order** — source code కంటే ముందు dependency manifests, install, అప్పుడు code మార్పులకి cache hit అవుతుంది.\n- **CI లో persistent cache** — runners ఖాళీగా start అవుతాయి, కాబట్టి runs మధ్య layers reuse చేయడానికి `--cache-from/--cache-to type=registry` (లేదా CI cache backend).\n- **Cache mounts** — pip, npm, Maven, Go module caches కి `RUN --mount=type=cache`.\n- **చిన్న build context** — GBs `.git` లేదా artifacts upload అవ్వకుండా strict `.dockerignore`.\n- **Multi-stage parallelism** — BuildKit ఒకదానితో ఒకటి సంబంధం లేని stages ని parallel గా build చేస్తుంది; tests, assets ని వేరు stages గా split చేయడం.\n- Slow QEMU emulation బదులు multi-arch కి **native builders**.\n- **చిన్న, pin చేసిన base images**, pull time తగ్గించడానికి runners దగ్గరగా registry mirror.\n\nసాధారణ result: code మాత్రమే మారితే builds 15 నిమిషాల నుంచి 2-4 నిమిషాలకి తగ్గుతాయి."
+      }
+    },
+    {
+      "id": "docker-i25",
+      "level": "advanced",
+      "q": {
+        "en": "An app works locally with docker run but users cannot reach it on the cloud server. Walk through your checks.",
+        "te": "docker run తో app local గా పని చేస్తుంది, కానీ cloud server మీద users చేరలేకపోతున్నారు. మీ checks వివరించండి."
+      },
+      "a": {
+        "en": "I go layer by layer, from inside out:\n1. **Container running?** `docker ps` — status Up, not restarting; check `docker logs`.\n2. **App listening correctly?** `docker exec <c> ss -lntp` (or curl localhost inside). It must bind to `0.0.0.0`, not `127.0.0.1`, and on the expected port.\n3. **Port published?** `docker ps` shows `0.0.0.0:80->8080/tcp`; the right side must match the app's port.\n4. **Host level:** `curl localhost:80` on the server; check the OS firewall (ufw, firewalld, iptables) and that nothing else holds the port.\n5. **Cloud level:** security group / firewall rule allows inbound on that port from the users' IPs; network ACLs; the instance has a public IP or sits behind a load balancer whose target group health check passes.\n6. **DNS/TLS:** the domain points to the right IP, and the certificate is valid.\n\nNarrowing it down this way tells me exactly which layer is blocking traffic.",
+        "te": "లోపలి నుంచి బయటికి, layer by layer వెళ్తాను:\n1. **Container run అవుతుందా?** `docker ps` — status Up, restart అవ్వడం లేదు; `docker logs` check.\n2. **App సరిగ్గా listen చేస్తుందా?** `docker exec <c> ss -lntp` (లేదా లోపల curl localhost). `127.0.0.1` కి కాకుండా `0.0.0.0` కి, సరైన port మీద bind అవ్వాలి.\n3. **Port publish అయ్యిందా?** `docker ps` లో `0.0.0.0:80->8080/tcp` కనిపించాలి; కుడివైపు app port తో match అవ్వాలి.\n4. **Host level:** server మీద `curl localhost:80`; OS firewall (ufw, firewalld, iptables) check, ఆ port ని వేరే ఏదీ పట్టుకోలేదని check.\n5. **Cloud level:** users IPs నుంచి ఆ port మీద inbound కి security group / firewall rule allow చేస్తుందా; network ACLs; instance కి public IP ఉందా లేదా load balancer వెనుక ఉండి target group health check pass అవుతుందా.\n6. **DNS/TLS:** domain సరైన IP కి point అవుతుందా, certificate valid గా ఉందా.\n\nఇలా narrow down చేస్తే traffic ని ఏ layer block చేస్తుందో exact గా తెలుస్తుంది."
+      }
+    }
+  ],
+  "cheatsheet": [
+    {
+      "cmd": "docker run -d --name web -p 8080:80 nginx:1.27",
+      "desc": {
+        "en": "Start a container in the background with a name and a published port (host 8080 → container 80).",
+        "te": "Name, publish చేసిన port (host 8080 → container 80) తో background లో container start చేయండి."
+      }
+    },
+    {
+      "cmd": "docker ps -a",
+      "desc": {
+        "en": "List all containers, including stopped ones, with status and exit codes.",
+        "te": "Stop అయినవి కూడా కలిపి అన్ని containers ని status, exit codes తో list చేస్తుంది."
+      }
+    },
+    {
+      "cmd": "docker logs -f --tail 100 web",
+      "desc": {
+        "en": "Follow the last 100 log lines of a container live.",
+        "te": "Container చివరి 100 log lines ని live గా follow చేస్తుంది."
+      }
+    },
+    {
+      "cmd": "docker exec -it web sh",
+      "desc": {
+        "en": "Open a shell inside a running container.",
+        "te": "Run అవుతున్న container లోపల shell open చేస్తుంది."
+      }
+    },
+    {
+      "cmd": "docker stop web && docker rm web",
+      "desc": {
+        "en": "Stop a container gracefully, then delete it (or use docker rm -f web).",
+        "te": "Container ని graceful గా stop చేసి, తర్వాత delete చేస్తుంది (లేదా docker rm -f web వాడండి)."
+      }
+    },
+    {
+      "cmd": "docker build -t myapp:1.0 .",
+      "desc": {
+        "en": "Build an image from the Dockerfile in the current folder and tag it.",
+        "te": "ప్రస్తుత folder లోని Dockerfile నుంచి image build చేసి tag చేస్తుంది."
+      }
+    },
+    {
+      "cmd": "docker images / docker rmi myapp:1.0",
+      "desc": {
+        "en": "List local images / remove an image.",
+        "te": "Local images list చేయడం / ఒక image ని remove చేయడం."
+      }
+    },
+    {
+      "cmd": "docker tag myapp:1.0 registry.example.com/team/myapp:1.0 && docker push registry.example.com/team/myapp:1.0",
+      "desc": {
+        "en": "Re-tag an image for a registry and upload it (run docker login first).",
+        "te": "Registry కోసం image ని re-tag చేసి upload చేస్తుంది (ముందు docker login చేయండి)."
+      }
+    },
+    {
+      "cmd": "docker inspect web --format '{{.State.ExitCode}} {{.State.OOMKilled}}'",
+      "desc": {
+        "en": "Show exit code and whether the container was killed for using too much memory.",
+        "te": "Exit code, మరియు ఎక్కువ memory వాడినందుకు container kill అయ్యిందా అని చూపిస్తుంది."
+      }
+    },
+    {
+      "cmd": "docker stats",
+      "desc": {
+        "en": "Live CPU, memory, network and disk usage per container.",
+        "te": "ప్రతి container live CPU, memory, network, disk usage."
+      }
+    },
+    {
+      "cmd": "docker volume create pgdata / docker run -v pgdata:/var/lib/postgresql/data ...",
+      "desc": {
+        "en": "Create a named volume and mount it so data survives container removal.",
+        "te": "Named volume create చేసి mount చేయడం, container remove చేసినా data ఉంటుంది."
+      }
+    },
+    {
+      "cmd": "docker network create appnet / docker run --network appnet ...",
+      "desc": {
+        "en": "Create a user-defined network; containers on it reach each other by name.",
+        "te": "User-defined network create చేయడం; అందులోని containers పేరుతో ఒకదాన్ని ఒకటి చేరతాయి."
+      }
+    },
+    {
+      "cmd": "docker compose up -d --build / docker compose logs -f / docker compose down -v",
+      "desc": {
+        "en": "Start (and rebuild) all services, follow logs, stop and remove everything including volumes.",
+        "te": "అన్ని services start (మరియు rebuild), logs follow, volumes తో సహా అన్నీ stop చేసి remove."
+      }
+    },
+    {
+      "cmd": "docker run -it --rm --entrypoint sh myapp:1.0",
+      "desc": {
+        "en": "Debug an image that crashes at start: open a shell instead of its normal command.",
+        "te": "Start లోనే crash అయ్యే image ని debug చేయడం: normal command బదులు shell open చేయడం."
+      }
+    },
+    {
+      "cmd": "docker run -d --memory=512m --cpus=1 --restart unless-stopped myapp:1.0",
+      "desc": {
+        "en": "Run with memory and CPU limits and an automatic restart policy.",
+        "te": "Memory, CPU limits మరియు automatic restart policy తో run చేయడం."
+      }
+    },
+    {
+      "cmd": "docker buildx build --platform linux/amd64,linux/arm64 -t repo/app:1.0 --push .",
+      "desc": {
+        "en": "Build and push one tag that works on both Intel/AMD and ARM machines.",
+        "te": "Intel/AMD, ARM రెండు machines మీద పని చేసే ఒకే tag ని build చేసి push చేయడం."
+      }
+    },
+    {
+      "cmd": "docker system df / docker system prune",
+      "desc": {
+        "en": "See disk usage / remove stopped containers, unused networks, dangling images and build cache (asks first).",
+        "te": "Disk usage చూడటం / stop అయిన containers, వాడని networks, dangling images, build cache తీసేయడం (ముందు అడుగుతుంది)."
+      }
+    },
+    {
+      "cmd": "docker scout cves myapp:1.0",
+      "desc": {
+        "en": "List known vulnerabilities (CVEs) in an image with Docker Scout.",
+        "te": "Docker Scout తో image లోని తెలిసిన vulnerabilities (CVEs) list చేయడం."
+      }
+    }
+  ],
+  "resources": [
+    {
+      "title": "Docker Docs – Get started",
+      "url": "https://docs.docker.com/get-started/",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Official starting point: install Docker, then follow the guided tutorial to build and run your first app.",
+        "te": "Official starting point: Docker install చేసి, మొదటి app build చేసి run చేయడానికి guided tutorial follow అవ్వండి."
+      }
+    },
+    {
+      "title": "Docker Tutorial for beginners in Telugu (Telugu DevOps Guru, YouTube playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLuJTeEt6HH9dXxr42hAJZTO5xr8YMlkxX",
+      "kind": "video",
+      "level": "beginner",
+      "lang": "te",
+      "free": true,
+      "note": {
+        "en": "A full beginner Docker course in Telugu (about 19 videos). Watch one video, then practise the same commands in the labs here.",
+        "te": "తెలుగులో పూర్తి beginner Docker course (సుమారు 19 videos). ఒక video చూసి, అవే commands ఇక్కడి labs లో practice చేయండి."
+      }
+    },
+    {
+      "title": "Docker Tutorial for beginners in Telugu – Deep (Technical Adda, YouTube playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLGv2x6mk3qVEGhpY3bivI3BXrvvfmcSlv",
+      "kind": "video",
+      "level": "beginner",
+      "lang": "te",
+      "free": true,
+      "note": {
+        "en": "A short Telugu playlist (6 videos) that explains Docker concepts step by step; good for revision.",
+        "te": "Docker concepts ని step by step వివరించే చిన్న తెలుగు playlist (6 videos); revision కి బాగుంటుంది."
+      }
+    },
+    {
+      "title": "Dockerfile reference",
+      "url": "https://docs.docker.com/reference/dockerfile/",
+      "kind": "docs",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "The exact meaning of every Dockerfile instruction (COPY, ADD, ARG, ENV, HEALTHCHECK...). Keep it open while writing Dockerfiles.",
+        "te": "ప్రతి Dockerfile instruction (COPY, ADD, ARG, ENV, HEALTHCHECK...) exact అర్థం. Dockerfiles రాసేటప్పుడు దీన్ని open చేసి ఉంచండి."
+      }
+    },
+    {
+      "title": "Docker – Building best practices",
+      "url": "https://docs.docker.com/build/building/best-practices/",
+      "kind": "docs",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Docker's own checklist: multi-stage builds, small base images, cache use, pinning, non-root users. Great interview revision.",
+        "te": "Docker సొంత checklist: multi-stage builds, చిన్న base images, cache వాడకం, pinning, non-root users. Interview revision కి చాలా బాగుంటుంది."
+      }
+    },
+    {
+      "title": "Docker Compose documentation",
+      "url": "https://docs.docker.com/compose/",
+      "kind": "docs",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "How to describe multi-container apps in compose.yaml and run them with docker compose.",
+        "te": "Multi-container apps ని compose.yaml లో describe చేసి docker compose తో run చేయడం ఎలాగో."
+      }
+    },
+    {
+      "title": "docker/awesome-compose (sample apps)",
+      "url": "https://github.com/docker/awesome-compose",
+      "kind": "repo",
+      "level": "intermediate",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Dozens of ready compose.yaml examples (Flask, Spring, React, WordPress...). Clone one and run docker compose up -d to learn by doing.",
+        "te": "చాలా ready compose.yaml examples (Flask, Spring, React, WordPress...). ఒకటి clone చేసి docker compose up -d run చేసి చేస్తూ నేర్చుకోండి."
+      }
+    },
+    {
+      "title": "iximiuz Labs – Docker playground",
+      "url": "https://labs.iximiuz.com/playgrounds/docker",
+      "kind": "playground",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Browser-based Linux machine with Docker; needs a free account and sessions are time-limited. Use it if Docker will not run on your laptop.",
+        "te": "Docker ఉన్న browser-based Linux machine; free account కావాలి, sessions కి time limit ఉంటుంది. మీ laptop లో Docker run అవ్వకపోతే ఇది వాడండి."
+      }
+    },
+    {
+      "title": "GitHub Codespaces overview",
+      "url": "https://docs.github.com/en/codespaces/overview",
+      "kind": "docs",
+      "level": "beginner",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Cloud dev environment with Docker ready; personal GitHub accounts get a monthly free quota. Ideal for the labs if your laptop is slow.",
+        "te": "Docker ready గా ఉన్న cloud dev environment; personal GitHub accounts కి monthly free quota వస్తుంది. మీ laptop slow అయితే labs కి ideal."
+      }
+    },
+    {
+      "title": "Docker Scout quickstart",
+      "url": "https://docs.docker.com/scout/quickstart/",
+      "kind": "docs",
+      "level": "advanced",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "Scan images for CVEs with docker scout and learn how to fix them — expected knowledge for mid-level roles.",
+        "te": "docker scout తో images ని CVEs కోసం scan చేసి, వాటిని fix చేయడం నేర్చుకోండి — mid-level roles కి expected knowledge."
+      }
+    },
+    {
+      "title": "bregman-arie/devops-exercises (interview questions)",
+      "url": "https://github.com/bregman-arie/devops-exercises",
+      "kind": "repo",
+      "level": "advanced",
+      "lang": "en",
+      "free": true,
+      "note": {
+        "en": "A very large free bank of DevOps interview questions, including containers and Kubernetes. Use it for self-testing after these lessons.",
+        "te": "Containers, Kubernetes తో సహా DevOps interview questions ఉన్న చాలా పెద్ద free bank. ఈ lessons తర్వాత self-testing కి వాడండి."
+      }
+    }
+  ],
+  "credits": []
+}

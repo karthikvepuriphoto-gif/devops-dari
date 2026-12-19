@@ -1,0 +1,187 @@
+// Headless test of DevOps Dari using jsdom. Usage: npm install && npm test
+import { JSDOM } from 'jsdom';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(process.argv[2]);
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/<script type="module"[^>]*><\/script>/, '');
+const dom = new JSDOM(html, { url: 'https://example.test/devops-dari/', pretendToBeVisual: true });
+const w = dom.window;
+const errors = [];
+w.console.error = (...a) => errors.push(a.join(' '));
+for (const k of ['window', 'document', 'location', 'history', 'localStorage', 'navigator', 'HTMLElement', 'Node', 'FormData', 'URLSearchParams', 'Blob', 'FileReader', 'CustomEvent', 'Event']) {
+  try { globalThis[k] = w[k]; } catch { Object.defineProperty(globalThis, k, { value: w[k], configurable: true }); }
+}
+globalThis.alert = m => errors.push('alert: ' + m);
+w.alert = globalThis.alert;
+globalThis.confirm = () => true; w.confirm = () => true;
+globalThis.scrollTo = () => {}; w.scrollTo = () => {};
+w.HTMLElement.prototype.scrollIntoView = function () {};
+let fetchCount = 0;
+globalThis.fetch = async url => {
+  fetchCount++;
+  const p = path.join(ROOT, String(url).replace(/^https?:\/\/[^/]+\/devops-dari\//, ''));
+  if (!fs.existsSync(p)) return { ok: false, status: 404, json: async () => { throw new Error('404'); } };
+  const txt = fs.readFileSync(p, 'utf8');
+  return { ok: true, status: 200, json: async () => JSON.parse(txt) };
+};
+Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async () => {} } });
+
+const tick = (ms = 15) => new Promise(r => setTimeout(r, ms));
+const app = () => w.document.getElementById('app');
+async function nav(h) { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); await tick(25); }
+async function settle() { await tick(25); }
+const fail = [];
+function check(cond, msg) { if (!cond) fail.push(msg); }
+function badRender(where) {
+  const h = app().innerHTML;
+  if (h.includes('⚠️') && h.includes('class="card err"')) fail.push(`${where}: error card: ${app().textContent.slice(0, 200)}`);
+  if (/undefined|\[object Object\]|NaN/.test(app().textContent)) fail.push(`${where}: suspicious text: ${(app().textContent.match(/.{0,60}(undefined|\[object Object\]|NaN).{0,40}/) || [''])[0]}`);
+  if (/```|\*\*[^*\s][^*]*\*\*/.test(app().textContent)) fail.push(`${where}: raw markdown left: ${(app().textContent.match(/.{0,40}(```|\*\*).{0,40}/) || [''])[0]}`);
+}
+
+await import(path.join(ROOT, 'js/app.js'));
+await settle();
+check(w.location.hash === '#/welcome', 'first visit should go to welcome, got ' + w.location.hash);
+badRender('welcome');
+// onboarding
+w.document.querySelector('[data-act=setlang][data-v=te]').click(); await settle();
+check(w.location.hash.startsWith('#/welcome?s=level'), 'after lang -> level step');
+w.document.querySelector('[data-act=setlevel][data-v=beginner]').click(); await settle();
+check(app().querySelectorAll('[data-act=setpath]').length === 9, 'nine paths offered');
+w.document.querySelector('[data-act=setpath][data-v=devops]').click(); await settle();
+check(w.location.hash === '#/path/devops', 'path chosen -> path page');
+badRender('path devops');
+await nav('#/'); badRender('home');
+check(app().textContent.includes('కొనసాగించండి'), 'home shows Continue in Telugu');
+
+const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json')));
+const paths = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/paths.json')));
+for (const p of paths) { await nav('#/path/' + p.id); badRender('path ' + p.id); }
+
+let pages = 0;
+for (const lang of ['te', 'en', 'both']) {
+  w.document.querySelector(`[data-lang=${lang}]`).click(); await settle();
+  for (const c of cat) {
+    const t = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics', c.id + '.json')));
+    for (const tab of ['learn', 'practice', 'quiz', 'interview', 'cheats', 'resources']) {
+      await nav(`#/topic/${c.id}/${tab}?level=all&role=all`); badRender(`${lang} ${c.id} ${tab}`); pages++;
+    }
+    check(app().querySelectorAll('a.res').length === t.resources.length, `${c.id} resources count`);
+    if (lang !== 'te') continue; // full content pass in Telugu + spot check others below
+    for (const l of t.lessons) { await nav(`#/topic/${c.id}/lesson/${l.id}`); badRender(`${lang} lesson ${l.id}`); pages++; check(app().querySelector('.prose').textContent.length > 200, `lesson ${l.id} body short`); }
+    for (const l of t.labs) { await nav(`#/topic/${c.id}/lab/${l.id}`); badRender(`${lang} lab ${l.id}`); pages++; check(app().querySelectorAll('.labsteps li').length === l.steps.length, `lab ${l.id} steps`); }
+  }
+}
+// both-language lesson spot check
+await nav(`#/topic/docker/lesson/${JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics/docker.json'))).lessons[0].id}`);
+check(app().querySelector('.both'), 'both mode shows two columns');
+w.document.querySelector('[data-lang=te]').click(); await settle();
+
+// learn filters
+await nav('#/topic/jira/learn?level=beginner&role=admin');
+const jira = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics/jira.json')));
+check(app().querySelectorAll('.lesson-row').length === jira.lessons.filter(l => l.level === 'beginner' && l.roles.includes('admin')).length, 'jira beginner admin filter');
+await nav('#/topic/jira/learn?level=all&role=all');
+
+// lesson done + next
+const dl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics/linux.json'))).lessons;
+await nav(`#/topic/linux/lesson/${dl[0].id}`);
+app().querySelector('[data-act=done]').click(); await settle();
+check(JSON.parse(w.localStorage.getItem('devops-dari.v1')).done[dl[0].id], 'mark done saved');
+
+// lab step tick
+await nav('#/topic/docker/lab/docker-lab1');
+const cb = app().querySelector('input[data-act=labstep]'); cb.checked = true; cb.dispatchEvent(new w.Event('change', { bubbles: true }));
+check(JSON.parse(w.localStorage.getItem('devops-dari.v1')).labSteps['docker-lab1'][0] === true, 'lab step saved');
+
+// full quiz on every topic, answering correctly
+let answered = 0;
+for (const c of cat) {
+  const t = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics', c.id + '.json')));
+  await nav(`#/quiz?topics=${c.id}&level=all&n=999&auto=1`);
+  check(w.location.hash === '#/quiz/run', 'auto quiz replaced hash');
+  for (let i = 0; i < t.quiz.length; i++) {
+    const head = app().querySelector('.qtext');
+    if (!head) { fail.push(`${c.id} quiz stopped at ${i}`); break; }
+    const qtxt = head.textContent;
+    const norm = z => z.replace(/`|\*\*/g, '').replace(/\s+/g, ' ').trim();
+    const q = t.quiz.find(x => norm(qtxt) === norm(x.q.te)) || t.quiz.find(x => norm(qtxt).includes(norm(x.q.te)));
+    if (!q) { fail.push(`${c.id}: could not match question ${qtxt.slice(0, 60)}`); break; }
+    if (q.type === 'mcq') {
+      const btns = [...app().querySelectorAll('[data-act=pick]')];
+      btns.find(b => +b.dataset.v === q.answer).click();
+    } else {
+      app().querySelector('#cmdin').value = '  ' + q.accept[q.accept.length - 1] + '  ';
+      app().querySelector('#cmdform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+    }
+    await settle();
+    const fb = app().querySelector('.feedback');
+    if (!fb || !fb.classList.contains('ok')) fail.push(`${c.id} ${q.id}: correct answer not accepted`);
+    answered++;
+    app().querySelector('[data-act=qnext]').click(); await settle();
+  }
+  check(app().textContent.includes('100%'), `${c.id} quiz summary 100%`);
+  badRender(`${c.id} quiz summary`);
+}
+// wrong answers flow
+await nav('#/quiz?topics=linux&level=beginner&n=3&auto=1');
+for (let i = 0; i < 3; i++) {
+  const pick = app().querySelector('[data-act=pick]');
+  if (pick) { // click a wrong option
+    const all = [...app().querySelectorAll('[data-act=pick]')];
+    const t = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics/linux.json')));
+    const q = t.quiz.find(x => app().querySelector('.qtext').textContent.includes(x.q.te.replace(/`|\*\*/g, '').slice(0, 25)));
+    all.find(b => +b.dataset.v !== q.answer).click();
+  } else {
+    app().querySelector('#cmdin').value = 'wrong command';
+    app().querySelector('#cmdform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+  }
+  await settle();
+  check(app().querySelector('.feedback.bad'), 'wrong answer marked wrong');
+  app().querySelector('[data-act=qnext]').click(); await settle();
+}
+check(app().textContent.includes('0/3'), 'wrong quiz summary 0/3');
+check(Object.keys(JSON.parse(w.localStorage.getItem('devops-dari.v1')).wrong).length === 3, 'three wrong saved');
+app().querySelector('[data-act=quizwrongnow]').click(); await settle();
+check(app().querySelector('.qtext'), 'review-wrong quiz starts');
+
+// quiz setup form
+await nav('#/quiz'); badRender('quiz setup');
+app().querySelector('#quizform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await tick(60);
+check(w.location.hash === '#/quiz/run' && app().querySelector('.qtext'), 'quiz form starts quiz');
+
+// interview
+await nav('#/interview'); badRender('interview setup');
+await nav('#/interview?topics=kubernetes,docker&level=all&n=5&auto=1');
+for (let i = 0; i < 5; i++) {
+  app().querySelector('[data-act=ivshow]').click(); await settle();
+  check(app().querySelector('.answer').textContent.length > 50, 'interview answer shown');
+  app().querySelector(`[data-act=ivnext][data-v=${i % 2 ? 'known' : 'again'}]`).click(); await settle();
+}
+badRender('interview summary');
+await nav('#/interview'); check(app().querySelector('[data-act=ivagain]'), 'again button on interview page');
+
+// projects
+const projects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json')));
+await nav('#/projects'); badRender('projects');
+for (const p of projects) { await nav('#/project/' + p.id); badRender('project ' + p.id); check(app().querySelectorAll('ol.psteps li').length === p.steps.length, 'project steps ' + p.id); }
+
+// search
+for (const q of ['docker', 'CrashLoopBackOff', 'కమాండ్', 'JQL', 'chmod', 'terraform state']) { await nav('#/search?q=' + encodeURIComponent(q)); badRender('search ' + q); }
+await nav('#/search?q=chmod'); check(app().querySelectorAll('.sres').length > 2, 'search finds chmod');
+await nav('#/search?q=CrashLoopBackOff'); check(app().querySelectorAll('.sres').length > 0, 'search finds CrashLoopBackOff');
+const ivlink = [...app().querySelectorAll('.sres')].find(a => a.getAttribute('href').includes('open='));
+if (ivlink) { await nav(ivlink.getAttribute('href')); badRender('search -> interview'); }
+
+// progress, about, topics
+for (const h of ['#/progress', '#/about', '#/topics', '#/paths']) { await nav(h); badRender(h); }
+
+// english UI spot check
+w.document.querySelector('[data-lang=en]').click(); await settle();
+await nav('#/'); check(app().textContent.includes('Continue'), 'english home');
+
+console.log(`pages rendered: ${pages}, quiz answers: ${answered}, fetches: ${fetchCount}`);
+console.log(errors.length ? 'console errors:\n' + errors.slice(0, 20).join('\n') : 'no console errors');
+console.log(fail.length ? `FAILURES (${fail.length}):\n` + fail.slice(0, 60).join('\n') : 'ALL CHECKS PASSED');
+process.exit(fail.length || errors.length ? 1 : 0);

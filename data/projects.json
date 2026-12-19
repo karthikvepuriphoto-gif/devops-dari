@@ -1,0 +1,121 @@
+[
+  {
+    "id": "portfolio-ci",
+    "icon": "🪪",
+    "level": "beginner",
+    "title": { "en": "Your portfolio site with automatic deploys", "te": "Automatic deploy అయ్యే మీ portfolio website" },
+    "goal": { "en": "Build a simple personal website, keep it in GitHub, and make GitHub Actions check and publish it every time you push. This becomes the link you put on your resume.", "te": "ఒక simple personal website తయారు చేసి, GitHub లో ఉంచి, మీరు push చేసిన ప్రతిసారీ GitHub Actions దాన్ని check చేసి publish చేసేలా చేయండి. ఇదే మీ resume లో పెట్టే link అవుతుంది." },
+    "skills": ["linux", "git-github", "devops-basics"],
+    "labs": ["devops-basics-lab3", "git-lab2", "git-lab5"],
+    "steps": [
+      { "en": "Create a GitHub account and a repository named `<your-username>.github.io` (or any name).", "te": "GitHub account తయారు చేసి, `<your-username>.github.io` (లేదా ఏ పేరైనా) అనే repository create చేయండి." },
+      { "en": "Write an `index.html` with your name, the skills you are learning and links to your other projects. Keep it simple.", "te": "మీ పేరు, మీరు నేర్చుకుంటున్న skills, మీ ఇతర projects links తో ఒక `index.html` రాయండి. Simple గా ఉంచండి." },
+      { "en": "Clone the repo on your laptop, commit with clear messages, and push using an SSH key.", "te": "Repo ని laptop లో clone చేసి, clear messages తో commit చేసి, SSH key తో push చేయండి." },
+      { "en": "Add a GitHub Actions workflow that checks the HTML (for example with an HTML validator or link checker) on every push and pull request.", "te": "ప్రతి push, pull request కి HTML ని check చేసే (ఉదాహరణకు HTML validator లేదా link checker) GitHub Actions workflow add చేయండి." },
+      { "en": "Turn on GitHub Pages (Settings → Pages) so the site is published from the main branch.", "te": "Main branch నుండి site publish అయ్యేలా GitHub Pages on చేయండి (Settings → Pages)." },
+      { "en": "Protect the main branch: changes only through pull requests with a passing check. Make one change through a PR to prove it works.", "te": "Main branch ని protect చేయండి: pass అయిన check ఉన్న pull requests ద్వారా మాత్రమే changes. పని చేస్తుందని చూపించడానికి ఒక change PR ద్వారా చేయండి." },
+      { "en": "Write a README that explains what the pipeline does, with a screenshot of a green run.", "te": "Pipeline ఏం చేస్తుందో వివరించే README రాయండి, green run screenshot తో." }
+    ],
+    "interview": { "en": "\"I built my portfolio as code. Every push runs a GitHub Actions check, and the site deploys only from a protected main branch through pull requests. That taught me Git branching, CI basics and why we block direct pushes to main.\"", "te": "\"నా portfolio ని code లాగా build చేశాను. ప్రతి push కి GitHub Actions check run అవుతుంది, site protected main branch నుండి pull requests ద్వారా మాత్రమే deploy అవుతుంది. దీని వల్ల Git branching, CI basics, main కి direct push ఎందుకు block చేస్తామో నేర్చుకున్నాను.\"" },
+    "stretch": { "en": "Host the same site on an AWS S3 static website and deploy it from GitHub Actions with a least-privilege IAM role (OIDC, no long-lived keys).", "te": "అదే site ని AWS S3 static website లో host చేసి, least-privilege IAM role (OIDC, long-lived keys లేకుండా) తో GitHub Actions నుండి deploy చేయండి." }
+  },
+  {
+    "id": "cicd-k8s",
+    "icon": "🔁",
+    "level": "intermediate",
+    "title": { "en": "Full CI/CD pipeline: GitHub → Jenkins → Docker → Nexus → Kubernetes", "te": "Full CI/CD pipeline: GitHub → Jenkins → Docker → Nexus → Kubernetes" },
+    "goal": { "en": "The classic DevOps interview project. A small Python web app is tested and packaged by Jenkins on every push, the image is stored in a private registry, and the app is deployed to a local Kubernetes cluster.", "te": "Classic DevOps interview project. ఒక చిన్న Python web app ని ప్రతి push కి Jenkins test చేసి package చేస్తుంది, image private registry లో store అవుతుంది, app local Kubernetes cluster లో deploy అవుతుంది." },
+    "skills": ["git-github", "python", "jenkins", "docker", "nexus", "kubernetes"],
+    "labs": ["py-lab7", "jk-lab1", "jk-lab3", "docker-lab3", "nexus-lab4", "kubernetes-lab2"],
+    "steps": [
+      { "en": "Write a tiny Flask or FastAPI app with a `/health` endpoint and one unit test with pytest. Push it to GitHub.", "te": "`/health` endpoint ఉన్న ఒక చిన్న Flask లేదా FastAPI app, pytest తో ఒక unit test రాయండి. GitHub కి push చేయండి." },
+      { "en": "Write a Dockerfile (slim base image, non-root user) and build it locally. Run it and open `/health`.", "te": "Dockerfile రాయండి (slim base image, non-root user), local గా build చేయండి. Run చేసి `/health` open చేయండి." },
+      { "en": "Run Jenkins and Nexus with Docker on your laptop. In Nexus create a Docker hosted repository.", "te": "మీ laptop లో Jenkins, Nexus ని Docker తో run చేయండి. Nexus లో Docker hosted repository create చేయండి." },
+      { "en": "Add a `Jenkinsfile` with stages: Checkout → Test → Build image → Push to Nexus (tag = build number + short Git SHA) → Deploy. Store the Nexus password in Jenkins credentials, never in the file.", "te": "Stages తో `Jenkinsfile` add చేయండి: Checkout → Test → Build image → Push to Nexus (tag = build number + short Git SHA) → Deploy. Nexus password ని Jenkins credentials లో పెట్టండి, file లో ఎప్పుడూ వద్దు." },
+      { "en": "Create a kind or minikube cluster. Write a Deployment (2 replicas, readiness and liveness probes, resource requests) and a Service.", "te": "kind లేదా minikube cluster create చేయండి. Deployment (2 replicas, readiness, liveness probes, resource requests), Service రాయండి." },
+      { "en": "In the Deploy stage, run `kubectl set image` (or `helm upgrade`) with the new tag and wait for `kubectl rollout status`.", "te": "Deploy stage లో కొత్త tag తో `kubectl set image` (లేదా `helm upgrade`) run చేసి, `kubectl rollout status` కోసం wait చేయండి." },
+      { "en": "Break the test on purpose and push. Show that the pipeline stops before anything is deployed. Then fix it.", "te": "Test ని కావాలని break చేసి push చేయండి. ఏదీ deploy కాకముందే pipeline ఆగుతుందని చూపించండి. తర్వాత fix చేయండి." },
+      { "en": "Draw a simple diagram of the flow and put it with the Jenkinsfile and manifests in the README.", "te": "Flow కి ఒక simple diagram గీసి, Jenkinsfile, manifests తో కలిపి README లో పెట్టండి." }
+    ],
+    "interview": { "en": "\"On every push Jenkins runs unit tests, builds a Docker image tagged with the build number and Git SHA, pushes it to Nexus and rolls it out to Kubernetes with health checks. If tests fail nothing is deployed, and I can roll back with `kubectl rollout undo`. Credentials live in Jenkins, not in code.\"", "te": "\"ప్రతి push కి Jenkins unit tests run చేసి, build number, Git SHA తో tag చేసిన Docker image build చేసి, Nexus కి push చేసి, health checks తో Kubernetes కి roll out చేస్తుంది. Tests fail అయితే ఏదీ deploy అవ్వదు, `kubectl rollout undo` తో rollback చేయగలను. Credentials Jenkins లో ఉంటాయి, code లో కాదు.\"" },
+    "stretch": { "en": "Use JFrog Artifactory instead of Nexus, add an image scan stage with Trivy, and send build and deployment info to Jira.", "te": "Nexus బదులు JFrog Artifactory వాడండి, Trivy తో image scan stage add చేయండి, build, deployment info ని Jira కి పంపండి." }
+  },
+  {
+    "id": "iac-web",
+    "icon": "🏗️",
+    "level": "intermediate",
+    "title": { "en": "Infrastructure as Code: Terraform builds it, Ansible configures it", "te": "Infrastructure as Code: Terraform build చేస్తుంది, Ansible configure చేస్తుంది" },
+    "goal": { "en": "Create a web server in the cloud with Terraform, configure nginx on it with an Ansible role, and destroy everything with one command. Shows you can build repeatable infrastructure without clicking in the console.", "te": "Terraform తో cloud లో web server create చేసి, Ansible role తో దాని మీద nginx configure చేసి, ఒక్క command తో అంతా destroy చేయండి. Console లో click చేయకుండా మళ్ళీ మళ్ళీ అదే infrastructure build చేయగలరని చూపిస్తుంది." },
+    "skills": ["terraform", "ansible", "aws", "gcp", "linux"],
+    "labs": ["aws-lab1", "tf-lab2", "tf-lab4", "ansible-lab3", "ansible-lab4"],
+    "steps": [
+      { "en": "Set a budget alert in your cloud account first. Use the free tier or free credits, and plan to destroy everything the same day.", "te": "ముందు cloud account లో budget alert set చేయండి. Free tier లేదా free credits వాడండి, అదే రోజు అంతా destroy చేయాలని plan చేయండి." },
+      { "en": "Write Terraform for a small network, a firewall/security group that allows SSH from your IP only and HTTP from anywhere, and one small VM. Use variables and outputs (print the public IP).", "te": "చిన్న network, మీ IP నుండి మాత్రమే SSH, అందరి నుండి HTTP allow చేసే firewall/security group, ఒక చిన్న VM కోసం Terraform రాయండి. Variables, outputs (public IP print చేయండి) వాడండి." },
+      { "en": "Keep the Terraform state in a remote backend (S3 or GCS bucket) with locking.", "te": "Terraform state ని locking ఉన్న remote backend (S3 లేదా GCS bucket) లో ఉంచండి." },
+      { "en": "Write an Ansible role `webserver` that installs nginx, deploys an `index.html` from a Jinja2 template and restarts nginx through a handler.", "te": "nginx install చేసి, Jinja2 template నుండి `index.html` deploy చేసి, handler ద్వారా nginx restart చేసే `webserver` అనే Ansible role రాయండి." },
+      { "en": "Run the playbook against the new VM. Run it a second time and show `changed=0` (idempotence).", "te": "కొత్త VM మీద playbook run చేయండి. రెండోసారి run చేసి `changed=0` చూపించండి (idempotence)." },
+      { "en": "Change the page text in the template, re-run, and see only that task change.", "te": "Template లో page text మార్చి, మళ్ళీ run చేసి, ఆ task మాత్రమే change అవ్వడం చూడండి." },
+      { "en": "Run `terraform destroy` and check in the console that nothing is left.", "te": "`terraform destroy` run చేసి, ఏమీ మిగలలేదని console లో check చేయండి." }
+    ],
+    "interview": { "en": "\"I separate provisioning from configuration: Terraform creates the network, firewall and VM with remote state and locking, and an idempotent Ansible role configures nginx. The whole thing comes up and goes away with two commands, so environments are repeatable and nobody makes changes by hand.\"", "te": "\"Provisioning, configuration ని వేరు చేస్తాను: Terraform remote state, locking తో network, firewall, VM create చేస్తుంది, idempotent Ansible role nginx configure చేస్తుంది. అంతా రెండు commands తో వస్తుంది, పోతుంది — కాబట్టి environments repeatable గా ఉంటాయి, ఎవరూ చేతితో changes చేయరు.\"" },
+    "stretch": { "en": "Turn the Terraform into a reusable module, create dev and prod with different variables, and run `terraform plan` in a CI pipeline on every pull request.", "te": "Terraform ని reusable module గా మార్చి, వేర్వేరు variables తో dev, prod create చేసి, ప్రతి pull request కి CI pipeline లో `terraform plan` run చేయండి." }
+  },
+  {
+    "id": "monitoring-stack",
+    "icon": "📊",
+    "level": "intermediate",
+    "title": { "en": "Monitoring stack: Prometheus, Alertmanager and Grafana with Docker Compose", "te": "Monitoring stack: Docker Compose తో Prometheus, Alertmanager, Grafana" },
+    "goal": { "en": "Monitor a small app and the machine it runs on, show it on a Grafana dashboard, and get an alert when the app goes down. Every SRE interview loves this project.", "te": "ఒక చిన్న app ని, అది run అయ్యే machine ని monitor చేసి, Grafana dashboard లో చూపించి, app down అయితే alert వచ్చేలా చేయండి. ప్రతి SRE interview కి ఈ project చాలా ఇష్టం." },
+    "skills": ["docker", "prometheus", "grafana", "python", "linux"],
+    "labs": ["prometheus-lab2", "prometheus-lab3", "prometheus-lab4", "grafana-lab2", "grafana-lab4"],
+    "steps": [
+      { "en": "Write a `compose.yaml` with: your Python app (instrumented with the Prometheus client library), node_exporter, Prometheus, Alertmanager and Grafana.", "te": "ఈ services తో `compose.yaml` రాయండి: మీ Python app (Prometheus client library తో instrument చేసినది), node_exporter, Prometheus, Alertmanager, Grafana." },
+      { "en": "Configure Prometheus to scrape the app and node_exporter. Check Status → Targets shows both as UP.", "te": "App, node_exporter ని scrape చేసేలా Prometheus configure చేయండి. Status → Targets లో రెండూ UP గా ఉన్నాయో check చేయండి." },
+      { "en": "Write alert rules: app down for 1 minute, error rate above 5%, disk almost full. Route them in Alertmanager to an email or webhook receiver.", "te": "Alert rules రాయండి: app 1 minute down, error rate 5% కంటే ఎక్కువ, disk దాదాపు full. Alertmanager లో వాటిని email లేదా webhook receiver కి route చేయండి." },
+      { "en": "Provision the Prometheus data source and a dashboard in Grafana from files, so the stack is fully code.", "te": "Prometheus data source, ఒక dashboard ని Grafana లో files నుండి provision చేయండి — అప్పుడు stack మొత్తం code అవుతుంది." },
+      { "en": "Build panels for the RED metrics (rate, errors, duration) of your app and CPU, memory and disk of the machine.", "te": "మీ app RED metrics (rate, errors, duration), machine CPU, memory, disk కోసం panels build చేయండి." },
+      { "en": "Stop the app container and watch the alert go from pending to firing and arrive. Start it again and see it resolve.", "te": "App container stop చేసి, alert pending నుండి firing కి వెళ్ళి వచ్చేది చూడండి. మళ్ళీ start చేసి resolve అవ్వడం చూడండి." },
+      { "en": "Put the whole stack in a GitHub repo with a README so anyone can run it with `docker compose up -d`.", "te": "`docker compose up -d` తో ఎవరైనా run చేయగలిగేలా stack మొత్తాన్ని README తో GitHub repo లో పెట్టండి." }
+    ],
+    "interview": { "en": "\"I built a monitoring stack as code with Docker Compose. Prometheus scrapes my instrumented app and node_exporter, alert rules cover availability, error rate and disk, Alertmanager routes them, and Grafana dashboards show RED and USE metrics. I tested the alert by stopping the app.\"", "te": "\"Docker Compose తో monitoring stack ని code గా build చేశాను. Prometheus నా instrumented app ని, node_exporter ని scrape చేస్తుంది, alert rules availability, error rate, disk ని cover చేస్తాయి, Alertmanager వాటిని route చేస్తుంది, Grafana dashboards RED, USE metrics చూపిస్తాయి. App ని stop చేసి alert ని test చేశాను.\"" },
+    "stretch": { "en": "Add Loki and Grafana Alloy for logs, then move the whole stack to Kubernetes with kube-prometheus-stack and a ServiceMonitor for your app.", "te": "Logs కోసం Loki, Grafana Alloy add చేసి, తర్వాత kube-prometheus-stack, మీ app కోసం ServiceMonitor తో stack మొత్తాన్ని Kubernetes కి move చేయండి." }
+  },
+  {
+    "id": "kafka-pipeline",
+    "icon": "🧵",
+    "level": "advanced",
+    "title": { "en": "Event pipeline: Python producer → Kafka → consumer, with lag monitoring", "te": "Event pipeline: Python producer → Kafka → consumer, lag monitoring తో" },
+    "goal": { "en": "Send order events into a 3-broker Kafka cluster, process them with a consumer group, survive a broker failure, and watch consumer lag.", "te": "Order events ని 3-broker Kafka cluster లోకి పంపి, consumer group తో process చేసి, ఒక broker fail అయినా తట్టుకుని, consumer lag ని గమనించండి." },
+    "skills": ["kafka", "python", "docker", "prometheus"],
+    "labs": ["kafka-lab1", "kafka-lab3", "kafka-lab4"],
+    "steps": [
+      { "en": "Start a 3-node KRaft Kafka cluster with Docker Compose. Create a topic `orders` with 6 partitions and replication factor 3, and set `min.insync.replicas=2`.", "te": "Docker Compose తో 3-node KRaft Kafka cluster start చేయండి. 6 partitions, replication factor 3 తో `orders` topic create చేసి, `min.insync.replicas=2` set చేయండి." },
+      { "en": "Write a Python producer that sends JSON order events with the customer id as the key and `acks=all`.", "te": "Customer id ని key గా పెట్టి, `acks=all` తో JSON order events పంపే Python producer రాయండి." },
+      { "en": "Write a consumer in group `billing` that commits offsets only after processing. Run two copies and see the partitions split between them.", "te": "Process అయిన తర్వాతే offsets commit చేసే `billing` group consumer రాయండి. రెండు copies run చేసి partitions వాటి మధ్య split అవ్వడం చూడండి." },
+      { "en": "Stop one consumer and watch the rebalance. Check lag with `kafka-consumer-groups.sh --describe`.", "te": "ఒక consumer ని stop చేసి rebalance చూడండి. `kafka-consumer-groups.sh --describe` తో lag check చేయండి." },
+      { "en": "Stop one broker while producing. Show that producing and consuming continue, and that the leader moved.", "te": "Produce చేస్తున్నప్పుడు ఒక broker ని stop చేయండి. Produce, consume కొనసాగుతాయని, leader మారిందని చూపించండి." },
+      { "en": "Export Kafka and consumer-lag metrics to Prometheus (for example with a Kafka exporter) and graph lag in Grafana.", "te": "Kafka, consumer-lag metrics ని Prometheus కి export చేసి (ఉదాహరణకు Kafka exporter తో) Grafana లో lag graph చేయండి." }
+    ],
+    "interview": { "en": "\"I ran a 3-broker KRaft cluster with replication factor 3 and min.insync.replicas 2, so one broker can fail without losing acknowledged data. Keys keep each customer's events in order on one partition. I monitor consumer lag, because growing lag is the first sign that consumers can't keep up.\"", "te": "\"Replication factor 3, min.insync.replicas 2 తో 3-broker KRaft cluster run చేశాను — ఒక broker fail అయినా acknowledge అయిన data పోదు. Keys వల్ల ప్రతి customer events ఒకే partition లో order లో ఉంటాయి. Consumer lag ని monitor చేస్తాను, ఎందుకంటే lag పెరుగుతుంటే consumers వేగం సరిపోవట్లేదని మొదటి సంకేతం.\"" },
+    "stretch": { "en": "Deploy the cluster on Kubernetes with Strimzi and manage the topic as a KafkaTopic resource in Git.", "te": "Strimzi తో cluster ని Kubernetes మీద deploy చేసి, topic ని Git లో KafkaTopic resource గా manage చేయండి." }
+  },
+  {
+    "id": "jira-devops",
+    "icon": "🗂️",
+    "level": "intermediate",
+    "title": { "en": "Jira-driven delivery: Automation, GitHub and Jenkins connected", "te": "Jira తో delivery: Automation, GitHub, Jenkins కలిపి" },
+    "goal": { "en": "Set up a Jira space the way real teams use it: a clean workflow, a board, automation rules that save time, commits and pull requests linked to tickets, and a pipeline that records deployments. Good for Jira admin, Scrum Master and DevOps roles.", "te": "Real teams వాడే విధంగా Jira space setup చేయండి: clean workflow, board, time save చేసే automation rules, tickets కి link అయిన commits, pull requests, deployments ని record చేసే pipeline. Jira admin, Scrum Master, DevOps roles కి బాగుంటుంది." },
+    "skills": ["jira", "git-github", "jenkins", "python"],
+    "labs": ["jira-lab1", "jira-lab3", "jira-lab6", "jira-lab7", "jira-lab8", "jira-lab9"],
+    "steps": [
+      { "en": "Create a free Jira Cloud site and a Scrum space. Add an epic, five stories, two bugs and sub-tasks.", "te": "Free Jira Cloud site, ఒక Scrum space create చేయండి. ఒక epic, ఐదు stories, రెండు bugs, sub-tasks add చేయండి." },
+      { "en": "Adjust the workflow: To Do → In Progress → In Review → Done, with a rule that a bug cannot move to Done without a resolution.", "te": "Workflow మార్చండి: To Do → In Progress → In Review → Done, resolution లేకుండా bug Done కి వెళ్ళకూడదనే rule తో." },
+      { "en": "Create automation rules: assign new bugs to the team lead, close a parent when all sub-tasks are done, and post to Slack/Teams when a Blocker is created.", "te": "Automation rules create చేయండి: కొత్త bugs ని team lead కి assign చేయడం, అన్ని sub-tasks done అయినప్పుడు parent ని close చేయడం, Blocker create అయినప్పుడు Slack/Teams కి post చేయడం." },
+      { "en": "Connect GitHub (GitHub for Atlassian). Put the ticket key in branch names, commits and PR titles, and see them appear in the ticket's development panel.", "te": "GitHub connect చేయండి (GitHub for Atlassian). Branch names, commits, PR titles లో ticket key పెట్టి, అవి ticket development panel లో కనిపించడం చూడండి." },
+      { "en": "From a Jenkins pipeline, call the Jira REST API with an API token stored in Jenkins credentials to create a deployment ticket or add a comment after each deploy.", "te": "Jenkins pipeline నుండి, Jenkins credentials లో ఉంచిన API token తో Jira REST API call చేసి, ప్రతి deploy తర్వాత deployment ticket create చేయండి లేదా comment add చేయండి." },
+      { "en": "Run a one-week sprint, then show the burndown chart and a dashboard with a JQL filter of open bugs by priority.", "te": "ఒక వారం sprint run చేసి, burndown chart, priority వారీగా open bugs JQL filter ఉన్న dashboard చూపించండి." }
+    ],
+    "interview": { "en": "\"I set up a Jira space end to end: workflow with a validator, a Scrum board, automation that assigns bugs and closes parents, GitHub linked so every commit and PR shows on the ticket, and a Jenkins step that records each deployment through the REST API. Managers get a live dashboard instead of asking for status.\"", "te": "\"ఒక Jira space ని పూర్తిగా setup చేశాను: validator ఉన్న workflow, Scrum board, bugs assign చేసే, parents close చేసే automation, ప్రతి commit, PR ticket లో కనిపించేలా GitHub link, REST API ద్వారా ప్రతి deployment record చేసే Jenkins step. Managers status అడగకుండా live dashboard చూస్తారు.\"" },
+    "stretch": { "en": "Write a Python script that pulls sprint data with JQL through the REST API and makes a weekly report, scheduled in a pipeline.", "te": "REST API ద్వారా JQL తో sprint data తీసుకుని weekly report తయారు చేసే Python script రాసి, pipeline లో schedule చేయండి." }
+  }
+]
